@@ -1,0 +1,139 @@
+.. _Specification-Using:
+
+=================================
+Using and changing the statements
+=================================
+
+Is a statement about NeXus true?
+################################
+
+1. Say which :ref:`level <Specification-Levels>` the statement is about, and if it is
+   about the meaning or about how it is written. Split it if it is about more than one.
+2. Find the :ref:`place <Specification-Places>`, and search its page. The answer can
+   need more than one statement: follow "Used by". If a word is not clear, follow the
+   link to its meaning.
+3. Read the status of what you find:
+
+==================== ===================================================================
+You find             Then
+==================== ===================================================================
+a decided statement  It is the answer, unless another text of NeXus disagrees (see
+                     the text after this table). Cite its ID.
+a proposed statement It is not decided. The other chapters and the NXDL files apply. Say
+                     that it is proposed, and cite its ID and the release of NeXus: the
+                     ID can change.
+nothing              There is no statement for it. The other chapters and the NXDL
+                     files apply. Do not conclude that it is allowed or forbidden. If
+                     they are not clear, open an issue.
+==================== ===================================================================
+
+If a decided statement and another text of NeXus disagree, open an issue. The other text
+applies until the NIAC gives the statements on that topic precedence.
+
+To cite a statement in this manual, use its ID as the target:
+``:ref:`content.group.class``` gives :ref:`content.group.class`. Elsewhere, use its
+address in :ref:`Specification-List`.
+
+Add or change a statement
+#########################
+
+1. Look for earlier decisions of the NIAC on the subject: on the `NIAC page
+   <https://www.nexusformat.org/NIAC.html>`__ and in the notes of its meetings. Then
+   open an issue with an example file, these decisions and the possible answers.
+2. Check that it :ref:`needs a statement <Specification-NoStatement>`. Find the place,
+   and look for statements on the same subject. Change one of them if you can, instead
+   of adding an exception somewhere else. If it is decided, only the NIAC can replace
+   it.
+3. Decide if it is a rule or a term. If a file can break it, it is a rule. If it
+   says what a word means, or what a part of a file is, it is a term.
+4. Write a rule as one sentence with one key word. Start with the item that the rule is
+   about. Write an exception in the rule itself.
+5. Use a defined word in its defined meaning only, also outside the statements: each one
+   becomes a link. Do not use another word for the same thing. If you need a new word,
+   add a term.
+6. If you change a term, read each statement in its list "Used by".
+7. Add a correct and a wrong example, with the expected result for each item: see
+   :ref:`Specification-Cases`. Check that the statement is so exact that a few lines of
+   code can give this result. If there can be two answers, the statement is not ready.
+8. Do not repeat or summarize a statement in other text: the text would not change with
+   the statement. Link to its ID, or show it with ``.. quote-statements:: <IDs>``.
+9. Search the ID in this chapter and in the XSD files, and update what depends on it. If
+   a part of an XSD file encodes the statement, cite the ID there:
+   ``<statement>ID</statement>`` in ``<xs:appinfo>``.
+10. Run ``make test`` and ``make prepare html`` in your copy of the repository
+    `nexusformat/definitions <https://github.com/nexusformat/definitions>`__.
+
+The pages are in ``manual/source/specification`` in this repository, and the syntax is
+in ``dev_tools/ext/nxrules.py``. Example:
+
+.. code-block:: rst
+
+   .. rule:: content.group.class
+
+      <the statement>
+
+      .. explanation::
+
+         <why, or what follows from it>
+
+      .. case::
+         :mark: 2
+
+         entry:NXentry
+           other:NXcollection
+
+      .. case::
+
+         entry:NXentry
+           other  # undescribed, content.group.class
+
+In an example, you can leave out the result of an item that is described and breaks no
+rule. The page shows it. The page marks the items that break a rule. The option
+``:mark:`` marks other lines, for example the line to look at in the correct example.
+
+If a page becomes too long, split it, and keep the IDs.
+
+The ID and the status:
+
+- A proposed statement can change freely. You can also change its ID or remove it.
+- The ID and the meaning of a decided statement do not change. For another meaning, set
+  its status to ``withdrawn``, and add a statement with a new ID.
+- The ID of a withdrawn statement is never used again.
+- Only a decision of the NIAC sets the status to ``decided``. Then add the option
+  ``:decision:`` with a link to that decision. The `constitution of the NIAC
+  <https://www.nexusformat.org/NIAC.html#constitution>`__ says how it decides.
+
+Write for the whole of NeXus
+############################
+
+The meaning of a decided statement cannot change, but it is possible to add a statement.
+Before the NIAC decides, check that the statement stays correct when there are also
+statements about links, required items, data types, units, shapes, plots, positions and
+other file formats:
+
+- *Kinds of items*: is the answer the same for groups, fields, attributes and links?
+  Then write one statement with the subject ``item``. If the answer differs, or can
+  differ later, write one statement for each kind.
+- *Lists*: do not write a list that can become longer. Write one general statement, and
+  one statement for each case. Example: :ref:`storage.hdf5.item.properties` is general,
+  and :ref:`storage.hdf5.field.units` is one case.
+- *Words*: is the meaning of each word also correct for the other kinds of items?
+- *What is allowed*: if a statement allows or ignores something, files will use it. If a
+  later rule forbids it, these files become invalid. So allow or ignore something only
+  if NeXus can always permit it.
+
+Do two statements contradict each other?
+########################################
+
+The build of the manual fails if:
+
+- two terms define the same word, or two statements have the same ID;
+- terms use each other in a circle;
+- a decided statement uses a statement that is not decided, or any statement uses a
+  withdrawn one;
+- a statement about a meaning depends on how a file is written: see
+  :ref:`Specification-Levels`;
+- a rule that a file can break has no correct or no wrong example.
+
+These checks cannot find each contradiction. A reviewer thus also reads the other
+statements on the same page, those that use the same words, and the examples.

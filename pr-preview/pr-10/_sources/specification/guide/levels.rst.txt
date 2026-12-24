@@ -1,0 +1,134 @@
+.. _Specification-Levels:
+
+=================
+Levels and places
+=================
+
+Levels
+######
+
+NeXus has three levels. On each level, what is said (the *meaning*) is separate from how
+a file writes it. The links go to the pages with the statements:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Level
+     - Meaning
+     - Written as
+   * - *Class language*: what a class can say. Example: a class can contain a group.
+     - :doc:`Model <../statements/model>`
+     - :doc:`NXDL <../statements/nxdl>`. Its grammar is the XML Schema ``nxdl.xsd``.
+   * - *Classes*: what each class says. Example: ``NXentry`` contains the group
+       ``notes``.
+     - what the NXDL files say, and :doc:`Classes and shared conventions
+       <../statements/vocab>` for what NXDL cannot say
+     - the NXDL files, such as ``NXentry.nxdl.xml``
+   * - *Data*: what a data file holds. Example: ``/entry/notes`` is a group.
+     - :doc:`Content <../statements/content>`
+     - :doc:`Storage <../statements/storage/index>`: HDF5, HDF4, XML or Zarr
+
+The statements in :doc:`../statements/check` connect the meaning of the classes and the
+meaning of the data: they say if the data is what the classes describe.
+
+There is one law: *a statement about a meaning does not depend on how a file writes it*.
+The build of the manual checks this. A new file format thus only needs a new page in
+:doc:`Storage <../statements/storage/index>`. If another language replaces NXDL, only
+the statements about :doc:`NXDL <../statements/nxdl>` change. All other statements stay
+the same.
+
+The word "group" can mean something on each level. Before you discuss a statement, say
+which one you mean:
+
+=============== ============================ ===========================================
+Level           Meaning                      Written as
+=============== ============================ ===========================================
+Class language  a class can contain a group  the XML element ``group`` of NXDL, which
+                                             ``nxdl.xsd`` declares
+Classes         ``notes`` in ``NXentry``, of ``<group name="notes" type="NXnote">`` in
+                type ``NXnote``              ``NXentry.nxdl.xml``
+Data            ``/entry/notes``, of class   the HDF5 group ``/entry/notes``
+                ``NXnote``
+=============== ============================ ===========================================
+
+In the statements, "group", "field", "attribute" and "link" without "NeXus" are parts of
+a data file. The parts of a class are called "NeXus items", such as a "NeXus group".
+
+.. _Specification-Places:
+
+Places
+######
+
+Each statement is in one *place*. Its ID starts with the name of the place. For
+example, the statement :ref:`content.group.class` is in the place ``content``. These are
+the places:
+
+==================== ================================ =================================
+Place (start of ID)  Its statements answer            Page
+==================== ================================ =================================
+``content``          What can a data file hold? The   :doc:`../statements/content`
+                     answer needs no class and no
+                     file format.
+``model``            What can a class say?            :doc:`../statements/model`
+``nxdl``             How does an NXDL file write what :doc:`../statements/nxdl`
+                     a class says?
+``vocab``            What does one class, or a        :doc:`../statements/vocab`
+                     convention that classes share,
+                     say?
+``check``            What is the result when a data   :doc:`../statements/check`
+                     file is checked against NeXus?
+``storage.<format>`` How does HDF5, HDF4, XML or Zarr :doc:`../statements/storage/index`
+                     hold the content?
+==================== ================================ =================================
+
+The other parts of the ID are the subject and a name: ``content.group.class`` is about
+the class of a group. The subject is:
+
+- in ``content`` and ``storage``, what the statement is about: ``file``, ``root``, one
+  kind of item such as ``group`` or ``field``, or ``item`` for more than one kind;
+- in ``model`` and ``nxdl``, ``class``, one kind of NeXus item such as ``group``, or
+  ``item`` for more than one kind;
+- in ``vocab``, a class in lower case, such as ``nxdata``, or a shared convention, such
+  as ``default``;
+- in ``check``, the same as in ``content``, or a step of the check: ``coverage``,
+  ``position`` or ``validity``.
+
+An ID has the form ``<place>.<subject>.<name>``. The subject and the name have only
+lower-case letters, digits and hyphens. Write a name from NeXus or
+NXDL in the same way: ``minOccurs`` becomes ``min-occurs``, and ``depends_on`` becomes
+``depends-on``. This regular expression gives the exact format. Spaces and new lines in
+it have no meaning. The build of the manual fails for an ID with another format:
+
+.. id-format::
+
+If two places seem possible:
+
+1. Split the statement until each part is about one thing.
+2. ``model`` or ``nxdl``? If it is still true when another language replaces NXDL, it is
+   ``model``.
+3. ``model`` or ``check``? What a class can *say* is ``model``. What follows for a data
+   file is ``check``.
+4. ``vocab`` or ``check``? If it is true for one class or one attribute only, it is
+   ``vocab``.
+5. ``content`` or ``vocab``? If it is true for each item of a kind, whatever its class,
+   it is ``content``.
+6. ``content`` or ``storage``? If it limits which content a data file can have, it is
+   ``content``, also if the reason is a file format. ``storage`` only says how a file
+   format holds the content.
+
+.. _Specification-NoStatement:
+
+What needs no statement
+#######################
+
+Most requirements of NeXus are about one item of one class, such as the units of one
+field. If an NXDL file can express such a requirement, the NXDL file is its only source.
+The statements do not repeat what an NXDL file says.
+
+A requirement of one class needs a statement in :doc:`../statements/vocab` only if NXDL
+has no word for it. Example: the length of the attribute ``axes`` of ``NXdata`` depends
+on another item.
+
+There are no statements about the grammar of NXDL: ``nxdl.xsd`` is its only source. A
+statement that ``nxdl.xsd`` encodes says so in "Encoded by".

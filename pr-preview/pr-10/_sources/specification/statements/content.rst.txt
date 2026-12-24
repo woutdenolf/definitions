@@ -1,0 +1,182 @@
+==================================
+Content: what a data file can hold
+==================================
+
+What a data file can hold, in any file format.
+
+Terms
+#####
+
+.. term:: content.file.content
+   :words: content
+
+   The content of a data file is the root group, all items below it, and the properties
+   of the root group and of these items.
+
+   .. explanation::
+
+      The content does not depend on the file format: it stays the same when the file is
+      converted to another file format.
+
+.. term:: content.item.kinds
+   :words: item, items
+
+   An item is a group, a field, an attribute or a link in a data file.
+
+.. term:: content.item.properties
+   :words: property, properties
+
+   The properties of an item are: the name and the class of a group; the name, data
+   type, shape, value and units of a field; the name, data type, shape and value of an
+   attribute; the name and the target of a link.
+
+   .. explanation::
+
+      A property is a part of the item itself. An attribute is a separate item, such as
+      ``default``. The test: without a property, you cannot identify the item or read
+      its value. A file format can store a property as an attribute, such as
+      ``NX_class`` in HDF5. That does not make it an attribute of the content.
+
+.. term:: content.root.group
+   :words: root group
+
+   The root group is the one group that is not in another group.
+
+.. term:: content.item.below
+   :words: below
+
+   An item is below a group if the group directly contains it, if it is an attribute of
+   a field that the group directly contains, or if it is below another group that the
+   group directly contains. What is in the target of a link is not below the group of
+   the link.
+
+.. term:: content.item.path
+   :words: content path, content paths
+
+   The content path of the root group is ``/``. The content path of another group, a
+   field or a link is ``/``, the names of the groups between the root group and the
+   item, and the name of the item, with ``/`` between the names. The content path of an
+   attribute is the content path of its group or field, ``@`` and the name of the
+   attribute. The root group always has a content path. Another item has none if it has
+   no name, or if it is below a group without a name that is not the root group.
+
+   .. explanation::
+
+      The name of the root group is thus not a part of a content path. Examples:
+      ``/entry/data``, ``/entry/data@signal``.
+
+Groups
+######
+
+.. rule:: content.group.class
+
+   A group below the root group SHOULD have a class.
+
+   .. case::
+      :mark: 2
+
+      entry:NXentry
+        my_notes:NXcollection
+          temperature = 20  # ignored
+          scan:NXdata  # ignored
+
+   .. case::
+
+      entry:NXentry
+        my_notes  # undescribed, content.group.class
+          temperature = 20  # ignored
+          scan:NXdata  # ignored
+
+.. rule:: content.group.name
+
+   A group below the root group SHOULD have a name.
+
+   .. explanation::
+
+      HDF5 and Zarr always store a name. XML and HDF4 files can have a group without a
+      name.
+
+   .. case::
+      :mark: 2
+
+      entry:NXentry
+        data:NXdata
+
+   .. case::
+
+      entry:NXentry
+        :NXdata  # undescribed, content.group.name
+
+Names of items
+##############
+
+.. rule:: content.item.name-pattern
+
+   An item below the root group that has a name MUST have a name that fits the regular
+   expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
+
+   .. explanation::
+
+      This is the pattern of :ref:`Data Rules <validItemName>`.
+
+   .. case::
+      :mark: 2, 3, 4
+
+      entry:NXentry
+        my_group:NXdata
+          my_signal = [1, 2]
+          @my_axis_indices = 0
+
+   .. case::
+
+      entry:NXentry
+        my-group:NXdata  # content.item.name-pattern
+          my-signal = [1, 2]  # content.item.name-pattern
+          @my-axis_indices = 0  # content.item.name-pattern
+
+.. rule:: content.item.name-length
+
+   An item below the root group that has a name SHOULD have a name of at most 63
+   characters.
+
+   .. explanation::
+
+      Every file format can store a name of at most 63 characters. HDF4 and some
+      software can cut or refuse a longer name. In a data file, a longer name is thus
+      valid but not recommended. In a class, it is not possible: see
+      :ref:`model.item.name-length`.
+
+   .. case::
+      :mark: 1
+
+      tomography_of_sample_12:NXentry
+
+   .. case::
+
+      tomography_of_the_first_sample_with_very_high_resolution_part_12:NXentry  # content.item.name-length
+
+The root group
+##############
+
+.. rule:: content.root.class
+
+   The root group MUST have the class :ref:`NXroot`.
+
+   .. explanation::
+
+      A file format can let a file omit this class: see :ref:`storage.hdf5.group.class`.
+
+   .. case::
+      :mark: 1
+
+      /:NXroot
+        entry:NXentry
+
+   .. case::
+
+      /:NXentry  # content.root.class
+        entry:NXentry
+
+.. rule:: content.root.name
+
+   The root group MAY have a name.

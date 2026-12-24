@@ -1,0 +1,72 @@
+===
+XML
+===
+
+There are NeXus files in XML. These statements say what is in them. Most of these files
+were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
+
+.. term:: storage.xml.item.kinds
+
+   In an XML file, the root group is the element ``NXroot``. An element in a group is a
+   link if its name is ``NAPIlink``. Otherwise, it is a group if it has the XML
+   attribute ``name``, and a field if it does not. An attribute is an XML attribute of a
+   group or a field, except as :ref:`storage.xml.item.properties` says.
+
+.. term:: storage.xml.item.name
+
+   In an XML file, the name of a group is the value of its XML attribute ``name``. A
+   group with an empty value is a group without a name. Without this XML attribute, the
+   root group has no name. The name of a field is the name of its element.
+
+.. term:: storage.xml.group.class
+
+   In an XML file, the class of a group is the name of its element.
+
+.. term:: storage.xml.link.target
+
+   In an XML file, the XML attribute ``target`` holds the target of a link. The name of
+   a link is the value of its XML attribute ``name``. Without this XML attribute, it is
+   the name of the target.
+
+   .. explanation::
+
+      A group or field with the XML attribute ``target`` is not always a link: the
+      target itself can also have it.
+
+.. term:: storage.xml.item.properties
+
+   An XML attribute that holds a property of an item, or that declares or uses an XML
+   namespace, is not an attribute of the content. The XML attribute ``NX_class`` is also
+   not an attribute of the content, and has no effect.
+
+.. term:: storage.xml.field.units
+
+   In an XML file, the XML attribute ``units`` of a field holds its units.
+
+.. term:: storage.xml.field.type
+
+   In an XML file, the XML attribute ``NAPItype`` of a field holds its data type and its
+   shape.
+
+Not decided here
+################
+
+- the XML attribute ``napimount``, which makes a link to another file;
+- the data type of an attribute, such as ``NX_INT32:1``;
+- the elements ``columns`` and ``row``, which hold a table;
+- the XML attribute ``type``, which some older files have instead of ``NAPItype``.
+
+Example
+#######
+
+.. code-block:: xml
+
+   <NXroot>
+     <NXentry name="entry" default="data">
+       <title>A title</title>
+       <NXdata name="data">
+         <x NAPItype="NX_INT32[3]" units="mm">1 2 3</x>
+         <NAPIlink target="/entry/title"/>
+       </NXdata>
+     </NXentry>
+   </NXroot>

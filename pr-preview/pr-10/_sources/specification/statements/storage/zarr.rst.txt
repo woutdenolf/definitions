@@ -1,0 +1,65 @@
+====
+Zarr
+====
+
+These statements are for the Zarr formats 2 and 3.
+
+.. term:: storage.zarr.item.kinds
+
+   In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an
+   attribute is a user attribute of a Zarr group or a Zarr array, except as
+   :ref:`storage.zarr.item.properties` says. The root group is the root of the
+   hierarchy.
+
+.. term:: storage.zarr.group.class
+
+   In a Zarr hierarchy, the class of a group is the value of its user attribute
+   ``NX_class``. A group without this attribute has no class, but a root group without
+   it has the class :ref:`NXroot`. A group with a value that
+   :ref:`storage.zarr.group.class-value` does not allow has a class that is not a base
+   class.
+
+.. term:: storage.zarr.item.properties
+
+   A user attribute that holds a property of an item is not an attribute of the content.
+
+.. term:: storage.zarr.field.units
+
+   In a Zarr hierarchy, the user attribute ``units`` of a field holds its units.
+
+.. term:: storage.zarr.link.target
+
+   In a Zarr hierarchy, the user attribute ``target`` holds the target of a link.
+
+   .. explanation::
+
+      A group or field with this user attribute is not always a link: the target itself
+      can also have it.
+
+.. rule:: storage.zarr.group.class-value
+
+   A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have one
+   string that is not empty as the value of this attribute, as a string or as a list
+   with one element.
+
+   .. case::
+      :format: zarr
+      :mark: 3
+
+      entry:NXentry
+        data
+          @NX_class = ["NXdata"]
+
+   .. case::
+      :format: zarr
+      :mark: 3
+
+      entry:NXentry
+        data  # undescribed, storage.zarr.group.class-value, check.group.base-class
+          @NX_class = {"name": "NXdata"}
+
+Not decided here
+################
+
+- how a Zarr hierarchy holds a link. The Zarr formats have no links. The attribute
+  ``target`` is reserved for this.

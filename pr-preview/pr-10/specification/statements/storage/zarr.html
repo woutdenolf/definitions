@@ -1,0 +1,293 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4.7.4. Zarr &#8212; nexus v2026.01 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=874cc4f9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/bolditalic.css?v=504f8cd9" />
+    <link rel="stylesheet" href="../../../_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="../../../_static/rubric.css" type="text/css" />
+    <script src="../../../_static/documentation_options.js?v=167d9c14"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../../copyright.html" />
+    <link rel="next" title="3.4.8. All statements" href="../../statements.html" />
+    <link rel="prev" title="3.4.7.3. XML" href="xml.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../statements.html" title="3.4.8. All statements"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="xml.html" title="3.4.7.3. XML"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7.4. </span>Zarr</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="zarr">
+<h1><span class="section-number">3.4.7.4. </span>Zarr<a class="headerlink" href="#zarr" title="Link to this heading">¶</a></h1>
+<p>These statements are for the Zarr formats 2 and 3.</p>
+<section class="nx-statement nx-term" id="storage.zarr.item.kinds">
+<h2>storage.zarr.item.kinds<a class="headerlink" href="#storage.zarr.item.kinds" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an attribute is a user attribute of a Zarr group or a Zarr array, except as <a class="nx-term reference internal" href="#storage.zarr.item.properties" title="A user attribute that holds a property of an item is not an attribute of the content."><span class="std std-ref">storage.zarr.item.properties</span></a> says. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is the root of the hierarchy.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.zarr.item.kinds" title="In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an attribute is a user attribute of a Zarr group or a Zarr array, except as storage.zarr.item.properties says. The root group is the root of the hierarchy."><code class="docutils literal notranslate"><span class="pre">storage.zarr.item.kinds</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.zarr.group.class">
+<h2>storage.zarr.group.class<a class="headerlink" href="#storage.zarr.group.class" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In a Zarr hierarchy, the class of a group is the value of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="#storage.zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element."><span class="std std-ref">storage.zarr.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.zarr.group.class" title="In a Zarr hierarchy, the class of a group is the value of its user attribute NX_class. A group without this attribute has no class, but a root group without it has the class NXroot. A group with a value that storage.zarr.group.class-value does not allow has a class that is not a base class."><code class="docutils literal notranslate"><span class="pre">storage.zarr.group.class</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.zarr.item.properties">
+<h2>storage.zarr.item.properties<a class="headerlink" href="#storage.zarr.item.properties" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A user attribute that holds a <a class="nx-term reference internal" href="../content.html#content.item.properties" title="The properties of an item are: the name and the class of a group; the name, data type, shape, value and units of a field; the name, data type, shape and value of an attribute; the name and the target of a link."><span>property</span></a> of an <a class="nx-term reference internal" href="../content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> is not an attribute of the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.zarr.item.properties" title="A user attribute that holds a property of an item is not an attribute of the content."><code class="docutils literal notranslate"><span class="pre">storage.zarr.item.properties</span></code></a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="nx-term reference internal" href="#storage.zarr.item.kinds" title="In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an attribute is a user attribute of a Zarr group or a Zarr array, except as storage.zarr.item.properties says. The root group is the root of the hierarchy."><span>storage.zarr.item.kinds</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.zarr.field.units">
+<h2>storage.zarr.field.units<a class="headerlink" href="#storage.zarr.field.units" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In a Zarr hierarchy, the user attribute <code class="docutils literal notranslate"><span class="pre">units</span></code> of a field holds its units.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.zarr.field.units" title="In a Zarr hierarchy, the user attribute units of a field holds its units."><code class="docutils literal notranslate"><span class="pre">storage.zarr.field.units</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.zarr.link.target">
+<h2>storage.zarr.link.target<a class="headerlink" href="#storage.zarr.link.target" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In a Zarr hierarchy, the user attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> holds the target of a link.</p>
+</div>
+<div class="nx-explanation docutils container">
+<p><strong>Explanation</strong></p>
+<p>A group or field with this user attribute is not always a link: the target itself can also have it.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.zarr.link.target" title="In a Zarr hierarchy, the user attribute target holds the target of a link."><code class="docutils literal notranslate"><span class="pre">storage.zarr.link.target</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-rule" id="storage.zarr.group.class-value">
+<h2>storage.zarr.group.class-value<a class="headerlink" href="#storage.zarr.group.class-value" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A group in a Zarr hierarchy that has the user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element.</p>
+</div>
+<p><strong>Correct example in Zarr</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="../check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>data</span>         # <span class="nx-coverage"><a class="nx-term reference internal" href="../check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span class="nx-correct">&#64;NX_class = [&quot;NXdata&quot;]</span></pre>
+<p><strong>Wrong example in Zarr</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="../check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>data</span>         # <span class="nx-coverage"><a class="nx-term reference internal" href="../check.html#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#storage.zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element."><span class="std std-ref">storage.zarr.group.class-value</span></a>,
+               # <a class="nx-term reference internal" href="../check.html#check.group.base-class" title="A group below the root group that has a class MUST have a class that is a base class."><span class="std std-ref">check.group.base-class</span></a>
+    <span class="nx-wrong">&#64;NX_class = {&quot;name&quot;: &quot;NXdata&quot;}</span></pre>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element."><code class="docutils literal notranslate"><span class="pre">storage.zarr.group.class-value</span></code></a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="nx-term reference internal" href="#storage.zarr.group.class" title="In a Zarr hierarchy, the class of a group is the value of its user attribute NX_class. A group without this attribute has no class, but a root group without it has the class NXroot. A group with a value that storage.zarr.group.class-value does not allow has a class that is not a base class."><span>storage.zarr.group.class</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section id="not-decided-here">
+<h2>Not decided here<a class="headerlink" href="#not-decided-here" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>how a Zarr hierarchy holds a link. The Zarr formats have no links. The attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> is reserved for this.</p></li>
+</ul>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">3.4.7.4. Zarr</a><ul>
+<li><a class="reference internal" href="#storage.zarr.item.kinds">storage.zarr.item.kinds</a></li>
+<li><a class="reference internal" href="#storage.zarr.group.class">storage.zarr.group.class</a></li>
+<li><a class="reference internal" href="#storage.zarr.item.properties">storage.zarr.item.properties</a></li>
+<li><a class="reference internal" href="#storage.zarr.field.units">storage.zarr.field.units</a></li>
+<li><a class="reference internal" href="#storage.zarr.link.target">storage.zarr.link.target</a></li>
+<li><a class="reference internal" href="#storage.zarr.group.class-value">storage.zarr.group.class-value</a></li>
+<li><a class="reference internal" href="#not-decided-here">Not decided here</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="xml.html"
+                          title="previous chapter"><span class="section-number">3.4.7.3. </span>XML</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="../../statements.html"
+                          title="next chapter"><span class="section-number">3.4.8. </span>All statements</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/definitions/issues/new">Get help</a></p>
+    <ul class="this-page-menu">
+    <style>
+		  .avatar-container {
+		    display: flex;
+		    align-items: center;
+		  }
+		
+		  .avatar {
+		    width: 32px;
+		    height: 32px;
+		    border-radius: 50%;
+		    margin-right: 5px;
+		  }
+		</style>
+		
+    
+    
+		<div class="avatar-container">
+      
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<div id="google_search" style="display: none">
+	<hr />
+	<h3>Google search</h3>
+	<form method="get" action="https://www.google.com/search">
+		<table border="0" align="center" cellpadding="0">
+			<tr>
+				<td>
+					<input type="text"   name="q" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td align="center" style="font-size:75%">
+					<input type="radio"  name="sitesearch" value="" />global
+					<input type="radio"  name="sitesearch"
+						value="manual.nexusformat.org" 
+						checked />NeXus manual
+					<input type="submit" value="Go" />
+					<br />
+				</td>
+			</tr>
+		</table>
+	</form>                                
+</div>
+<script type="text/javascript">$('#google_search').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../statements.html" title="3.4.8. All statements"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="xml.html" title="3.4.7.3. XML"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7.4. </span>Zarr</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; <a href="../../../copyright.html">Copyright</a> 1996-2026, NIAC, https://www.nexusformat.org.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

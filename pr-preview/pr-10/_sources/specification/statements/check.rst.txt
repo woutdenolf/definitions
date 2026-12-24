@@ -1,0 +1,298 @@
+==================================
+Checking a data file against NeXus
+==================================
+
+How to decide if a data file is correct. :doc:`../guide/start` has a simple example. The
+check finds the *coverage* of each group, field and attribute, which says if NeXus
+describes it. If the item is judged, the check also finds its *validity*, which says if
+it is correct.
+
+A program that does this check is called a *validator*. These statements define the
+coverage and the validity. They do not say how a validator shows them to its user: for
+example, if it gives a warning for an undescribed field, or lists what it ignored.
+
+.. _Specification-Overview:
+
+Overview
+########
+
+Start with the root group, and do these steps for each item:
+
+1. Find its coverage: see :ref:`Specification-Coverage`.
+2. If the item is judged, find the rules that it breaks. Their key words give its
+   validity: see :ref:`Specification-Validity`.
+3. If the item is a group, do these steps for each item in it. If it is a field, do them
+   for each of its attributes. Do not do them for the items in the target of a link.
+
+These are all rules that an item can break:
+
+.. list-of-rules::
+
+.. _Specification-Position:
+
+Which NeXus items can describe an item
+######################################
+
+.. term:: check.file.release
+
+   A check of a data file uses the NeXus definitions of one release.
+
+.. term:: check.position.application
+   :words: application definition of the entry, entry group
+
+   The entry group of an item is the nearest group that the item is below, other than
+   the root group, with the class :ref:`NXentry` or :ref:`NXsubentry`. The application
+   definition of the entry is the one that the field ``definition`` of the entry group
+   names. If this field is missing or does not name one application definition, there is
+   none.
+
+.. term:: check.root.class
+   :words: comparison class
+
+   The comparison class of a group is its class. The comparison class of the root group
+   is always :ref:`NXroot`, also if the root group has another class.
+
+.. term:: check.item.kind
+   :words: kind
+
+   The kind of an item or a NeXus item is group, field or attribute. A link counts as an
+   item with its own name, and with the kind and the other properties of its target. A
+   link without an existing target has no kind. In the same way, a NeXus link has the
+   kind and type of its target, and it has no kind without an existing target.
+
+   .. explanation::
+
+      A link is thus compared at its own place, and a rule for a group is also for a
+      link to a group. The place of the target has no effect. In the example, an
+      ``NXsample`` can be in an ``NXentry``, but not in an ``NXdata``.
+
+   .. case::
+
+      entry:NXentry
+        sample:NXsample
+        data:NXdata
+          my_link -> /entry/sample  # undescribed, check.group.described
+
+.. term:: check.item.match
+   :words: match, matches
+
+   A NeXus item matches an item if it has the same kind, if it allows the name of the
+   item and, for a group, if its type is equal to the class of the group. A NeXus item
+   does not match a group without a name or without a class. The rules
+   :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have no effect
+   on this.
+
+   .. explanation::
+
+      A group thus never gets a class from its name. In the example, the NeXus group
+      ``notes`` of ``NXentry`` has the type ``NXnote``, so it does not match. The NeXus
+      group of type ``NXdata``, which allows each name, matches.
+
+   .. case::
+
+      entry:NXentry
+        notes:NXdata
+
+.. term:: check.position.corresponds
+   :words: corresponds to, correspond to
+
+   The entry group corresponds to each NeXus group of type ``NXentry`` that belongs to
+   the application definition of the entry, whatever its name. A group corresponds to a
+   NeXus group if this NeXus group matches it, and if the group that contains it has the
+   same entry group, or is the entry group, and corresponds to a NeXus group to which
+   this NeXus group belongs.
+
+.. term:: check.position.candidate
+   :words: candidate, candidates
+
+   The candidates for an item in a group are the NeXus items that belong to the
+   comparison class of that group, and the NeXus items that belong to each NeXus group
+   that the group corresponds to. The candidates for an attribute of a field are the
+   attributes that belong to each candidate that matches the field.
+
+   .. explanation::
+
+      An application definition thus only adds candidates. The rules are the same with
+      and without it. In the example, :ref:`NXentry` does not contain a group of type
+      ``NXsource``, but the application definition :ref:`NXmx` adds one.
+
+   .. case::
+
+      entry:NXentry
+        definition = "NXmx"
+        source:NXsource
+      other_entry:NXentry
+        source:NXsource  # undescribed, check.group.described
+
+.. _Specification-Coverage:
+
+Coverage
+########
+
+.. term:: check.coverage.values
+   :words: coverage
+
+   The coverage of an item is ignored, described or undescribed.
+
+.. term:: check.coverage.ignored
+   :words: ignored
+
+   An item is ignored in these cases only:
+
+   - it is below an ignored group, or it is an attribute of an ignored field;
+   - it is below a group whose comparison class ignores its content;
+   - it is below a group, not the root group, that has no name, no class, or a class
+     that is not a base class;
+   - it is a group in a group whose comparison class ignores extra groups, and no
+     candidate matches it;
+   - it is a field in a group whose comparison class ignores extra fields, and no
+     candidate matches it;
+   - it is an attribute of a group whose comparison class ignores extra attributes, or
+     of a field in such a group, and no candidate matches it.
+
+   .. case::
+
+      entry:NXentry
+        data:NXdata
+          @my_note = "test"  # ignored
+          sample:NXsample  # undescribed, check.group.described
+        sample:NXsample
+          axes:NXtransformations
+            beam:NXbeam  # ignored
+              distance = 2.5  # ignored
+        other  # undescribed, content.group.class
+          x = 1  # ignored
+
+.. term:: check.coverage.described
+   :words: described
+
+   An item is described if it is not ignored and a candidate matches it. The root group
+   is always described.
+
+.. term:: check.coverage.undescribed
+   :words: undescribed
+
+   An item is undescribed if it is not ignored and not described.
+
+.. _Specification-Validity:
+
+Validity
+########
+
+.. term:: check.validity.values
+   :words: validity
+
+   The validity of a judged item is invalid, valid but not recommended, or valid. An
+   item that is not judged has no validity.
+
+   .. explanation::
+
+      The validity of an item is about that item only. An invalid group does not make
+      its parent invalid.
+
+.. term:: check.validity.judged
+   :words: judged
+
+   An item is judged if it is not ignored.
+
+.. term:: check.validity.breaks
+   :words: breaks, break
+
+   A judged item breaks a rule if the rule is about this item and is not true for it. A
+   rule is about the subject of its sentence.
+
+.. term:: check.validity.invalid
+   :words: invalid
+
+   A judged item is invalid if it breaks a rule with ``MUST`` or ``MUST NOT``.
+
+.. term:: check.validity.not-recommended
+   :words: valid but not recommended
+
+   A judged item is valid but not recommended if it is not invalid and breaks a rule
+   with ``SHOULD`` or ``SHOULD NOT``.
+
+.. term:: check.validity.valid
+   :words: valid
+
+   A judged item is valid if it breaks no rule.
+
+.. term:: check.validity.file
+   :words: valid file, invalid file
+
+   A data file is an invalid file if at least one of its items is invalid. Otherwise, it
+   is a valid file.
+
+Rules
+#####
+
+.. rule:: check.group.base-class
+
+   A group below the root group that has a class MUST have a class that is a base class.
+
+   .. case::
+      :mark: 2
+
+      entry:NXentry
+        sample:NXsample
+
+   .. case::
+
+      entry:NXentry
+        sample:NXsampel  # undescribed, check.group.base-class
+
+.. rule:: check.group.described
+
+   A group below the root group that has a name and a base class as its class MUST be
+   described.
+
+   .. explanation::
+
+      The documentation of :ref:`NXroot` says that NeXus tools do not validate extra
+      groups in the root group. This rule makes them invalid.
+
+   .. case::
+      :mark: 3
+
+      entry:NXentry
+        data:NXdata
+        sample:NXsample
+
+   .. case::
+
+      entry:NXentry
+        data:NXdata
+          sample:NXsample  # undescribed, check.group.described
+
+.. rule:: check.field.described
+
+   A field SHOULD be described.
+
+   .. case::
+      :mark: 3
+
+      entry:NXentry
+        sample:NXsample
+          temperature = 300
+
+   .. case::
+
+      entry:NXentry
+        sample:NXsample
+          my_value = 5  # undescribed, check.field.described
+
+.. rule:: check.attribute.described
+
+   An attribute SHOULD be described.
+
+   .. case::
+      :mark: 2
+
+      entry:NXentry
+        @default = "data"
+        data:NXdata
+
+   .. case::
+
+      entry:NXentry
+        @my_note = "test"  # undescribed, check.attribute.described

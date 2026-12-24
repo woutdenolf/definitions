@@ -1,0 +1,86 @@
+======================
+Reading the statements
+======================
+
+.. _Specification-Conformance:
+
+What must follow the rules
+##########################
+
+- *Data files*: the files with data that you check against NeXus, in any file format,
+  such as HDF5 or Zarr.
+- *NXDL files*, if a rule is about them.
+
+The rules say what is correct in a file. They do not say what the user of a validator or
+another program sees, such as the messages.
+
+.. _Specification-Reading:
+
+How to read a statement
+#######################
+
+There are two kinds of statements:
+
+- A *rule* says what a file must, should or may do. It has exactly one key word.
+- A *term* says what a word means, or what a part of a file is. A file cannot
+  break it. If it defines a word, the word is after "Defines" at the top. In the whole
+  chapter, a dotted line marks a link to the meaning of a word, to a statement or to
+  a class. Move the mouse over it to see the statement or the description of the class,
+  or click on it.
+
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
+`BCP 14 <https://www.rfc-editor.org/info/bcp14>`__, when they are in capitals. In short:
+
+- MUST: a requirement, without exceptions.
+- SHOULD: a recommendation. There can be good reasons not to follow it.
+- MAY: it is allowed. A file cannot break a rule with MAY.
+
+Each statement is in a box. The label at the top says if it is a rule or a term,
+and its status. The text under the label is the statement. The explanation, the examples
+and the text outside the boxes are not normative. Open "Details" in the box to see:
+
+- *ID*: the name of the statement, which is also its heading. It is a link to
+  the address to use when you cite the statement.
+- *Decision*: the link to the decision of the NIAC. A proposed statement has none.
+- *Encoded by*: the parts of ``nxdl.xsd`` or ``nxdlTypes.xsd`` that cite the statement.
+- *Used by*: the statements that use this one.
+
+Each statement has a status:
+
+- *proposed*: the :ref:`NIAC <NIAC>` has not approved it. It does not apply. Its text
+  and its ID can change, and it can disappear. If you cite it, also give the release of
+  NeXus.
+- *decided*: the NIAC has approved it. It applies, and its ID and its meaning do
+  not change. If another text of NeXus disagrees, see :ref:`Specification-Using`.
+- *withdrawn*: it was decided, but it no longer applies. Its ID is not used again.
+
+.. _Specification-Cases:
+
+How to read an example
+######################
+
+An example is a small data file. A *correct example* does not break the rule in the same
+box, and a *wrong example* breaks it. On the web page, a check mark or a cross shows the
+part to look at. A line contains the next lines that have more spaces at the start. The
+syntax is:
+
+====================== =====================================================
+Line                   Meaning
+====================== =====================================================
+``entry:NXentry``      a group with a class
+``notes``              a group without a class
+``:NXdata``            a group without a name
+``x = [1, 2]``         a field
+``@default = "data"``  an attribute of the group or field that contains it
+``x -> /entry/y``      a link to another item
+``/:NXroot``           the root group. This line is optional
+``@NX_class = 5``      the class as the file stores it, to show a wrong value
+====================== =====================================================
+
+The text after ``#`` is not in the file. It is the expected result for the item on that
+line: first its coverage, which is described, undescribed or ignored, and then the IDs
+of the rules that it breaks. An item without an ID breaks no rule.
+
+An example is for all file formats, or for the one that its title names. All examples
+are in ``rules.json`` (see :doc:`../statements`), so that a validator can use them as
+tests.

@@ -1,0 +1,251 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4.9. Reading the statements &#8212; nexus v2026.01 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=874cc4f9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bolditalic.css?v=504f8cd9" />
+    <link rel="stylesheet" href="../../_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/rubric.css" type="text/css" />
+    <script src="../../_static/documentation_options.js?v=167d9c14"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="3.4.10. Levels and places" href="levels.html" />
+    <link rel="prev" title="3.4.8. All statements" href="../statements.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="levels.html" title="3.4.10. Levels and places"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../statements.html" title="3.4.8. All statements"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.9. </span>Reading the statements</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="reading-the-statements">
+<h1><span class="section-number">3.4.9. </span>Reading the statements<a class="headerlink" href="#reading-the-statements" title="Link to this heading">¶</a></h1>
+<section id="what-must-follow-the-rules">
+<span id="specification-conformance"></span><h2><span class="section-number">3.4.9.1. </span>What must follow the rules<a class="headerlink" href="#what-must-follow-the-rules" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><em>Data files</em>: the files with data that you check against NeXus, in any file format, such as HDF5 or Zarr.</p></li>
+<li><p><em>NXDL files</em>, if a rule is about them.</p></li>
+</ul>
+<p>The rules say what is correct in a file. They do not say what the user of a validator or another program sees, such as the messages.</p>
+</section>
+<section id="how-to-read-a-statement">
+<span id="specification-reading"></span><h2><span class="section-number">3.4.9.2. </span>How to read a statement<a class="headerlink" href="#how-to-read-a-statement" title="Link to this heading">¶</a></h2>
+<p>There are two kinds of statements:</p>
+<ul class="simple">
+<li><p>A <em>rule</em> says what a file must, should or may do. It has exactly one key word.</p></li>
+<li><p>A <em>term</em> says what a word means, or what a part of a file is. A file cannot <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> it. If it defines a word, the word is after “Defines” at the top. In the whole chapter, a dotted line marks a link to the meaning of a word, to a statement or to a class. Move the mouse over it to see the statement or the description of the class, or click on it.</p></li>
+</ul>
+<p>The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of <a class="reference external" href="https://www.rfc-editor.org/info/bcp14">BCP 14</a>, when they are in capitals. In short:</p>
+<ul class="simple">
+<li><p>MUST: a requirement, without exceptions.</p></li>
+<li><p>SHOULD: a recommendation. There can be good reasons not to follow it.</p></li>
+<li><p>MAY: it is allowed. A file cannot <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> a rule with MAY.</p></li>
+</ul>
+<p>Each statement is in a box. The label at the top says if it is a rule or a term, and its status. The text under the label is the statement. The explanation, the examples and the text outside the boxes are not normative. Open “Details” in the box to see:</p>
+<ul class="simple">
+<li><p><em>ID</em>: the name of the statement, which is also its heading. It is a link to the address to use when you cite the statement.</p></li>
+<li><p><em>Decision</em>: the link to the decision of the NIAC. A proposed statement has none.</p></li>
+<li><p><em>Encoded by</em>: the parts of <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> or <code class="docutils literal notranslate"><span class="pre">nxdlTypes.xsd</span></code> that cite the statement.</p></li>
+<li><p><em>Used by</em>: the statements that use this one.</p></li>
+</ul>
+<p>Each statement has a status:</p>
+<ul class="simple">
+<li><p><em>proposed</em>: the <a class="nx-term reference internal" href="../../niac.html#niac"><span class="std std-ref">NIAC</span></a> has not approved it. It does not apply. Its text and its ID can change, and it can disappear. If you cite it, also give the release of NeXus.</p></li>
+<li><p><em>decided</em>: the NIAC has approved it. It applies, and its ID and its meaning do not change. If another text of NeXus disagrees, see <a class="nx-term reference internal" href="using.html#specification-using"><span class="std std-ref">Using and changing the statements</span></a>.</p></li>
+<li><p><em>withdrawn</em>: it was decided, but it no longer applies. Its ID is not used again.</p></li>
+</ul>
+</section>
+<section id="how-to-read-an-example">
+<span id="specification-cases"></span><h2><span class="section-number">3.4.9.3. </span>How to read an example<a class="headerlink" href="#how-to-read-an-example" title="Link to this heading">¶</a></h2>
+<p>An example is a small data file. A <em>correct example</em> does not <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> the rule in the same box, and a <em>wrong example</em> <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> it. On the web page, a check mark or a cross shows the part to look at. A line contains the next lines that have more spaces at the start. The syntax is:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Line</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">entry:NXentry</span></code></p></td>
+<td><p>a group with a class</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notes</span></code></p></td>
+<td><p>a group without a class</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:NXdata</span></code></p></td>
+<td><p>a group without a name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">[1,</span> <span class="pre">2]</span></code></p></td>
+<td><p>a field</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;default</span> <span class="pre">=</span> <span class="pre">&quot;data&quot;</span></code></p></td>
+<td><p>an attribute of the group or field that contains it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">-&gt;</span> <span class="pre">/entry/y</span></code></p></td>
+<td><p>a link to another <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/:NXroot</span></code></p></td>
+<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>. This line is optional</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;NX_class</span> <span class="pre">=</span> <span class="pre">5</span></code></p></td>
+<td><p>the class as the file stores it, to show a wrong value</p></td>
+</tr>
+</tbody>
+</table>
+<p>The text after <code class="docutils literal notranslate"><span class="pre">#</span></code> is not in the file. It is the expected result for the <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> on that line: first its <a class="nx-term reference internal" href="../statements/check.html#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a>, which is <a class="nx-term reference internal" href="../statements/check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a>, <a class="nx-term reference internal" href="../statements/check.html#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a> or <a class="nx-term reference internal" href="../statements/check.html#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a>, and then the IDs of the rules that it <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a>. An <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> without an ID <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> no rule.</p>
+<p>An example is for all file formats, or for the one that its title names. All examples are in <code class="docutils literal notranslate"><span class="pre">rules.json</span></code> (see <a class="reference internal" href="../statements.html"><span class="doc">All statements</span></a>), so that a validator can use them as tests.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">3.4.9. Reading the statements</a><ul>
+<li><a class="reference internal" href="#what-must-follow-the-rules">3.4.9.1. What must follow the rules</a></li>
+<li><a class="reference internal" href="#how-to-read-a-statement">3.4.9.2. How to read a statement</a></li>
+<li><a class="reference internal" href="#how-to-read-an-example">3.4.9.3. How to read an example</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="../statements.html"
+                          title="previous chapter"><span class="section-number">3.4.8. </span>All statements</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="levels.html"
+                          title="next chapter"><span class="section-number">3.4.10. </span>Levels and places</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/definitions/issues/new">Get help</a></p>
+    <ul class="this-page-menu">
+    <style>
+		  .avatar-container {
+		    display: flex;
+		    align-items: center;
+		  }
+		
+		  .avatar {
+		    width: 32px;
+		    height: 32px;
+		    border-radius: 50%;
+		    margin-right: 5px;
+		  }
+		</style>
+		
+    
+    
+		<div class="avatar-container">
+      
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<div id="google_search" style="display: none">
+	<hr />
+	<h3>Google search</h3>
+	<form method="get" action="https://www.google.com/search">
+		<table border="0" align="center" cellpadding="0">
+			<tr>
+				<td>
+					<input type="text"   name="q" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td align="center" style="font-size:75%">
+					<input type="radio"  name="sitesearch" value="" />global
+					<input type="radio"  name="sitesearch"
+						value="manual.nexusformat.org" 
+						checked />NeXus manual
+					<input type="submit" value="Go" />
+					<br />
+				</td>
+			</tr>
+		</table>
+	</form>                                
+</div>
+<script type="text/javascript">$('#google_search').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="levels.html" title="3.4.10. Levels and places"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../statements.html" title="3.4.8. All statements"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.9. </span>Reading the statements</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; <a href="../../copyright.html">Copyright</a> 1996-2026, NIAC, https://www.nexusformat.org.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

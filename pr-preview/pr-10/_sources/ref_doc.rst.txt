@@ -13,4 +13,4 @@ NeXus: Reference Documentation
     defs_intro
     nxdl
     classes/index
-    normative_rules/index
+    specification/index

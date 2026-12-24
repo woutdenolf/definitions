@@ -1,0 +1,59 @@
+==================================================
+NXDL: how an NXDL file writes what a class can say
+==================================================
+
+See :doc:`model` for what each part means.
+
+.. term:: nxdl.class.file
+
+   An NXDL file holds one NeXus definition. The XML attributes ``name`` and ``category``
+   of its root element are the name and the category of the NeXus definition. The XML
+   attribute ``extends`` is the name of the NeXus definition that it extends. The folder
+   of the file has no effect.
+
+   .. explanation::
+
+      A NeXus definition in the folder ``contributed_definitions`` is thus a base class
+      or an application definition, like the others.
+
+.. term:: nxdl.item.kinds
+
+   In an NXDL file, each XML element ``group``, ``field``, ``attribute`` or ``link`` is
+   a NeXus item. It contains the NeXus items in its XML element. Its XML attribute
+   ``name`` is its name, but see :ref:`nxdl.group.choice`. The XML attribute ``type`` of
+   a ``group`` is the type of the NeXus group, and the XML attribute ``target`` of a
+   ``link`` leads to the target of the NeXus link.
+
+.. term:: nxdl.group.choice
+
+   Each ``group`` in the XML element ``choice`` is a NeXus group with the name of the
+   ``choice``. The NeXus definition or the NeXus item that has the ``choice`` in its XML
+   element directly contains this NeXus group.
+
+.. term:: nxdl.item.name-type
+
+   With ``nameType="specified"``, a NeXus item allows the name that is equal to its own
+   name. With ``nameType="partial"``, its own name is a pattern in which each sequence
+   of capital letters is a free part, and it allows the name of an item that fits this
+   pattern. With ``nameType="any"``, it allows all names. Without ``nameType``, a NeXus
+   group without a name has ``nameType="any"``, and each other NeXus item has
+   ``nameType="specified"``.
+
+   .. explanation::
+
+      ``nxdl.xsd`` declares the default ``specified``, and says in its text that a group
+      without a name is different. An XML parser that fills in the defaults of
+      ``nxdl.xsd`` does not know this.
+
+.. term:: nxdl.class.ignore-extra
+
+   A base class ignores extra groups if ``ignoreExtraGroups`` is true in its own NXDL
+   file. It ignores extra fields if ``ignoreExtraFields`` is true there, and it ignores
+   extra attributes if ``ignoreExtraAttributes`` is true there.
+
+NXDL has no word for a base class that ignores its content.
+
+Not decided here
+################
+
+- how to read the path in ``target`` of a ``link``.

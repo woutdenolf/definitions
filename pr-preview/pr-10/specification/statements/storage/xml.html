@@ -1,0 +1,314 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4.7.3. XML &#8212; nexus v2026.01 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=874cc4f9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/bolditalic.css?v=504f8cd9" />
+    <link rel="stylesheet" href="../../../_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="../../../_static/rubric.css" type="text/css" />
+    <script src="../../../_static/documentation_options.js?v=167d9c14"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../../copyright.html" />
+    <link rel="next" title="3.4.7.4. Zarr" href="zarr.html" />
+    <link rel="prev" title="3.4.7.2. HDF4" href="hdf4.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="zarr.html" title="3.4.7.4. Zarr"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="hdf4.html" title="3.4.7.2. HDF4"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7.3. </span>XML</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="xml">
+<h1><span class="section-number">3.4.7.3. </span>XML<a class="headerlink" href="#xml" title="Link to this heading">¶</a></h1>
+<p>There are NeXus files in XML. These statements say what is in them. Most of these files were written with the <a class="nx-term reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no longer maintained.</p>
+<section class="nx-statement nx-term" id="storage.xml.item.kinds">
+<h2>storage.xml.item.kinds<a class="headerlink" href="#storage.xml.item.kinds" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In an XML file, the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is the element <code class="docutils literal notranslate"><span class="pre">NXroot</span></code>. An element in a group is a link if its name is <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code>. Otherwise, it is a group if it has the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>, and a field if it does not. An attribute is an XML attribute of a group or a field, except as <a class="nx-term reference internal" href="#storage.xml.item.properties" title="An XML attribute that holds a property of an item, or that declares or uses an XML namespace, is not an attribute of the content. The XML attribute NX_class is also not an attribute of the content, and has no effect."><span class="std std-ref">storage.xml.item.properties</span></a> says.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.item.kinds" title="In an XML file, the root group is the element NXroot. An element in a group is a link if its name is NAPIlink. Otherwise, it is a group if it has the XML attribute name, and a field if it does not. An attribute is an XML attribute of a group or a field, except as storage.xml.item.properties says."><code class="docutils literal notranslate"><span class="pre">storage.xml.item.kinds</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.xml.item.name">
+<h2>storage.xml.item.name<a class="headerlink" href="#storage.xml.item.name" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In an XML file, the name of a group is the value of its XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>. A group with an empty value is a group without a name. Without this XML attribute, the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> has no name. The name of a field is the name of its element.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.item.name" title="In an XML file, the name of a group is the value of its XML attribute name. A group with an empty value is a group without a name. Without this XML attribute, the root group has no name. The name of a field is the name of its element."><code class="docutils literal notranslate"><span class="pre">storage.xml.item.name</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.xml.group.class">
+<h2>storage.xml.group.class<a class="headerlink" href="#storage.xml.group.class" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In an XML file, the class of a group is the name of its element.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.group.class" title="In an XML file, the class of a group is the name of its element."><code class="docutils literal notranslate"><span class="pre">storage.xml.group.class</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.xml.link.target">
+<h2>storage.xml.link.target<a class="headerlink" href="#storage.xml.link.target" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In an XML file, the XML attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> holds the target of a link. The name of a link is the value of its XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>. Without this XML attribute, it is the name of the target.</p>
+</div>
+<div class="nx-explanation docutils container">
+<p><strong>Explanation</strong></p>
+<p>A group or field with the XML attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> is not always a link: the target itself can also have it.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.link.target" title="In an XML file, the XML attribute target holds the target of a link. The name of a link is the value of its XML attribute name. Without this XML attribute, it is the name of the target."><code class="docutils literal notranslate"><span class="pre">storage.xml.link.target</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.xml.item.properties">
+<h2>storage.xml.item.properties<a class="headerlink" href="#storage.xml.item.properties" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>An XML attribute that holds a <a class="nx-term reference internal" href="../content.html#content.item.properties" title="The properties of an item are: the name and the class of a group; the name, data type, shape, value and units of a field; the name, data type, shape and value of an attribute; the name and the target of a link."><span>property</span></a> of an <a class="nx-term reference internal" href="../content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a>, or that declares or uses an XML namespace, is not an attribute of the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>. The XML attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> is also not an attribute of the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>, and has no effect.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.item.properties" title="An XML attribute that holds a property of an item, or that declares or uses an XML namespace, is not an attribute of the content. The XML attribute NX_class is also not an attribute of the content, and has no effect."><code class="docutils literal notranslate"><span class="pre">storage.xml.item.properties</span></code></a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="nx-term reference internal" href="#storage.xml.item.kinds" title="In an XML file, the root group is the element NXroot. An element in a group is a link if its name is NAPIlink. Otherwise, it is a group if it has the XML attribute name, and a field if it does not. An attribute is an XML attribute of a group or a field, except as storage.xml.item.properties says."><span>storage.xml.item.kinds</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.xml.field.units">
+<h2>storage.xml.field.units<a class="headerlink" href="#storage.xml.field.units" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In an XML file, the XML attribute <code class="docutils literal notranslate"><span class="pre">units</span></code> of a field holds its units.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.field.units" title="In an XML file, the XML attribute units of a field holds its units."><code class="docutils literal notranslate"><span class="pre">storage.xml.field.units</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-term" id="storage.xml.field.type">
+<h2>storage.xml.field.type<a class="headerlink" href="#storage.xml.field.type" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Term</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>In an XML file, the XML attribute <code class="docutils literal notranslate"><span class="pre">NAPItype</span></code> of a field holds its data type and its shape.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.field.type" title="In an XML file, the XML attribute NAPItype of a field holds its data type and its shape."><code class="docutils literal notranslate"><span class="pre">storage.xml.field.type</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section id="not-decided-here">
+<h2>Not decided here<a class="headerlink" href="#not-decided-here" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>the XML attribute <code class="docutils literal notranslate"><span class="pre">napimount</span></code>, which makes a link to another file;</p></li>
+<li><p>the data type of an attribute, such as <code class="docutils literal notranslate"><span class="pre">NX_INT32:1</span></code>;</p></li>
+<li><p>the elements <code class="docutils literal notranslate"><span class="pre">columns</span></code> and <code class="docutils literal notranslate"><span class="pre">row</span></code>, which hold a table;</p></li>
+<li><p>the XML attribute <code class="docutils literal notranslate"><span class="pre">type</span></code>, which some older files have instead of <code class="docutils literal notranslate"><span class="pre">NAPItype</span></code>.</p></li>
+</ul>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;NXroot&gt;</span>
+<span class="w">  </span><span class="nt">&lt;NXentry</span><span class="w"> </span><span class="na">name=</span><span class="s">"entry"</span><span class="w"> </span><span class="na">default=</span><span class="s">"data"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;title&gt;</span>A<span class="w"> </span>title<span class="nt">&lt;/title&gt;</span>
+<span class="w">    </span><span class="nt">&lt;NXdata</span><span class="w"> </span><span class="na">name=</span><span class="s">"data"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;x</span><span class="w"> </span><span class="na">NAPItype=</span><span class="s">"NX_INT32[3]"</span><span class="w"> </span><span class="na">units=</span><span class="s">"mm"</span><span class="nt">&gt;</span>1<span class="w"> </span>2<span class="w"> </span>3<span class="nt">&lt;/x&gt;</span>
+<span class="w">      </span><span class="nt">&lt;NAPIlink</span><span class="w"> </span><span class="na">target=</span><span class="s">"/entry/title"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/NXdata&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/NXentry&gt;</span>
+<span class="nt">&lt;/NXroot&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">3.4.7.3. XML</a><ul>
+<li><a class="reference internal" href="#storage.xml.item.kinds">storage.xml.item.kinds</a></li>
+<li><a class="reference internal" href="#storage.xml.item.name">storage.xml.item.name</a></li>
+<li><a class="reference internal" href="#storage.xml.group.class">storage.xml.group.class</a></li>
+<li><a class="reference internal" href="#storage.xml.link.target">storage.xml.link.target</a></li>
+<li><a class="reference internal" href="#storage.xml.item.properties">storage.xml.item.properties</a></li>
+<li><a class="reference internal" href="#storage.xml.field.units">storage.xml.field.units</a></li>
+<li><a class="reference internal" href="#storage.xml.field.type">storage.xml.field.type</a></li>
+<li><a class="reference internal" href="#not-decided-here">Not decided here</a></li>
+<li><a class="reference internal" href="#example">Example</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="hdf4.html"
+                          title="previous chapter"><span class="section-number">3.4.7.2. </span>HDF4</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="zarr.html"
+                          title="next chapter"><span class="section-number">3.4.7.4. </span>Zarr</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/definitions/issues/new">Get help</a></p>
+    <ul class="this-page-menu">
+    <style>
+		  .avatar-container {
+		    display: flex;
+		    align-items: center;
+		  }
+		
+		  .avatar {
+		    width: 32px;
+		    height: 32px;
+		    border-radius: 50%;
+		    margin-right: 5px;
+		  }
+		</style>
+		
+    
+    
+		<div class="avatar-container">
+      
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<div id="google_search" style="display: none">
+	<hr />
+	<h3>Google search</h3>
+	<form method="get" action="https://www.google.com/search">
+		<table border="0" align="center" cellpadding="0">
+			<tr>
+				<td>
+					<input type="text"   name="q" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td align="center" style="font-size:75%">
+					<input type="radio"  name="sitesearch" value="" />global
+					<input type="radio"  name="sitesearch"
+						value="manual.nexusformat.org" 
+						checked />NeXus manual
+					<input type="submit" value="Go" />
+					<br />
+				</td>
+			</tr>
+		</table>
+	</form>                                
+</div>
+<script type="text/javascript">$('#google_search').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="zarr.html" title="3.4.7.4. Zarr"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="hdf4.html" title="3.4.7.2. HDF4"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7.3. </span>XML</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; <a href="../../../copyright.html">Copyright</a> 1996-2026, NIAC, https://www.nexusformat.org.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

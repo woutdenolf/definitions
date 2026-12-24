@@ -1,0 +1,52 @@
+.. _Specification:
+
+===========================
+NeXus Specification (draft)
+===========================
+
+This chapter is a draft. It proposes exact rules for NeXus, and the terms that these
+rules use. Both are called *statements*. Each statement has an ID, so that a validator,
+an XSD file of NeXus or another document can cite it.
+
+A statement applies when the :ref:`NIAC <NIAC>` approves it. From then on, its ID and
+its meaning are permanent. Until then, its status is *proposed*: it does not apply, and
+its text and its ID can change.
+
+If you are new here, read :doc:`guide/start` first.
+
+.. toctree::
+   :maxdepth: 1
+
+   guide/start
+
+.. toctree::
+   :caption: The statements
+   :maxdepth: 1
+
+   statements/content
+   statements/model
+   statements/nxdl
+   statements/vocab
+   statements/check
+   statements/storage/index
+   statements
+
+.. toctree::
+   :caption: Guide: how to read, use and change the statements
+   :maxdepth: 1
+
+   guide/reading
+   guide/levels
+   guide/using
+
+Only the statements are normative. The guide explains them.
+
+.. _Specification-Scope:
+
+What the statements cover
+#########################
+
+The statements are new, and their number grows one topic at a time. See the rules in
+:ref:`Specification-Overview`, and all statements in :doc:`statements`. For a subject
+without a decided statement, the other chapters of this manual and the NXDL files apply.
+If they disagree with a decided statement, see :ref:`Specification-Using`.
