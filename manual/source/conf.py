@@ -51,9 +51,14 @@ extensions = [
     "sphinx.ext.imgconverter",
     "sphinx_tabs.tabs",
     "contrib_ext",
+    "nxspec",
     "chios.bolditalic",
     "sphinx_gallery.gen_gallery",
 ]
+
+# The XSD files that cite statements of the chapter "NeXus Specification", relative to the
+# root of the repository
+nxspec_xsd = ["nxdl.xsd", "nxdlTypes.xsd"]
 
 # Styles items excluded with maxOccurs=0 (see _static/nxdl_not_allowed.css)
 rst_prolog = """
@@ -102,6 +107,7 @@ html_sidebars = {
 def setup(app):
     app.add_css_file("details_summary_hide.css")
     app.add_css_file("nxdl_not_allowed.css")
+    app.add_css_file("nxspec.css")
 
 
 # The name of an image file (within the static path) to use as favicon of the
