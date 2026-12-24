@@ -687,8 +687,8 @@
         }
       ],
       "format": null,
-      "line": 132,
-      "statement": "model.class.ignore-content"
+      "line": 126,
+      "statement": "model.class.ignore"
     },
     {
       "docname": "specification/statements/model",
@@ -715,8 +715,8 @@
         }
       ],
       "format": null,
-      "line": 142,
-      "statement": "model.class.ignore-content"
+      "line": 136,
+      "statement": "model.class.ignore"
     },
     {
       "docname": "specification/statements/storage/hdf5",
@@ -959,8 +959,7 @@
         "content.item.kinds",
         "content.root.group",
         "model.class.base",
-        "model.class.ignore-content",
-        "model.class.ignore-extra"
+        "model.class.ignore"
       ],
       "words": "ignored"
     },
@@ -1512,35 +1511,22 @@
       ],
       "words": "NeXus class, NeXus classes, NeXus definition, NeXus definitions"
     },
-    "model.class.ignore-content": {
+    "model.class.ignore": {
       "docname": "specification/statements/model",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A base class can say that it ignores its content: each item below a group with this class, also if a NeXus item matches it. A NeXus definition that extends it does not inherit this.",
+      "statement": "A base class can say these things about what is below a group with this class:  - It ignores extra groups, it ignores extra fields or it ignores extra attributes. It can say each of these separately. - It ignores its content. This is everything below the group, also what a NeXus item matches. The NeXus definition of such a base class contains no NeXus items.  A NeXus definition that extends the base class does not inherit this.",
       "status": "proposed",
       "uses": [
         "check.item.match",
         "content.group.class-text",
         "content.group.meaning",
         "content.item.below",
-        "content.item.kinds",
         "model.class.base",
         "model.class.definition",
         "model.item.kinds"
       ],
-      "words": "ignores its content"
-    },
-    "model.class.ignore-extra": {
-      "docname": "specification/statements/model",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "A base class can say that it ignores extra groups, that it ignores extra fields and that it ignores extra attributes, each one separately. A NeXus definition that extends it does not inherit this.",
-      "status": "proposed",
-      "uses": [
-        "model.class.base",
-        "model.class.definition"
-      ],
-      "words": "ignores extra groups, ignores extra fields, ignores extra attributes"
+      "words": "ignores extra groups, ignores extra fields, ignores extra attributes, ignores its content"
     },
     "model.class.inheritance": {
       "docname": "specification/statements/model",
@@ -1636,32 +1622,22 @@
         "model.class.definition"
       ]
     },
-    "nxdl.class.ignore-content": {
+    "nxdl.class.ignore": {
       "docname": "specification/statements/nxdl",
       "encoded-by": [
-        "nxdl.xsd#definitionType/ignoreContent"
-      ],
-      "kind": "term",
-      "statement": "A base class ignores its content if ``ignoreContent`` is true in its own NXDL file.",
-      "status": "proposed",
-      "uses": [
-        "model.class.base",
-        "model.class.ignore-content"
-      ]
-    },
-    "nxdl.class.ignore-extra": {
-      "docname": "specification/statements/nxdl",
-      "encoded-by": [
+        "nxdl.xsd#definitionType/ignoreContent",
         "nxdl.xsd#definitionType/ignoreExtraGroups",
         "nxdl.xsd#definitionType/ignoreExtraFields",
         "nxdl.xsd#definitionType/ignoreExtraAttributes"
       ],
       "kind": "term",
-      "statement": "A base class ignores extra groups if ``ignoreExtraGroups`` is true in its own NXDL file. It ignores extra fields if ``ignoreExtraFields`` is true there, and it ignores extra attributes if ``ignoreExtraAttributes`` is true there.",
+      "statement": "What a base class ignores is in the XML attributes of the root element of its own NXDL file. It ignores extra groups if ``ignoreExtraGroups`` is true, extra fields if ``ignoreExtraFields`` is true, and extra attributes if ``ignoreExtraAttributes`` is true. It ignores its content if ``ignoreContent`` is true.",
       "status": "proposed",
       "uses": [
+        "content.attribute.meaning",
+        "content.field.meaning",
         "model.class.base",
-        "model.class.ignore-extra"
+        "model.class.ignore"
       ]
     },
     "nxdl.group.choice": {

@@ -45,15 +45,12 @@ See :doc:`model` for what each part means.
       group without a name is different. An XML parser that fills in the defaults of
       ``nxdl.xsd`` does not know this.
 
-.. term:: nxdl.class.ignore-extra
+.. term:: nxdl.class.ignore
 
-   A base class ignores extra groups if ``ignoreExtraGroups`` is true in its own NXDL
-   file. It ignores extra fields if ``ignoreExtraFields`` is true there, and it ignores
-   extra attributes if ``ignoreExtraAttributes`` is true there.
-
-.. term:: nxdl.class.ignore-content
-
-   A base class ignores its content if ``ignoreContent`` is true in its own NXDL file.
+   What a base class ignores is in the XML attributes of the root element of its own NXDL
+   file. It ignores extra groups if ``ignoreExtraGroups`` is true, extra fields if
+   ``ignoreExtraFields`` is true, and extra attributes if ``ignoreExtraAttributes`` is
+   true. It ignores its content if ``ignoreContent`` is true.
 
 Not decided here
 ################

@@ -92,32 +92,26 @@ What a NeXus definition can say about a NeXus class, in any language.
       Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a NeXus
       group of type ``NXdata``. This NeXus group thus belongs to ``NXcollection``.
 
-.. term:: model.class.ignore-extra
-   :words: ignores extra groups, ignores extra fields, ignores extra attributes
+.. term:: model.class.ignore
+   :words: ignores extra groups, ignores extra fields, ignores extra attributes, ignores its content
 
-   A base class can say that it ignores extra groups, that it ignores extra fields and
-   that it ignores extra attributes, each one separately. A NeXus definition that
-   extends it does not inherit this.
+   A base class can say these things about what is below a group with this class:
 
-   .. explanation::
+   - It ignores extra groups, it ignores extra fields or it ignores extra attributes.
+     It can say each of these separately.
+   - It ignores its content. This is everything below the group, also what a NeXus item
+     matches. The NeXus definition of such a base class contains no NeXus items.
 
-      :ref:`check.coverage.ignored` says which items are extra. This is not about the
-      warnings that a validator gives.
-
-.. term:: model.class.ignore-content
-   :words: ignores its content
-
-   A base class can say that it ignores its content: each item below a group with this
-   class, also if a NeXus item matches it. A NeXus definition that extends it does not
-   inherit this.
+   A NeXus definition that extends the base class does not inherit this.
 
    .. explanation::
 
-      The base class :ref:`NXcollection` says this. Everything in an ``NXcollection`` is
-      thus ignored, also what NeXus describes:
+      :ref:`check.coverage.ignored` says which items are extra. The difference between
+      the two is what NeXus describes:
 
-      - :ref:`NXobject` contains a NeXus group of type ``NXdata``, and ``NXcollection``
-        extends ``NXobject``. A group ``NXdata`` in an ``NXcollection`` is still ignored.
+      - The base class :ref:`NXcollection` ignores its content. It extends
+        :ref:`NXobject`, which contains a NeXus group of type ``NXdata``. A group
+        ``NXdata`` in an ``NXcollection`` is thus not extra, but it is ignored.
       - The application definition :ref:`NXspe` says that the ``NXcollection`` with the
         name ``NXSPE_info`` contains the field ``fixed_energy``. This tells people what to
         write in the file. The field is still ignored, so it cannot break a rule.
