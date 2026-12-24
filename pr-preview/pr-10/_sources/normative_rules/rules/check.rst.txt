@@ -3,40 +3,30 @@ Checking a data file against NeXus
 ==================================
 
 How to decide if a data file is correct. :doc:`../guide/start` has a simple example. The
-check gives two results for each group, field and attribute:
-
-- its *coverage*: described, undescribed or ignored;
-- its *validity*: invalid, valid but not recommended, or valid. An ignored item has
-  none.
+check finds the *coverage* of each group, field and attribute, which says if NeXus
+describes it. If the item is judged, the check also finds its *validity*, which says if
+it is correct.
 
 A program that does this check is called a *validator*. These statements define the
-coverage and the validity of each group, field and attribute. They do not say how a
-validator shows them to its user: for example, if it gives a warning for an undescribed
-field, or lists what it ignored.
+coverage and the validity. They do not say how a validator shows them to its user: for
+example, if it gives a warning for an undescribed field, or lists what it ignored.
 
 .. _NormativeRules-Overview:
 
 Overview
 ########
 
-The result for a group below the root group, in three steps:
+Start with the root group, and do these steps for each item:
 
-1. Is the group ignored? It is ignored if it is below an ignored group, or in a group in
-   which nothing is compared (see step 3). It is also ignored if no NXDL file describes
-   it here and the class of its parent ignores extra groups. An ignored group has no
-   result.
-2. If it is not ignored, do these checks. The worst result is the result of the group.
+1. Find its coverage: see :ref:`NormativeRules-Coverage`.
+2. If the item is judged, find the rules that it breaks. Their key words give its
+   validity: see :ref:`NormativeRules-Validity`.
+3. If the item is a group, do these steps for each item in it. If it is a field, do them
+   for each of its attributes. Do not do them for the items in the target of a link.
 
-   .. csv-table::
-      :file: check_groups.csv
-      :header-rows: 1
-      :widths: 12 38 22 28
+These are all rules that an item can break:
 
-3. If the group has a name and a base class other than :ref:`NXcollection`, compare what
-   is in the group in the same way. Otherwise, everything in it is ignored.
-
-The next sections give the details. "Describes it here" means that a candidate matches
-the group: see :ref:`check.item.match` and :ref:`check.position.candidate`.
+.. list-of-rules::
 
 .. _NormativeRules-Position:
 

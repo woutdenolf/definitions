@@ -67,45 +67,83 @@
 <li class="toctree-l1"><a class="reference internal" href="zarr.html">3.4.6.4. Zarr</a></li>
 </ul>
 </div>
-<p>This table summarizes the statements on these pages:</p>
+<p>What is a group, a field and an attribute?</p>
 <table class="docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Format</p></th>
-<th class="head"><p>A group is</p></th>
-<th class="head"><p>Its class is</p></th>
-<th class="head"><p>Its name is</p></th>
-<th class="head"><p>A field is</p></th>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Statement</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HDF5</p></td>
-<td><p>an HDF5 group</p></td>
-<td><p>the attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code></p></td>
-<td><p>the name of the group</p></td>
-<td><p>a dataset</p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="hdf5.html#storage.hdf5.item.kinds" title="In an HDF5 file, a group is an HDF5 group, a field is an HDF5 dataset, and an attribute is an HDF5 attribute. The root group is the HDF5 root group."><span>storage.hdf5.item.kinds</span></a></p></td>
+<td><div class="docutils container">
+<p>In an HDF5 file, a group is an HDF5 group, a field is an HDF5 dataset, and an attribute is an HDF5 attribute. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is the HDF5 <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>.</p>
+</div>
+</td>
 </tr>
-<tr class="row-odd"><td><p>HDF4</p></td>
-<td><p>a vgroup</p></td>
-<td><p>the class of the vgroup</p></td>
-<td><p>the name of the vgroup</p></td>
-<td><p>a scientific data set (SDS)</p></td>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="hdf4.html#storage.hdf4.item.kinds" title="In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of storage.hdf4.item.link are links. The root group contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class CDF0.0, Var0.0, Dim0.0, UDim0.0, RIG0.0 or RI0.0, and a coordinate variable of the HDF4 library, are not items."><span>storage.hdf4.item.kinds</span></a></p></td>
+<td><div class="docutils container">
+<p>In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of <a class="nx-term reference internal" href="hdf4.html#storage.hdf4.item.link" title="In an HDF4 file, a vgroup with the class NAPIlink and an SDS with the attribute NAPIlink are links. Their own name is the name of the link. The two numbers in their attribute NAPIlink are the tag and the reference number of the target. A vgroup or an SDS that is in more than one group is a link in each of these groups, except in the group in the path that its attribute target gives."><span class="std std-ref">storage.hdf4.item.link</span></a> are links. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class <code class="docutils literal notranslate"><span class="pre">CDF0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Var0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Dim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">UDim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">RI0.0</span></code>, and a coordinate variable of the HDF4 library, are not <a class="nx-term reference internal" href="../content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>items</span></a>.</p>
+</div>
+</td>
 </tr>
-<tr class="row-even"><td><p>XML</p></td>
-<td><p>an element with the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
-<td><p>the name of the element</p></td>
-<td><p>the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
-<td><p>an element without the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="xml.html#storage.xml.item.kinds" title="In an XML file, the root group is the element NXroot. An element in a group is a link if its name is NAPIlink. Otherwise, it is a group if it has the XML attribute name, and a field if it does not. An attribute is an XML attribute of a group or a field."><span>storage.xml.item.kinds</span></a></p></td>
+<td><div class="docutils container">
+<p>In an XML file, the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is the element <code class="docutils literal notranslate"><span class="pre">NXroot</span></code>. An element in a group is a link if its name is <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code>. Otherwise, it is a group if it has the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>, and a field if it does not. An attribute is an XML attribute of a group or a field.</p>
+</div>
+</td>
 </tr>
-<tr class="row-odd"><td><p>Zarr</p></td>
-<td><p>a Zarr group</p></td>
-<td><p>the attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code></p></td>
-<td><p>the name of the group</p></td>
-<td><p>a Zarr array</p></td>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="zarr.html#storage.zarr.item.kinds" title="In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an attribute is a user attribute of a Zarr group or a Zarr array. The root group is the root of the hierarchy."><span>storage.zarr.item.kinds</span></a></p></td>
+<td><div class="docutils container">
+<p>In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an attribute is a user attribute of a Zarr group or a Zarr array. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is the root of the hierarchy.</p>
+</div>
+</td>
 </tr>
 </tbody>
 </table>
-<p>The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, and the elements and objects that hold a link, are exceptions: see the statements.</p>
-<p>What a format cannot hold is not a rule: a file cannot <a class="nx-term reference internal" href="../check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> it. Examples:</p>
+<p>What is the class of a group?</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Statement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="hdf5.html#storage.hdf5.group.class" title="In an HDF5 file, the class of a group is the value of its HDF5 attribute NX_class. A group without this attribute has no class, but a root group without it has the class NXroot. A group with a value that storage.hdf5.group.class-value does not allow has a class that is not a base class."><span>storage.hdf5.group.class</span></a></p></td>
+<td><div class="docutils container">
+<p>In an HDF5 file, the class of a group is the value of its HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="hdf5.html#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element."><span class="std std-ref">storage.hdf5.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="hdf4.html#storage.hdf4.group.class" title="In an HDF4 file, the class of a group is the class of its vgroup. A vgroup with an empty class is a group without a class. The class of the root group is the value of the global attribute NX_class, without null characters at the end. Without this attribute, it is NXroot."><span>storage.hdf4.group.class</span></a></p></td>
+<td><div class="docutils container">
+<p>In an HDF4 file, the class of a group is the class of its vgroup. A vgroup with an empty class is a group without a class. The class of the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is the value of the global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, without null characters at the end. Without this attribute, it is <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>.</p>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="xml.html#storage.xml.group.class" title="In an XML file, the class of a group is the name of its element."><span>storage.xml.group.class</span></a></p></td>
+<td><div class="docutils container">
+<p>In an XML file, the class of a group is the name of its element.</p>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="zarr.html#storage.zarr.group.class" title="In a Zarr hierarchy, the class of a group is the value of its user attribute NX_class. A group without this attribute has no class, but a root group without it has the class NXroot. A group with a value that storage.zarr.group.class-value does not allow has a class that is not a base class."><span>storage.zarr.group.class</span></a></p></td>
+<td><div class="docutils container">
+<p>In a Zarr hierarchy, the class of a group is the value of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="zarr.html#storage.zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element."><span class="std std-ref">storage.zarr.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Some things are impossible in a format, so a file in that format cannot do them wrong. Examples:</p>
 <ul class="simple">
 <li><p>In HDF5 and Zarr, each group <a class="nx-term reference internal" href="../content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> has a name.</p></li>
 <li><p>In XML, each group has a class.</p></li>

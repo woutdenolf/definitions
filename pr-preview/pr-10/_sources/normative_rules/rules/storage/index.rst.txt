@@ -12,26 +12,20 @@ How a file format holds the content. Each file format has its own page:
    xml
    zarr
 
-This table summarizes the statements on these pages:
+What is a group, a field and an attribute?
 
-====== =================== =================== ==================== ====================
-Format A group is          Its class is        Its name is          A field is
-====== =================== =================== ==================== ====================
-HDF5   an HDF5 group       the attribute       the name of the      a dataset
-                           ``NX_class``        group
-HDF4   a vgroup            the class of the    the name of the      a scientific data
-                           vgroup              vgroup               set (SDS)
-XML    an element with the the name of the     the XML attribute    an element without
-       XML attribute       element             ``name``             the XML attribute
-       ``name``                                                     ``name``
-Zarr   a Zarr group        the attribute       the name of the      a Zarr array
-                           ``NX_class``        group
-====== =================== =================== ==================== ====================
+.. quote-statements::
+   storage.hdf5.item.kinds storage.hdf4.item.kinds
+   storage.xml.item.kinds storage.zarr.item.kinds
 
-The root group, and the elements and objects that hold a link, are exceptions: see the
-statements.
+What is the class of a group?
 
-What a format cannot hold is not a rule: a file cannot break it. Examples:
+.. quote-statements::
+   storage.hdf5.group.class storage.hdf4.group.class
+   storage.xml.group.class storage.zarr.group.class
+
+Some things are impossible in a format, so a file in that format cannot do them wrong.
+Examples:
 
 - In HDF5 and Zarr, each group below the root group has a name.
 - In XML, each group has a class.

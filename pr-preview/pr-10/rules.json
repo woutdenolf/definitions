@@ -13,7 +13,7 @@
         "  other"
       ],
       "format": null,
-      "line": 33
+      "line": 36
     },
     {
       "breaks": [
@@ -25,7 +25,7 @@
         "  det:NXdetecor"
       ],
       "format": null,
-      "line": 211
+      "line": 201
     },
     {
       "breaks": [
@@ -38,7 +38,7 @@
         "    sample:NXsample"
       ],
       "format": null,
-      "line": 227
+      "line": 217
     },
     {
       "breaks": [],
@@ -51,7 +51,7 @@
         "    det:NXdetecor"
       ],
       "format": null,
-      "line": 234
+      "line": 224
     },
     {
       "breaks": [
@@ -64,7 +64,7 @@
         "    my_value = 5"
       ],
       "format": null,
-      "line": 246
+      "line": 236
     },
     {
       "breaks": [

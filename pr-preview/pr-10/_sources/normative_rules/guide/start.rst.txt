@@ -11,10 +11,12 @@ The rules say when a data file is correct. There are two kinds of files:
 
 This chapter has two kinds of *statements*:
 
-- A *rule* says what a file must, should or may do. Example: "A group below the root
-  group SHOULD have a class."
-- A *definition* says what a word in the rules means. Example: "The root group is the
-  one group that is not in another group."
+- A *rule* says what a file must, should or may do.
+- A *definition* says what a word means, or what a part of a file is.
+
+Here is one of each:
+
+.. quote-statements:: content.group.class content.root.group
 
 This page explains the idea with one example, and then says which page to read next.
 
@@ -23,9 +25,10 @@ An example
 
 This is the content of a small data file, written as text. It can be an HDF5 file or a
 file in another format. Each line is a group, with its name and its class. The class
-says what the group holds. An HDF5 file stores it in the attribute ``NX_class``. The
-groups ``sample``, ``det`` and ``other`` are in the group ``entry``. The group ``entry``
-is in the root group, ``/``, which has the class ``NXroot``.
+says what the group holds. For how an HDF5 file stores it, see
+:ref:`storage.hdf5.group.class`. The groups ``sample``, ``det`` and ``other`` are in the
+group ``entry``. The group ``entry`` is in the root group, ``/``, which has the class
+``NXroot``.
 
 .. case::
    :breaks: content.group.class check.group.base-class
@@ -35,41 +38,37 @@ is in the root group, ``/``, which has the class ``NXroot``.
      det:NXdetecor
      other
 
-The rules give a result for each group:
+The group ``det`` has a typing error in its class: ``NXdetecor`` does not exist. The
+group ``other`` has no class. They break these rules:
 
-========== ======================= =====================================================
-Group      Result                  Why
-========== ======================= =====================================================
-``entry``  valid                   The base class :ref:`NXroot` describes a group of
-                                   class ``NXentry``.
-``sample`` valid                   The base class :ref:`NXentry` describes a group of
-                                   class ``NXsample``.
-``det``    invalid                 ``NXdetecor`` is a typing error: there is no such
-                                   class. This breaks a rule with MUST:
-                                   :ref:`check.group.base-class`.
-``other``  valid but not           It has no class. This breaks a rule with SHOULD:
-           recommended             :ref:`content.group.class`.
-========== ======================= =====================================================
+.. quote-statements:: check.group.base-class content.group.class
 
-"Valid" does not mean complete: no rule checks yet if something is missing in a file.
+The key word of the rule gives the result:
+
+.. quote-statements:: check.validity.invalid check.validity.not-recommended
+
+The groups ``entry`` and ``sample`` break no rule, so they are valid. This does not mean
+that they are complete: the check uses only the rules in :ref:`NormativeRules-Overview`.
 
 Follow one of the links to a rule. You see the rule, its ID, its status, and an example
 that breaks it.
 
-How a group is checked
-######################
+How NeXus describes a group
+###########################
 
-The class of a group has an NXDL file, which says what the group can contain. This is
-how to check the group ``sample``:
+A base class has an NXDL file, which says what a group of that class can contain. This
+is how to find if NeXus describes the group ``sample``:
 
 1. ``sample`` is in ``entry``, and ``entry`` has the class ``NXentry``. So look in the
    NXDL file of ``NXentry``.
 2. That file contains a group of type ``NXsample``, which can have any name.
 3. The class is the same and the name is allowed. So this group in the NXDL file
-   *matches* ``sample``, and ``sample`` is *described*.
+   *matches* ``sample``, and ``sample`` is *described*: see :ref:`check.item.match` and
+   :ref:`check.coverage.described`.
 
-If the file says that it follows an application definition, such as :ref:`NXmx`, the
-groups are also compared with the NXDL file of that application definition.
+If the field ``definition`` names an application definition, such as :ref:`NXmx`, the
+groups are also compared with the NXDL file of that application definition: see
+:ref:`check.position.candidate`.
 
 Where to go next
 ################
@@ -93,5 +92,4 @@ discuss, add or change a statement            :doc:`layers`, then :doc:`using`
 You do not have to learn the definitions first. A defined word has a dotted line: move
 the mouse over it to see its definition, or click on it.
 
-All statements are still proposals: the NIAC, the committee that decides about NeXus,
-has not approved them.
+The label of each statement says if it is approved. A *proposed* statement is not.

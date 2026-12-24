@@ -9,7 +9,7 @@ rules. Both are called *statements*. Each statement has a permanent ID, so that 
 validator, an issue or another document can cite it.
 
 A statement becomes *normative* when the NIAC, the committee that decides about NeXus,
-approves it. Files must then follow it. No statement is approved yet.
+approves it. Until then, its status is *proposed*, and it does not apply.
 
 If you are new here, read :doc:`guide/start` first.
 
@@ -44,19 +44,6 @@ Only the statements can become normative. The guide explains them.
 What the statements cover
 #########################
 
-The statements are new, and their number grows one topic at a time. Today they answer
-these questions:
-
-- Must a group have a name and a class, and which ones are allowed? See
-  :ref:`content.group.name`, :ref:`content.group.name-pattern`,
-  :ref:`content.group.class` and :ref:`check.group.base-class`.
-- Can a group contain a group, field or attribute that its class or the application
-  definition does not describe? See :ref:`check.group.described` and
-  :ref:`check.item.described`.
-- Which class does the root group have? See :ref:`content.root.class`.
-- What can the attribute ``default`` name? See :ref:`vocab.default.last-group`.
-- How do HDF5, HDF4, XML and Zarr store the name and the class of a group? See
-  :doc:`rules/storage/index`.
-
-All other subjects, such as units, data types and links, have no statements here yet.
-For these, the other chapters of this manual and the NXDL files apply.
+The statements are new, and their number grows one topic at a time. See the rules in
+:ref:`NormativeRules-Overview`, and all statements in :doc:`statements`. For a subject
+without a decided statement, the other chapters of this manual and the NXDL files apply.

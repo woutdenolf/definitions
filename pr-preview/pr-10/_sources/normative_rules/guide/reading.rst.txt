@@ -9,8 +9,7 @@ What must follow the rules
 
 - *Data files*: the files with data that you check against NeXus, in any file format,
   such as HDF5 or Zarr.
-- *NXDL files*. There is no rule for them yet. :doc:`../rules/nxdl` has only
-  definitions.
+- *NXDL files*, if a rule is about them.
 
 The rules say what is correct in a file. They do not say what the user of a validator or
 another program sees, such as the messages.

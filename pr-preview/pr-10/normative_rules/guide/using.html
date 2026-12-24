@@ -92,11 +92,11 @@
 <li><p>Open an issue with an example file and the possible answers.</p></li>
 <li><p>Check that it <a class="nx-term reference internal" href="layers.html#normativerules-nostatement"><span class="std std-ref">needs a statement</span></a>. Find the place, and look for statements on the same subject. Change one of them if you can, instead of adding an exception somewhere else.</p></li>
 <li><p>Decide if it is a rule or a definition. If a file can <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> it, it is a rule. If it says what a word means, it is a definition.</p></li>
-<li><p>Write one sentence with one key word for a rule. Start with the <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> that the rule is about. Write an exception in the rule itself.</p></li>
+<li><p>Write a rule as one sentence with one key word. Start with the <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> that the rule is about. Write an exception in the rule itself.</p></li>
 <li><p>Use a defined word in its defined meaning only, also outside the statements: each one becomes a link. Do not use another word for the same thing. If you need a new word, add a definition.</p></li>
 <li><p>If you change a definition, read each statement in its list “Used by”.</p></li>
 <li><p>Add an example that <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> the rule.</p></li>
-<li><p>If the change is about the name or the class of a group, update <code class="docutils literal notranslate"><span class="pre">rules/check_groups.csv</span></code>. If it is the first statement of a topic, update the list in <a class="nx-term reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">What the statements cover</span></a>.</p></li>
+<li><p>Do not repeat or summarize a statement in other text: the text would not change with the statement. Link to its ID, or show it with <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">quote-statements::</span> <span class="pre">&lt;IDs&gt;</span></code>.</p></li>
 <li><p>Search the ID in this chapter, and update what depends on it.</p></li>
 <li><p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">prepare</span> <span class="pre">html</span></code>.</p></li>
 </ol>
@@ -133,7 +133,6 @@
 <li><p>a decided statement uses a statement that is not decided, or any statement uses a withdrawn one;</p></li>
 <li><p>a file can <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> a rule, but no example does.</p></li>
 </ul>
-<p>The tests fail if the table in <a class="nx-term reference internal" href="../rules/check.html#normativerules-overview"><span class="std std-ref">Overview</span></a> misses a rule for groups, or disagrees with a key word.</p>
 <p>These checks cannot find each contradiction. A reviewer thus also reads the other statements on the same page, those that use the same words, and the examples.</p>
 </section>
 </section>
