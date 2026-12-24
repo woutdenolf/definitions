@@ -40,11 +40,15 @@ Which NeXus items can describe an item
 .. term:: check.position.application
    :words: application definition of the entry, entry group
 
-   The entry group of an item is the nearest group that the item is below, other than
-   the root group, with the class :ref:`NXentry` or :ref:`NXsubentry`. The application
-   definition of the entry is the one that the field ``definition`` of the entry group
-   names. If this field is missing or does not name one application definition, there is
-   none.
+   The entry group of an item is a group that the item is below and that has the class
+   :ref:`NXentry` or :ref:`NXsubentry`. If there is more than one, it is the nearest
+   one. The root group is never an entry group. The application definition of the entry
+   is the one that the field ``definition`` of the entry group names. There is no
+   application definition of the entry in these cases:
+
+   - there is no entry group;
+   - the field ``definition`` is missing;
+   - the field ``definition`` does not name one application definition.
 
 .. term:: check.root.class
    :words: comparison class
@@ -56,10 +60,12 @@ Which NeXus items can describe an item
 .. term:: check.item.kind
    :words: kind
 
-   The kind of an item or a NeXus item is group, field or attribute. A link counts as an
-   item with its own name, and with the kind and the other properties of its target. A
-   link without an existing target has no kind. In the same way, a NeXus link has the
-   kind and type of its target, and it has no kind without an existing target.
+   The kind of an item or a NeXus item is group, field or attribute. For links:
+
+   - A link counts as an item with its own name, and with the kind and the other
+     properties of its target. A link without an existing target has no kind.
+   - A NeXus link has the kind and type of its target. A NeXus link without an existing
+     target has no kind.
 
    .. explanation::
 
@@ -77,9 +83,14 @@ Which NeXus items can describe an item
 .. term:: check.item.match
    :words: match, matches
 
-   A NeXus item matches an item if it has the same kind, if it allows the name of the
-   item and, for a group, if its type is equal to the class of the group. A NeXus item
-   does not match a group without a name or without a class. The rules
+   A NeXus item matches an item if all of these are true:
+
+   - they have the same kind;
+   - the NeXus item allows the name of the item;
+   - if the item is a group, the type of the NeXus group is equal to the class of the
+     group.
+
+   A NeXus item does not match a group without a name or without a class. The rules
    :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have no effect
    on this.
 
@@ -90,6 +101,7 @@ Which NeXus items can describe an item
       group of type ``NXdata``, which allows each name, matches.
 
    .. case::
+      :highlight: 2
 
       entry:NXentry
         notes:NXdata
@@ -97,19 +109,31 @@ Which NeXus items can describe an item
 .. term:: check.position.corresponds
    :words: corresponds to, correspond to
 
-   The entry group corresponds to each NeXus group of type ``NXentry`` that belongs to
-   the application definition of the entry, whatever its name. A group corresponds to a
-   NeXus group if this NeXus group matches it, and if the group that contains it has the
-   same entry group, or is the entry group, and corresponds to a NeXus group to which
-   this NeXus group belongs.
+   In this statement, G is a group and N is a NeXus group. G corresponds to N in these
+   cases:
+
+   - All of these are true:
+
+     - G is the entry group of the items in it;
+     - N has the type ``NXentry``, with any name;
+     - N belongs to the application definition that the field ``definition`` of G names.
+
+   - Both of these are true:
+
+     - N matches G;
+     - the group that contains G corresponds to a NeXus group to which N belongs.
 
 .. term:: check.position.candidate
    :words: candidate, candidates
 
-   The candidates for an item in a group are the NeXus items that belong to the
-   comparison class of that group, and the NeXus items that belong to each NeXus group
-   that the group corresponds to. The candidates for an attribute of a field are the
-   NeXus items for attributes that belong to each candidate that matches the field.
+   The candidates for an item in a group, or for an attribute of a group, are:
+
+   - the NeXus items that belong to the comparison class of that group;
+   - the NeXus items that belong to one of the NeXus groups that the group corresponds
+     to.
+
+   The candidates for an attribute of a field are the NeXus items for attributes that
+   belong to one of the candidates that match the field.
 
    .. explanation::
 
@@ -118,6 +142,7 @@ Which NeXus items can describe an item
       ``NXsource``, but the application definition :ref:`NXmx` adds one.
 
    .. case::
+      :highlight: 3, 5
 
       entry:NXentry
         definition = "NXmx"
@@ -142,16 +167,22 @@ Coverage
 
    - it is below an ignored group, or it is an attribute of an ignored field;
    - it is below a group whose comparison class ignores its content;
-   - it is below a group, not the root group, that has no name, no class, or a class
-     that is not a base class;
-   - it is a group in a group whose comparison class ignores extra groups, and no
-     candidate matches it;
-   - it is a field in a group whose comparison class ignores extra fields, and no
-     candidate matches it;
-   - it is an attribute of a group whose comparison class ignores extra attributes, or
-     of a field in such a group, and no candidate matches it.
+   - it is below a group, not the root group, for which one of these is true:
+
+     - the group has no name;
+     - the group has no class;
+     - the group has a class that is not a base class;
+
+   - no candidate matches it, and one of these is true:
+
+     - it is a group in a group whose comparison class ignores extra groups;
+     - it is a field in a group whose comparison class ignores extra fields;
+     - it is an attribute of a group whose comparison class ignores extra attributes;
+     - it is an attribute of a field in a group whose comparison class ignores extra
+       attributes.
 
    .. case::
+      :highlight: 3, 7, 8, 10
 
       entry:NXentry
         data:NXdata

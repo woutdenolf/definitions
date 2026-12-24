@@ -6,18 +6,23 @@ These statements are for the Zarr formats 2 and 3.
 
 .. term:: storage.zarr.item.kinds
 
-   In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an
-   attribute is a user attribute of a Zarr group or a Zarr array, except as
-   :ref:`storage.zarr.item.properties` says. The root group is the root of the
-   hierarchy.
+   In a Zarr hierarchy:
+
+   - The root group is the root of the hierarchy.
+   - A group is a Zarr group.
+   - A field is a Zarr array.
+   - An attribute is a user attribute of a Zarr group or a Zarr array, except as
+     :ref:`storage.zarr.item.properties` says.
 
 .. term:: storage.zarr.group.class
 
    In a Zarr hierarchy, the class of a group is the value of its user attribute
-   ``NX_class``. A group without this user attribute has no class, but a root group without
-   it has the class :ref:`NXroot`. A group with a value that
-   :ref:`storage.zarr.group.class-value` does not allow has a class that is not a base
-   class.
+   ``NX_class``, except in these cases:
+
+   - A root group without this user attribute has the class :ref:`NXroot`.
+   - Another group without this user attribute has no class.
+   - A group with a value that :ref:`storage.zarr.group.class-value` does not allow has
+     a class that is not a base class.
 
 .. term:: storage.zarr.item.properties
 
@@ -38,13 +43,15 @@ These statements are for the Zarr formats 2 and 3.
 
 .. rule:: storage.zarr.group.class-value
 
-   A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have one
-   string that is not empty as the value of this user attribute, as a string or as a list
-   with one element.
+   A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have a
+   value of it for which both of these are true:
+
+   - the value is one string that is not empty;
+   - the value is stored as a string or as a list with one element.
 
    .. case::
       :format: zarr
-      :highlight: 3
+      :highlight: 2, 3
 
       entry:NXentry
         data
@@ -52,7 +59,7 @@ These statements are for the Zarr formats 2 and 3.
 
    .. case::
       :format: zarr
-      :highlight: 3
+      :highlight: 2, 3
 
       entry:NXentry
         data  # undescribed, storage.zarr.group.class-value, check.group.base-class

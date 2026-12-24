@@ -6,10 +6,14 @@ See :doc:`model` for what each part means.
 
 .. term:: nxdl.class.file
 
-   An NXDL file holds one NeXus definition. The XML attributes ``name`` and ``category``
-   of its root element are the name and the category of the NeXus definition. The XML
-   attribute ``extends`` is the name of the NeXus definition that it extends. The folder
-   of the file has no effect.
+   An NXDL file holds one NeXus definition. These XML attributes of its root element
+   say:
+
+   - ``name``: the name of the NeXus definition;
+   - ``category``: the category of the NeXus definition;
+   - ``extends``: the name of the NeXus definition that it extends.
+
+   The folder of the file has no effect.
 
    .. explanation::
 
@@ -19,10 +23,12 @@ See :doc:`model` for what each part means.
 .. term:: nxdl.item.kinds
 
    In an NXDL file, each XML element ``group``, ``field``, ``attribute`` or ``link`` is
-   a NeXus item. It contains the NeXus items in its XML element. Its XML attribute
-   ``name`` is its name, but see :ref:`nxdl.group.choice`. The XML attribute ``type`` of
-   a ``group`` is the type of the NeXus group, and the XML attribute ``target`` of a
-   ``link`` leads to the target of the NeXus link.
+   a NeXus item. It contains the NeXus items in its XML element. These XML attributes
+   say:
+
+   - ``name``: its name, but see :ref:`nxdl.group.choice`;
+   - ``type`` of a ``group``: the type of the NeXus group;
+   - ``target`` of a ``link``: what the target of the NeXus link is.
 
 .. term:: nxdl.group.choice
 
@@ -32,12 +38,17 @@ See :doc:`model` for what each part means.
 
 .. term:: nxdl.item.name-type
 
-   With ``nameType="specified"``, a NeXus item allows the name that is equal to its own
-   name. With ``nameType="partial"``, its own name is a pattern in which each sequence
-   of capital letters is a free part, and it allows the name of an item that fits this
-   pattern. With ``nameType="any"``, it allows all names. Without ``nameType``, a NeXus
-   group without a name has ``nameType="any"``, and each other NeXus item has
-   ``nameType="specified"``.
+   The XML attribute ``nameType`` says which names a NeXus item allows:
+
+   - ``specified``: it allows the name that is equal to its own name.
+   - ``partial``: its own name is a pattern in which each sequence of capital letters is
+     a free part. It allows the name of an item that fits this pattern.
+   - ``any``: it allows all names.
+
+   Without ``nameType``, the value is:
+
+   - for a NeXus group without a name: ``any``;
+   - for each other NeXus item: ``specified``.
 
    .. explanation::
 
@@ -47,10 +58,13 @@ See :doc:`model` for what each part means.
 
 .. term:: nxdl.class.ignore
 
-   What a base class ignores is in the XML attributes of the root element of its own NXDL
-   file. It ignores extra groups if ``ignoreExtraGroups`` is true, extra fields if
-   ``ignoreExtraFields`` is true, and extra attributes if ``ignoreExtraAttributes`` is
-   true. It ignores its content if ``ignoreContent`` is true.
+   What a base class ignores is in the XML attributes of the root element of its own
+   NXDL file:
+
+   - It ignores extra groups if ``ignoreExtraGroups`` is true.
+   - It ignores extra fields if ``ignoreExtraFields`` is true.
+   - It ignores extra attributes if ``ignoreExtraAttributes`` is true.
+   - It ignores its content if ``ignoreContent`` is true.
 
 Not decided here
 ################

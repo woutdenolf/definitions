@@ -7,16 +7,23 @@ were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
 
 .. term:: storage.xml.item.kinds
 
-   In an XML file, the root group is the element ``NXroot``. An element in a group is a
-   link if its name is ``NAPIlink``. Otherwise, it is a group if it has the XML
-   attribute ``name``, and a field if it does not. An attribute is an XML attribute of a
-   group or a field, except as :ref:`storage.xml.item.properties` says.
+   In an XML file:
+
+   - The root group is the element ``NXroot``.
+   - A link is an element ``NAPIlink`` in a group.
+   - Another element in a group is a group if it has the XML attribute ``name``, and a
+     field if it does not.
+   - An attribute is an XML attribute of a group or a field, except as
+     :ref:`storage.xml.item.properties` says.
 
 .. term:: storage.xml.item.name
 
-   In an XML file, the name of a group is the value of its XML attribute ``name``. A
-   group with an empty value is a group without a name. Without this XML attribute, the
-   root group has no name. The name of a field is the name of its element.
+   In an XML file:
+
+   - The name of a group is the value of its XML attribute ``name``. A group with an
+     empty value is a group without a name. Without this XML attribute, the root group
+     has no name.
+   - The name of a field is the name of its element.
 
 .. term:: storage.xml.group.class
 
@@ -35,9 +42,11 @@ were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
 
 .. term:: storage.xml.item.properties
 
-   An XML attribute that holds a property of an item, or that declares or uses an XML
-   namespace, is not an attribute of the content. The XML attribute ``NX_class`` is also
-   not an attribute of the content, and has no effect.
+   These XML attributes are not attributes of the content:
+
+   - an XML attribute that holds a property of an item;
+   - an XML attribute that declares or uses an XML namespace;
+   - the XML attribute ``NX_class``, which has no effect.
 
 .. term:: storage.xml.field.units
 

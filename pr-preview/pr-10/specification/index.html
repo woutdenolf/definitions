@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../_static/nxrules.css?v=4cec9459" />
+    <link rel="stylesheet" type="text/css" href="../_static/nxrules.css?v=d76b9deb" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -59,6 +59,16 @@
 <span id="specification"></span><h1><span class="section-number">3.4. </span>NeXus Specification (draft)<a class="headerlink" href="#nexus-specification-draft" title="Link to this heading">¶</a></h1>
 <p>This chapter is a draft. It proposes exact rules for NeXus, and the terms that these rules use. Both are called <em>statements</em>. Each statement has an ID, so that a validator, an XSD file of NeXus or another document can cite it.</p>
 <p>A statement applies when the <a class="nx-term reference internal" href="../niac.html#niac"><span class="std std-ref">NIAC</span></a> approves it. From then on, its ID and its meaning are permanent. Until then, its status is <em>proposed</em>: it does not apply, and its text and its ID can change.</p>
+<div class="admonition important" id="specification-normative">
+<p class="admonition-title">Important</p>
+<p>Only the text of an approved statement is <em>normative</em>: it says what is correct. All other text in this chapter only helps to understand the statements:</p>
+<ul class="simple">
+<li><p>the explanation and the examples in the box of a statement;</p></li>
+<li><p>the text outside the boxes;</p></li>
+<li><p>the guide.</p></li>
+</ul>
+<p>If this other text disagrees with a statement, the statement is correct.</p>
+</div>
 <p>If you are new here, read <a class="reference internal" href="guide/start.html"><span class="doc">Start here</span></a> first.</p>
 <div class="toctree-wrapper compound">
 <ul>
@@ -85,7 +95,6 @@
 <li class="toctree-l1"><a class="reference internal" href="guide/using.html">3.4.11. Using and changing the statements</a></li>
 </ul>
 </div>
-<p>Only the statements are normative. The guide explains them.</p>
 <section id="what-the-statements-cover">
 <span id="specification-scope"></span><h2><span class="section-number">3.4.12. </span>What the statements cover<a class="headerlink" href="#what-the-statements-cover" title="Link to this heading">¶</a></h2>
 <p>The statements are new, and their number grows one topic at a time. See the rules in <a class="nx-term reference internal" href="statements/check.html#specification-overview"><span class="std std-ref">Overview</span></a>, and all statements in <a class="reference internal" href="statements.html"><span class="doc">All statements</span></a>. For a subject without a decided statement, the other chapters of this manual and the NXDL files apply. If they disagree with a decided statement, see <a class="nx-term reference internal" href="guide/using.html#specification-using"><span class="std std-ref">Using and changing the statements</span></a>.</p>

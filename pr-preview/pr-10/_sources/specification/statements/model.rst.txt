@@ -8,10 +8,14 @@ What a NeXus definition can say about a NeXus class, in any language.
 .. term:: model.class.definition
    :words: NeXus class, NeXus classes, NeXus definition, NeXus definitions
 
-   A NeXus class says what a group can contain, for one purpose, such as the description
-   of a detector. A NeXus definition defines one NeXus class, in one release of NeXus.
-   The NeXus definition has a name, which is the name of the NeXus class, and a
-   category, which is base or application. It can extend one other NeXus definition.
+   A NeXus class describes what is in a group, for one purpose, such as the data of a
+   detector. A NeXus definition defines one NeXus class, in one release of NeXus. The
+   NeXus definition has:
+
+   - a name, which is the name of the NeXus class;
+   - a category, which is base or application.
+
+   It can extend one other NeXus definition.
 
 .. term:: model.class.name-prefix
 
@@ -37,10 +41,15 @@ What a NeXus definition can say about a NeXus class, in any language.
    :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links
 
    A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus
-   definition contains it, directly or in another NeXus item. A NeXus group is a NeXus
-   item for groups. It has a type, which is the name of a NeXus class. A NeXus link is a
-   NeXus item for links. It has a target, which is another NeXus item. Each NeXus item
-   has a name, but a NeXus group can also have none.
+   definition contains it, directly or in another NeXus item. Two kinds of NeXus items
+   have their own word:
+
+   - A NeXus group is a NeXus item for groups. It has a type, which is the name of a
+     NeXus class.
+   - A NeXus link is a NeXus item for links. It has a target, which is another NeXus
+     item.
+
+   Each NeXus item has a name, but a NeXus group can also have none.
 
    .. explanation::
 
@@ -66,10 +75,15 @@ What a NeXus definition can say about a NeXus class, in any language.
 .. term:: model.item.allowed-names
    :words: allows the name
 
-   A NeXus item says which names an item can have: one name, all names that fit a
-   pattern, or all names. It allows the name of an item if this name is one of them. A
-   pattern has fixed parts and free parts. A name fits the pattern if you can get it by
-   replacing each free part by any characters or by nothing.
+   A NeXus item says which names an item can have, as one of these:
+
+   - one name;
+   - all names that fit a pattern;
+   - all names.
+
+   It allows the name of an item if this name is one of them. A pattern has fixed parts
+   and free parts. A name fits the pattern if you can get it by replacing each free part
+   by any characters or by nothing.
 
    .. explanation::
 
@@ -80,25 +94,47 @@ What a NeXus definition can say about a NeXus class, in any language.
 .. term:: model.class.inheritance
    :words: belongs to, belong to
 
-   A NeXus item belongs to the NeXus definition, or to the other NeXus item, that
-   directly contains it. If a NeXus definition extends another one, what belongs to the
-   extended one also belongs to it. If both contain a NeXus group with the same type and
-   the same name (or both without a name), these are one NeXus item: what belongs to one
-   of them belongs to it. The same is true for two other NeXus items with the same name
-   that are both for fields, both for attributes or both for links.
+   A NeXus item belongs to:
+
+   - the NeXus definition, or the other NeXus item, that directly contains it;
+   - each NeXus definition that extends a NeXus definition to which it belongs.
+
+   If a NeXus definition extends another one, directly or through other ones, each can
+   contain a NeXus item for the same thing. These two are one NeXus item if both of
+   these are true:
+
+   - They are in the same place, which means one of these:
+
+     - The two NeXus definitions directly contain them.
+     - The two NeXus items that directly contain them are one NeXus item.
+
+   - They are one of these pairs:
+
+     - two NeXus groups with the same type and the same name;
+     - two NeXus groups with the same type and without a name;
+     - two NeXus items with the same name that are both for fields, both for attributes
+       or both for links.
+
+   What belongs to each of the two belongs to this one NeXus item.
 
    .. explanation::
 
       Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a NeXus
       group of type ``NXdata``. This NeXus group thus belongs to ``NXcollection``.
 
+      Example of one NeXus item: two NeXus definitions, one of which extends the other,
+      both contain the NeXus group ``instrument`` of type ``NXinstrument``. These are
+      one NeXus group. If both groups contain a NeXus item ``name`` for fields, these
+      are also one NeXus item.
+
 .. term:: model.class.ignore
    :words: ignores extra groups, ignores extra fields, ignores extra attributes, ignores its content
 
    A base class can say these things about a group with this class:
 
-   - It ignores extra groups, it ignores extra fields or it ignores extra attributes.
-     It can say each of these separately.
+   - It ignores extra groups.
+   - It ignores extra fields.
+   - It ignores extra attributes.
    - It ignores its content. This is everything below the group, also what a NeXus item
      matches. The NeXus definition of such a base class itself contains no NeXus items,
      but it can extend a NeXus definition that does.
@@ -126,6 +162,7 @@ What a NeXus definition can say about a NeXus class, in any language.
       with it, so the name cannot change.
 
    .. case::
+      :highlight: 3, 4, 5, 6, 7
 
       entry:NXentry
         stuff:NXcollection
@@ -136,6 +173,7 @@ What a NeXus definition can say about a NeXus class, in any language.
             x = 1  # ignored
 
    .. case::
+      :highlight: 4
 
       entry:NXentry
         definition = "NXspe"

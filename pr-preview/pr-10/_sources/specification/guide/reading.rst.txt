@@ -34,13 +34,15 @@ only at their first use in a statement.
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 `BCP 14 <https://www.rfc-editor.org/info/bcp14>`__, when they are in capitals. In short:
 
-- MUST: a requirement, without exceptions.
-- SHOULD: a recommendation. There can be good reasons not to follow it.
-- MAY: it is allowed. A file cannot break a rule with MAY.
+- :label:`MUST`: it is required, without exceptions.
+- :label:`MUST NOT`: it is forbidden, without exceptions.
+- :label:`SHOULD`: it is recommended. There can be good reasons not to do it.
+- :label:`SHOULD NOT`: it is not recommended. There can be good reasons to do it.
+- :label:`MAY`: it is allowed. A file cannot break a rule with MAY.
 
 Each statement is in a box. The label at the top says if it is a rule or a term,
-and its status. The text under the label is the statement. The explanation, the examples
-and the text outside the boxes are not normative. Open "Details" in the box to see:
+and its status. The text under the label is the statement. Only this text is
+:ref:`normative <Specification-Normative>`. Open "Details" in the box to see:
 
 - *ID*: the name of the statement, which is also its heading. It is a link to
   the address to use when you cite the statement.
@@ -64,9 +66,8 @@ How to read an example
 ######################
 
 An example is a small data file. In the box of a rule, the title says if the example
-follows this rule or breaks it. On the web page, the lines to look at have a colored
-background. A line contains the next lines that have more spaces at the start. The
-syntax is:
+follows this rule or breaks it. A line contains the next lines that have more spaces at
+the start. The syntax is:
 
 ====================== =====================================================
 Line                   Meaning
@@ -90,8 +91,10 @@ The key words of these rules give the validity of the item:
 .. quote-statements::
    check.validity.invalid check.validity.not-recommended check.validity.valid
 
-On the web page, a mark at the start of the line shows the validity. Move the mouse over
-an item to see its result in words.
+On the web page, the name of an item is a link to its validity, or to the term
+"ignored". Its class is a link to the NeXus class. The lines to which the statement
+applies have a colored background. Only these lines have a mark at the start, which
+shows the validity:
 
 =========================== ======================================================
 Mark                        Validity

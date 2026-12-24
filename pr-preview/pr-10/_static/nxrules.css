@@ -93,13 +93,6 @@ pre.nx-example {
     content: "\2713";
 }
 
-/* The tooltip of an item is its result in words. A dotted line is only for links */
-.nx-example abbr {
-    border-bottom: none;
-    cursor: help;
-    text-decoration: none;
-}
-
 /* The part to look at, in the color of its validity if it has one */
 .nx-highlight {
     background-color: #d3dce8;

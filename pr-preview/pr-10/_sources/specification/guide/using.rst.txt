@@ -46,18 +46,19 @@ Add or change a statement
    it.
 3. Decide if it is a rule or a term. If a file can break it, it is a rule. If it
    says what a word means, or what a part of a file is, it is a term.
-4. Write a rule as one sentence with one key word. Start with the item that the rule is
-   about. Write an exception in the rule itself. Say what is correct in a file, never
-   what a validator or another program does, such as "gives a warning".
-5. Use a defined word in its defined meaning only, also outside the statements: each one
-   becomes a link. Do not use another word for the same thing. If you need a new word,
-   add a term.
+4. Write a rule with one key word, in its first sentence. Start with the item that the
+   rule is about. Write an exception in the rule itself. Say what is correct in a file,
+   never what a validator or another program does, such as "gives a warning".
+5. Write short sentences with plain words. Write cases, conditions and parts as a bullet
+   list, if the list cannot become longer. Use a defined word in its defined meaning
+   only, also outside the statements: each one becomes a link. Do not use another word
+   for the same thing. If you need a new word, add a term.
 6. If you change a term, read each statement in its list "Used by".
 7. Add an example that follows the rule and one that breaks it, with the expected result
-   for each item: see :ref:`Specification-Cases`. Check that the statement is so exact that a few lines of
-   code can give this result. If there can be two answers, the statement is not ready.
-   Write this code in ``dev_tools/tests/test_rule_examples.py``, which checks the
-   expected result of each example.
+   for each item: see :ref:`Specification-Cases`. Check that the statement is so exact
+   that a few lines of code can give this result. If there can be two answers, the
+   statement is not ready. Write this code in ``dev_tools/tests/test_rule_examples.py``,
+   which checks the expected result of each example.
 8. Do not repeat or summarize a statement in other text: the text would not change with
    the statement. Link to its ID, or show it with ``.. quote-statements:: <IDs>``.
 9. Search the ID in this chapter and in the XSD files, and update what depends on it. If
@@ -91,10 +92,11 @@ in ``dev_tools/ext/nxrules.py``. Example:
            other  # undescribed, content.group.class
 
 In an example, you can leave out the result of an item that is described and breaks no
-rule. The manual shows it. The web page also shows the validity of each judged item, and
-highlights the items that break a rule. The option ``:highlight:`` highlights other
-lines instead, for example in an example that follows the rule. Its value is one or more
-line numbers. The first line of the example is 1.
+rule. The manual shows it. The web page highlights the lines to which the statement
+applies, and marks their validity. In the box of a rule, these are the items that break
+this rule. In other places, they are the items that break any rule. To highlight other
+lines, for example in an example that follows the rule, give the option ``:highlight:``.
+Its value is one or more line numbers. The first line of the example is 1.
 
 If a page becomes too long, split it, and keep the IDs.
 
@@ -112,9 +114,9 @@ Write for the whole of NeXus
 ############################
 
 The meaning of a decided statement cannot change, but it is possible to add a statement.
-Before the NIAC decides, check that the statement stays correct when there are also
-statements about links, required items, data types, units, shapes, plots, positions and
-other file formats:
+Later, there can also be statements about links, required items, data types, units,
+shapes, plots, positions and other file formats. Before the NIAC decides, check that the
+statement stays correct with these statements:
 
 - *Kinds of items*: is the answer the same for groups, fields, attributes and links?
   Then write one statement with the subject ``item``. If the answer differs, or can

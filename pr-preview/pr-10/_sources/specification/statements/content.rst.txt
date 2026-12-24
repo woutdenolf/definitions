@@ -40,14 +40,17 @@ Terms
    :words: link, links
    :link-once:
 
-   A link is a part of a data file that a group directly contains and that points to a
-   group or a field, which is its target. The target can be missing.
+   A link is a part of a data file that a group directly contains. It points to a group
+   or a field, which is its target. The target can be missing.
 
 .. term:: content.file.content
    :words: content
 
-   The content of a data file is the root group, all items below it, and the properties
-   of the root group and of these items.
+   The content of a data file is:
+
+   - the root group;
+   - all items below the root group;
+   - the properties of the root group and of these items.
 
    .. explanation::
 
@@ -62,9 +65,12 @@ Terms
 .. term:: content.item.properties
    :words: property, properties
 
-   The properties of an item are: the name and the class of a group; the name, data
-   type, shape, value and units of a field; the name, data type, shape and value of an
-   attribute; the name and the target of a link.
+   The properties of an item are:
+
+   - for a group: its name and its class;
+   - for a field: its name, data type, shape, value and units;
+   - for an attribute: its name, data type, shape and value;
+   - for a link: its name and its target.
 
    .. explanation::
 
@@ -81,20 +87,47 @@ Terms
 .. term:: content.item.below
    :words: below
 
-   An item is below a group if the group directly contains it, if it is an attribute of
-   the group or of a field that the group directly contains, or if it is below another
-   group that the group directly contains. What is in the target of a link is not below
-   the group of the link.
+   An item is below a group in these cases only:
+
+   - the group directly contains the item;
+   - the item is an attribute of the group;
+   - the item is an attribute of a field that the group directly contains;
+   - the item is below another group that the group directly contains.
+
+   A link does not put the items in its target below the group that contains the link.
+
+   .. explanation::
+
+      In the example, the highlighted items are below the group ``instrument``. The link
+      ``my_link`` is below it, but the field ``x`` in its target is not.
+
+   .. case::
+      :highlight: 3, 4, 5, 6
+
+      entry:NXentry
+        instrument:NXinstrument
+          detector:NXdetector
+            data = [1, 2]
+              @long_name = "Detector counts"
+          my_link -> /entry/data
+        data:NXdata
+          x = [1, 2]
 
 .. term:: content.item.path
    :words: content path, content paths
 
-   The content path of the root group is ``/``. The content path of another group, a
-   field or a link is ``/``, the names of the groups between the root group and the
-   item, and the name of the item, with ``/`` between the names. The content path of an
-   attribute is the content path of its group or field, ``@`` and the name of the
-   attribute. The root group always has a content path. Another item has none if it has
-   no name, or if it is below a group without a name that is not the root group.
+   The content path of an item is:
+
+   - for the root group: ``/``;
+   - for another group, a field or a link: ``/``, the names of the groups between the
+     root group and the item, and the name of the item, with ``/`` between the names;
+   - for an attribute: the content path of its group or field, ``@`` and the name of the
+     attribute.
+
+   The root group always has a content path. Another item has none in these cases:
+
+   - it has no name;
+   - it is below a group without a name that is not the root group.
 
    .. explanation::
 

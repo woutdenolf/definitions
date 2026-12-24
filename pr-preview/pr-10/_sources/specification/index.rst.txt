@@ -12,6 +12,19 @@ A statement applies when the :ref:`NIAC <NIAC>` approves it. From then on, its I
 its meaning are permanent. Until then, its status is *proposed*: it does not apply, and
 its text and its ID can change.
 
+.. _Specification-Normative:
+
+.. important::
+
+   Only the text of an approved statement is *normative*: it says what is correct. All
+   other text in this chapter only helps to understand the statements:
+
+   - the explanation and the examples in the box of a statement;
+   - the text outside the boxes;
+   - the guide.
+
+   If this other text disagrees with a statement, the statement is correct.
+
 If you are new here, read :doc:`guide/start` first.
 
 .. toctree::
@@ -38,8 +51,6 @@ If you are new here, read :doc:`guide/start` first.
    guide/reading
    guide/levels
    guide/using
-
-Only the statements are normative. The guide explains them.
 
 .. _Specification-Scope:
 

@@ -8,14 +8,17 @@ What one NeXus class says, and the conventions that NeXus classes share.
 
    The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or
    :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is the
-   name of a group in the group that has this attribute. If the named group has one of
-   these classes, the steps stop. If not, the next step uses its attribute ``default``.
+   name of a group in the group that has this attribute. Then:
+
+   - If the named group has one of these classes, the steps stop.
+   - If not, the next step uses the attribute ``default`` of the named group.
 
    .. explanation::
 
       ``default`` leads to the data to plot, which is in a group ``NXdata``. The last
-      group can also be an ``NXentry`` without the attribute ``default``. The data to plot
-      is then in any ``NXdata`` in it: see :ref:`Data Rules <Find-Plottable-Data-v3>`. The
+      group can also be an ``NXentry``. If it has the attribute ``default``, this leads
+      to the data. If not, the data to plot is in any ``NXdata`` in it: see
+      :ref:`Data Rules <Find-Plottable-Data-v3>`. The
       steps can go through ignored groups.
 
       This rule does not say if the ``NXdata`` can be plotted, for example if it has the

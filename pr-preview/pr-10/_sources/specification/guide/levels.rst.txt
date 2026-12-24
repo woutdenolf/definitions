@@ -4,139 +4,124 @@
 Levels and places
 =================
 
-Levels
-######
+Three levels
+############
 
-NeXus has three levels. On each level, what is said (the *meaning*) is separate from how
-a file writes it. The links go to the pages with the statements:
+The word "group" can be about three different things. This table shows them for a group
+with the name ``notes``:
 
 .. list-table::
    :header-rows: 1
-   :widths: 40 30 30
+   :widths: 20 40 40
 
    * - Level
      - Meaning
      - Written as
-   * - *Language*: what a NeXus class can say. Example: a NeXus class can contain a
-       group.
-     - :doc:`Model <../statements/model>`
-     - :doc:`NXDL <../statements/nxdl>`. Its grammar is the XML Schema ``nxdl.xsd``.
-   * - *NeXus classes*: what each one says. Example: ``NXentry`` contains the group
-       ``notes``.
-     - what the NXDL files say, and :doc:`NeXus classes and shared conventions
-       <../statements/vocab>` for what NXDL cannot say
-     - the NXDL files, such as ``NXentry.nxdl.xml``
-   * - *Data*: what a data file holds. Example: ``/entry/notes`` is a group.
-     - :doc:`Content <../statements/content>`
-     - :doc:`Storage <../statements/storage/index>`: HDF5, HDF4, XML or Zarr
+   * - *Data*: one data file
+     - The file has a group ``/entry/notes`` with the class :ref:`NXnote`.
+     - In HDF5: an HDF5 group with the HDF5 attribute ``NX_class``.
+   * - *NeXus classes*: all data files
+     - :ref:`NXentry` describes a group :ref:`notes </NXentry/notes-group>` of type
+       :ref:`NXnote`.
+     - In ``NXentry.nxdl.xml``: ``<group name="notes" type="NXnote">``.
+   * - *Language*: all NeXus classes
+     - A NeXus class can describe groups.
+     - In NXDL: the XML element ``group``, which ``nxdl.xsd`` declares.
 
-The statements in :doc:`../statements/check` connect the meaning of the NeXus
-classes and the meaning of the data: they say if the data is what the NeXus classes
-describe.
+The statements use different words for what is in a data file and what is in a NeXus
+class:
 
-There is one law: *a statement about a meaning does not depend on how a file writes it*.
-The build of the manual checks this. A new file format thus only needs a new page in
-:doc:`Storage <../statements/storage/index>`. If another language replaces NXDL, only
-the statements about :doc:`NXDL <../statements/nxdl>` change. All other statements stay
-the same.
+- A "group" is in a data file. A "NeXus group" is in a NeXus class. The same is true for
+  a "link" and a "NeXus link".
+- An "item" is in a data file. A "NeXus item" is in a NeXus class.
+- A "class" is what a data file says about one group. A "NeXus class" is what NeXus says
+  about all groups with that class.
 
-The word "group" can mean something on each level. Before you discuss a statement, say
-which one you mean:
+The table also separates the *meaning* from how a file writes it. Each statement is
+about one of the two. A statement about a meaning never depends on how a file writes it.
+The build of the manual checks this. The result is:
 
-=============== ============================ ===========================================
-Level           Meaning                      Written as
-=============== ============================ ===========================================
-Language        a NeXus class can contain a  the XML element ``group`` of NXDL, which
-                group                        ``nxdl.xsd`` declares
-NeXus classes   ``notes`` in ``NXentry``, of ``<group name="notes" type="NXnote">`` in
-                type ``NXnote``              ``NXentry.nxdl.xml``
-Data            ``/entry/notes``, of class   the HDF5 group ``/entry/notes``
-                ``NXnote``
-=============== ============================ ===========================================
-
-In the statements, "group", "field", "attribute" and "link" without "NeXus" are parts of
-a data file. The parts of a NeXus class are called "NeXus items", such as a "NeXus
-group". In the same way, a "class" is what a data file says about a group, and a "NeXus
-class" is what NeXus says about all groups with that class.
+- For a new file format, NeXus only needs new statements on how that format stores the
+  data.
+- If another language replaces NXDL, only the statements about NXDL change.
 
 .. _Specification-Places:
 
-Places
-######
+How to read a statement ID
+##########################
 
-Each statement is in one *place*. Its ID starts with the name of the place. For
-example, the statement :ref:`content.group.class` is in the place ``content``. These are
-the places:
+The ID of a statement has three parts, with a dot between them. Example:
+:ref:`content.group.class`.
 
-========================= =========================== ==================================
-Place (start of ID)       Its statements answer       Page
-========================= =========================== ==================================
-:label:`content`          What can a data file hold?  :doc:`../statements/content`
-                          The answer needs no NeXus
-                          class and no file format.
-:label:`model`            What can a NeXus class say? :doc:`../statements/model`
-:label:`nxdl`             How does an NXDL file write :doc:`../statements/nxdl`
-                          what a NeXus class says?
-:label:`vocab`            What does one NeXus class,  :doc:`../statements/vocab`
-                          or a convention that they
-                          share, say?
-:label:`check`            What is the result when a   :doc:`../statements/check`
-                          data file is checked
-                          against NeXus?
-:label:`storage.<format>` How does HDF5, HDF4, XML or :doc:`../statements/storage/index`
-                          Zarr hold the content?
-========================= =========================== ==================================
+- ``content`` is the *place*: the statement is about what a data file can hold.
+- ``group`` is the *subject*: the statement is about groups.
+- ``class`` is the *name*: the statement is about the class of a group.
 
-The other parts of the ID are the subject and a name: ``content.group.class`` is about
-the class of a group. These are the subjects:
+Only the place for a file format has a dot itself, such as ``storage.hdf5``.
 
-=================== =========================================== ========================
+The place gives the level and the page of the statement:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 32 22 26
+
+   * - Place
+     - Question
+     - Level
+     - Page
+   * - :label:`content`
+     - What can a data file hold?
+     - Data, meaning
+     - :doc:`../statements/content`
+   * - :label:`storage.<format>`
+     - How does a file format, such as HDF5, store the content?
+     - Data, written as
+     - :doc:`../statements/storage/index`
+   * - :label:`model`
+     - What can a NeXus class say?
+     - Language, meaning
+     - :doc:`../statements/model`
+   * - :label:`nxdl`
+     - How does an NXDL file write what a NeXus class says?
+     - Language, written as
+     - :doc:`../statements/nxdl`
+   * - :label:`vocab`
+     - What does one NeXus class say, or a convention that NeXus classes share?
+     - NeXus classes, meaning
+     - :doc:`../statements/vocab`
+   * - :label:`check`
+     - Is a data file correct?
+     - Data, compared with NeXus classes
+     - :doc:`../statements/check`
+
+These are the subjects. The last three are the steps of the check in
+:doc:`../statements/check`:
+
+=================== =========================================== ===================================
 Subject             The statement is about                      In the places
-=================== =========================================== ========================
-:label:`file`       the whole file                              content, storage, check
-:label:`root`       the root group                              content, storage, check
-:label:`class`      a whole NeXus class                         model, nxdl
-:label:`item`       more than one kind of item                  all, except vocab
-:label:`group`      groups                                      all, except vocab
-:label:`field`      fields                                      all, except vocab
-:label:`attribute`  attributes                                  all, except vocab
-:label:`link`       links                                       all, except vocab
-:label:`coverage`   the step of the check that finds the        check
+=================== =========================================== ===================================
+:label:`file`       the whole file                              ``content``, ``storage``, ``check``
+:label:`root`       the root group                              ``content``, ``storage``, ``check``
+:label:`class`      a whole NeXus class                         ``model``, ``nxdl``
+:label:`item`       more than one kind of item                  all, except ``vocab``
+:label:`group`      groups                                      all, except ``vocab``
+:label:`field`      fields                                      all, except ``vocab``
+:label:`attribute`  attributes                                  all, except ``vocab``
+:label:`link`       links                                       all, except ``vocab``
+:label:`coverage`   the step of the check that finds the        ``check``
                     coverage
-:label:`position`   the step of the check that finds the NeXus  check
+:label:`position`   the step of the check that finds the NeXus  ``check``
                     items for an item
-:label:`validity`   the step of the check that finds the        check
+:label:`validity`   the step of the check that finds the        ``check``
                     validity
-=================== =========================================== ========================
+=================== =========================================== ===================================
 
-The place says which meaning a word in an ID has. In ``model`` and ``nxdl``, it is the
-word with "NeXus": ``class`` is a NeXus class, and ``group`` is a NeXus group. In
-``content``, ``storage`` and ``check``, it is the word without "NeXus". In ``vocab``,
-the subject is a NeXus class in lower case, such as ``nxdata``, or a shared convention,
-such as ``default``.
+In ``model`` and ``nxdl``, the subject is in a NeXus class: ``group`` is a NeXus group.
+In the other places, it is in a data file. In ``vocab``, the subject is a NeXus class in
+lower case, such as ``nxdata``, or a shared convention, such as ``default``.
 
-An ID has the form ``<place>.<subject>.<name>``. The subject and the name have only
-lower-case letters, digits and hyphens. Write a name from NeXus or
-NXDL in the same way: ``minOccurs`` becomes ``min-occurs``, and ``depends_on`` becomes
-``depends-on``. This regular expression gives the exact format. Spaces and new lines in
-it have no meaning. The build of the manual fails for an ID with another format:
-
-.. id-format::
-
-If two places seem possible:
-
-1. Split the statement until each part is about one thing.
-2. ``model`` or ``nxdl``? If it is still true when another language replaces NXDL, it is
-   ``model``.
-3. ``model`` or ``check``? What a NeXus class can *say* is ``model``. What follows for
-   a data file is ``check``.
-4. ``vocab`` or ``check``? If it is true for one NeXus class or one attribute only, it
-   is ``vocab``.
-5. ``content`` or ``vocab``? If it is true for each item of a kind, whatever its class,
-   it is ``content``.
-6. ``content`` or ``storage``? If it limits which content a data file can have, it is
-   ``content``, also if the reason is a file format. ``storage`` only says how a file
-   format holds the content.
+The last part of an ID is the :label:`name`. It says in short what the statement tells
+about the subject. Example: ``meaning`` tells what the word means.
 
 .. _Specification-NoStatement:
 
@@ -153,3 +138,29 @@ depends on another item.
 
 There are no statements about the grammar of NXDL: ``nxdl.xsd`` is its only source. A
 statement that ``nxdl.xsd`` encodes says so in "Encoded by".
+
+Choose the ID of a new statement
+################################
+
+To find the place, start with the questions in the table of the places. If two places
+seem possible:
+
+1. Split the statement until each part is about one thing.
+2. ``model`` or ``nxdl``? If it is still true when another language replaces NXDL, it is
+   ``model``.
+3. ``model`` or ``check``? What a NeXus class can *say* is ``model``. What follows for
+   a data file is ``check``.
+4. ``vocab`` or ``check``? If it is true for one NeXus class or one attribute only, it
+   is ``vocab``.
+5. ``content`` or ``vocab``? If it is true for each item of a kind, with any class, it
+   is ``content``.
+6. ``content`` or ``storage``? If it limits which content a data file can have, it is
+   ``content``, also if the reason is a file format. A statement on how a file
+   format holds the content is ``storage``, also if a file can break it.
+
+The subject and the name have only lower-case letters, digits and hyphens. Write a name
+from NeXus or NXDL in the same way: ``minOccurs`` becomes ``min-occurs``, and
+``depends_on`` becomes ``depends-on``. The build of the manual fails for an ID that does
+not fit this regular expression. Spaces and new lines in it have no meaning:
+
+.. id-format::

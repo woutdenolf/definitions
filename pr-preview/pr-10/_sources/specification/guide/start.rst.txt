@@ -7,7 +7,7 @@ The rules say when a data file is correct. There are two kinds of files:
 - A *data file* holds the data of an experiment, for example an HDF5 file or a Zarr
   store. This is the file that you check against NeXus.
 - An *NXDL file* is a part of NeXus. It defines one NeXus class, such as :ref:`NXentry`:
-  which groups, fields and attributes it can contain.
+  which groups, fields and attributes it describes.
 
 This chapter has two kinds of *statements*:
 
@@ -38,7 +38,7 @@ group ``entry``. The group ``entry`` is in the root group, ``/``, which has the 
      other  # undescribed, content.group.class
 
 The text after ``#`` is not in the file. It is the expected result of the check. On the
-web page, a mark at the start of the line and a color also show this result: see
+web page, a mark and a color show the lines that break a rule: see
 :ref:`Specification-Cases`.
 
 The group ``det`` has a typing error in its class: ``NXdetecor`` does not exist. The
@@ -59,8 +59,8 @@ that breaks it.
 How NeXus describes a group
 ###########################
 
-A base class has an NXDL file, which says what a group with that class can contain. This
-is how to find if NeXus describes the group ``sample``:
+A base class has an NXDL file, which describes the content of a group with that class.
+This is how to find if NeXus describes the group ``sample``:
 
 1. ``sample`` is in ``entry``, and ``entry`` has the class ``NXentry``. So look in the
    NXDL file of ``NXentry``.
