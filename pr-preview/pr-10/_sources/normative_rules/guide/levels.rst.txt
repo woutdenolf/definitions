@@ -8,7 +8,7 @@ Levels
 ######
 
 NeXus has three levels. On each level, what is said (the *meaning*) is separate from how
-a file writes it:
+a file writes it. The links go to the pages with the statements:
 
 .. list-table::
    :header-rows: 1
@@ -18,23 +18,24 @@ a file writes it:
      - Meaning
      - Written as
    * - *Class language*: what a class can say. Example: a class can contain a group.
-     - the statements in ``model``
-     - NXDL: the statements in ``nxdl``, and the grammar in ``nxdl.xsd``
+     - :doc:`Model <../rules/model>`
+     - :doc:`NXDL <../rules/nxdl>`. Its grammar is the XML Schema ``nxdl.xsd``.
    * - *Classes*: what each class says. Example: ``NXentry`` contains the group
        ``notes``.
-     - what the NXDL files say, and the statements in ``vocab``
-     - the NXDL files
+     - what the NXDL files say, and :doc:`Classes and shared conventions
+       <../rules/vocab>` for what NXDL cannot say
+     - the NXDL files, such as ``NXentry.nxdl.xml``
    * - *Data*: what a data file holds. Example: ``/entry/notes`` is a group.
-     - the statements in ``content``
-     - HDF5, HDF4, XML or Zarr: the statements in ``storage``
+     - :doc:`Content <../rules/content>`
+     - :doc:`Storage <../rules/storage/index>`: HDF5, HDF4, XML or Zarr
 
-The statements in ``check`` connect the meaning of the classes and the meaning of the
-data: they say if the data is what the classes describe.
+The statements in :doc:`../rules/check` connect the meaning of the classes and the
+meaning of the data: they say if the data is what the classes describe.
 
 There is one law: *a statement about a meaning does not depend on how a file writes it*.
-The build of the manual checks this. A new file format thus only needs new statements in
-``storage``, and another language for the classes only needs new statements in place of
-``nxdl``. All other statements stay the same.
+The build of the manual checks this. A new file format thus only needs a new page in
+:doc:`Storage <../rules/storage/index>`. If another language replaces NXDL, only the
+statements about :doc:`NXDL <../rules/nxdl>` change. All other statements stay the same.
 
 The word "group" can mean something on each level. Before you discuss a statement, say
 which one you mean:
@@ -58,10 +59,12 @@ a data file. The parts of a class are called "NeXus items", such as a "NeXus gro
 Places
 ######
 
-Each statement is in one place. The first part of its ID is the place:
+Each statement is in one *place*. The first part of its ID is the name of the place. For
+example, the statement :ref:`content.group.class` is in the place ``content``. These are
+the places:
 
 ==================== ==================================== =============================
-Place                Its statements answer                Page
+Place (start of ID)  Its statements answer                Page
 ==================== ==================================== =============================
 ``content``          What can a data file hold? The       :doc:`../rules/content`
                      answer needs no class and no file
@@ -109,8 +112,9 @@ Most requirements of NeXus are about one item of one class, such as the units of
 field. If an NXDL file can express such a requirement, the NXDL file is its only source.
 The statements do not repeat what an NXDL file says.
 
-A requirement of one class needs a statement in ``vocab`` only if NXDL has no term for
-it. Example: the length of the attribute ``axes`` of ``NXdata`` depends on another item.
+A requirement of one class needs a statement in :doc:`../rules/vocab` only if NXDL has
+no term for it. Example: the length of the attribute ``axes`` of ``NXdata`` depends on
+another item.
 
 There are no statements about the grammar of NXDL: ``nxdl.xsd`` is its only source. A
 statement that ``nxdl.xsd`` encodes says so in "Encoded by".

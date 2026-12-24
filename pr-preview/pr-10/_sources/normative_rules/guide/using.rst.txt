@@ -56,9 +56,11 @@ Add or change a statement
 9. Search the ID in this chapter and in the XSD files, and update what depends on it. If
    a part of an XSD file encodes the statement, cite the address of the statement there,
    in ``<xs:appinfo source="...">``.
-10. Run ``make test`` and ``make prepare html``.
+10. Run ``make test`` and ``make prepare html`` in your copy of the repository
+    `nexusformat/definitions <https://github.com/nexusformat/definitions>`__.
 
-The syntax is in ``dev_tools/ext/nxrules.py``. Example:
+The pages are in ``manual/source/normative_rules`` in this repository, and the syntax is
+in ``dev_tools/ext/nxrules.py``. Example:
 
 .. code-block:: rst
 
