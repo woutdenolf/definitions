@@ -8,20 +8,20 @@ Terms
 #####
 
 .. definition:: content.file.content
-   :source: #1687
+   :issue: #1687
    :words: content
 
    The content of a data file is everything that stays the same when the file is
    converted to another file format.
 
 .. definition:: content.item.kinds
-   :source: #1687
+   :issue: #1687
    :words: item, items
 
    An item is a group, a field, an attribute or a link in the content of a data file.
 
 .. definition:: content.item.properties
-   :source: #1687
+   :issue: #1687
    :words: property, properties
 
    The properties of an item are: the name and the class of a group; the name, data
@@ -34,13 +34,13 @@ value. A file format can store a property as an attribute, such as ``NX_class`` 
 That does not make it an attribute of the content.
 
 .. definition:: content.root.group
-   :source: #1687
+   :issue: #1687
    :words: root group
 
    The root group is the one group that is not in another group.
 
 .. definition:: content.item.below
-   :source: #1687
+   :issue: #1687
    :words: below
 
    An item is below a group if the group directly contains it, if it is an attribute of
@@ -49,7 +49,7 @@ That does not make it an attribute of the content.
    the link.
 
 .. definition:: content.item.path
-   :source: #1687 (question 11)
+   :issue: #1687 (question 11)
    :words: content path, content paths
 
    The content path of the root group is ``/``. The content path of another group, a
@@ -66,7 +66,7 @@ Groups
 ######
 
 .. rule:: content.group.class
-   :source: #1687 (question 1)
+   :issue: #1687 (question 1)
 
    A group below the root group SHOULD have a class.
 
@@ -79,7 +79,7 @@ Groups
        scan:NXdata
 
 .. rule:: content.group.name
-   :source: #1687 (question 4)
+   :issue: #1687 (question 4)
 
    A group below the root group SHOULD have a name.
 
@@ -92,12 +92,14 @@ HDF5 and Zarr always store a name. XML and HDF4 files can have a group without a
      :NXdata
 
 .. rule:: content.group.name-pattern
-   :source: #1687 (question 5), :ref:`Data Rules <validItemName>`
+   :issue: #1687 (question 5)
    :encoded-by: ``validItemName`` in ``nxdl.xsd``, for the names in a class
 
    A group below the root group that has a name MUST have a name of at most 63
    characters that fits the regular expression
    ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
+
+This is the pattern of :ref:`Data Rules <validItemName>`.
 
 .. case::
    :breaks: content.group.name-pattern
@@ -109,7 +111,7 @@ The root group
 ##############
 
 .. rule:: content.root.class
-   :source: #1687 (questions 8 and 9)
+   :issue: #1687 (questions 8 and 9)
 
    The root group MUST have the class :ref:`NXroot`.
 
@@ -122,6 +124,6 @@ A file format can let a file omit this class: see :ref:`storage.hdf5.group.class
      entry:NXentry
 
 .. rule:: content.root.name
-   :source: #1687 (questions 10 and 11)
+   :issue: #1687 (questions 10 and 11)
 
    The root group MAY have a name.

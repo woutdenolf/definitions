@@ -13,6 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../_static/nxrules.css?v=5d39d8e3" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -73,7 +74,7 @@ approves it. Files must then follow it. No statement is approved yet.</p>
 <li class="toctree-l1"><a class="reference internal" href="rules/content.html">3.4.2. Content: what a data file can hold</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rules/nxdl.html">3.4.3. NXDL: the terms of the NXDL files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rules/vocab.html">3.4.4. Classes and shared conventions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rules/matching.html">3.4.5. Matching: comparing a data file with the classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rules/check.html">3.4.5. Checking a data file against NeXus</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rules/storage/index.html">3.4.6. Storage: how each file format holds the content</a></li>
 <li class="toctree-l1"><a class="reference internal" href="statements.html">3.4.7. All statements</a></li>
 </ul>
@@ -94,10 +95,10 @@ these questions:</p>
 <ul class="simple">
 <li><p>Must a group have a name and a class, and which ones are allowed? See
 <a class="reference internal" href="rules/content.html#content.group.name"><span class="std std-ref">content.group.name</span></a>, <a class="reference internal" href="rules/content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a>,
-<a class="reference internal" href="rules/content.html#content.group.class"><span class="std std-ref">content.group.class</span></a> and <a class="reference internal" href="rules/matching.html#matching.group.base-class"><span class="std std-ref">matching.group.base-class</span></a>.</p></li>
+<a class="reference internal" href="rules/content.html#content.group.class"><span class="std std-ref">content.group.class</span></a> and <a class="reference internal" href="rules/check.html#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>.</p></li>
 <li><p>Can a group contain a group, field or attribute that its class or the application
-definition does not describe? See <a class="reference internal" href="rules/matching.html#matching.group.described"><span class="std std-ref">matching.group.described</span></a> and
-<a class="reference internal" href="rules/matching.html#matching.item.described"><span class="std std-ref">matching.item.described</span></a>.</p></li>
+definition does not describe? See <a class="reference internal" href="rules/check.html#check.group.described"><span class="std std-ref">check.group.described</span></a> and
+<a class="reference internal" href="rules/check.html#check.item.described"><span class="std std-ref">check.item.described</span></a>.</p></li>
 <li><p>Which class does the root group have? See <a class="reference internal" href="rules/content.html#content.root.class"><span class="std std-ref">content.root.class</span></a>.</p></li>
 <li><p>What can the attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> name? See <a class="reference internal" href="rules/vocab.html#vocab.default.last-group"><span class="std std-ref">vocab.default.last-group</span></a>.</p></li>
 <li><p>How do HDF5, HDF4, XML and Zarr store the name and the class of a group? See

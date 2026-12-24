@@ -13,6 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -109,9 +110,9 @@ about. Write an exception in the rule itself.</p></li>
 <li><p>Use a defined word in its defined meaning only, and do not use another word for the
 same thing. If you need a new word, add a definition.</p></li>
 <li><p>If you change a definition, read each statement in its list “Used by”.</p></li>
-<li><p>Give the issue as the source. Add an example that breaks the rule.</p></li>
+<li><p>Give the number of the issue. Add an example that breaks the rule.</p></li>
 <li><p>If the change is about the name or the class of a group, update
-<code class="docutils literal notranslate"><span class="pre">rules/matching_groups.csv</span></code>. If it is the first statement of a topic, update the
+<code class="docutils literal notranslate"><span class="pre">rules/check_groups.csv</span></code>. If it is the first statement of a topic, update the
 list in <a class="reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">What the statements cover</span></a>.</p></li>
 <li><p>Search the ID and the question number (for example “question 1”) in this chapter, and
 update what depends on it.</p></li>
@@ -119,7 +120,7 @@ update what depends on it.</p></li>
 </ol>
 <p>The syntax is in <code class="docutils literal notranslate"><span class="pre">dev_tools/ext/nxrules.py</span></code>. Example:</p>
 <div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">rule</span><span class="p">::</span> content.group.class
-   <span class="nc">:source:</span> #1687 (question 1)
+   <span class="nc">:issue:</span> #1687 (question 1)
 
    &lt;the statement&gt;
 
@@ -136,7 +137,8 @@ update what depends on it.</p></li>
 <li><p>The meaning of a decided statement does not change. For another meaning, set its
 status to <code class="docutils literal notranslate"><span class="pre">withdrawn</span></code>, and add a statement with a new ID.</p></li>
 <li><p>An ID is never used again.</p></li>
-<li><p>Only a decision of the NIAC sets the status to <code class="docutils literal notranslate"><span class="pre">decided</span></code>.</p></li>
+<li><p>Only a decision of the NIAC sets the status to <code class="docutils literal notranslate"><span class="pre">decided</span></code>. Then add the option
+<code class="docutils literal notranslate"><span class="pre">:decision:</span></code> with a link to the notes of that meeting.</p></li>
 </ul>
 </section>
 <section id="do-two-statements-contradict-each-other">
@@ -149,8 +151,8 @@ status to <code class="docutils literal notranslate"><span class="pre">withdrawn
 withdrawn one;</p></li>
 <li><p>a file can break a rule, but no example does.</p></li>
 </ul>
-<p>The tests fail if the table in <a class="reference internal" href="../rules/matching.html#normativerules-overview"><span class="std std-ref">Overview</span></a> has a gap, has two results
-for the same group, or disagrees with a key word.</p>
+<p>The tests fail if the table in <a class="reference internal" href="../rules/check.html#normativerules-overview"><span class="std std-ref">Overview</span></a> misses a rule for groups,
+or disagrees with a key word.</p>
 <p>These checks cannot find each contradiction. A reviewer thus also reads the other
 statements on the same page, those that use the same words, and the examples.</p>
 </section>

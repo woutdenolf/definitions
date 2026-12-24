@@ -13,6 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -83,7 +84,18 @@ defined word is a link to its definition.</p></li>
 <li><p>SHOULD: a recommendation. There can be good reasons not to follow it.</p></li>
 <li><p>MAY: it is allowed. A file cannot break a rule with MAY.</p></li>
 </ul>
-<p>A source such as “#1687” is the number of an issue on GitHub.</p>
+<p>Each statement is in a box. The label at the top says if it is a rule or a definition,
+and its status. Text outside the boxes only explains the statements. Open “ID, issue and
+use” in the box to see:</p>
+<ul class="simple">
+<li><p><em>ID</em>: the permanent name of the statement, which is also its heading. It is a link to
+the address to use when you cite the statement.</p></li>
+<li><p><em>Issue</em>: where the statement is discussed, such as issue #1687 on GitHub.</p></li>
+<li><p><em>Decision</em>: the notes of the NIAC meeting that approved it. A proposed statement has
+none.</p></li>
+<li><p><em>Encoded by</em>: the part of <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> or of another file that says the same.</p></li>
+<li><p><em>Used by</em>: the statements that use this one.</p></li>
+</ul>
 <p>Each statement has a status:</p>
 <ul class="simple">
 <li><p><em>proposed</em>: the NIAC, the committee that decides about NeXus, has not approved it. It

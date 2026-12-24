@@ -47,8 +47,8 @@ Place                Its statements answer                Page
                      mean?
 ``vocab``            What does one class, or a convention :doc:`../rules/vocab`
                      that classes share, say?
-``matching``         How is the content of a file         :doc:`../rules/matching`
-                     compared with the classes?
+``check``            What is the result when a data file  :doc:`../rules/check`
+                     is checked against NeXus?
 ``storage.<format>`` How does HDF5, HDF4, XML or Zarr     :doc:`../rules/storage/index`
                      hold the content?
 ==================== ==================================== =============================
@@ -61,15 +61,15 @@ the class of a group. The subject is:
 - in ``vocab``, a class in lower case, such as ``nxdata``, or a shared convention, such
   as ``default``;
 - in ``nxdl``, ``class``, ``item``, or a term of NXDL, such as ``ignore-extra``;
-- in ``matching``, the same as in ``content``, or a step of the comparison, such as
+- in ``check``, the same as in ``content``, or a step of the check, such as
   ``coverage``.
 
 If two places seem possible:
 
 1. Split the statement until each part is about one thing.
-2. ``nxdl`` or ``matching``? What a term *means* is ``nxdl``. What follows for a data
-   file is ``matching``.
-3. ``vocab`` or ``matching``? If it is true for one class or one attribute only, it is
+2. ``nxdl`` or ``check``? What a term *means* is ``nxdl``. What follows for a data file
+   is ``check``.
+3. ``vocab`` or ``check``? If it is true for one class or one attribute only, it is
    ``vocab``.
 4. ``content`` or ``vocab``? If it is true for each item of a kind, whatever its class,
    it is ``content``.
@@ -90,6 +90,6 @@ it. Example: the length of the attribute ``axes`` of ``NXdata`` depends on anoth
 Layers and places are different
 ###############################
 
-The places are not the layers: the NeXus layer has the place ``vocab``, and ``matching``
-is about two layers. There is no place for the XSD. A statement that ``nxdl.xsd``
-encodes says so in "Encoded by".
+The places are not the layers: the NeXus layer has the place ``vocab``, and ``check`` is
+about two layers. There is no place for the XSD. A statement that ``nxdl.xsd`` encodes
+says so in "Encoded by".

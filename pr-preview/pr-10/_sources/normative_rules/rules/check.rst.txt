@@ -1,10 +1,9 @@
-================================================
-Matching: comparing a data file with the classes
-================================================
+==================================
+Checking a data file against NeXus
+==================================
 
-For each group, field or attribute in a data file, these statements say which part of an
-NXDL file describes it. :doc:`../guide/start` has a simple example. The comparison gives
-two results for each item:
+How to decide if a data file is correct. :doc:`../guide/start` has a simple example. The
+check gives two results for each group, field and attribute:
 
 - its *coverage*: described, undescribed or ignored;
 - its *validity*: invalid, valid but not recommended, or valid. An ignored item has
@@ -15,28 +14,32 @@ two results for each item:
 Overview
 ########
 
-This table applies the statements of this chapter to a group in the root group, or in a
-group that has a name and a base class and in which not everything is ignored. "Name"
-says if the name fits :ref:`content.group.name-pattern`. "Class" is *base* for a base
-class, and *other* for each other class. "Matches" says if a candidate matches the
-group. A candidate is a group in an NXDL file that can describe it. "Extra" says if the
-class of the parent ignores extra groups. An empty cell means that the value has no
-effect.
+The result for a group below the root group, in three steps:
 
-.. csv-table::
-   :file: matching_groups.csv
-   :header-rows: 1
+1. Is the group ignored? It is ignored if it is below an ignored group, or in a group
+   whose content is not compared (see step 3). It is also ignored if no NXDL file
+   describes it here and the class of its parent ignores extra groups. An ignored group
+   has no result.
+2. If it is not ignored, do these checks. The worst result is the result of the group.
 
-A test checks that each possible group is in exactly one row, and that the validity
-agrees with the rules in the last column.
+   .. csv-table::
+      :file: check_groups.csv
+      :header-rows: 1
+      :widths: 12 38 22 28
+
+3. If the group has a name and a base class other than :ref:`NXcollection`, compare what
+   is in the group in the same way. Otherwise, everything in it is ignored.
+
+The statements below give the details. "Describes it here" means that a candidate
+matches the group: see :ref:`check.item.match` and :ref:`check.position.candidate`.
 
 .. _NormativeRules-Position:
 
 Which NeXus items can describe an item
 ######################################
 
-.. definition:: matching.position.application
-   :source: #1687 (question 7); ``NXsubentry`` is not a question of #1687
+.. definition:: check.position.application
+   :issue: #1687 (question 7)
    :words: application definition of the entry, entry group
 
    The entry group of an item is the nearest group that the item is below, other than
@@ -45,15 +48,15 @@ Which NeXus items can describe an item
    names. If this field is missing or does not name one application definition, there is
    none.
 
-.. definition:: matching.root.class
-   :source: #1687 (question 9)
+.. definition:: check.root.class
+   :issue: #1687 (question 9)
    :words: comparison class
 
    The comparison class of a group is its class. The comparison class of the root group
    is always :ref:`NXroot`, also if the root group has another class.
 
-.. definition:: matching.item.kind
-   :source: #1687 (question 15)
+.. definition:: check.item.kind
+   :issue: #1687 (question 15)
    :words: kind
 
    The kind of an item or a NeXus item is group, field or attribute. A link counts as an
@@ -64,8 +67,8 @@ Which NeXus items can describe an item
 A link is thus compared at its own place, and a rule for a group is also for a link to a
 group. The place of the target has no effect.
 
-.. definition:: matching.item.match
-   :source: #1687 (questions 5, 13 and 17)
+.. definition:: check.item.match
+   :issue: #1687 (questions 5, 13 and 17)
    :words: match, matches
 
    A NeXus item matches an item if it has the same kind, if it allows the name of the
@@ -77,8 +80,8 @@ A group thus never gets a class from its name. Example: ``/entry/notes`` has the
 ``NXdata``. The NeXus group ``notes`` of ``NXentry`` has the type ``NXnote``, so it does
 not match. The NeXus group of type ``NXdata``, which allows each name, matches.
 
-.. definition:: matching.position.corresponds
-   :source: #1687 (question 7)
+.. definition:: check.position.corresponds
+   :issue: #1687 (question 7)
    :words: corresponds to, correspond to
 
    The entry group corresponds to the NeXus group ``NXentry`` of the application
@@ -86,8 +89,8 @@ not match. The NeXus group of type ``NXdata``, which allows each name, matches.
    matches it, and if the group that contains it has the same entry group, or is the
    entry group, and corresponds to a NeXus group to which this NeXus group belongs.
 
-.. definition:: matching.position.candidate
-   :source: #1687 (questions 7 and 9)
+.. definition:: check.position.candidate
+   :issue: #1687 (questions 7 and 9)
    :words: candidate, candidates
 
    The candidates for an item in a group are the NeXus items that belong to the
@@ -105,8 +108,8 @@ Coverage
 
 Each item is ignored, described or undescribed.
 
-.. definition:: matching.coverage.ignored
-   :source: #1687 (questions 1, 2, 4 and 6)
+.. definition:: check.coverage.ignored
+   :issue: #1687 (questions 1, 2, 4 and 6)
    :words: ignored
 
    An item is ignored in these cases only:
@@ -125,15 +128,15 @@ Each item is ignored, described or undescribed.
 The second case is necessary because ``NXobject``, and thus ``NXcollection``, contains
 NeXus groups such as ``NXdata``.
 
-.. definition:: matching.coverage.described
-   :source: #1687 (question 17)
+.. definition:: check.coverage.described
+   :issue: #1687 (question 17)
    :words: described
 
    An item is described if it is not ignored and a candidate matches it. The root group
    is always described.
 
-.. definition:: matching.coverage.undescribed
-   :source: #1687
+.. definition:: check.coverage.undescribed
+   :issue: #1687
    :words: undescribed
 
    An item is undescribed if it is not ignored and not described.
@@ -143,34 +146,34 @@ NeXus groups such as ``NXdata``.
 Validity
 ########
 
-.. definition:: matching.validity.judged
-   :source: #1687
+.. definition:: check.validity.judged
+   :issue: #1687
    :words: judged
 
    An item is judged if it is not ignored. Only a judged item has a validity.
 
-.. definition:: matching.validity.breaks
-   :source: #1687
+.. definition:: check.validity.breaks
+   :issue: #1687
    :words: breaks, break
 
    A judged item breaks a rule if the rule is about this item and is not true for it. A
    rule is about the subject of its sentence.
 
-.. definition:: matching.validity.invalid
-   :source: #1687
+.. definition:: check.validity.invalid
+   :issue: #1687
    :words: invalid
 
    A judged item is invalid if it breaks a rule with ``MUST`` or ``MUST NOT``.
 
-.. definition:: matching.validity.not-recommended
-   :source: #1687
+.. definition:: check.validity.not-recommended
+   :issue: #1687
    :words: valid but not recommended
 
    A judged item is valid but not recommended if it is not invalid and breaks a rule
    with ``SHOULD`` or ``SHOULD NOT``.
 
-.. definition:: matching.validity.valid
-   :source: #1687
+.. definition:: check.validity.valid
+   :issue: #1687
    :words: valid
 
    A judged item is valid if it breaks no rule.
@@ -178,8 +181,8 @@ Validity
 The validity of an item is about that item only. An invalid group does not make its
 parent invalid.
 
-.. definition:: matching.validity.file
-   :source: not a question of #1687
+.. definition:: check.validity.file
+   :issue: #1687
    :words: valid file, invalid file
 
    A data file is an invalid file if at least one of its items is invalid. Otherwise, it
@@ -188,19 +191,19 @@ parent invalid.
 Rules
 #####
 
-.. rule:: matching.group.base-class
-   :source: #1687 (question 2)
+.. rule:: check.group.base-class
+   :issue: #1687 (question 2)
 
    A group below the root group that has a class MUST have a class that is a base class.
 
 .. case::
-   :breaks: matching.group.base-class
+   :breaks: check.group.base-class
 
    entry:NXentry
      det:NXdetecor
 
-.. rule:: matching.group.described
-   :source: #1687 (question 3)
+.. rule:: check.group.described
+   :issue: #1687 (question 3)
 
    A group below the root group that has a name and a base class as its class MUST be
    described.
@@ -209,7 +212,7 @@ The documentation of :ref:`NXroot` says that NeXus tools do not validate extra g
 the root group. This rule makes them invalid.
 
 .. case::
-   :breaks: matching.group.described
+   :breaks: check.group.described
 
    entry:NXentry
      data:NXdata
@@ -223,13 +226,13 @@ the root group. This rule makes them invalid.
        notes
        det:NXdetecor
 
-.. rule:: matching.item.described
-   :source: not a question of #1687; see #1668
+.. rule:: check.item.described
+   :issue: #1687, #1668
 
    A field or attribute SHOULD be described.
 
 .. case::
-   :breaks: matching.item.described
+   :breaks: check.item.described
 
    entry:NXentry
      sample:NXsample

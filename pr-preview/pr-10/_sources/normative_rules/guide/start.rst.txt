@@ -28,7 +28,7 @@ groups ``sample``, ``det`` and ``other`` are in the group ``entry``. The group `
 is in the root group, ``/``, which has the class ``NXroot``.
 
 .. case::
-   :breaks: content.group.class matching.group.base-class
+   :breaks: content.group.class check.group.base-class
 
    entry:NXentry
      sample:NXsample
@@ -46,22 +46,21 @@ Group      Result                  Why
                                    class ``NXsample``.
 ``det``    invalid                 ``NXdetecor`` is a typing error: there is no such
                                    class. This breaks a rule with MUST:
-                                   :ref:`matching.group.base-class`.
+                                   :ref:`check.group.base-class`.
 ``other``  valid but not           It has no class. This breaks a rule with SHOULD:
            recommended             :ref:`content.group.class`.
 ========== ======================= =====================================================
 
 "Valid" does not mean complete: no rule checks yet if something is missing in a file.
 
-Follow one of the links to a rule. You see the rule, its status, its source, and an
-example that breaks it.
+Follow one of the links to a rule. You see the rule, its ID, its status, the issue in
+which it is discussed, and an example that breaks it.
 
-What "matching" means
-#####################
+How a group is checked
+######################
 
-The results for ``entry`` and ``sample`` come from a comparison of the groups in the
-file with the groups in the NXDL files. This comparison is called *matching*. For the
-group ``sample``:
+The class of a group has an NXDL file, which says what the group can contain. This is
+how to check the group ``sample``:
 
 1. ``sample`` is in ``entry``, and ``entry`` has the class ``NXentry``. So look in the
    NXDL file of ``NXentry``.
@@ -82,7 +81,7 @@ status of a statement and the syntax of the examples. Then choose:
 You want to                                   Read
 ============================================= ==========================================
 know if a group in your file is correct       :doc:`../rules/content`, then
-                                              :doc:`../rules/matching`
+                                              :doc:`../rules/check`
 know what a term in an NXDL file means        :doc:`../rules/nxdl`
 know how a file format stores a group         :doc:`../rules/storage/index`
 find the statement with a certain ID          :doc:`../statements`

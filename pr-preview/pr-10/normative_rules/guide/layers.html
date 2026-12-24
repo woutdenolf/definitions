@@ -13,6 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -139,10 +140,10 @@ mean?</p></td>
 that classes share, say?</p></td>
 <td><p><a class="reference internal" href="../rules/vocab.html"><span class="doc">Classes and shared conventions</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">matching</span></code></p></td>
-<td><p>How is the content of a file
-compared with the classes?</p></td>
-<td><p><a class="reference internal" href="../rules/matching.html"><span class="doc">Matching: comparing a data file with the classes</span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
+<td><p>What is the result when a data file
+is checked against NeXus?</p></td>
+<td><p><a class="reference internal" href="../rules/check.html"><span class="doc">Checking a data file against NeXus</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">storage.&lt;format&gt;</span></code></p></td>
 <td><p>How does HDF5, HDF4, XML or Zarr
@@ -159,15 +160,15 @@ kind of item such as <code class="docutils literal notranslate"><span class="pre
 <li><p>in <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, a class in lower case, such as <code class="docutils literal notranslate"><span class="pre">nxdata</span></code>, or a shared convention, such
 as <code class="docutils literal notranslate"><span class="pre">default</span></code>;</p></li>
 <li><p>in <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>, <code class="docutils literal notranslate"><span class="pre">item</span></code>, or a term of NXDL, such as <code class="docutils literal notranslate"><span class="pre">ignore-extra</span></code>;</p></li>
-<li><p>in <code class="docutils literal notranslate"><span class="pre">matching</span></code>, the same as in <code class="docutils literal notranslate"><span class="pre">content</span></code>, or a step of the comparison, such as
+<li><p>in <code class="docutils literal notranslate"><span class="pre">check</span></code>, the same as in <code class="docutils literal notranslate"><span class="pre">content</span></code>, or a step of the check, such as
 <code class="docutils literal notranslate"><span class="pre">coverage</span></code>.</p></li>
 </ul>
 <p>If two places seem possible:</p>
 <ol class="arabic simple">
 <li><p>Split the statement until each part is about one thing.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nxdl</span></code> or <code class="docutils literal notranslate"><span class="pre">matching</span></code>? What a term <em>means</em> is <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>. What follows for a data
-file is <code class="docutils literal notranslate"><span class="pre">matching</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">vocab</span></code> or <code class="docutils literal notranslate"><span class="pre">matching</span></code>? If it is true for one class or one attribute only, it is
+<li><p><code class="docutils literal notranslate"><span class="pre">nxdl</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? What a term <em>means</em> is <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>. What follows for a data file
+is <code class="docutils literal notranslate"><span class="pre">check</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vocab</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? If it is true for one class or one attribute only, it is
 <code class="docutils literal notranslate"><span class="pre">vocab</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> or <code class="docutils literal notranslate"><span class="pre">vocab</span></code>? If it is true for each item of a kind, whatever its class,
 it is <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></li>
@@ -184,9 +185,9 @@ it. Example: the length of the attribute <code class="docutils literal notransla
 </section>
 <section id="layers-and-places-are-different">
 <h2><span class="section-number">3.4.9.4. </span>Layers and places are different<a class="headerlink" href="#layers-and-places-are-different" title="Link to this heading">¶</a></h2>
-<p>The places are not the layers: the NeXus layer has the place <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, and <code class="docutils literal notranslate"><span class="pre">matching</span></code>
-is about two layers. There is no place for the XSD. A statement that <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code>
-encodes says so in “Encoded by”.</p>
+<p>The places are not the layers: the NeXus layer has the place <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, and <code class="docutils literal notranslate"><span class="pre">check</span></code> is
+about two layers. There is no place for the XSD. A statement that <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> encodes
+says so in “Encoded by”.</p>
 </section>
 </section>
 

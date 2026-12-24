@@ -7,13 +7,13 @@ These statements restate and complete the chapter :ref:`Fileformat`. Proposed in
 chapter is a part of the NeXus standard, not only a guide.
 
 .. definition:: storage.hdf5.item.kinds
-   :source: :ref:`Fileformat-Mapping-HDF`; not a question of #1687
+   :issue: #1687
 
    In an HDF5 file, a group is an HDF5 group, a field is an HDF5 dataset, and an
    attribute is an HDF5 attribute. The root group is the HDF5 root group.
 
 .. definition:: storage.hdf5.group.class
-   :source: :ref:`Fileformat-Mapping-HDF`; #1687 (questions 8, 12 and 19)
+   :issue: #1687 (questions 8, 12 and 19)
 
    In an HDF5 file, the class of a group is the value of its HDF5 attribute
    ``NX_class``. A group without this attribute has no class, but a root group without
@@ -22,7 +22,7 @@ chapter is a part of the NeXus standard, not only a guide.
    class.
 
 .. definition:: storage.hdf5.item.properties
-   :source: :ref:`Fileformat-Mapping-HDF`; not a question of #1687
+   :issue: #1687
 
    The HDF5 attributes ``NX_class``, ``units`` and ``target`` are not attributes of the
    content. They hold the class of a group, the units of a field and the target of a
@@ -31,7 +31,7 @@ chapter is a part of the NeXus standard, not only a guide.
 How an HDF5 file holds a link is not decided here.
 
 .. rule:: storage.hdf5.group.class-value
-   :source: #1687 (question 19)
+   :issue: #1687 (question 19)
 
    A group in an HDF5 file that has the HDF5 attribute ``NX_class`` MUST have one string
    that is not empty as the value of this attribute, as a scalar or as an array with one
@@ -46,7 +46,7 @@ How an HDF5 file holds a link is not decided here.
 
 .. case::
    :format: hdf5
-   :breaks: storage.hdf5.group.class-value matching.group.base-class
+   :breaks: storage.hdf5.group.class-value check.group.base-class
 
    entry:NXentry
      data

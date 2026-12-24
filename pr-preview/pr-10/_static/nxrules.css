@@ -1,0 +1,41 @@
+/* A box for each statement. What is outside a box only explains the statements. */
+.nx-statement {
+    margin: 2em 0;
+    padding: 0.5em 1em;
+    border: 1px solid #ccc;
+    border-left: 4px solid #999;
+}
+
+.nx-kind,
+.nx-status {
+    padding: 0.1em 0.6em;
+    border: 1px solid #666;
+    border-radius: 3px;
+}
+
+.nx-kind {
+    background: #666;
+    color: #fff;
+}
+
+.nx-statement.nx-rule {
+    border-left-color: #a33a00;
+}
+
+.nx-rule .nx-kind {
+    border-color: #a33a00;
+    background: #a33a00;
+}
+
+.nx-statement > h2,
+.nx-statement > h3,
+.nx-statement > h4 {
+    margin-top: 0.2em;
+}
+
+.nx-statement > details > summary {
+    width: auto;
+    height: auto;
+    cursor: pointer;
+    color: #555;
+}

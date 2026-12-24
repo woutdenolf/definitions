@@ -13,6 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=5d39d8e3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -61,60 +62,90 @@
 <p>These statements are for old files, so that these files keep their meaning. They do not
 recommend XML. The old files were written with the <a class="reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no
 longer maintained.</p>
-<section id="storage.xml.item.kinds">
-<h2>storage.xml.item.kinds (definition, proposed)<a class="headerlink" href="#storage.xml.item.kinds" title="Link to this heading">¶</a></h2>
-<div class="nx-definition docutils container">
+<section class="nx-statement nx-definition" id="storage.xml.item.kinds">
+<h2>storage.xml.item.kinds<a class="headerlink" href="#storage.xml.item.kinds" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>In an XML file, the <a class="reference internal" href="../content.html#content.root.group"><span>root group</span></a> is the element <code class="docutils literal notranslate"><span class="pre">NXroot</span></code>. An element in a group is a link if its name is <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code>. Otherwise, it is a group if it has the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>, and a field if it does not. An attribute is an XML attribute of a group or a field.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>existing XML files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.item.kinds"><code class="docutils literal notranslate"><span class="pre">storage.xml.item.kinds</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
+</details>
 </section>
-<section id="storage.xml.group.name">
-<h2>storage.xml.group.name (definition, proposed)<a class="headerlink" href="#storage.xml.group.name" title="Link to this heading">¶</a></h2>
-<div class="nx-definition docutils container">
+<section class="nx-statement nx-definition" id="storage.xml.group.name">
+<h2>storage.xml.group.name<a class="headerlink" href="#storage.xml.group.name" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>In an XML file, the name of a group is the value of its XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>. A group with an empty value is a group without a name. Without this XML attribute, the <a class="reference internal" href="../content.html#content.root.group"><span>root group</span></a> has no name. The name of a field is the name of its element.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>existing XML files; <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 11)</p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.group.name"><code class="docutils literal notranslate"><span class="pre">storage.xml.group.name</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 11)</p>
 </dd>
 </dl>
+</details>
 </section>
-<section id="storage.xml.group.class">
-<h2>storage.xml.group.class (definition, proposed)<a class="headerlink" href="#storage.xml.group.class" title="Link to this heading">¶</a></h2>
-<div class="nx-definition docutils container">
+<section class="nx-statement nx-definition" id="storage.xml.group.class">
+<h2>storage.xml.group.class<a class="headerlink" href="#storage.xml.group.class" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>In an XML file, the class of a group is the name of its element.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>existing XML files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.group.class"><code class="docutils literal notranslate"><span class="pre">storage.xml.group.class</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
+</details>
 </section>
-<section id="storage.xml.item.link">
-<h2>storage.xml.item.link (definition, proposed)<a class="headerlink" href="#storage.xml.item.link" title="Link to this heading">¶</a></h2>
-<div class="nx-definition docutils container">
+<section class="nx-statement nx-definition" id="storage.xml.item.link">
+<h2>storage.xml.item.link<a class="headerlink" href="#storage.xml.item.link" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>In an XML file, the target of a link is the value of the XML attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> of its element. The name of a link is the value of its XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>. Without this XML attribute, it is the name of the target.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>existing XML files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.item.link"><code class="docutils literal notranslate"><span class="pre">storage.xml.item.link</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
+</details>
 </section>
-<section id="storage.xml.item.properties">
-<h2>storage.xml.item.properties (definition, proposed)<a class="headerlink" href="#storage.xml.item.properties" title="Link to this heading">¶</a></h2>
-<div class="nx-definition docutils container">
+<section class="nx-statement nx-definition" id="storage.xml.item.properties">
+<h2>storage.xml.item.properties<a class="headerlink" href="#storage.xml.item.properties" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>The XML attributes <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, <code class="docutils literal notranslate"><span class="pre">NAPItype</span></code>, <code class="docutils literal notranslate"><span class="pre">units</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code>, and those that declare or use an XML namespace, are not attributes of the <a class="reference internal" href="../content.html#content.file.content"><span>content</span></a>. <code class="docutils literal notranslate"><span class="pre">NAPItype</span></code> holds the data type and the shape of a field. <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> has no effect.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>existing XML files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.item.properties"><code class="docutils literal notranslate"><span class="pre">storage.xml.item.properties</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
+</details>
 </section>
 <p>These parts of XML files are not decided here:</p>
 <ul class="simple">
@@ -148,11 +179,11 @@ longer maintained.</p>
     <h3><a href="../../../index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">3.4.6.3. XML</a><ul>
-<li><a class="reference internal" href="#storage.xml.item.kinds">storage.xml.item.kinds (definition, proposed)</a></li>
-<li><a class="reference internal" href="#storage.xml.group.name">storage.xml.group.name (definition, proposed)</a></li>
-<li><a class="reference internal" href="#storage.xml.group.class">storage.xml.group.class (definition, proposed)</a></li>
-<li><a class="reference internal" href="#storage.xml.item.link">storage.xml.item.link (definition, proposed)</a></li>
-<li><a class="reference internal" href="#storage.xml.item.properties">storage.xml.item.properties (definition, proposed)</a></li>
+<li><a class="reference internal" href="#storage.xml.item.kinds">storage.xml.item.kinds</a></li>
+<li><a class="reference internal" href="#storage.xml.group.name">storage.xml.group.name</a></li>
+<li><a class="reference internal" href="#storage.xml.group.class">storage.xml.group.class</a></li>
+<li><a class="reference internal" href="#storage.xml.item.link">storage.xml.item.link</a></li>
+<li><a class="reference internal" href="#storage.xml.item.properties">storage.xml.item.properties</a></li>
 </ul>
 </li>
 </ul>

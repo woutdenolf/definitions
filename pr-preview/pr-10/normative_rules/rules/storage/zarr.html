@@ -13,6 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=5d39d8e3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -59,56 +60,80 @@
   <section id="zarr">
 <h1><span class="section-number">3.4.6.4. </span>Zarr<a class="headerlink" href="#zarr" title="Link to this heading">¶</a></h1>
 <p>These statements are for the Zarr formats 2 and 3.</p>
-<section id="storage.zarr.item.kinds">
-<h2>storage.zarr.item.kinds (definition, proposed)<a class="headerlink" href="#storage.zarr.item.kinds" title="Link to this heading">¶</a></h2>
-<div class="nx-definition docutils container">
+<section class="nx-statement nx-definition" id="storage.zarr.item.kinds">
+<h2>storage.zarr.item.kinds<a class="headerlink" href="#storage.zarr.item.kinds" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an attribute is a user attribute of a Zarr group or a Zarr array. The <a class="reference internal" href="../content.html#content.root.group"><span>root group</span></a> is the root of the hierarchy.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a>; see <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1670">#1670</a></p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.zarr.item.kinds"><code class="docutils literal notranslate"><span class="pre">storage.zarr.item.kinds</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a>, <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1670">#1670</a></p>
 </dd>
 </dl>
+</details>
 </section>
-<section id="storage.zarr.group.class">
-<h2>storage.zarr.group.class (definition, proposed)<a class="headerlink" href="#storage.zarr.group.class" title="Link to this heading">¶</a></h2>
-<div class="nx-definition docutils container">
+<section class="nx-statement nx-definition" id="storage.zarr.group.class">
+<h2>storage.zarr.group.class<a class="headerlink" href="#storage.zarr.group.class" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>In a Zarr hierarchy, the class of a group is the value of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="reference internal" href="../content.html#content.root.group"><span>root group</span></a> without it has the class <a class="reference internal" href="../../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="reference internal" href="#storage.zarr.group.class-value"><span class="std std-ref">storage.zarr.group.class-value</span></a> does not allow has a class that is not a <a class="reference internal" href="../nxdl.html#nxdl.class.base"><span>base class</span></a>.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 8 and 19), as for HDF5</p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.zarr.group.class"><code class="docutils literal notranslate"><span class="pre">storage.zarr.group.class</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 8 and 19)</p>
 </dd>
 </dl>
+</details>
 </section>
-<section id="storage.zarr.item.properties">
-<h2>storage.zarr.item.properties (definition, proposed)<a class="headerlink" href="#storage.zarr.item.properties" title="Link to this heading">¶</a></h2>
-<div class="nx-definition docutils container">
+<section class="nx-statement nx-definition" id="storage.zarr.item.properties">
+<h2>storage.zarr.item.properties<a class="headerlink" href="#storage.zarr.item.properties" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>The user attributes <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, <code class="docutils literal notranslate"><span class="pre">units</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code> are not attributes of the <a class="reference internal" href="../content.html#content.file.content"><span>content</span></a>. They hold the class of a group, the units of a field and the target of a link.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.zarr.item.properties"><code class="docutils literal notranslate"><span class="pre">storage.zarr.item.properties</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
+</details>
 </section>
 <p>The Zarr formats have no links. The attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> is reserved, but how a Zarr
 hierarchy holds a link is not decided here.</p>
-<section id="storage.zarr.group.class-value">
-<h2>storage.zarr.group.class-value (rule, proposed)<a class="headerlink" href="#storage.zarr.group.class-value" title="Link to this heading">¶</a></h2>
-<div class="nx-rule docutils container">
+<section class="nx-statement nx-rule" id="storage.zarr.group.class-value">
+<h2>storage.zarr.group.class-value<a class="headerlink" href="#storage.zarr.group.class-value" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>A group in a Zarr hierarchy that has the user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 19), as for HDF5</p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.zarr.group.class-value"><code class="docutils literal notranslate"><span class="pre">storage.zarr.group.class-value</span></code></a></p>
 </dd>
-<dt class="field-even">Used by<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#storage.zarr.group.class"><span>storage.zarr.group.class</span></a></p>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 19)</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#storage.zarr.group.class"><span>storage.zarr.group.class</span></a></p>
 </dd>
 </dl>
+</details>
 </section>
-<p>Example in Zarr. Breaks <a class="reference internal" href="#storage.zarr.group.class-value"><span class="std std-ref">storage.zarr.group.class-value</span></a>, <a class="reference internal" href="../matching.html#matching.group.base-class"><span class="std std-ref">matching.group.base-class</span></a>:</p>
+<p>Example in Zarr. Breaks <a class="reference internal" href="#storage.zarr.group.class-value"><span class="std std-ref">storage.zarr.group.class-value</span></a>, <a class="reference internal" href="../check.html#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   data
     @NX_class = {"name": "NXdata"}
@@ -127,10 +152,10 @@ hierarchy holds a link is not decided here.</p>
     <h3><a href="../../../index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">3.4.6.4. Zarr</a><ul>
-<li><a class="reference internal" href="#storage.zarr.item.kinds">storage.zarr.item.kinds (definition, proposed)</a></li>
-<li><a class="reference internal" href="#storage.zarr.group.class">storage.zarr.group.class (definition, proposed)</a></li>
-<li><a class="reference internal" href="#storage.zarr.item.properties">storage.zarr.item.properties (definition, proposed)</a></li>
-<li><a class="reference internal" href="#storage.zarr.group.class-value">storage.zarr.group.class-value (rule, proposed)</a></li>
+<li><a class="reference internal" href="#storage.zarr.item.kinds">storage.zarr.item.kinds</a></li>
+<li><a class="reference internal" href="#storage.zarr.group.class">storage.zarr.group.class</a></li>
+<li><a class="reference internal" href="#storage.zarr.item.properties">storage.zarr.item.properties</a></li>
+<li><a class="reference internal" href="#storage.zarr.group.class-value">storage.zarr.group.class-value</a></li>
 </ul>
 </li>
 </ul>

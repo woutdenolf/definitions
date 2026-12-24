@@ -47,9 +47,9 @@ Add or change a statement
 5. Use a defined word in its defined meaning only, and do not use another word for the
    same thing. If you need a new word, add a definition.
 6. If you change a definition, read each statement in its list "Used by".
-7. Give the issue as the source. Add an example that breaks the rule.
+7. Give the number of the issue. Add an example that breaks the rule.
 8. If the change is about the name or the class of a group, update
-   ``rules/matching_groups.csv``. If it is the first statement of a topic, update the
+   ``rules/check_groups.csv``. If it is the first statement of a topic, update the
    list in :ref:`NormativeRules-Scope`.
 9. Search the ID and the question number (for example "question 1") in this chapter, and
    update what depends on it.
@@ -60,7 +60,7 @@ The syntax is in ``dev_tools/ext/nxrules.py``. Example:
 .. code-block:: rst
 
    .. rule:: content.group.class
-      :source: #1687 (question 1)
+      :issue: #1687 (question 1)
 
       <the statement>
 
@@ -77,7 +77,8 @@ The ID and the status:
 - The meaning of a decided statement does not change. For another meaning, set its
   status to ``withdrawn``, and add a statement with a new ID.
 - An ID is never used again.
-- Only a decision of the NIAC sets the status to ``decided``.
+- Only a decision of the NIAC sets the status to ``decided``. Then add the option
+  ``:decision:`` with a link to the notes of that meeting.
 
 Do two statements contradict each other?
 ########################################
@@ -90,8 +91,8 @@ The build of the manual fails if:
   withdrawn one;
 - a file can break a rule, but no example does.
 
-The tests fail if the table in :ref:`NormativeRules-Overview` has a gap, has two results
-for the same group, or disagrees with a key word.
+The tests fail if the table in :ref:`NormativeRules-Overview` misses a rule for groups,
+or disagrees with a key word.
 
 These checks cannot find each contradiction. A reviewer thus also reads the other
 statements on the same page, those that use the same words, and the examples.

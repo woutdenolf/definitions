@@ -25,7 +25,7 @@ If you are new here, read :doc:`guide/start` first.
    rules/content
    rules/nxdl
    rules/vocab
-   rules/matching
+   rules/check
    rules/storage/index
    statements
 
@@ -49,10 +49,10 @@ these questions:
 
 - Must a group have a name and a class, and which ones are allowed? See
   :ref:`content.group.name`, :ref:`content.group.name-pattern`,
-  :ref:`content.group.class` and :ref:`matching.group.base-class`.
+  :ref:`content.group.class` and :ref:`check.group.base-class`.
 - Can a group contain a group, field or attribute that its class or the application
-  definition does not describe? See :ref:`matching.group.described` and
-  :ref:`matching.item.described`.
+  definition does not describe? See :ref:`check.group.described` and
+  :ref:`check.item.described`.
 - Which class does the root group have? See :ref:`content.root.class`.
 - What can the attribute ``default`` name? See :ref:`vocab.default.last-group`.
 - How do HDF5, HDF4, XML and Zarr store the name and the class of a group? See

@@ -1,0 +1,683 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4.5. Checking a data file against NeXus &#8212; nexus v2026.01 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bolditalic.css?v=504f8cd9" />
+    <link rel="stylesheet" href="../../_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/rubric.css" type="text/css" />
+    <script src="../../_static/documentation_options.js?v=167d9c14"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="3.4.6. Storage: how each file format holds the content" href="storage/index.html" />
+    <link rel="prev" title="3.4.4. Classes and shared conventions" href="vocab.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="storage/index.html" title="3.4.6. Storage: how each file format holds the content"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="vocab.html" title="3.4.4. Classes and shared conventions"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.5. </span>Checking a data file against NeXus</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="checking-a-data-file-against-nexus">
+<h1><span class="section-number">3.4.5. </span>Checking a data file against NeXus<a class="headerlink" href="#checking-a-data-file-against-nexus" title="Link to this heading">¶</a></h1>
+<p>How to decide if a data file is correct. <a class="reference internal" href="../guide/start.html"><span class="doc">Start here</span></a> has a simple example. The
+check gives two results for each group, field and attribute:</p>
+<ul class="simple">
+<li><p>its <em>coverage</em>: described, undescribed or ignored;</p></li>
+<li><p>its <em>validity</em>: invalid, valid but not recommended, or valid. An ignored item has
+none.</p></li>
+</ul>
+<section id="overview">
+<span id="normativerules-overview"></span><h2><span class="section-number">3.4.5.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>The result for a group below the root group, in three steps:</p>
+<ol class="arabic">
+<li><p>Is the group ignored? It is ignored if it is below an ignored group, or in a group
+whose content is not compared (see step 3). It is also ignored if no NXDL file
+describes it here and the class of its parent ignores extra groups. An ignored group
+has no result.</p></li>
+<li><p>If it is not ignored, do these checks. The worst result is the result of the group.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 38.0%" />
+<col style="width: 22.0%" />
+<col style="width: 28.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Check</p></th>
+<th class="head"><p>The group has</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>Breaks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>a name that fits the pattern</p></td>
+<td><p>valid</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>a name that does not fit the pattern</p></td>
+<td><p>invalid</p></td>
+<td><p><a class="reference internal" href="content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>no name</p></td>
+<td><p>valid but not recommended</p></td>
+<td><p><a class="reference internal" href="content.html#content.group.name"><span class="std std-ref">content.group.name</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Class</p></td>
+<td><p>a base class</p></td>
+<td><p>valid</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>a class that is not a base class</p></td>
+<td><p>invalid</p></td>
+<td><p><a class="reference internal" href="#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>no class</p></td>
+<td><p>valid but not recommended</p></td>
+<td><p><a class="reference internal" href="content.html#content.group.class"><span class="std std-ref">content.group.class</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Description</p></td>
+<td><p>a name and a base class, and an NXDL file describes it here</p></td>
+<td><p>valid</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>a name and a base class, but no NXDL file describes it here</p></td>
+<td><p>invalid</p></td>
+<td><p><a class="reference internal" href="#check.group.described"><span class="std std-ref">check.group.described</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p>If the group has a name and a base class other than <a class="reference internal" href="../../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a>, compare what
+is in the group in the same way. Otherwise, everything in it is ignored.</p></li>
+</ol>
+<p>The statements below give the details. “Describes it here” means that a candidate
+matches the group: see <a class="reference internal" href="#check.item.match"><span class="std std-ref">check.item.match</span></a> and <a class="reference internal" href="#check.position.candidate"><span class="std std-ref">check.position.candidate</span></a>.</p>
+</section>
+<section id="which-nexus-items-can-describe-an-item">
+<span id="normativerules-position"></span><h2><span class="section-number">3.4.5.2. </span>Which NeXus items can describe an item<a class="headerlink" href="#which-nexus-items-can-describe-an-item" title="Link to this heading">¶</a></h2>
+<section class="nx-statement nx-definition" id="check.position.application">
+<h3>check.position.application<a class="headerlink" href="#check.position.application" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>The <strong>entry group</strong> of an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is the nearest group that the <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <a class="reference internal" href="content.html#content.item.below"><span>below</span></a>, other than the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a>, with the class <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a> or <a class="reference internal" href="../../classes/base_classes/NXsubentry.html#nxsubentry"><span class="std std-ref">NXsubentry</span></a>. The <strong>application definition of the entry</strong> is the one that the field <code class="docutils literal notranslate"><span class="pre">definition</span></code> of the <strong>entry group</strong> names. If this field is missing or does not name one <a class="reference internal" href="nxdl.html#nxdl.class.application"><span>application definition</span></a>, there is none.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.position.application"><code class="docutils literal notranslate"><span class="pre">check.position.application</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 7)</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.position.corresponds"><span>check.position.corresponds</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-definition" id="check.root.class">
+<h3>check.root.class<a class="headerlink" href="#check.root.class" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>The <strong>comparison class</strong> of a group is its class. The <strong>comparison class</strong> of the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> is always <a class="reference internal" href="../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>, also if the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> has another class.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.root.class"><code class="docutils literal notranslate"><span class="pre">check.root.class</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 9)</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.ignored"><span>check.coverage.ignored</span></a>, <a class="reference internal" href="#check.position.candidate"><span>check.position.candidate</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-definition" id="check.item.kind">
+<h3>check.item.kind<a class="headerlink" href="#check.item.kind" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>The <strong>kind</strong> of an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> or a <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> is group, field or attribute. A link counts as an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> with its own name, and with the <strong>kind</strong> and the other <a class="reference internal" href="content.html#content.item.properties"><span>properties</span></a> of its target. A link without an existing target has no <strong>kind</strong>. In the same way, a <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus link</span></a> has the <strong>kind</strong> and type of its target.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.item.kind"><code class="docutils literal notranslate"><span class="pre">check.item.kind</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 15)</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.item.match"><span>check.item.match</span></a>, <a class="reference internal" href="nxdl.html#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<p>A link is thus compared at its own place, and a rule for a group is also for a link to a
+group. The place of the target has no effect.</p>
+<section class="nx-statement nx-definition" id="check.item.match">
+<h3>check.item.match<a class="headerlink" href="#check.item.match" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> <strong>matches</strong> an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> if it has the same <a class="reference internal" href="#check.item.kind"><span>kind</span></a>, if it <a class="reference internal" href="nxdl.html#nxdl.item.name-type"><span>allows the name</span></a> of the <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> and, for a group, if its type is equal to the class of the group. A <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> does not <strong>match</strong> a group without a name or without a class. The regular expression in <a class="reference internal" href="content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a> has no effect on this.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.item.match"><code class="docutils literal notranslate"><span class="pre">check.item.match</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 5, 13 and 17)</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.described"><span>check.coverage.described</span></a>, <a class="reference internal" href="#check.coverage.ignored"><span>check.coverage.ignored</span></a>, <a class="reference internal" href="#check.position.candidate"><span>check.position.candidate</span></a>, <a class="reference internal" href="#check.position.corresponds"><span>check.position.corresponds</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<p>A group thus never gets a class from its name. Example: <code class="docutils literal notranslate"><span class="pre">/entry/notes</span></code> has the class
+<code class="docutils literal notranslate"><span class="pre">NXdata</span></code>. The NeXus group <code class="docutils literal notranslate"><span class="pre">notes</span></code> of <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> has the type <code class="docutils literal notranslate"><span class="pre">NXnote</span></code>, so it does
+not match. The NeXus group of type <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>, which allows each name, matches.</p>
+<section class="nx-statement nx-definition" id="check.position.corresponds">
+<h3>check.position.corresponds<a class="headerlink" href="#check.position.corresponds" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>The <a class="reference internal" href="#check.position.application"><span>entry group</span></a> <strong>corresponds to</strong> the <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> of the <a class="reference internal" href="#check.position.application"><span>application definition of the entry</span></a>. A group <strong>corresponds to</strong> a <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> if this <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it, and if the group that contains it has the same <a class="reference internal" href="#check.position.application"><span>entry group</span></a>, or is the <a class="reference internal" href="#check.position.application"><span>entry group</span></a>, and <strong>corresponds to</strong> a <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> to which this <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> belongs.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.position.corresponds"><code class="docutils literal notranslate"><span class="pre">check.position.corresponds</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 7)</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.position.candidate"><span>check.position.candidate</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-definition" id="check.position.candidate">
+<h3>check.position.candidate<a class="headerlink" href="#check.position.candidate" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>The <strong>candidates</strong> for an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> in a group are the <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus items</span></a> that <a class="reference internal" href="nxdl.html#nxdl.class.inheritance"><span>belong to</span></a> the <a class="reference internal" href="#check.root.class"><span>comparison class</span></a> of that group, and the <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus items</span></a> that <a class="reference internal" href="nxdl.html#nxdl.class.inheritance"><span>belong to</span></a> each <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> that the group <a class="reference internal" href="#check.position.corresponds"><span>corresponds to</span></a>. The <strong>candidates</strong> for an attribute of a field are the attributes that <a class="reference internal" href="nxdl.html#nxdl.class.inheritance"><span>belong to</span></a> each <strong>candidate</strong> that <a class="reference internal" href="#check.item.match"><span>matches</span></a> the field.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.position.candidate"><code class="docutils literal notranslate"><span class="pre">check.position.candidate</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 7 and 9)</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.described"><span>check.coverage.described</span></a>, <a class="reference internal" href="#check.coverage.ignored"><span>check.coverage.ignored</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<p>An application definition thus only adds candidates. The rules are the same with and
+without it.</p>
+</section>
+<section id="coverage">
+<span id="normativerules-coverage"></span><h2><span class="section-number">3.4.5.3. </span>Coverage<a class="headerlink" href="#coverage" title="Link to this heading">¶</a></h2>
+<p>Each item is ignored, described or undescribed.</p>
+<section class="nx-statement nx-definition" id="check.coverage.ignored">
+<h3>check.coverage.ignored<a class="headerlink" href="#check.coverage.ignored" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>An <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>ignored</strong> in these cases only:</p>
+<ul class="simple">
+<li><p>it is <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> an <strong>ignored</strong> group, or it is an attribute of an <strong>ignored</strong> field;</p></li>
+<li><p>it is <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> a group with the class <a class="reference internal" href="../../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a>;</p></li>
+<li><p>it is <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> a group, not the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a>, that has no name, no class, or a class that is not a <a class="reference internal" href="nxdl.html#nxdl.class.base"><span>base class</span></a>;</p></li>
+<li><p>it is a group in a group whose <a class="reference internal" href="#check.root.class"><span>comparison class</span></a> <a class="reference internal" href="nxdl.html#nxdl.ignore-extra.values"><span>ignores extra groups</span></a>, and no <a class="reference internal" href="#check.position.candidate"><span>candidate</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it;</p></li>
+<li><p>it is a field in a group whose <a class="reference internal" href="#check.root.class"><span>comparison class</span></a> <a class="reference internal" href="nxdl.html#nxdl.ignore-extra.values"><span>ignores extra fields</span></a>, and no <a class="reference internal" href="#check.position.candidate"><span>candidate</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it;</p></li>
+<li><p>it is an attribute of a group whose <a class="reference internal" href="#check.root.class"><span>comparison class</span></a> <a class="reference internal" href="nxdl.html#nxdl.ignore-extra.values"><span>ignores extra attributes</span></a>, or of a field in such a group, and no <a class="reference internal" href="#check.position.candidate"><span>candidate</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it.</p></li>
+</ul>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.coverage.ignored"><code class="docutils literal notranslate"><span class="pre">check.coverage.ignored</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 1, 2, 4 and 6)</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.described"><span>check.coverage.described</span></a>, <a class="reference internal" href="#check.coverage.undescribed"><span>check.coverage.undescribed</span></a>, <a class="reference internal" href="#check.validity.judged"><span>check.validity.judged</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<p>The second case is necessary because <code class="docutils literal notranslate"><span class="pre">NXobject</span></code>, and thus <code class="docutils literal notranslate"><span class="pre">NXcollection</span></code>, contains
+NeXus groups such as <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>.</p>
+<section class="nx-statement nx-definition" id="check.coverage.described">
+<h3>check.coverage.described<a class="headerlink" href="#check.coverage.described" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>An <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>described</strong> if it is not <a class="reference internal" href="#check.coverage.ignored"><span>ignored</span></a> and a <a class="reference internal" href="#check.position.candidate"><span>candidate</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it. The <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> is always <strong>described</strong>.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.coverage.described"><code class="docutils literal notranslate"><span class="pre">check.coverage.described</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 17)</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.undescribed"><span>check.coverage.undescribed</span></a>, <a class="reference internal" href="#check.group.described"><span>check.group.described</span></a>, <a class="reference internal" href="#check.item.described"><span>check.item.described</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-definition" id="check.coverage.undescribed">
+<h3>check.coverage.undescribed<a class="headerlink" href="#check.coverage.undescribed" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>An <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>undescribed</strong> if it is not <a class="reference internal" href="#check.coverage.ignored"><span>ignored</span></a> and not <a class="reference internal" href="#check.coverage.described"><span>described</span></a>.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.coverage.undescribed"><code class="docutils literal notranslate"><span class="pre">check.coverage.undescribed</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+</dl>
+</details>
+</section>
+</section>
+<section id="validity">
+<span id="normativerules-validity"></span><h2><span class="section-number">3.4.5.4. </span>Validity<a class="headerlink" href="#validity" title="Link to this heading">¶</a></h2>
+<section class="nx-statement nx-definition" id="check.validity.judged">
+<h3>check.validity.judged<a class="headerlink" href="#check.validity.judged" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>An <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>judged</strong> if it is not <a class="reference internal" href="#check.coverage.ignored"><span>ignored</span></a>. Only a <strong>judged</strong> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> has a validity.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.judged"><code class="docutils literal notranslate"><span class="pre">check.validity.judged</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.validity.breaks"><span>check.validity.breaks</span></a>, <a class="reference internal" href="#check.validity.invalid"><span>check.validity.invalid</span></a>, <a class="reference internal" href="#check.validity.not-recommended"><span>check.validity.not-recommended</span></a>, <a class="reference internal" href="#check.validity.valid"><span>check.validity.valid</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-definition" id="check.validity.breaks">
+<h3>check.validity.breaks<a class="headerlink" href="#check.validity.breaks" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A <a class="reference internal" href="#check.validity.judged"><span>judged</span></a> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> <strong>breaks</strong> a rule if the rule is about this <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> and is not true for it. A rule is about the subject of its sentence.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.breaks"><code class="docutils literal notranslate"><span class="pre">check.validity.breaks</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.validity.invalid"><span>check.validity.invalid</span></a>, <a class="reference internal" href="#check.validity.not-recommended"><span>check.validity.not-recommended</span></a>, <a class="reference internal" href="#check.validity.valid"><span>check.validity.valid</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-definition" id="check.validity.invalid">
+<h3>check.validity.invalid<a class="headerlink" href="#check.validity.invalid" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A <a class="reference internal" href="#check.validity.judged"><span>judged</span></a> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>invalid</strong> if it <a class="reference internal" href="#check.validity.breaks"><span>breaks</span></a> a rule with <code class="docutils literal notranslate"><span class="pre">MUST</span></code> or <code class="docutils literal notranslate"><span class="pre">MUST</span> <span class="pre">NOT</span></code>.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.invalid"><code class="docutils literal notranslate"><span class="pre">check.validity.invalid</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#check.validity.file"><span>check.validity.file</span></a>, <a class="reference internal" href="#check.validity.not-recommended"><span>check.validity.not-recommended</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-definition" id="check.validity.not-recommended">
+<h3>check.validity.not-recommended<a class="headerlink" href="#check.validity.not-recommended" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A <a class="reference internal" href="#check.validity.judged"><span>judged</span></a> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>valid but not recommended</strong> if it is not <a class="reference internal" href="#check.validity.invalid"><span>invalid</span></a> and <a class="reference internal" href="#check.validity.breaks"><span>breaks</span></a> a rule with <code class="docutils literal notranslate"><span class="pre">SHOULD</span></code> or <code class="docutils literal notranslate"><span class="pre">SHOULD</span> <span class="pre">NOT</span></code>.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.not-recommended"><code class="docutils literal notranslate"><span class="pre">check.validity.not-recommended</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section class="nx-statement nx-definition" id="check.validity.valid">
+<h3>check.validity.valid<a class="headerlink" href="#check.validity.valid" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A <a class="reference internal" href="#check.validity.judged"><span>judged</span></a> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>valid</strong> if it <a class="reference internal" href="#check.validity.breaks"><span>breaks</span></a> no rule.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.valid"><code class="docutils literal notranslate"><span class="pre">check.validity.valid</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+</dl>
+</details>
+</section>
+<p>The validity of an item is about that item only. An invalid group does not make its
+parent invalid.</p>
+<section class="nx-statement nx-definition" id="check.validity.file">
+<h3>check.validity.file<a class="headerlink" href="#check.validity.file" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A data file is an <strong>invalid file</strong> if at least one of its <a class="reference internal" href="content.html#content.item.kinds"><span>items</span></a> is <a class="reference internal" href="#check.validity.invalid"><span>invalid</span></a>. Otherwise, it is a <strong>valid file</strong>.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.file"><code class="docutils literal notranslate"><span class="pre">check.validity.file</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+</dl>
+</details>
+</section>
+</section>
+<section id="rules">
+<h2><span class="section-number">3.4.5.5. </span>Rules<a class="headerlink" href="#rules" title="Link to this heading">¶</a></h2>
+<section class="nx-statement nx-rule" id="check.group.base-class">
+<h3>check.group.base-class<a class="headerlink" href="#check.group.base-class" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A group <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> that has a class MUST have a class that is a <a class="reference internal" href="nxdl.html#nxdl.class.base"><span>base class</span></a>.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.group.base-class"><code class="docutils literal notranslate"><span class="pre">check.group.base-class</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 2)</p>
+</dd>
+</dl>
+</details>
+</section>
+<p>Example. Breaks <a class="reference internal" href="#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
+  det:NXdetecor
+</pre></div>
+</div>
+<section class="nx-statement nx-rule" id="check.group.described">
+<h3>check.group.described<a class="headerlink" href="#check.group.described" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A group <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> that has a name and a <a class="reference internal" href="nxdl.html#nxdl.class.base"><span>base class</span></a> as its class MUST be <a class="reference internal" href="#check.coverage.described"><span>described</span></a>.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.group.described"><code class="docutils literal notranslate"><span class="pre">check.group.described</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 3)</p>
+</dd>
+</dl>
+</details>
+</section>
+<p>The documentation of <a class="reference internal" href="../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a> says that NeXus tools do not validate extra groups in
+the root group. This rule makes them invalid.</p>
+<p>Example. Breaks <a class="reference internal" href="#check.group.described"><span class="std std-ref">check.group.described</span></a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
+  data:NXdata
+    sample:NXsample
+</pre></div>
+</div>
+<p>Example. Breaks no rule:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
+  stuff:NXcollection
+    holder:NXsample
+    notes
+    det:NXdetecor
+</pre></div>
+</div>
+<section class="nx-statement nx-rule" id="check.item.described">
+<h3>check.item.described<a class="headerlink" href="#check.item.described" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>A field or attribute SHOULD be <a class="reference internal" href="#check.coverage.described"><span>described</span></a>.</p>
+</div>
+<details><summary>ID, issue and use</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.item.described"><code class="docutils literal notranslate"><span class="pre">check.item.described</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a>, <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1668">#1668</a></p>
+</dd>
+</dl>
+</details>
+</section>
+<p>Example. Breaks <a class="reference internal" href="#check.item.described"><span class="std std-ref">check.item.described</span></a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
+  sample:NXsample
+    my_value = 5
+</pre></div>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">3.4.5. Checking a data file against NeXus</a><ul>
+<li><a class="reference internal" href="#overview">3.4.5.1. Overview</a></li>
+<li><a class="reference internal" href="#which-nexus-items-can-describe-an-item">3.4.5.2. Which NeXus items can describe an item</a><ul>
+<li><a class="reference internal" href="#check.position.application">check.position.application</a></li>
+<li><a class="reference internal" href="#check.root.class">check.root.class</a></li>
+<li><a class="reference internal" href="#check.item.kind">check.item.kind</a></li>
+<li><a class="reference internal" href="#check.item.match">check.item.match</a></li>
+<li><a class="reference internal" href="#check.position.corresponds">check.position.corresponds</a></li>
+<li><a class="reference internal" href="#check.position.candidate">check.position.candidate</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#coverage">3.4.5.3. Coverage</a><ul>
+<li><a class="reference internal" href="#check.coverage.ignored">check.coverage.ignored</a></li>
+<li><a class="reference internal" href="#check.coverage.described">check.coverage.described</a></li>
+<li><a class="reference internal" href="#check.coverage.undescribed">check.coverage.undescribed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#validity">3.4.5.4. Validity</a><ul>
+<li><a class="reference internal" href="#check.validity.judged">check.validity.judged</a></li>
+<li><a class="reference internal" href="#check.validity.breaks">check.validity.breaks</a></li>
+<li><a class="reference internal" href="#check.validity.invalid">check.validity.invalid</a></li>
+<li><a class="reference internal" href="#check.validity.not-recommended">check.validity.not-recommended</a></li>
+<li><a class="reference internal" href="#check.validity.valid">check.validity.valid</a></li>
+<li><a class="reference internal" href="#check.validity.file">check.validity.file</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#rules">3.4.5.5. Rules</a><ul>
+<li><a class="reference internal" href="#check.group.base-class">check.group.base-class</a></li>
+<li><a class="reference internal" href="#check.group.described">check.group.described</a></li>
+<li><a class="reference internal" href="#check.item.described">check.item.described</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="vocab.html"
+                          title="previous chapter"><span class="section-number">3.4.4. </span>Classes and shared conventions</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="storage/index.html"
+                          title="next chapter"><span class="section-number">3.4.6. </span>Storage: how each file format holds the content</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/definitions/issues/new">Get help</a></p>
+    <ul class="this-page-menu">
+    <style>
+		  .avatar-container {
+		    display: flex;
+		    align-items: center;
+		  }
+		
+		  .avatar {
+		    width: 32px;
+		    height: 32px;
+		    border-radius: 50%;
+		    margin-right: 5px;
+		  }
+		</style>
+		
+    
+    
+		<div class="avatar-container">
+      
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<div id="google_search" style="display: none">
+	<hr />
+	<h3>Google search</h3>
+	<form method="get" action="https://www.google.com/search">
+		<table border="0" align="center" cellpadding="0">
+			<tr>
+				<td>
+					<input type="text"   name="q" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td align="center" style="font-size:75%">
+					<input type="radio"  name="sitesearch" value="" />global
+					<input type="radio"  name="sitesearch"
+						value="manual.nexusformat.org" 
+						checked />NeXus manual
+					<input type="submit" value="Go" />
+					<br />
+				</td>
+			</tr>
+		</table>
+	</form>                                
+</div>
+<script type="text/javascript">$('#google_search').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="storage/index.html" title="3.4.6. Storage: how each file format holds the content"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="vocab.html" title="3.4.4. Classes and shared conventions"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.5. </span>Checking a data file against NeXus</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; <a href="../../copyright.html">Copyright</a> 1996-2026, NIAC, https://www.nexusformat.org.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

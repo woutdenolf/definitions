@@ -5,7 +5,7 @@ NXDL: the terms of the NXDL files
 What the terms of an NXDL file mean.
 
 .. definition:: nxdl.class.definition
-   :source: #1687
+   :issue: #1687
    :words: NeXus definition, NeXus definitions
 
    A NeXus definition is what one NXDL file defines, in one release of the NeXus
@@ -13,7 +13,7 @@ What the terms of an NXDL file mean.
    release.
 
 .. definition:: nxdl.class.base
-   :source: #1687 (question 18)
+   :issue: #1687 (question 18)
    :encoded-by: ``category`` in ``nxdl.xsd``
    :words: base class, base classes
 
@@ -23,7 +23,7 @@ What the terms of an NXDL file mean.
 A class name without an NXDL file, such as a typing error, is thus not a base class.
 
 .. definition:: nxdl.class.application
-   :source: #1687 (question 18)
+   :issue: #1687 (question 18)
    :encoded-by: ``category`` in ``nxdl.xsd``
    :words: application definition, application definitions
 
@@ -31,7 +31,7 @@ A class name without an NXDL file, such as a typing error, is thus not a base cl
    any folder.
 
 .. definition:: nxdl.item.kinds
-   :source: #1687
+   :issue: #1687
    :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links
 
    A NeXus item is a group, field, attribute or link that an NXDL file declares, also
@@ -39,7 +39,7 @@ A class name without an NXDL file, such as a typing error, is thus not a base cl
    NeXus item that is a link.
 
 .. definition:: nxdl.class.inheritance
-   :source: not a question of #1687
+   :issue: #1687
    :encoded-by: ``extends`` in ``nxdl.xsd``
    :words: belongs to, belong to
 
@@ -54,7 +54,7 @@ Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a group of 
 ``NXdata``. This NeXus group thus belongs to ``NXcollection``.
 
 .. definition:: nxdl.item.name-type
-   :source: #1687 (question 17), ``nameType`` in ``nxdl.xsd``
+   :issue: #1687 (question 17)
    :encoded-by: ``nameType`` in ``nxdl.xsd``
    :words: allows the name
 
@@ -68,10 +68,10 @@ Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a group of 
 
 The text in ``nxdl.xsd`` says "any name not already used in group". Here, this does not
 reserve the names of the other NeXus items: see the example at
-:ref:`matching.item.match`.
+:ref:`check.item.match`.
 
 .. definition:: nxdl.ignore-extra.values
-   :source: #1687 (questions 6 and 16); inheritance is not a question of #1687
+   :issue: #1687 (questions 6 and 16)
    :encoded-by: ``ignoreExtraGroups``, ``ignoreExtraFields`` and
       ``ignoreExtraAttributes`` in ``nxdl.xsd``
    :words: ignores extra groups, ignores extra fields, ignores extra attributes
@@ -81,5 +81,5 @@ reserve the names of the other NeXus items: see the example at
    extra attributes if ``ignoreExtraAttributes`` is true there. The value in the NXDL
    file of a class that it extends has no effect.
 
-These values say which items NeXus ignores: see :ref:`matching.coverage.ignored`. They
+These values say which items NeXus ignores: see :ref:`check.coverage.ignored`. They
 do not say which warnings a validator gives.

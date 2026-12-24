@@ -13,6 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -28,7 +29,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.5. Matching: comparing a data file with the classes" href="matching.html" />
+    <link rel="next" title="3.4.5. Checking a data file against NeXus" href="check.html" />
     <link rel="prev" title="3.4.3. NXDL: the terms of the NXDL files" href="nxdl.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
@@ -38,7 +39,7 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="matching.html" title="3.4.5. Matching: comparing a data file with the classes"
+          <a href="check.html" title="3.4.5. Checking a data file against NeXus"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="nxdl.html" title="3.4.3. NXDL: the terms of the NXDL files"
@@ -58,19 +59,26 @@
   <section id="classes-and-shared-conventions">
 <h1><span class="section-number">3.4.4. </span>Classes and shared conventions<a class="headerlink" href="#classes-and-shared-conventions" title="Link to this heading">¶</a></h1>
 <p>What one class says, and the conventions that classes share.</p>
-<section id="vocab.default.last-group">
-<h2><span class="section-number">3.4.4.1. </span>vocab.default.last-group (rule, proposed)<a class="headerlink" href="#vocab.default.last-group" title="Link to this heading">¶</a></h2>
-<div class="nx-rule docutils container">
+<section class="nx-statement nx-rule" id="vocab.default.last-group">
+<h2><span class="section-number">3.4.4.1. </span>vocab.default.last-group<a class="headerlink" href="#vocab.default.last-group" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
 <p>The attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> MUST be the name of a group in the same group, and this group has the class <a class="reference internal" href="../../classes/base_classes/NXdata.html#nxdata"><span class="std std-ref">NXdata</span></a>, the class <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a>, or an attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> for which this rule is true.</p>
 </div>
+<details><summary>ID, issue and use</summary>
 <dl class="field-list simple">
-<dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 14); <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> as the last group is in <a class="reference internal" href="../../datarules.html"><span class="doc">Rules for Storing Data Items in NeXus Files</span></a></p>
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#vocab.default.last-group"><code class="docutils literal notranslate"><span class="pre">vocab.default.last-group</span></code></a></p>
+</dd>
+<dt class="field-even">Issue<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 14)</p>
 </dd>
 </dl>
+</details>
 </section>
-<p>It has no effect if these groups are ignored. What <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> requires from the last
-group is not covered yet: see <a class="reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">What the statements cover</span></a>.</p>
+<p>That <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> can be the last group comes from <a class="reference internal" href="../../datarules.html"><span class="doc">Rules for Storing Data Items in NeXus Files</span></a>. The rule has no
+effect if these groups are ignored. What <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> requires from the last group is not
+covered yet: see <a class="reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">What the statements cover</span></a>.</p>
 <p>Example. Breaks no rule:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   @default = "stuff"
@@ -100,7 +108,7 @@ group is not covered yet: see <a class="reference internal" href="../index.html#
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">3.4.4. Classes and shared conventions</a><ul>
-<li><a class="reference internal" href="#vocab.default.last-group">3.4.4.1. vocab.default.last-group (rule, proposed)</a></li>
+<li><a class="reference internal" href="#vocab.default.last-group">3.4.4.1. vocab.default.last-group</a></li>
 </ul>
 </li>
 </ul>
@@ -113,8 +121,8 @@ group is not covered yet: see <a class="reference internal" href="../index.html#
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="matching.html"
-                          title="next chapter"><span class="section-number">3.4.5. </span>Matching: comparing a data file with the classes</a></p>
+    <p class="topless"><a href="check.html"
+                          title="next chapter"><span class="section-number">3.4.5. </span>Checking a data file against NeXus</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -185,7 +193,7 @@ group is not covered yet: see <a class="reference internal" href="../index.html#
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="matching.html" title="3.4.5. Matching: comparing a data file with the classes"
+          <a href="check.html" title="3.4.5. Checking a data file against NeXus"
              >next</a> |</li>
         <li class="right" >
           <a href="nxdl.html" title="3.4.3. NXDL: the terms of the NXDL files"

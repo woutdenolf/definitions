@@ -11,8 +11,7 @@ HDF4 does not support attributes of a group. HDF4 supports them, and old files h
 them.
 
 .. definition:: storage.hdf4.item.kinds
-   :source: :ref:`Fileformat-Mapping-HDF`; existing HDF4 files; not a question
-      of #1687
+   :issue: #1687
 
    In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an
    attribute is an attribute of a vgroup or an SDS. The objects of
@@ -25,14 +24,14 @@ them.
 The HDF4 library makes the objects in the last sentence for itself.
 
 .. definition:: storage.hdf4.group.name
-   :source: :ref:`Fileformat-Mapping-HDF`; not a question of #1687
+   :issue: #1687
 
    In an HDF4 file, the name of a group is the name of its vgroup. A vgroup with an
    empty name is a group without a name. The root group has no name. The name of a field
    is the name of its SDS.
 
 .. definition:: storage.hdf4.group.class
-   :source: :ref:`Fileformat-Mapping-HDF`; not a question of #1687
+   :issue: #1687
 
    In an HDF4 file, the class of a group is the class of its vgroup. A vgroup with an
    empty class is a group without a class. The class of the root group is the value of
@@ -40,7 +39,7 @@ The HDF4 library makes the objects in the last sentence for itself.
    attribute, it is :ref:`NXroot`.
 
 .. definition:: storage.hdf4.item.link
-   :source: existing HDF4 files; not a question of #1687
+   :issue: #1687
 
    In an HDF4 file, a vgroup with the class ``NAPIlink`` and an SDS with the attribute
    ``NAPIlink`` are links. Their own name is the name of the link. The two numbers in
@@ -49,7 +48,7 @@ The HDF4 library makes the objects in the last sentence for itself.
    except in the group in the path that its attribute ``target`` gives.
 
 .. definition:: storage.hdf4.item.properties
-   :source: existing HDF4 files; not a question of #1687
+   :issue: #1687
 
    The global attribute ``NX_class`` and the HDF4 attributes ``units``, ``target`` and
    ``NAPIlink`` are not attributes of the content. They hold the class of the root
