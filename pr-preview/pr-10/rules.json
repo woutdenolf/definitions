@@ -13,7 +13,7 @@
         "  other"
       ],
       "format": null,
-      "line": 26
+      "line": 33
     },
     {
       "breaks": [
@@ -646,7 +646,7 @@
     "storage.hdf4.item.kinds": {
       "docname": "normative_rules/rules/storage/hdf4",
       "kind": "definition",
-      "source": ":ref:`Fileformat-Mapping-HDF`; files of the NeXus API 4.4.3; not a question\nof #1687",
+      "source": ":ref:`Fileformat-Mapping-HDF`; existing HDF4 files; not a question\nof #1687",
       "statement": "In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of :ref:`storage.hdf4.item.link` are links. The root group contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``, ``RIG0.0`` or ``RI0.0``, and a coordinate variable of the HDF4 library, are not items.",
       "status": "proposed",
       "uses": [
@@ -658,7 +658,7 @@
     "storage.hdf4.item.link": {
       "docname": "normative_rules/rules/storage/hdf4",
       "kind": "definition",
-      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "source": "existing HDF4 files; not a question of #1687",
       "statement": "In an HDF4 file, a vgroup with the class ``NAPIlink`` and an SDS with the attribute ``NAPIlink`` are links. Their own name is the name of the link. The two numbers in their attribute ``NAPIlink`` are the tag and the reference number of the target. A vgroup or an SDS that is in more than one group is a link in each of these groups, except in the group in the path that its attribute ``target`` gives.",
       "status": "proposed",
       "uses": []
@@ -666,7 +666,7 @@
     "storage.hdf4.item.properties": {
       "docname": "normative_rules/rules/storage/hdf4",
       "kind": "definition",
-      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "source": "existing HDF4 files; not a question of #1687",
       "statement": "The global attribute ``NX_class`` and the HDF4 attributes ``units``, ``target`` and ``NAPIlink`` are not attributes of the content. They hold the class of the root group, the units of a field and the target of a link.",
       "status": "proposed",
       "uses": [
@@ -717,7 +717,7 @@
     "storage.xml.group.class": {
       "docname": "normative_rules/rules/storage/xml",
       "kind": "definition",
-      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "source": "existing XML files; not a question of #1687",
       "statement": "In an XML file, the class of a group is the name of its element.",
       "status": "proposed",
       "uses": []
@@ -725,7 +725,7 @@
     "storage.xml.group.name": {
       "docname": "normative_rules/rules/storage/xml",
       "kind": "definition",
-      "source": "files of the NeXus API 4.4.3; #1687 (question 11)",
+      "source": "existing XML files; #1687 (question 11)",
       "statement": "In an XML file, the name of a group is the value of its XML attribute ``name``. A group with an empty value is a group without a name. Without this XML attribute, the root group has no name. The name of a field is the name of its element.",
       "status": "proposed",
       "uses": [
@@ -735,7 +735,7 @@
     "storage.xml.item.kinds": {
       "docname": "normative_rules/rules/storage/xml",
       "kind": "definition",
-      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "source": "existing XML files; not a question of #1687",
       "statement": "In an XML file, the root group is the element ``NXroot``. An element in a group is a link if its name is ``NAPIlink``. Otherwise, it is a group if it has the XML attribute ``name``, and a field if it does not. An attribute is an XML attribute of a group or a field.",
       "status": "proposed",
       "uses": [
@@ -745,7 +745,7 @@
     "storage.xml.item.link": {
       "docname": "normative_rules/rules/storage/xml",
       "kind": "definition",
-      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "source": "existing XML files; not a question of #1687",
       "statement": "In an XML file, the target of a link is the value of the XML attribute ``target`` of its element. The name of a link is the value of its XML attribute ``name``. Without this XML attribute, it is the name of the target.",
       "status": "proposed",
       "uses": []
@@ -753,7 +753,7 @@
     "storage.xml.item.properties": {
       "docname": "normative_rules/rules/storage/xml",
       "kind": "definition",
-      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "source": "existing XML files; not a question of #1687",
       "statement": "The XML attributes ``name``, ``NX_class``, ``NAPItype``, ``units`` and ``target``, and those that declare or use an XML namespace, are not attributes of the content. ``NAPItype`` holds the data type and the shape of a field. ``NX_class`` has no effect.",
       "status": "proposed",
       "uses": [

@@ -9,6 +9,13 @@ The rules say when a data file is correct. There are two kinds of files:
 - An *NXDL file* is a part of NeXus. It defines one class, such as :ref:`NXentry`: which
   groups, fields and attributes it can contain.
 
+This chapter has two kinds of *statements*:
+
+- A *rule* says what a file must, should or may do. Example: "A group below the root
+  group SHOULD have a class."
+- A *definition* says what a word in the rules means. Example: "The root group is the
+  one group that is not in another group."
+
 This page explains the idea with one example, and then says which page to read next.
 
 An example
@@ -79,7 +86,7 @@ know if a group in your file is correct       :doc:`../rules/content`, then
 know what a term in an NXDL file means        :doc:`../rules/nxdl`
 know how a file format stores a group         :doc:`../rules/storage/index`
 find the statement with a certain ID          :doc:`../statements`
-write a validator                             all the rules, and ``rules.json`` in
+write a validator                             all statements, and ``rules.json`` in
                                               :doc:`../statements`
 discuss, add or change a statement            :doc:`layers`, then :doc:`using`
 ============================================= ==========================================

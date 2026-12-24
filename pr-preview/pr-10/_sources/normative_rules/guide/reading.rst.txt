@@ -1,6 +1,6 @@
-=================
-Reading the rules
-=================
+======================
+Reading the statements
+======================
 
 .. _NormativeRules-Conformance:
 

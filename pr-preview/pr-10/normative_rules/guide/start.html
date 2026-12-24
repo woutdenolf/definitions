@@ -64,6 +64,13 @@ store. This is the file that you check against NeXus.</p></li>
 <li><p>An <em>NXDL file</em> is a part of NeXus. It defines one class, such as <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a>: which
 groups, fields and attributes it can contain.</p></li>
 </ul>
+<p>This chapter has two kinds of <em>statements</em>:</p>
+<ul class="simple">
+<li><p>A <em>rule</em> says what a file must, should or may do. Example: “A group below the root
+group SHOULD have a class.”</p></li>
+<li><p>A <em>definition</em> says what a word in the rules means. Example: “The root group is the
+one group that is not in another group.”</p></li>
+</ul>
 <p>This page explains the idea with one example, and then says which page to read next.</p>
 <section id="an-example">
 <h2><span class="section-number">3.4.1.1. </span>An example<a class="headerlink" href="#an-example" title="Link to this heading">¶</a></h2>
@@ -133,7 +140,7 @@ groups are also compared with the NXDL file of that application definition.</p>
 </section>
 <section id="where-to-go-next">
 <h2><span class="section-number">3.4.1.3. </span>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
-<p>First read <a class="reference internal" href="reading.html"><span class="doc">Reading the rules</span></a>. It is short, and it explains the words MUST and SHOULD, the
+<p>First read <a class="reference internal" href="reading.html"><span class="doc">Reading the statements</span></a>. It is short, and it explains the words MUST and SHOULD, the
 status of a statement and the syntax of the examples. Then choose:</p>
 <table class="docutils align-default">
 <thead>
@@ -156,11 +163,11 @@ status of a statement and the syntax of the examples. Then choose:</p>
 <td><p><a class="reference internal" href="../statements.html"><span class="doc">All statements</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>write a validator</p></td>
-<td><p>all the rules, and <code class="docutils literal notranslate"><span class="pre">rules.json</span></code> in
+<td><p>all statements, and <code class="docutils literal notranslate"><span class="pre">rules.json</span></code> in
 <a class="reference internal" href="../statements.html"><span class="doc">All statements</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>discuss, add or change a statement</p></td>
-<td><p><a class="reference internal" href="layers.html"><span class="doc">Layers and places</span></a>, then <a class="reference internal" href="using.html"><span class="doc">Using and changing the rules</span></a></p></td>
+<td><p><a class="reference internal" href="layers.html"><span class="doc">Layers and places</span></a>, then <a class="reference internal" href="using.html"><span class="doc">Using and changing the statements</span></a></p></td>
 </tr>
 </tbody>
 </table>

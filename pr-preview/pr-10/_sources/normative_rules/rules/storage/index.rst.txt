@@ -34,7 +34,6 @@ statements.
 What a format cannot hold is not a rule: a file cannot break it. Examples:
 
 - In HDF5 and Zarr, each group below the root group has a name.
-- In XML, each group has a class. The NeXus API writes a group without a class as an
-  ``NXcollection``.
+- In XML, each group has a class.
 - In HDF5 and Zarr, two groups, fields or links in one group cannot have the same name.
   In HDF4 and XML, they can.

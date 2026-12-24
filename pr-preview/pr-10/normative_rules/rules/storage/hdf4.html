@@ -58,11 +58,12 @@
             
   <section id="hdf4">
 <h1><span class="section-number">3.4.6.2. </span>HDF4<a class="headerlink" href="#hdf4" title="Link to this heading">¶</a></h1>
-<p>These statements describe the files that the <a class="reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a> writes. They exist
-so that old files keep their meaning. They do not recommend HDF4.</p>
+<p>These statements are for old files, so that these files keep their meaning. They do not
+recommend HDF4. The old files were written with the <a class="reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no
+longer maintained.</p>
 <p>They also restate and complete the chapter <a class="reference internal" href="../../../fileformat.html#fileformat"><span class="std std-ref">Physical File format</span></a>. That chapter says that
-HDF4 does not support attributes of a group. HDF4 supports them, and the NeXus API
-writes them.</p>
+HDF4 does not support attributes of a group. HDF4 supports them, and old files have
+them.</p>
 <section id="storage.hdf4.item.kinds">
 <h2>storage.hdf4.item.kinds (definition, proposed)<a class="headerlink" href="#storage.hdf4.item.kinds" title="Link to this heading">¶</a></h2>
 <div class="nx-definition docutils container">
@@ -70,7 +71,7 @@ writes them.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../../fileformat.html#fileformat-mapping-hdf"><span class="std std-ref">Mapping NeXus into HDF</span></a>; files of the NeXus API 4.4.3; not a question
+<dd class="field-odd"><p><a class="reference internal" href="../../../fileformat.html#fileformat-mapping-hdf"><span class="std std-ref">Mapping NeXus into HDF</span></a>; existing HDF4 files; not a question
 of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
@@ -105,7 +106,7 @@ of <a class="reference external" href="https://github.com/nexusformat/definition
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>files of the NeXus API 4.4.3; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dd class="field-odd"><p>existing HDF4 files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 <dt class="field-even">Used by<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#storage.hdf4.item.kinds"><span>storage.hdf4.item.kinds</span></a></p>
@@ -119,12 +120,11 @@ of <a class="reference external" href="https://github.com/nexusformat/definition
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>files of the NeXus API 4.4.3; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dd class="field-odd"><p>existing HDF4 files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </section>
-<p>The NeXus API stores a link to another file with the attribute <code class="docutils literal notranslate"><span class="pre">napimount</span></code>. This is
-not decided here.</p>
+<p>The attribute <code class="docutils literal notranslate"><span class="pre">napimount</span></code>, which makes a link to another file, is not decided here.</p>
 </section>
 
 

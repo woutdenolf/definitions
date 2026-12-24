@@ -2,15 +2,16 @@
 HDF4
 ====
 
-These statements describe the files that the :ref:`NeXus API <NAPI>` writes. They exist
-so that old files keep their meaning. They do not recommend HDF4.
+These statements are for old files, so that these files keep their meaning. They do not
+recommend HDF4. The old files were written with the :ref:`NeXus API <NAPI>`, which is no
+longer maintained.
 
 They also restate and complete the chapter :ref:`Fileformat`. That chapter says that
-HDF4 does not support attributes of a group. HDF4 supports them, and the NeXus API
-writes them.
+HDF4 does not support attributes of a group. HDF4 supports them, and old files have
+them.
 
 .. definition:: storage.hdf4.item.kinds
-   :source: :ref:`Fileformat-Mapping-HDF`; files of the NeXus API 4.4.3; not a question
+   :source: :ref:`Fileformat-Mapping-HDF`; existing HDF4 files; not a question
       of #1687
 
    In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an
@@ -39,7 +40,7 @@ The HDF4 library makes the objects in the last sentence for itself.
    attribute, it is :ref:`NXroot`.
 
 .. definition:: storage.hdf4.item.link
-   :source: files of the NeXus API 4.4.3; not a question of #1687
+   :source: existing HDF4 files; not a question of #1687
 
    In an HDF4 file, a vgroup with the class ``NAPIlink`` and an SDS with the attribute
    ``NAPIlink`` are links. Their own name is the name of the link. The two numbers in
@@ -48,11 +49,10 @@ The HDF4 library makes the objects in the last sentence for itself.
    except in the group in the path that its attribute ``target`` gives.
 
 .. definition:: storage.hdf4.item.properties
-   :source: files of the NeXus API 4.4.3; not a question of #1687
+   :source: existing HDF4 files; not a question of #1687
 
    The global attribute ``NX_class`` and the HDF4 attributes ``units``, ``target`` and
    ``NAPIlink`` are not attributes of the content. They hold the class of the root
    group, the units of a field and the target of a link.
 
-The NeXus API stores a link to another file with the attribute ``napimount``. This is
-not decided here.
+The attribute ``napimount``, which makes a link to another file, is not decided here.

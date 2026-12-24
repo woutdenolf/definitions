@@ -1,8 +1,8 @@
 .. _NormativeRules-Using:
 
-=============================
-Using and changing the rules
-=============================
+=================================
+Using and changing the statements
+=================================
 
 Is a statement about NeXus true?
 ################################
@@ -21,7 +21,7 @@ a decided statement  It is the answer, unless another text of NeXus disagrees (s
                      below). Cite its ID.
 a proposed statement It is not decided. The other chapters and the NXDL files apply. Say
                      what is proposed, and cite its ID.
-nothing              NeXus has no rule for it here. The other chapters and the NXDL
+nothing              There is no statement for it. The other chapters and the NXDL
                      files apply. Do not conclude that it is allowed or forbidden. If
                      they are not clear, open an issue.
 ==================== ===================================================================

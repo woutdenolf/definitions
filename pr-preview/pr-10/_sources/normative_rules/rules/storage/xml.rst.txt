@@ -2,11 +2,12 @@
 XML
 ===
 
-These statements describe the files that the :ref:`NeXus API <NAPI>` writes. They exist
-so that old files keep their meaning. They do not recommend XML.
+These statements are for old files, so that these files keep their meaning. They do not
+recommend XML. The old files were written with the :ref:`NeXus API <NAPI>`, which is no
+longer maintained.
 
 .. definition:: storage.xml.item.kinds
-   :source: files of the NeXus API 4.4.3; not a question of #1687
+   :source: existing XML files; not a question of #1687
 
    In an XML file, the root group is the element ``NXroot``. An element in a group is a
    link if its name is ``NAPIlink``. Otherwise, it is a group if it has the XML
@@ -14,26 +15,26 @@ so that old files keep their meaning. They do not recommend XML.
    group or a field.
 
 .. definition:: storage.xml.group.name
-   :source: files of the NeXus API 4.4.3; #1687 (question 11)
+   :source: existing XML files; #1687 (question 11)
 
    In an XML file, the name of a group is the value of its XML attribute ``name``. A
    group with an empty value is a group without a name. Without this XML attribute, the
    root group has no name. The name of a field is the name of its element.
 
 .. definition:: storage.xml.group.class
-   :source: files of the NeXus API 4.4.3; not a question of #1687
+   :source: existing XML files; not a question of #1687
 
    In an XML file, the class of a group is the name of its element.
 
 .. definition:: storage.xml.item.link
-   :source: files of the NeXus API 4.4.3; not a question of #1687
+   :source: existing XML files; not a question of #1687
 
    In an XML file, the target of a link is the value of the XML attribute ``target`` of
    its element. The name of a link is the value of its XML attribute ``name``. Without
    this XML attribute, it is the name of the target.
 
 .. definition:: storage.xml.item.properties
-   :source: files of the NeXus API 4.4.3; not a question of #1687
+   :source: existing XML files; not a question of #1687
 
    The XML attributes ``name``, ``NX_class``, ``NAPItype``, ``units`` and ``target``,
    and those that declare or use an XML namespace, are not attributes of the content.
@@ -42,10 +43,9 @@ so that old files keep their meaning. They do not recommend XML.
 
 These parts of XML files are not decided here:
 
-- the XML attribute ``napimount``, with which the NeXus API stores a link to another
-  file;
+- the XML attribute ``napimount``, which makes a link to another file;
 - the data type of an attribute, such as ``NX_INT32:1``;
-- the elements ``columns`` and ``row``, with which the NeXus API can store a table;
+- the elements ``columns`` and ``row``, which hold a table;
 - the XML attribute ``type``, which some older files have instead of ``NAPItype``.
 
 Example of an XML file:

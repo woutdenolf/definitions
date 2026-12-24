@@ -4,8 +4,9 @@
 Normative Rules
 ===============
 
-This chapter proposes exact rules for NeXus. Each statement has a permanent ID, so that
-a validator, an issue or another document can cite it.
+This chapter proposes exact rules for NeXus, and definitions of the words in these
+rules. Both are called *statements*. Each statement has a permanent ID, so that a
+validator, an issue or another document can cite it.
 
 A statement becomes *normative* when the NIAC, the committee that decides about NeXus,
 approves it. Files must then follow it. No statement is approved yet.
@@ -18,7 +19,7 @@ If you are new here, read :doc:`guide/start` first.
    guide/start
 
 .. toctree::
-   :caption: The rules
+   :caption: The statements
    :maxdepth: 1
 
    rules/content
@@ -29,21 +30,22 @@ If you are new here, read :doc:`guide/start` first.
    statements
 
 .. toctree::
-   :caption: Guide: how to read, use and change the rules
+   :caption: Guide: how to read, use and change the statements
    :maxdepth: 1
 
    guide/reading
    guide/layers
    guide/using
 
-Only the statements in the rules can become normative. The guide explains them.
+Only the statements can become normative. The guide explains them.
 
 .. _NormativeRules-Scope:
 
-What the rules cover
-####################
+What the statements cover
+#########################
 
-The rules are new, and they grow one topic at a time. Today they answer these questions:
+The statements are new, and their number grows one topic at a time. Today they answer
+these questions:
 
 - Must a group have a name and a class, and which ones are allowed? See
   :ref:`content.group.name`, :ref:`content.group.name-pattern`,
@@ -56,5 +58,5 @@ The rules are new, and they grow one topic at a time. Today they answer these qu
 - How do HDF5, HDF4, XML and Zarr store the name and the class of a group? See
   :doc:`rules/storage/index`.
 
-All other subjects, such as units, data types and links, have no rules here yet. For
-these, the other chapters of this manual and the NXDL files apply.
+All other subjects, such as units, data types and links, have no statements here yet.
+For these, the other chapters of this manual and the NXDL files apply.

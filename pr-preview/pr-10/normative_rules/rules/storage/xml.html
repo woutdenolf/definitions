@@ -58,8 +58,9 @@
             
   <section id="xml">
 <h1><span class="section-number">3.4.6.3. </span>XML<a class="headerlink" href="#xml" title="Link to this heading">¶</a></h1>
-<p>These statements describe the files that the <a class="reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a> writes. They exist
-so that old files keep their meaning. They do not recommend XML.</p>
+<p>These statements are for old files, so that these files keep their meaning. They do not
+recommend XML. The old files were written with the <a class="reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no
+longer maintained.</p>
 <section id="storage.xml.item.kinds">
 <h2>storage.xml.item.kinds (definition, proposed)<a class="headerlink" href="#storage.xml.item.kinds" title="Link to this heading">¶</a></h2>
 <div class="nx-definition docutils container">
@@ -67,7 +68,7 @@ so that old files keep their meaning. They do not recommend XML.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>files of the NeXus API 4.4.3; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dd class="field-odd"><p>existing XML files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </section>
@@ -78,7 +79,7 @@ so that old files keep their meaning. They do not recommend XML.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>files of the NeXus API 4.4.3; <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 11)</p>
+<dd class="field-odd"><p>existing XML files; <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 11)</p>
 </dd>
 </dl>
 </section>
@@ -89,7 +90,7 @@ so that old files keep their meaning. They do not recommend XML.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>files of the NeXus API 4.4.3; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dd class="field-odd"><p>existing XML files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </section>
@@ -100,7 +101,7 @@ so that old files keep their meaning. They do not recommend XML.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>files of the NeXus API 4.4.3; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dd class="field-odd"><p>existing XML files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </section>
@@ -111,16 +112,15 @@ so that old files keep their meaning. They do not recommend XML.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Source<span class="colon">:</span></dt>
-<dd class="field-odd"><p>files of the NeXus API 4.4.3; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dd class="field-odd"><p>existing XML files; not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </section>
 <p>These parts of XML files are not decided here:</p>
 <ul class="simple">
-<li><p>the XML attribute <code class="docutils literal notranslate"><span class="pre">napimount</span></code>, with which the NeXus API stores a link to another
-file;</p></li>
+<li><p>the XML attribute <code class="docutils literal notranslate"><span class="pre">napimount</span></code>, which makes a link to another file;</p></li>
 <li><p>the data type of an attribute, such as <code class="docutils literal notranslate"><span class="pre">NX_INT32:1</span></code>;</p></li>
-<li><p>the elements <code class="docutils literal notranslate"><span class="pre">columns</span></code> and <code class="docutils literal notranslate"><span class="pre">row</span></code>, with which the NeXus API can store a table;</p></li>
+<li><p>the elements <code class="docutils literal notranslate"><span class="pre">columns</span></code> and <code class="docutils literal notranslate"><span class="pre">row</span></code>, which hold a table;</p></li>
 <li><p>the XML attribute <code class="docutils literal notranslate"><span class="pre">type</span></code>, which some older files have instead of <code class="docutils literal notranslate"><span class="pre">NAPItype</span></code>.</p></li>
 </ul>
 <p>Example of an XML file:</p>
