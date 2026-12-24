@@ -21,12 +21,13 @@ How to read a statement
 
 There are two kinds of statements:
 
-- A *rule* says what a file must, should or may do. It has exactly one key word.
-- A *term* says what a word means, or what a part of a file is. A file cannot
-  break it. If it defines a word, the word is after "Defines" at the top. In the whole
-  chapter, a dotted line marks a link to the meaning of a word, to a statement or to
-  a class. Move the mouse over it to see the statement or the description of the class,
-  or click on it.
+- A :label:`rule` says what a file must, should or may do. It has exactly one key word.
+- A :label:`term` says what a word means, or what a part of a file is. A file cannot
+  break it. If it defines a word, the word is after "Defines" at the top.
+
+In the whole chapter, a dotted line marks a link to the meaning of a word, to a
+statement or to a class. In the heading and the labels of a statement, it marks a link
+to this guide. Move the mouse over it to see the text, or click on it.
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 `BCP 14 <https://www.rfc-editor.org/info/bcp14>`__, when they are in capitals. In short:
@@ -47,12 +48,13 @@ and the text outside the boxes are not normative. Open "Details" in the box to s
 
 Each statement has a status:
 
-- *proposed*: the :ref:`NIAC <NIAC>` has not approved it. It does not apply. Its text
-  and its ID can change, and it can disappear. If you cite it, also give the release of
-  NeXus.
-- *decided*: the NIAC has approved it. It applies, and its ID and its meaning do
+- :label:`proposed`: the :ref:`NIAC <NIAC>` has not approved it. It does not apply. Its
+  text and its ID can change, and it can disappear. If you cite it, also give the
+  release of NeXus.
+- :label:`decided`: the NIAC has approved it. It applies, and its ID and its meaning do
   not change. If another text of NeXus disagrees, see :ref:`Specification-Using`.
-- *withdrawn*: it was decided, but it no longer applies. Its ID is not used again.
+- :label:`withdrawn`: it was decided, but it no longer applies. Its ID is not used
+  again.
 
 .. _Specification-Cases:
 

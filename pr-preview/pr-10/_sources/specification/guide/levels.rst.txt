@@ -64,35 +64,49 @@ Each statement is in one *place*. Its ID starts with the name of the place. For
 example, the statement :ref:`content.group.class` is in the place ``content``. These are
 the places:
 
-==================== ================================ =================================
-Place (start of ID)  Its statements answer            Page
-==================== ================================ =================================
-``content``          What can a data file hold? The   :doc:`../statements/content`
-                     answer needs no class and no
-                     file format.
-``model``            What can a class say?            :doc:`../statements/model`
-``nxdl``             How does an NXDL file write what :doc:`../statements/nxdl`
-                     a class says?
-``vocab``            What does one class, or a        :doc:`../statements/vocab`
-                     convention that classes share,
-                     say?
-``check``            What is the result when a data   :doc:`../statements/check`
-                     file is checked against NeXus?
-``storage.<format>`` How does HDF5, HDF4, XML or Zarr :doc:`../statements/storage/index`
-                     hold the content?
-==================== ================================ =================================
+========================= =========================== ==================================
+Place (start of ID)       Its statements answer       Page
+========================= =========================== ==================================
+:label:`content`          What can a data file hold?  :doc:`../statements/content`
+                          The answer needs no class
+                          and no file format.
+:label:`model`            What can a class say?       :doc:`../statements/model`
+:label:`nxdl`             How does an NXDL file write :doc:`../statements/nxdl`
+                          what a class says?
+:label:`vocab`            What does one class, or a   :doc:`../statements/vocab`
+                          convention that classes
+                          share, say?
+:label:`check`            What is the result when a   :doc:`../statements/check`
+                          data file is checked
+                          against NeXus?
+:label:`storage.<format>` How does HDF5, HDF4, XML or :doc:`../statements/storage/index`
+                          Zarr hold the content?
+========================= =========================== ==================================
 
 The other parts of the ID are the subject and a name: ``content.group.class`` is about
-the class of a group. The subject is:
+the class of a group. These are the subjects:
 
-- in ``content`` and ``storage``, what the statement is about: ``file``, ``root``, one
-  kind of item such as ``group`` or ``field``, or ``item`` for more than one kind;
-- in ``model`` and ``nxdl``, ``class``, one kind of NeXus item such as ``group``, or
-  ``item`` for more than one kind;
-- in ``vocab``, a class in lower case, such as ``nxdata``, or a shared convention, such
-  as ``default``;
-- in ``check``, the same as in ``content``, or a step of the check: ``coverage``,
-  ``position`` or ``validity``.
+=================== =========================================== ========================
+Subject             The statement is about                      In the places
+=================== =========================================== ========================
+:label:`file`       the whole file                              content, storage, check
+:label:`root`       the root group                              content, storage, check
+:label:`class`      a whole class                               model, nxdl
+:label:`item`       more than one kind of item                  all, except vocab
+:label:`group`      groups                                      all, except vocab
+:label:`field`      fields                                      all, except vocab
+:label:`attribute`  attributes                                  all, except vocab
+:label:`link`       links                                       all, except vocab
+:label:`coverage`   the step of the check that finds the        check
+                    coverage
+:label:`position`   the step of the check that finds the NeXus  check
+                    items for an item
+:label:`validity`   the step of the check that finds the        check
+                    validity
+=================== =========================================== ========================
+
+In ``model`` and ``nxdl``, an item is a NeXus item. In ``vocab``, the subject is a class
+in lower case, such as ``nxdata``, or a shared convention, such as ``default``.
 
 An ID has the form ``<place>.<subject>.<name>``. The subject and the name have only
 lower-case letters, digits and hyphens. Write a name from NeXus or

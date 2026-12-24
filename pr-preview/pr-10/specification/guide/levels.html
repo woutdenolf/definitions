@@ -126,39 +126,88 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">content</span></code></p></td>
+<tr class="row-even"><td><p><em id="label-content"><a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a></em></p></td>
 <td><p>What can a data file hold? The answer needs no class and no file format.</p></td>
 <td><p><a class="reference internal" href="../statements/content.html"><span class="doc">Content: what a data file can hold</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<tr class="row-odd"><td><p><em id="label-model">model</em></p></td>
 <td><p>What can a class say?</p></td>
 <td><p><a class="reference internal" href="../statements/model.html"><span class="doc">Model: what a class can say</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nxdl</span></code></p></td>
+<tr class="row-even"><td><p><em id="label-nxdl">nxdl</em></p></td>
 <td><p>How does an NXDL file write what a class says?</p></td>
 <td><p><a class="reference internal" href="../statements/nxdl.html"><span class="doc">NXDL: how an NXDL file writes what a class can say</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vocab</span></code></p></td>
+<tr class="row-odd"><td><p><em id="label-vocab">vocab</em></p></td>
 <td><p>What does one class, or a convention that classes share, say?</p></td>
 <td><p><a class="reference internal" href="../statements/vocab.html"><span class="doc">Classes and shared conventions</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
+<tr class="row-even"><td><p><em id="label-check">check</em></p></td>
 <td><p>What is the result when a data file is checked against NeXus?</p></td>
 <td><p><a class="reference internal" href="../statements/check.html"><span class="doc">Checking a data file against NeXus</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">storage.&lt;format&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><em id="label-storage">storage.&lt;format&gt;</em></p></td>
 <td><p>How does HDF5, HDF4, XML or Zarr hold the <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>?</p></td>
 <td><p><a class="reference internal" href="../statements/storage/index.html"><span class="doc">Storage: how each file format holds the content</span></a></p></td>
 </tr>
 </tbody>
 </table>
-<p>The other parts of the ID are the subject and a name: <code class="docutils literal notranslate"><span class="pre">content.group.class</span></code> is about the class of a group. The subject is:</p>
-<ul class="simple">
-<li><p>in <code class="docutils literal notranslate"><span class="pre">content</span></code> and <code class="docutils literal notranslate"><span class="pre">storage</span></code>, what the statement is about: <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">root</span></code>, one <a class="nx-term reference internal" href="../statements/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target, and it has no kind without an existing target."><span>kind</span></a> of <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> such as <code class="docutils literal notranslate"><span class="pre">group</span></code> or <code class="docutils literal notranslate"><span class="pre">field</span></code>, or <code class="docutils literal notranslate"><span class="pre">item</span></code> for more than one <a class="nx-term reference internal" href="../statements/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target, and it has no kind without an existing target."><span>kind</span></a>;</p></li>
-<li><p>in <code class="docutils literal notranslate"><span class="pre">model</span></code> and <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>, one <a class="nx-term reference internal" href="../statements/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target, and it has no kind without an existing target."><span>kind</span></a> of <a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is a group, field, attribute or link that a NeXus definition contains, directly or in another NeXus item. A NeXus group is a NeXus item that is a group. It has a type, which is the name of a class. A NeXus link is a NeXus item that is a link. It has a target, which is another NeXus item. Each NeXus item has a name, but a NeXus group can also have none."><span>NeXus item</span></a> such as <code class="docutils literal notranslate"><span class="pre">group</span></code>, or <code class="docutils literal notranslate"><span class="pre">item</span></code> for more than one <a class="nx-term reference internal" href="../statements/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target, and it has no kind without an existing target."><span>kind</span></a>;</p></li>
-<li><p>in <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, a class in lower case, such as <code class="docutils literal notranslate"><span class="pre">nxdata</span></code>, or a shared convention, such as <code class="docutils literal notranslate"><span class="pre">default</span></code>;</p></li>
-<li><p>in <code class="docutils literal notranslate"><span class="pre">check</span></code>, the same as in <code class="docutils literal notranslate"><span class="pre">content</span></code>, or a step of the check: <code class="docutils literal notranslate"><span class="pre">coverage</span></code>, <code class="docutils literal notranslate"><span class="pre">position</span></code> or <code class="docutils literal notranslate"><span class="pre">validity</span></code>.</p></li>
-</ul>
+<p>The other parts of the ID are the subject and a name: <code class="docutils literal notranslate"><span class="pre">content.group.class</span></code> is about the class of a group. These are the subjects:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Subject</p></th>
+<th class="head"><p>The statement is about</p></th>
+<th class="head"><p>In the places</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em id="label-file">file</em></p></td>
+<td><p>the whole file</p></td>
+<td><p><a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>, storage, check</p></td>
+</tr>
+<tr class="row-odd"><td><p><em id="label-root">root</em></p></td>
+<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a></p></td>
+<td><p><a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>, storage, check</p></td>
+</tr>
+<tr class="row-even"><td><p><em id="label-class">class</em></p></td>
+<td><p>a whole class</p></td>
+<td><p>model, nxdl</p></td>
+</tr>
+<tr class="row-odd"><td><p><em id="label-item"><a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a></em></p></td>
+<td><p>more than one <a class="nx-term reference internal" href="../statements/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target, and it has no kind without an existing target."><span>kind</span></a> of <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a></p></td>
+<td><p>all, except vocab</p></td>
+</tr>
+<tr class="row-even"><td><p><em id="label-group">group</em></p></td>
+<td><p>groups</p></td>
+<td><p>all, except vocab</p></td>
+</tr>
+<tr class="row-odd"><td><p><em id="label-field">field</em></p></td>
+<td><p>fields</p></td>
+<td><p>all, except vocab</p></td>
+</tr>
+<tr class="row-even"><td><p><em id="label-attribute">attribute</em></p></td>
+<td><p>attributes</p></td>
+<td><p>all, except vocab</p></td>
+</tr>
+<tr class="row-odd"><td><p><em id="label-link">link</em></p></td>
+<td><p>links</p></td>
+<td><p>all, except vocab</p></td>
+</tr>
+<tr class="row-even"><td><p><em id="label-coverage"><a class="nx-term reference internal" href="../statements/check.html#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a></em></p></td>
+<td><p>the step of the check that finds the <a class="nx-term reference internal" href="../statements/check.html#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a></p></td>
+<td><p>check</p></td>
+</tr>
+<tr class="row-odd"><td><p><em id="label-position">position</em></p></td>
+<td><p>the step of the check that finds the <a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is a group, field, attribute or link that a NeXus definition contains, directly or in another NeXus item. A NeXus group is a NeXus item that is a group. It has a type, which is the name of a class. A NeXus link is a NeXus item that is a link. It has a target, which is another NeXus item. Each NeXus item has a name, but a NeXus group can also have none."><span>NeXus items</span></a> for an <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a></p></td>
+<td><p>check</p></td>
+</tr>
+<tr class="row-even"><td><p><em id="label-validity"><a class="nx-term reference internal" href="../statements/check.html#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a></em></p></td>
+<td><p>the step of the check that finds the <a class="nx-term reference internal" href="../statements/check.html#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a></p></td>
+<td><p>check</p></td>
+</tr>
+</tbody>
+</table>
+<p>In <code class="docutils literal notranslate"><span class="pre">model</span></code> and <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>, an <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> is a <a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is a group, field, attribute or link that a NeXus definition contains, directly or in another NeXus item. A NeXus group is a NeXus item that is a group. It has a type, which is the name of a class. A NeXus link is a NeXus item that is a link. It has a target, which is another NeXus item. Each NeXus item has a name, but a NeXus group can also have none."><span>NeXus item</span></a>. In <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, the subject is a class in lower case, such as <code class="docutils literal notranslate"><span class="pre">nxdata</span></code>, or a shared convention, such as <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p>
 <p>An ID has the form <code class="docutils literal notranslate"><span class="pre">&lt;place&gt;.&lt;subject&gt;.&lt;name&gt;</span></code>. The subject and the name have only lower-case letters, digits and hyphens. Write a name from NeXus or NXDL in the same way: <code class="docutils literal notranslate"><span class="pre">minOccurs</span></code> becomes <code class="docutils literal notranslate"><span class="pre">min-occurs</span></code>, and <code class="docutils literal notranslate"><span class="pre">depends_on</span></code> becomes <code class="docutils literal notranslate"><span class="pre">depends-on</span></code>. This regular expression gives the exact format. Spaces and new lines in it have no meaning. The build of the manual fails for an ID with another format:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>(
     (content|check|storage\.(hdf5|hdf4|xml|zarr))\.(file|root|item|group|field|attribute|link)
