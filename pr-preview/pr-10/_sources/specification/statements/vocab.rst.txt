@@ -10,8 +10,8 @@ What one NeXus class says, and the conventions that NeXus classes share.
    :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is the
    name of a group in the group that has this attribute. Then:
 
-   - If the named group has one of these classes, the steps stop.
-   - If not, the next step uses the attribute ``default`` of the named group.
+   - If the group with this name has one of these classes, the steps stop.
+   - If not, the next step uses the attribute ``default`` of that group.
 
    .. explanation::
 

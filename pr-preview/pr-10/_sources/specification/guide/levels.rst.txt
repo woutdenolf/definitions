@@ -55,7 +55,7 @@ The ID of a statement has three parts, with a dot between them. Example:
 
 - ``content`` is the *place*: the statement is about what a data file can hold.
 - ``group`` is the *subject*: the statement is about groups.
-- ``class`` is the *name*: the statement is about the class of a group.
+- ``class`` is the *aspect*: the statement is about the class of a group.
 
 Only the place for a file format has a dot itself, such as ``storage.hdf5``.
 
@@ -120,12 +120,12 @@ In ``model`` and ``nxdl``, the subject is in a NeXus class: ``group`` is a NeXus
 In the other places, it is in a data file. In ``vocab``, the subject is a NeXus class in
 lower case, such as ``nxdata``, or a shared convention, such as ``default``.
 
-The last part of an ID is the *name*. It says in short what the statement tells about
-the subject. More than one statement can have the same name, for different subjects or
-places. These are the names that more than one statement has:
+The last part of an ID is the *aspect*. It says in short what the statement tells about
+the subject. More than one statement can have the same aspect, for different subjects or
+places. These are the aspects that more than one statement has:
 
 ====================== =================================================================
-Name                   The statement is about
+Aspect                 The statement is about
 ====================== =================================================================
 :label:`.application`  the application definition
 :label:`.class`        the class
@@ -179,8 +179,8 @@ seem possible:
    ``content``, also if the reason is a file format. A statement on how a file
    format holds the content is ``storage``, also if a file can break it.
 
-The subject and the name have only lower-case letters, digits and hyphens. If a name in
-the table of the names fits, use it. Write a name from NeXus or NXDL in the same way:
+The subject and the aspect have only lower-case letters, digits and hyphens. If an
+aspect in the table fits, use it. Write a word from NeXus or NXDL in the same way:
 ``minOccurs`` becomes ``min-occurs``, and ``depends_on`` becomes ``depends-on``. The
 build of the manual fails for an ID that does not fit this regular expression. Spaces
 and new lines in it have no meaning:

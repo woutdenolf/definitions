@@ -36,15 +36,59 @@ Terms
    :words: attribute, attributes
    :link-once:
 
-   An attribute is a name with a value that is attached to one group or one field. It has
-   no attributes itself.
+   An attribute is a name with a value that is attached to one group or one field. It
+   has no attributes itself.
 
 .. term:: content.link.meaning
    :words: link, links
    :link-once:
 
-   A link is a part of a data file that a group directly contains. It points to a group
-   or a field, which is its target. The target can be missing.
+   A link is a part of a data file that a group directly contains. It is meant to point
+   to a group or a field.
+
+.. term:: content.link.target
+   :words: target, targets
+
+   The target of a link is the group or the field to which the link points. The target
+   can be missing.
+
+.. term:: content.item.name
+   :words: name, names
+   :link-once:
+
+   A name is a text that is meant to tell a part of a data file apart from other parts.
+
+.. term:: content.item.value
+   :words: value, values
+   :link-once:
+
+   A value is one element of data, such as a number or a text, or an array of such
+   elements.
+
+   .. explanation::
+
+      A field or an attribute has a value. The class of a group is a text too, but it is
+      a property of the group, not a value.
+
+.. term:: content.item.data-type
+   :words: data type, data types
+
+   The data type of a value says what its elements are, such as whole numbers or text.
+
+.. term:: content.item.shape
+   :words: shape, shapes
+
+   The shape of a value is the number of elements in each of its dimensions. A value
+   that is one element has no dimensions.
+
+.. term:: content.field.units
+   :words: units
+
+   The units of a field are the units of measurement of its value.
+
+   .. explanation::
+
+      Example: ``mm``. A field with a text as its value has no units.
 
 .. term:: content.file.content
    :words: content
@@ -76,12 +120,15 @@ Terms
    - for an attribute: its name, data type, shape and value;
    - for a link: its name and its target.
 
+   A property is not an attribute, also if a file format stores it in an attribute of
+   that format.
+
    .. explanation::
 
-      A property is a part of the item itself. An attribute is a separate item, such as
+      Example: HDF5 stores the class of a group as the HDF5 attribute ``NX_class``. For
+      NeXus, it is a property of the group. An attribute is a separate item, such as
       ``default``. The test: without a property, you cannot identify the item or read
-      its value. A file format can store a property as an attribute, such as
-      ``NX_class`` in HDF5. That does not make it an attribute of the content.
+      its value.
 
 .. term:: content.root.group
    :words: root group
@@ -181,7 +228,7 @@ Names of items
 
    .. explanation::
 
-      This is the pattern of :ref:`Data Rules <validItemName>`.
+      This is the regular expression of :ref:`Data Rules <validItemName>`.
 
    .. case::
       :highlight: 2, 3, 4

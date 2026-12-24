@@ -10,8 +10,8 @@ Is a statement about NeXus true?
 1. Say which :ref:`level <Specification-Levels>` the statement is about, and if it is
    about the meaning or about how it is written. Split it if it is about more than one.
 2. Find the :ref:`place <Specification-Places>`, and search its page. The answer can
-   need more than one statement: follow "Used by". If a word is not clear, follow the
-   link to its meaning.
+   need more than one statement: follow "Uses" and "Used by". If a word is not clear,
+   follow the link to its meaning.
 3. Read the status of what you find:
 
 ==================== ===================================================================
@@ -30,7 +30,7 @@ nothing              There is no statement for it. The other chapters and the NX
 If a decided statement and another text of NeXus disagree, open an issue. The other text
 applies until the NIAC gives the statements on that topic precedence.
 
-To cite a statement in this manual, use its ID as the target:
+To cite a statement in this manual, refer to its ID:
 ``:ref:`content.group.class``` gives :ref:`content.group.class`. Elsewhere, use its
 address in :ref:`Specification-List`.
 
@@ -53,7 +53,8 @@ Add or change a statement
    list, if the list cannot become longer. Put one of them in each bullet, without
    overlap, and do not combine them with "and" or "or". Use a defined word in its
    defined meaning only, also outside the statements: each one becomes a link. Do not
-   use another word for the same thing. If you need a new word, add a term.
+   use another word for the same thing. If you need a new
+   word, add a term, or add it to the :ref:`basic words <Specification-BasicWords>`.
 6. If you change a term, read each statement in its list "Used by".
 7. Add an example that follows the rule and one that breaks it, with the expected result
    for each item: see :ref:`Specification-Cases`. Check that the statement is so exact
@@ -97,7 +98,7 @@ rule. The manual shows it. The web page highlights the lines to which the statem
 applies, and marks their validity. In the box of a rule, these are the items that break
 this rule. In other places, they are the items that break any rule. To highlight other
 lines, for example in an example that follows the rule, give the option ``:highlight:``.
-Its value is one or more line numbers. The first line of the example is 1.
+It has one or more line numbers. The first line of the example is 1.
 
 If a page becomes too long, split it, and keep the IDs.
 

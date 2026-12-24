@@ -54,21 +54,29 @@ Which NeXus items can describe an item
    - the group is not the root group;
    - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.
 
-   The application definition of the entry is the one in the compared release that the
-   field ``definition`` of the entry group names. There is no application definition of
-   the entry in these cases:
+   The application definition of the entry is the application definition for which both
+   of these are true:
+
+   - it is in the compared release;
+   - its NeXus name is equal to the value of the field ``definition`` of the entry
+     group.
+
+   There is no application definition of the entry in these cases:
 
    - there is no entry group;
    - the field ``definition`` is missing;
-   - the field ``definition`` does not name one application definition in the compared
-     release.
+   - no application definition in the compared release has this NeXus name.
 
 .. term:: check.root.class
    :words: comparison class
 
-   The comparison class of a group is the NeXus class in the compared release with the
-   name that is the class of the group. The comparison class of the root group is always
-   :ref:`NXroot`, also if the root group has another class.
+   The comparison class of a group is:
+
+   - for the root group: :ref:`NXroot`, also if the root group has another class;
+   - for another group: the NeXus class in the compared release with a NeXus name that
+     is equal to the class of the group.
+
+   Another group has no comparison class if there is no such NeXus class.
 
 .. term:: check.item.kind
    :words: kind
@@ -78,8 +86,8 @@ Which NeXus items can describe an item
    - A link counts as an item with its own name.
    - The kind and the other properties of a link are those of its target.
    - A link without an existing target has no kind.
-   - The kind and the type of a NeXus link are those of its target.
-   - A NeXus link without an existing target has no kind.
+   - The kind and the type of a NeXus link are those of its NeXus target.
+   - A NeXus link without an existing NeXus target has no kind.
 
    .. explanation::
 
@@ -132,9 +140,9 @@ Which NeXus items can describe an item
 
    - All of these are true:
 
-     - G is the entry group of the items in it;
-     - N has the type ``NXentry``, with any name;
-     - N belongs to the application definition that the field ``definition`` of G names.
+     - G is the entry group of the items that it directly contains;
+     - N has the type ``NXentry``, with any NeXus name;
+     - N belongs to the application definition of the entry for these items.
 
    - Both of these are true:
 
@@ -156,8 +164,8 @@ Which NeXus items can describe an item
    .. explanation::
 
       An application definition thus only adds candidates. The rules are the same with
-      and without it. In the example, :ref:`NXentry` does not contain a group of type
-      ``NXsource``, but the application definition :ref:`NXmx` adds one.
+      and without it. In the example, :ref:`NXentry` does not contain a NeXus group
+      of type ``NXsource``, but the application definition :ref:`NXmx` adds one.
 
    .. case::
       :highlight: 3, 5
@@ -379,6 +387,7 @@ Not decided here
 ################
 
 - which release is the compared release. The attribute ``NeXus_release`` of
-  :ref:`NXroot` can name a release, but it is optional.
+  :ref:`NXroot` can say which one, but it is optional.
+- if the field ``definition`` can be an array with one element.
 - what follows if the attribute ``version`` of the field ``definition`` is not the
   version of the application definition in the compared release.

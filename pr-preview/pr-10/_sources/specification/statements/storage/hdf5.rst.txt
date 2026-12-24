@@ -36,7 +36,8 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
 
 .. term:: storage.hdf5.link.target
 
-   In an HDF5 file, the HDF5 attribute ``target`` holds the target of a link.
+   In an HDF5 file, the HDF5 attribute ``target`` holds the path of the target of a
+   link.
 
    .. explanation::
 

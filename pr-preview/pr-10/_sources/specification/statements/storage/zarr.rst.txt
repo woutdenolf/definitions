@@ -34,7 +34,8 @@ These statements are for the Zarr formats 2 and 3.
 
 .. term:: storage.zarr.link.target
 
-   In a Zarr hierarchy, the user attribute ``target`` holds the target of a link.
+   In a Zarr hierarchy, the user attribute ``target`` holds the path of the target of a
+   link.
 
    .. explanation::
 

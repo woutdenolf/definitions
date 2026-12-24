@@ -27,9 +27,17 @@ There are two kinds of statements:
 
 In the whole chapter, a dotted line marks a link to the meaning of a word, to a
 statement or to a NeXus class. In the heading and the labels of a statement, it marks a
-link to this guide. Move the mouse over it to see the text, or click on it. The words
-"data file", "group", "field", "attribute" and "link" occur often. They are thus links
-only at their first use in a statement.
+link to this guide. Move the mouse over it to see the text, or click on it.
+
+A word in a statement is one of these:
+
+- A *key word* says how strict a rule is, such as MUST. Its meaning comes from BCP 14.
+- A *defined word* has the exact meaning that a term gives it, such as "item". Some of
+  these words occur often, such as "group" and "name". They are links only at their
+  first use in a statement.
+- A *basic word* has its normal meaning in English.
+- A *word of a file format*, such as "HDF5 attribute", has the meaning that this format
+  gives it.
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 `BCP 14 <https://www.rfc-editor.org/info/bcp14>`__, when they are in capitals. In short:
@@ -40,15 +48,23 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 - :label:`SHOULD NOT`: it is not recommended. There can be good reasons to do it.
 - :label:`MAY`: it is allowed. A file cannot break a rule with MAY.
 
+.. _Specification-BasicWords:
+
+The defined words need basic words, because terms cannot define each other in a circle.
+Most basic words are everyday words. These look like technical words, but they have no
+term on purpose: "array", "contains", "data", "dimensions", "directly", "elements",
+"file format", "part", "regular expression", "release" and "text".
+
 Each statement is in a box. The label at the top says if it is a rule or a term,
 and its status. The text under the label is the statement. Only this text is
 :ref:`normative <Specification-Normative>`. Open "Details" in the box to see:
 
-- *ID*: the name of the statement, which is also its heading. It is a link to
-  the address to use when you cite the statement.
+- *ID*: the heading of the statement. It is a link to the address to use when you cite
+  the statement.
 - *Decision*: the link to the decision of the NIAC. A proposed statement has none.
 - *Encoded by*: the parts of ``nxdl.xsd`` or ``nxdlTypes.xsd`` that cite the statement.
-- *Used by*: the statements that use this one.
+- *Uses*: the statements with the defined words in this one, and those that it cites.
+- *Used by*: the opposite, the statements that use this one.
 
 Each statement has a status:
 
@@ -105,6 +121,6 @@ green, a check mark         valid
 no mark                     none: the item is ignored, or the line is not an item
 =========================== ======================================================
 
-An example is for all file formats, or for the one that its title names. All examples
+An example is for all file formats, or for the one in its title. All examples
 are in ``rules.json`` (see :doc:`../statements`), so that a validator can use them as
 tests.

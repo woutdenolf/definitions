@@ -64,12 +64,12 @@ This is how to find if NeXus describes the group ``sample``:
 
 1. ``sample`` is in ``entry``, and ``entry`` has the class ``NXentry``. So look in the
    NXDL file of ``NXentry``.
-2. That file contains a group of type ``NXsample``, which can have any name.
-3. The class is the same and the name is allowed. So this group in the NXDL file
+2. That file contains a NeXus group of type ``NXsample``, which allows all names.
+3. The class is the same and the name is allowed. So this NeXus group
    *matches* ``sample``, and ``sample`` is *described*: see :ref:`check.item.match` and
    :ref:`check.coverage.described`.
 
-If the field ``definition`` names an application definition, such as :ref:`NXmx`, the
+If the field ``definition`` leads to an application definition, such as :ref:`NXmx`, the
 groups are also compared with the NXDL file of that application definition: see
 :ref:`check.position.candidate`.
 
