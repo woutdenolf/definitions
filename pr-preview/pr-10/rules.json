@@ -546,6 +546,75 @@
         {
           "breaks": [],
           "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  instrument:NXinstrument"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    detector:NXdetector"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "      data = [1, 2]"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "        @long_name = \"Detector counts\""
+        }
+      ],
+      "format": null,
+      "line": 172,
+      "statement": "content.attribute.reserved-prefix"
+    },
+    {
+      "docname": "specification/statements/content",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  instrument:NXinstrument"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    detector:NXdetector"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "      data = [1, 2]"
+        },
+        {
+          "breaks": [
+            "content.attribute.reserved-prefix",
+            "check.attribute.described"
+          ],
+          "coverage": "undescribed",
+          "text": "        @NX_class = \"SDS\""
+        }
+      ],
+      "format": null,
+      "line": 181,
+      "statement": "content.attribute.reserved-prefix"
+    },
+    {
+      "docname": "specification/statements/content",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
           "text": "/:NXroot"
         },
         {
@@ -555,7 +624,7 @@
         }
       ],
       "format": null,
-      "line": 172,
+      "line": 200,
       "statement": "content.root.class"
     },
     {
@@ -575,7 +644,7 @@
         }
       ],
       "format": null,
-      "line": 178,
+      "line": 206,
       "statement": "content.root.class"
     },
     {
@@ -1082,6 +1151,14 @@
         "content.item.kinds"
       ],
       "words": "validity"
+    },
+    "content.attribute.reserved-prefix": {
+      "docname": "specification/statements/content",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "An attribute SHOULD NOT have a name that starts with ``NX_``.",
+      "status": "proposed",
+      "uses": []
     },
     "content.file.content": {
       "docname": "specification/statements/content",

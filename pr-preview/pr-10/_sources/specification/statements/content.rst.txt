@@ -155,6 +155,34 @@ Names of items
 
       tomography_of_the_first_sample_with_very_high_resolution_part_12:NXentry  # content.item.name-length
 
+.. rule:: content.attribute.reserved-prefix
+
+   An attribute SHOULD NOT have a name that starts with ``NX_``.
+
+   .. explanation::
+
+      This prefix is :ref:`reserved for NeXus <reserved_prefixes>`. A file format can
+      use a name with this prefix to store a property. Example: in HDF5, ``NX_class``
+      holds the class of a group. There it is not an attribute of the content, so it
+      does not break this rule. On a field it does, because a field has no class.
+
+   .. case::
+      :mark: 5
+
+      entry:NXentry
+        instrument:NXinstrument
+          detector:NXdetector
+            data = [1, 2]
+              @long_name = "Detector counts"
+
+   .. case::
+
+      entry:NXentry
+        instrument:NXinstrument
+          detector:NXdetector
+            data = [1, 2]
+              @NX_class = "SDS"  # undescribed, content.attribute.reserved-prefix, check.attribute.described
+
 The root group
 ##############
 

@@ -282,6 +282,37 @@
 </dl>
 </details>
 </section>
+<section class="nx-statement nx-rule" id="content.attribute.reserved-prefix">
+<h3>content.attribute.reserved-prefix<a class="headerlink" href="#content.attribute.reserved-prefix" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>An attribute SHOULD NOT have a name that starts with <code class="docutils literal notranslate"><span class="pre">NX_</span></code>.</p>
+</div>
+<div class="nx-explanation docutils container">
+<p><strong>Explanation</strong></p>
+<p>This prefix is <a class="nx-term reference internal" href="../../datarules.html#reserved-prefixes"><span class="std std-ref">reserved for NeXus</span></a>. A file format can use a name with this prefix to store a <a class="nx-term reference internal" href="#content.item.properties" title="The properties of an item are: the name and the class of a group; the name, data type, shape, value and units of a field; the name, data type, shape and value of an attribute; the name and the target of a link."><span>property</span></a>. Example: in HDF5, <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> holds the class of a group. There it is not an attribute of the <a class="nx-term reference internal" href="#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>, so it does not <a class="nx-term reference internal" href="check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> this rule. On a field it does, because a field has no class.</p>
+</div>
+<p><strong>Correct example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>                           # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>instrument:NXinstrument</span>               # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span>detector:NXdetector</span>                 # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+      <span>data = [1, 2]</span>                     # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+        <span class="nx-correct">&#64;long_name = &quot;Detector counts&quot;</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span></pre>
+<p><strong>Wrong example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>              # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>instrument:NXinstrument</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span>detector:NXdetector</span>    # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+      <span>data = [1, 2]</span>        # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+        <span class="nx-wrong">&#64;NX_class = &quot;SDS&quot;</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#content.attribute.reserved-prefix" title="An attribute SHOULD NOT have a name that starts with NX_."><span class="std std-ref">content.attribute.reserved-prefix</span></a>,
+                           # <a class="nx-term reference internal" href="check.html#check.attribute.described" title="An attribute SHOULD be described."><span class="std std-ref">check.attribute.described</span></a></pre>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../statements.html#content.attribute.reserved-prefix" title="An attribute SHOULD NOT have a name that starts with NX_."><code class="docutils literal notranslate"><span class="pre">content.attribute.reserved-prefix</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
 </section>
 <section id="the-root-group">
 <h2><span class="section-number">3.4.2.4. </span>The root group<a class="headerlink" href="#the-root-group" title="Link to this heading">¶</a></h2>
@@ -354,6 +385,7 @@
 <li><a class="reference internal" href="#names-of-items">3.4.2.3. Names of items</a><ul>
 <li><a class="reference internal" href="#content.item.name-pattern">content.item.name-pattern</a></li>
 <li><a class="reference internal" href="#content.item.name-length">content.item.name-length</a></li>
+<li><a class="reference internal" href="#content.attribute.reserved-prefix">content.attribute.reserved-prefix</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#the-root-group">3.4.2.4. The root group</a><ul>

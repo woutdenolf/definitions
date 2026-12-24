@@ -104,49 +104,55 @@
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.group.class" title="A group below the root group SHOULD have a class."><span>content.group.class</span></a></p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.attribute.reserved-prefix" title="An attribute SHOULD NOT have a name that starts with NX_."><span>content.attribute.reserved-prefix</span></a></p></td>
+<td><div class="docutils container">
+<p>An attribute SHOULD NOT have a name that starts with <code class="docutils literal notranslate"><span class="pre">NX_</span></code>.</p>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="content.html#content.group.class" title="A group below the root group SHOULD have a class."><span>content.group.class</span></a></p></td>
 <td><div class="docutils container">
 <p>A group <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> SHOULD have a class.</p>
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="content.html#content.group.name" title="A group below the root group SHOULD have a name."><span>content.group.name</span></a></p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.group.name" title="A group below the root group SHOULD have a name."><span>content.group.name</span></a></p></td>
 <td><div class="docutils container">
 <p>A group <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> SHOULD have a name.</p>
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.item.name-length" title="An item below the root group that has a name SHOULD have a name of at most 63 characters."><span>content.item.name-length</span></a></p></td>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="content.html#content.item.name-length" title="An item below the root group that has a name SHOULD have a name of at most 63 characters."><span>content.item.name-length</span></a></p></td>
 <td><div class="docutils container">
 <p>An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> that has a name SHOULD have a name of at most 63 characters.</p>
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="content.html#content.item.name-pattern" title="An item below the root group that has a name MUST have a name that fits the regular expression ^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$."><span>content.item.name-pattern</span></a></p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.item.name-pattern" title="An item below the root group that has a name MUST have a name that fits the regular expression ^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$."><span>content.item.name-pattern</span></a></p></td>
 <td><div class="docutils container">
 <p>An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> that has a name MUST have a name that fits the regular expression <code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$</span></code>.</p>
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.root.class" title="The root group MUST have the class NXroot."><span>content.root.class</span></a></p></td>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="content.html#content.root.class" title="The root group MUST have the class NXroot."><span>content.root.class</span></a></p></td>
 <td><div class="docutils container">
 <p>The <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> MUST have the class <a class="nx-term reference internal" href="../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>.</p>
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="storage/hdf5.html#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element."><span>storage.hdf5.group.class-value</span></a></p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="storage/hdf5.html#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element."><span>storage.hdf5.group.class-value</span></a></p></td>
 <td><div class="docutils container">
 <p>A group in an HDF5 file that has the HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element.</p>
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="storage/zarr.html#storage.zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element."><span>storage.zarr.group.class-value</span></a></p></td>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="storage/zarr.html#storage.zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element."><span>storage.zarr.group.class-value</span></a></p></td>
 <td><div class="docutils container">
 <p>A group in a Zarr hierarchy that has the user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element.</p>
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="vocab.html#vocab.default.last-group" title="The attribute default MUST lead to a group with the class NXdata or NXentry, in one or more steps. In each step, the value of default is the name of a group in the group that has this attribute. If the named group has one of these classes, the steps stop. If not, the next step uses its attribute default."><span>vocab.default.last-group</span></a></p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="vocab.html#vocab.default.last-group" title="The attribute default MUST lead to a group with the class NXdata or NXentry, in one or more steps. In each step, the value of default is the name of a group in the group that has this attribute. If the named group has one of these classes, the steps stop. If not, the next step uses its attribute default."><span>vocab.default.last-group</span></a></p></td>
 <td><div class="docutils container">
 <p>The attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> MUST lead to a group with the class <a class="nx-term reference internal" href="../../classes/base_classes/NXdata.html#nxdata" title="The NXdata class is designed to encapsulate all the information required for a set of data to be plotted."><span class="std std-ref">NXdata</span></a> or <a class="nx-term reference internal" href="../../classes/base_classes/NXentry.html#nxentry" title="(required) NXentry describes the measurement."><span class="std std-ref">NXentry</span></a>, in one or more steps. In each step, the value of <code class="docutils literal notranslate"><span class="pre">default</span></code> is the name of a group in the group that has this attribute. If the named group has one of these classes, the steps stop. If not, the next step uses its attribute <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p>
 </div>
