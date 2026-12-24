@@ -13,9 +13,13 @@ What one NeXus class says, and the conventions that NeXus classes share.
 
    .. explanation::
 
-      That ``NXentry`` can be the last group comes from :doc:`/datarules`. The steps can
-      go through ignored groups. What ``NXdata`` requires from the last group is not
-      covered yet.
+      ``default`` leads to the data to plot, which is in a group ``NXdata``. The last
+      group can also be an ``NXentry`` without the attribute ``default``. The data to plot
+      is then in any ``NXdata`` in it: see :ref:`Data Rules <Find-Plottable-Data-v3>`. The
+      steps can go through ignored groups.
+
+      This rule does not say if the ``NXdata`` can be plotted, for example if it has the
+      attribute ``signal``.
 
    .. case::
       :mark: 2
@@ -27,6 +31,14 @@ What one NeXus class says, and the conventions that NeXus classes share.
           raw  # ignored
             @default = "scan"  # ignored
             scan:NXdata  # ignored
+
+   .. case::
+      :mark: 2
+
+      /:NXroot
+        @default = "entry"
+        entry:NXentry
+          data:NXdata
 
    .. case::
 

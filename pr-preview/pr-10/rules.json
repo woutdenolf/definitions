@@ -856,7 +856,35 @@
         }
       ],
       "format": null,
-      "line": 23,
+      "line": 27,
+      "statement": "vocab.default.last-group"
+    },
+    {
+      "docname": "specification/statements/vocab",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "/:NXroot"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  @default = \"entry\""
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    data:NXdata"
+        }
+      ],
+      "format": null,
+      "line": 38,
       "statement": "vocab.default.last-group"
     },
     {
@@ -881,7 +909,7 @@
         }
       ],
       "format": null,
-      "line": 34,
+      "line": 46,
       "statement": "vocab.default.last-group"
     }
   ],
