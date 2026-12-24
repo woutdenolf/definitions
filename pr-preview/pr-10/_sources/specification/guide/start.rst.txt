@@ -6,8 +6,8 @@ The rules say when a data file is correct. There are two kinds of files:
 
 - A *data file* holds the data of an experiment, for example an HDF5 file or a Zarr
   store. This is the file that you check against NeXus.
-- An *NXDL file* is a part of NeXus. It defines one class, such as :ref:`NXentry`: which
-  groups, fields and attributes it can contain.
+- An *NXDL file* is a part of NeXus. It defines one NeXus class, such as :ref:`NXentry`:
+  which groups, fields and attributes it can contain.
 
 This chapter has two kinds of *statements*:
 
@@ -57,7 +57,7 @@ that breaks it.
 How NeXus describes a group
 ###########################
 
-A base class has an NXDL file, which says what a group of that class can contain. This
+A base class has an NXDL file, which says what a group with that class can contain. This
 is how to find if NeXus describes the group ``sample``:
 
 1. ``sample`` is in ``entry``, and ``entry`` has the class ``NXentry``. So look in the
@@ -82,9 +82,9 @@ You want to                                   Read
 ============================================= ==========================================
 know if a group in your file is correct       :doc:`../statements/content`, then
                                               :doc:`../statements/check`
-know what a class can say                     :doc:`../statements/model`
+know what a NeXus class can say               :doc:`../statements/model`
 know what a word in an NXDL file means        :doc:`../statements/nxdl`
-know the rules of one class or convention     :doc:`../statements/vocab`
+know the rules of a NeXus class or convention :doc:`../statements/vocab`
 know how a file format stores a group         :doc:`../statements/storage/index`
 find the statement with a certain ID          :doc:`../statements`
 write a validator                             all statements, and ``rules.json`` in

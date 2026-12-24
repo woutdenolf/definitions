@@ -1,6 +1,6 @@
-==================================================
-NXDL: how an NXDL file writes what a class can say
-==================================================
+========================================================
+NXDL: how an NXDL file writes what a NeXus class can say
+========================================================
 
 See :doc:`model` for what each part means.
 
@@ -41,8 +41,8 @@ See :doc:`model` for what each part means.
 
    .. explanation::
 
-      ``nxdl.xsd`` declares the default ``specified``, and says in its text that a group
-      without a name is different. An XML parser that fills in the defaults of
+      ``nxdl.xsd`` declares the default ``specified``, and says in its text that a NeXus
+      group without a name is different. An XML parser that fills in the defaults of
       ``nxdl.xsd`` does not know this.
 
 .. term:: nxdl.class.ignore-extra
@@ -51,7 +51,9 @@ See :doc:`model` for what each part means.
    file. It ignores extra fields if ``ignoreExtraFields`` is true there, and it ignores
    extra attributes if ``ignoreExtraAttributes`` is true there.
 
-NXDL has no word for a base class that ignores its content.
+.. term:: nxdl.class.ignore-content
+
+   A base class ignores its content if ``ignoreContent`` is true in its own NXDL file.
 
 Not decided here
 ################

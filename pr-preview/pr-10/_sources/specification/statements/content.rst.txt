@@ -7,6 +7,42 @@ What a data file can hold, in any file format.
 Terms
 #####
 
+.. term:: content.file.meaning
+   :words: data file, data files
+   :link-once:
+
+   A data file holds data in one file format. It can be more than one file on disk.
+
+   .. explanation::
+
+      Example: a Zarr hierarchy can be a directory with many files. It is one data file.
+
+.. term:: content.group.meaning
+   :words: group, groups
+   :link-once:
+
+   A group is a part of a data file that can contain other parts. It has no value.
+
+.. term:: content.field.meaning
+   :words: field, fields
+   :link-once:
+
+   A field is a part of a data file that has a value and that a group directly contains.
+
+.. term:: content.attribute.meaning
+   :words: attribute, attributes
+   :link-once:
+
+   An attribute is a name with a value that is attached to one group or one field. It has
+   no attributes itself.
+
+.. term:: content.link.meaning
+   :words: link, links
+   :link-once:
+
+   A link is a part of a data file that a group directly contains and that points to a
+   group or a field, which is its target. The target can be missing.
+
 .. term:: content.file.content
    :words: content
 
@@ -46,9 +82,9 @@ Terms
    :words: below
 
    An item is below a group if the group directly contains it, if it is an attribute of
-   a field that the group directly contains, or if it is below another group that the
-   group directly contains. What is in the target of a link is not below the group of
-   the link.
+   the group or of a field that the group directly contains, or if it is below another
+   group that the group directly contains. What is in the target of a link is not below
+   the group of the link.
 
 .. term:: content.item.path
    :words: content path, content paths
@@ -67,6 +103,18 @@ Terms
 
 Groups
 ######
+
+.. term:: content.group.class-text
+   :words: class, classes
+
+   The class of a group is a text that is meant to say what the group contains. Any text
+   is possible.
+
+   .. explanation::
+
+      A typing error, such as ``NXsampel``, is thus also a class. The rule
+      :ref:`check.group.base-class` says that it is invalid. What NeXus says about
+      ``NXsample`` is a NeXus class.
 
 .. rule:: content.group.class
 
@@ -143,8 +191,8 @@ Names of items
 
       Every file format can store a name of at most 63 characters. HDF4 and some
       software can cut or refuse a longer name. In a data file, a longer name is thus
-      valid but not recommended. In a class, it is not possible: see
-      :ref:`model.item.name-length`.
+      valid but not recommended. In a NeXus class, it is not possible:
+      see :ref:`model.item.name-length`.
 
    .. case::
       :mark: 1

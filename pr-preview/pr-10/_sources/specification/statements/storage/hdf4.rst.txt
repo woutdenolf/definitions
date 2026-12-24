@@ -16,9 +16,9 @@ files that have them.
    :ref:`storage.hdf4.item.properties` says. The objects of
    :ref:`storage.hdf4.link.target` are links. The root group contains the vgroups and
    the SDSs that are in no other group, and its attributes are the global attributes of
-   the file. A vgroup with the class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``,
-   ``RIG0.0`` or ``RI0.0``, and a coordinate variable of the HDF4 library, are not
-   items.
+   the file. A vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``,
+   ``UDim0.0``, ``RIG0.0`` or ``RI0.0``, and a coordinate variable of the HDF4 library,
+   are not items.
 
    .. explanation::
 
@@ -32,18 +32,18 @@ files that have them.
 
 .. term:: storage.hdf4.group.class
 
-   In an HDF4 file, the class of a group is the class of its vgroup. A vgroup with an
-   empty class is a group without a class. The class of the root group is the value of
-   the global attribute ``NX_class``, without null characters at the end. Without this
-   attribute, it is :ref:`NXroot`.
+   In an HDF4 file, the class of a group is the HDF4-class of its vgroup. A vgroup with
+   an empty HDF4-class is a group without a class. The class of the root group is the
+   value of the global attribute ``NX_class``, without null characters at the end.
+   Without this global attribute, it is :ref:`NXroot`.
 
 .. term:: storage.hdf4.link.target
 
-   In an HDF4 file, a vgroup with the class ``NAPIlink`` and an SDS with the attribute
-   ``NAPIlink`` are links. Their own name is the name of the link. The two numbers in
-   their attribute ``NAPIlink`` are the tag and the reference number of the target. A
-   vgroup or an SDS that is in more than one group is a link in each of these groups,
-   except in the group in the path that its HDF4 attribute ``target`` gives.
+   In an HDF4 file, a vgroup with the HDF4-class ``NAPIlink`` and an SDS with the
+   HDF4 attribute ``NAPIlink`` are links. Their own name is the name of the link. The two
+   numbers in their HDF4 attribute ``NAPIlink`` are the tag and the reference number of the
+   target. A vgroup or an SDS that is in more than one group is a link in each of these
+   groups, except in the group in the path that its HDF4 attribute ``target`` gives.
 
 .. term:: storage.hdf4.item.properties
 

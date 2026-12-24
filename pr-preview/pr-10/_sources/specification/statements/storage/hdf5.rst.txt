@@ -14,7 +14,7 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
 .. term:: storage.hdf5.group.class
 
    In an HDF5 file, the class of a group is the value of its HDF5 attribute
-   ``NX_class``. A group without this attribute has no class, but a root group without
+   ``NX_class``. A group without this HDF5 attribute has no class, but a root group without
    it has the class :ref:`NXroot`. A group with a value that
    :ref:`storage.hdf5.group.class-value` does not allow has a class that is not a base
    class.
@@ -40,7 +40,7 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
 .. rule:: storage.hdf5.group.class-value
 
    A group in an HDF5 file that has the HDF5 attribute ``NX_class`` MUST have one string
-   that is not empty as the value of this attribute, as a scalar or as an array with one
+   that is not empty as the value of this HDF5 attribute, as a scalar or as an array with one
    element.
 
    .. case::

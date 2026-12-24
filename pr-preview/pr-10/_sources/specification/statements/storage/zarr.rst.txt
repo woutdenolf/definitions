@@ -14,7 +14,7 @@ These statements are for the Zarr formats 2 and 3.
 .. term:: storage.zarr.group.class
 
    In a Zarr hierarchy, the class of a group is the value of its user attribute
-   ``NX_class``. A group without this attribute has no class, but a root group without
+   ``NX_class``. A group without this user attribute has no class, but a root group without
    it has the class :ref:`NXroot`. A group with a value that
    :ref:`storage.zarr.group.class-value` does not allow has a class that is not a base
    class.
@@ -39,7 +39,7 @@ These statements are for the Zarr formats 2 and 3.
 .. rule:: storage.zarr.group.class-value
 
    A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have one
-   string that is not empty as the value of this attribute, as a string or as a list
+   string that is not empty as the value of this user attribute, as a string or as a list
    with one element.
 
    .. case::

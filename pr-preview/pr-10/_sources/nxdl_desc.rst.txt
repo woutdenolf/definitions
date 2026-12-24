@@ -632,6 +632,18 @@ Attributes of definitionType
     otherwise ``extends="NXobject"`` should be used.
     
 
+@ignoreContent
+++++++++++++++
+
+    
+
+    Only for a base class. If ``ignoreContent="true"``, everything in a
+    group with this class is ignored. This includes the groups, fields and
+    attributes that this NXDL file or an NXDL file that it extends declares.
+    The ``ignoreExtra*`` attributes are only about what is not declared.
+    An NXDL file that extends this one does not inherit ``ignoreContent``.
+    
+
 @ignoreExtraAttributes
 ++++++++++++++++++++++
 

@@ -49,8 +49,9 @@ Which NeXus items can describe an item
 .. term:: check.root.class
    :words: comparison class
 
-   The comparison class of a group is its class. The comparison class of the root group
-   is always :ref:`NXroot`, also if the root group has another class.
+   The comparison class of a group is the NeXus class with the name that is the class of
+   the group. The comparison class of the root group is always :ref:`NXroot`, also if
+   the root group has another class.
 
 .. term:: check.item.kind
    :words: kind
@@ -108,7 +109,7 @@ Which NeXus items can describe an item
    The candidates for an item in a group are the NeXus items that belong to the
    comparison class of that group, and the NeXus items that belong to each NeXus group
    that the group corresponds to. The candidates for an attribute of a field are the
-   attributes that belong to each candidate that matches the field.
+   NeXus items for attributes that belong to each candidate that matches the field.
 
    .. explanation::
 

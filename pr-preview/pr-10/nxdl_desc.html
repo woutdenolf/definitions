@@ -377,6 +377,16 @@ to <em>subclass</em> from another NXDL,
 otherwise <code class="docutils literal notranslate"><span class="pre">extends=&quot;NXobject&quot;</span></code> should be used.</p>
 </div></blockquote>
 </section>
+<section id="ignorecontent">
+<h4>&#64;ignoreContent<a class="headerlink" href="#ignorecontent" title="Link to this heading">¶</a></h4>
+<blockquote>
+<div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreContent=&quot;true&quot;</span></code>, everything in a
+group with this class is ignored. This includes the groups, fields and
+attributes that this NXDL file or an NXDL file that it extends declares.
+The <code class="docutils literal notranslate"><span class="pre">ignoreExtra*</span></code> attributes are only about what is not declared.
+An NXDL file that extends this one does not inherit <code class="docutils literal notranslate"><span class="pre">ignoreContent</span></code>.</p>
+</div></blockquote>
+</section>
 <section id="ignoreextraattributes">
 <h4>&#64;ignoreExtraAttributes<a class="headerlink" href="#ignoreextraattributes" title="Link to this heading">¶</a></h4>
 <blockquote>
@@ -1331,6 +1341,7 @@ for more details.</p>
 <li><a class="reference internal" href="#attributes-of-definitiontype">Attributes of definitionType</a></li>
 <li><a class="reference internal" href="#category">&#64;category</a></li>
 <li><a class="reference internal" href="#extends">&#64;extends</a></li>
+<li><a class="reference internal" href="#ignorecontent">&#64;ignoreContent</a></li>
 <li><a class="reference internal" href="#ignoreextraattributes">&#64;ignoreExtraAttributes</a></li>
 <li><a class="reference internal" href="#ignoreextrafields">&#64;ignoreExtraFields</a></li>
 <li><a class="reference internal" href="#ignoreextragroups">&#64;ignoreExtraGroups</a></li>

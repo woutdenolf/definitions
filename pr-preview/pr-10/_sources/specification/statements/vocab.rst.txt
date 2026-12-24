@@ -1,28 +1,8 @@
-==============================
-Classes and shared conventions
-==============================
+====================================
+NeXus classes and shared conventions
+====================================
 
-What one class says, and the conventions that classes share.
-
-.. term:: vocab.nxcollection.content
-
-   The class :ref:`NXcollection` ignores its content.
-
-   .. explanation::
-
-      ``NXcollection`` extends :ref:`NXobject`, which contains NeXus groups such as
-      ``NXdata``. Without this statement, a group ``NXdata`` in an ``NXcollection``
-      would not be ignored.
-
-   .. case::
-
-      entry:NXentry
-        stuff:NXcollection
-          scan:NXdata  # ignored
-          holder:NXsample  # ignored
-          notes  # ignored
-          det:NXdetecor  # ignored
-            x = 1  # ignored
+What one NeXus class says, and the conventions that NeXus classes share.
 
 .. rule:: vocab.default.last-group
 

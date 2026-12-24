@@ -1,16 +1,17 @@
-===========================
-Model: what a class can say
-===========================
+=================================
+Model: what a NeXus class can say
+=================================
 
-What a NeXus definition can say about a class, whatever the language it is written in.
+What a NeXus definition can say about a NeXus class, in any language.
 :doc:`nxdl` says how an NXDL file writes it.
 
 .. term:: model.class.definition
-   :words: NeXus definition, NeXus definitions
+   :words: NeXus class, NeXus classes, NeXus definition, NeXus definitions
 
-   A NeXus definition defines one class, in one release of NeXus. It has a name, which
-   is the name of the class, and a category, which is base or application. It can extend
-   one other NeXus definition.
+   A NeXus class says what a group can contain, for one purpose, such as the description
+   of a detector. A NeXus definition defines one NeXus class, in one release of NeXus.
+   The NeXus definition has a name, which is the name of the NeXus class, and a
+   category, which is base or application. It can extend one other NeXus definition.
 
 .. term:: model.class.name-prefix
 
@@ -24,8 +25,8 @@ What a NeXus definition can say about a class, whatever the language it is writt
 
    .. explanation::
 
-      A class name without a NeXus definition, such as a typing error, is thus not a
-      base class.
+      A class without a NeXus definition, such as a typing error, is thus not a base
+      class.
 
 .. term:: model.class.application
    :words: application definition, application definitions
@@ -35,11 +36,11 @@ What a NeXus definition can say about a class, whatever the language it is writt
 .. term:: model.item.kinds
    :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links
 
-   A NeXus item is a group, field, attribute or link that a NeXus definition contains,
-   directly or in another NeXus item. A NeXus group is a NeXus item that is a group. It
-   has a type, which is the name of a class. A NeXus link is a NeXus item that is a
-   link. It has a target, which is another NeXus item. Each NeXus item has a name, but a
-   NeXus group can also have none.
+   A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus
+   definition contains it, directly or in another NeXus item. A NeXus group is a NeXus
+   item for groups. It has a type, which is the name of a NeXus class. A NeXus link is a
+   NeXus item for links. It has a target, which is another NeXus item. Each NeXus item
+   has a name, but a NeXus group can also have none.
 
    .. explanation::
 
@@ -59,8 +60,8 @@ What a NeXus definition can say about a class, whatever the language it is writt
 
    .. explanation::
 
-      A class does not say in which file format its data is stored. Its names must thus
-      be usable in every file format.
+      A NeXus class does not say in which file format its data is stored. Its names must
+      thus be usable in every file format.
 
 .. term:: model.item.allowed-names
    :words: allows the name
@@ -83,13 +84,13 @@ What a NeXus definition can say about a class, whatever the language it is writt
    directly contains it. If a NeXus definition extends another one, what belongs to the
    extended one also belongs to it. If both contain a NeXus group with the same type and
    the same name (or both without a name), these are one NeXus item: what belongs to one
-   of them belongs to it. The same is true for two fields, two attributes or two links
-   with the same name.
+   of them belongs to it. The same is true for two other NeXus items with the same name
+   that are both for fields, both for attributes or both for links.
 
    .. explanation::
 
-      Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a group of
-      type ``NXdata``. This NeXus group thus belongs to ``NXcollection``.
+      Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a NeXus
+      group of type ``NXdata``. This NeXus group thus belongs to ``NXcollection``.
 
 .. term:: model.class.ignore-extra
    :words: ignores extra groups, ignores extra fields, ignores extra attributes
@@ -106,10 +107,38 @@ What a NeXus definition can say about a class, whatever the language it is writt
 .. term:: model.class.ignore-content
    :words: ignores its content
 
-   A base class can say that it ignores its content: each item below a group of this
+   A base class can say that it ignores its content: each item below a group with this
    class, also if a NeXus item matches it. A NeXus definition that extends it does not
    inherit this.
 
    .. explanation::
 
-      Example: :ref:`vocab.nxcollection.content`.
+      The base class :ref:`NXcollection` says this. Everything in an ``NXcollection`` is
+      thus ignored, also what NeXus describes:
+
+      - :ref:`NXobject` contains a NeXus group of type ``NXdata``, and ``NXcollection``
+        extends ``NXobject``. A group ``NXdata`` in an ``NXcollection`` is still ignored.
+      - The application definition :ref:`NXspe` says that the ``NXcollection`` with the
+        name ``NXSPE_info`` contains the field ``fixed_energy``. This tells people what to
+        write in the file. The field is still ignored, so it cannot break a rule.
+
+      The name ``NXcollection`` is a poor choice: "collection" does not say that the
+      content is ignored. NeXus has had this class since 2010 and there are many files
+      with it, so the name cannot change.
+
+   .. case::
+
+      entry:NXentry
+        stuff:NXcollection
+          scan:NXdata  # ignored
+          holder:NXsample  # ignored
+          notes  # ignored
+          det:NXdetecor  # ignored
+            x = 1  # ignored
+
+   .. case::
+
+      entry:NXentry
+        definition = "NXspe"
+        NXSPE_info:NXcollection
+          fixed_energy = 25  # ignored

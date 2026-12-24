@@ -26,8 +26,10 @@ There are two kinds of statements:
   break it. If it defines a word, the word is after "Defines" at the top.
 
 In the whole chapter, a dotted line marks a link to the meaning of a word, to a
-statement or to a class. In the heading and the labels of a statement, it marks a link
-to this guide. Move the mouse over it to see the text, or click on it.
+statement or to a NeXus class. In the heading and the labels of a statement, it marks a
+link to this guide. Move the mouse over it to see the text, or click on it. The words
+"data file", "group", "field", "attribute" and "link" occur often. They are thus links
+only at their first use in a statement.
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 `BCP 14 <https://www.rfc-editor.org/info/bcp14>`__, when they are in capitals. In short:
