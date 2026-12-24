@@ -1370,6 +1370,19 @@
       ],
       "words": "belongs to, belong to"
     },
+    "model.class.name-prefix": {
+      "docname": "specification/statements/model",
+      "encoded-by": [
+        "nxdl.xsd#validNXClassName",
+        "nxdl.xsd#definitionType/name"
+      ],
+      "kind": "term",
+      "statement": "The name of a NeXus definition starts with ``NX``.",
+      "status": "proposed",
+      "uses": [
+        "model.class.definition"
+      ]
+    },
     "model.item.allowed-names": {
       "docname": "specification/statements/model",
       "encoded-by": [],

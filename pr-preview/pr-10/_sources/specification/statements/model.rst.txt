@@ -12,6 +12,10 @@ What a NeXus definition can say about a class, whatever the language it is writt
    is the name of the class, and a category, which is base or application. It can extend
    one other NeXus definition.
 
+.. term:: model.class.name-prefix
+
+   The name of a NeXus definition starts with ``NX``.
+
 .. term:: model.class.base
    :words: base class, base classes
 

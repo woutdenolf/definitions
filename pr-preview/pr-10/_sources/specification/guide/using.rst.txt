@@ -47,7 +47,8 @@ Add or change a statement
 3. Decide if it is a rule or a term. If a file can break it, it is a rule. If it
    says what a word means, or what a part of a file is, it is a term.
 4. Write a rule as one sentence with one key word. Start with the item that the rule is
-   about. Write an exception in the rule itself.
+   about. Write an exception in the rule itself. Say what is correct in a file, never
+   what a validator or another program does, such as "gives a warning".
 5. Use a defined word in its defined meaning only, also outside the statements: each one
    becomes a link. Do not use another word for the same thing. If you need a new word,
    add a term.
