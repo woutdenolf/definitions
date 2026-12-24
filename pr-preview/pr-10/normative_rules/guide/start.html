@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=b9dc1901" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -60,27 +60,19 @@
 <h1><span class="section-number">3.4.1. </span>Start here<a class="headerlink" href="#start-here" title="Link to this heading">¶</a></h1>
 <p>The rules say when a data file is correct. There are two kinds of files:</p>
 <ul class="simple">
-<li><p>A <em>data file</em> holds the data of an experiment, for example an HDF5 file or a Zarr
-store. This is the file that you check against NeXus.</p></li>
-<li><p>An <em>NXDL file</em> is a part of NeXus. It defines one class, such as <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a>: which
-groups, fields and attributes it can contain.</p></li>
+<li><p>A <em>data file</em> holds the data of an experiment, for example an HDF5 file or a Zarr store. This is the file that you check against NeXus.</p></li>
+<li><p>An <em>NXDL file</em> is a part of NeXus. It defines one class, such as <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a>: which groups, fields and attributes it can contain.</p></li>
 </ul>
 <p>This chapter has two kinds of <em>statements</em>:</p>
 <ul class="simple">
-<li><p>A <em>rule</em> says what a file must, should or may do. Example: “A group below the root
-group SHOULD have a class.”</p></li>
-<li><p>A <em>definition</em> says what a word in the rules means. Example: “The root group is the
-one group that is not in another group.”</p></li>
+<li><p>A <em>rule</em> says what a file must, should or may do. Example: “A group <a class="nx-term reference internal" href="../rules/content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="../rules/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> SHOULD have a class.”</p></li>
+<li><p>A <em>definition</em> says what a word in the rules means. Example: “The <a class="nx-term reference internal" href="../rules/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is the one group that is not in another group.”</p></li>
 </ul>
 <p>This page explains the idea with one example, and then says which page to read next.</p>
 <section id="an-example">
 <h2><span class="section-number">3.4.1.1. </span>An example<a class="headerlink" href="#an-example" title="Link to this heading">¶</a></h2>
-<p>This is the content of a small data file, written as text. It can be an HDF5 file or a
-file in another format. Each line is a group, with its name and its class. The class
-says what the group holds. An HDF5 file stores it in the attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. The
-groups <code class="docutils literal notranslate"><span class="pre">sample</span></code>, <code class="docutils literal notranslate"><span class="pre">det</span></code> and <code class="docutils literal notranslate"><span class="pre">other</span></code> are in the group <code class="docutils literal notranslate"><span class="pre">entry</span></code>. The group <code class="docutils literal notranslate"><span class="pre">entry</span></code>
-is in the root group, <code class="docutils literal notranslate"><span class="pre">/</span></code>, which has the class <code class="docutils literal notranslate"><span class="pre">NXroot</span></code>.</p>
-<p>Example. Breaks <a class="reference internal" href="../rules/content.html#content.group.class"><span class="std std-ref">content.group.class</span></a>, <a class="reference internal" href="../rules/check.html#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>:</p>
+<p>This is the <a class="nx-term reference internal" href="../rules/content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a> of a small data file, written as text. It can be an HDF5 file or a file in another format. Each line is a group, with its name and its class. The class says what the group holds. An HDF5 file stores it in the attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. The groups <code class="docutils literal notranslate"><span class="pre">sample</span></code>, <code class="docutils literal notranslate"><span class="pre">det</span></code> and <code class="docutils literal notranslate"><span class="pre">other</span></code> are in the group <code class="docutils literal notranslate"><span class="pre">entry</span></code>. The group <code class="docutils literal notranslate"><span class="pre">entry</span></code> is in the <a class="nx-term reference internal" href="../rules/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, <code class="docutils literal notranslate"><span class="pre">/</span></code>, which has the class <code class="docutils literal notranslate"><span class="pre">NXroot</span></code>.</p>
+<p>Example. <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> <a class="reference internal" href="../rules/content.html#content.group.class"><span class="std std-ref">content.group.class</span></a>, <a class="reference internal" href="../rules/check.html#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   sample:NXsample
   det:NXdetecor
@@ -97,51 +89,39 @@ is in the root group, <code class="docutils literal notranslate"><span class="pr
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">entry</span></code></p></td>
-<td><p>valid</p></td>
-<td><p>The base class <a class="reference internal" href="../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a> describes a group of
-class <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>.</p></td>
+<td><p><a class="nx-term reference internal" href="../rules/check.html#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>valid</span></a></p></td>
+<td><p>The <a class="nx-term reference internal" href="../rules/nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a> <a class="reference internal" href="../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a> describes a group of class <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sample</span></code></p></td>
-<td><p>valid</p></td>
-<td><p>The base class <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a> describes a group of
-class <code class="docutils literal notranslate"><span class="pre">NXsample</span></code>.</p></td>
+<td><p><a class="nx-term reference internal" href="../rules/check.html#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>valid</span></a></p></td>
+<td><p>The <a class="nx-term reference internal" href="../rules/nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a> <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a> describes a group of class <code class="docutils literal notranslate"><span class="pre">NXsample</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">det</span></code></p></td>
-<td><p>invalid</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">NXdetecor</span></code> is a typing error: there is no such
-class. This breaks a rule with MUST:
-<a class="reference internal" href="../rules/check.html#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>.</p></td>
+<td><p><a class="nx-term reference internal" href="../rules/check.html#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NXdetecor</span></code> is a typing error: there is no such class. This <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> a rule with MUST: <a class="reference internal" href="../rules/check.html#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">other</span></code></p></td>
-<td><p>valid but not
-recommended</p></td>
-<td><p>It has no class. This breaks a rule with SHOULD:
-<a class="reference internal" href="../rules/content.html#content.group.class"><span class="std std-ref">content.group.class</span></a>.</p></td>
+<td><p><a class="nx-term reference internal" href="../rules/check.html#check.validity.not-recommended" title="A judged item is valid but not recommended if it is not invalid and breaks a rule with SHOULD or SHOULD NOT."><span>valid but not recommended</span></a></p></td>
+<td><p>It has no class. This <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> a rule with SHOULD: <a class="reference internal" href="../rules/content.html#content.group.class"><span class="std std-ref">content.group.class</span></a>.</p></td>
 </tr>
 </tbody>
 </table>
-<p>“Valid” does not mean complete: no rule checks yet if something is missing in a file.</p>
-<p>Follow one of the links to a rule. You see the rule, its ID, its status, the issue in
-which it is discussed, and an example that breaks it.</p>
+<p>“<a class="nx-term reference internal" href="../rules/check.html#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>Valid</span></a>” does not mean complete: no rule checks yet if something is missing in a file.</p>
+<p>Follow one of the links to a rule. You see the rule, its ID, its status, and an example that <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> it.</p>
 </section>
 <section id="how-a-group-is-checked">
 <h2><span class="section-number">3.4.1.2. </span>How a group is checked<a class="headerlink" href="#how-a-group-is-checked" title="Link to this heading">¶</a></h2>
-<p>The class of a group has an NXDL file, which says what the group can contain. This is
-how to check the group <code class="docutils literal notranslate"><span class="pre">sample</span></code>:</p>
+<p>The class of a group has an NXDL file, which says what the group can contain. This is how to check the group <code class="docutils literal notranslate"><span class="pre">sample</span></code>:</p>
 <ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">sample</span></code> is in <code class="docutils literal notranslate"><span class="pre">entry</span></code>, and <code class="docutils literal notranslate"><span class="pre">entry</span></code> has the class <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>. So look in the
-NXDL file of <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sample</span></code> is in <code class="docutils literal notranslate"><span class="pre">entry</span></code>, and <code class="docutils literal notranslate"><span class="pre">entry</span></code> has the class <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>. So look in the NXDL file of <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>.</p></li>
 <li><p>That file contains a group of type <code class="docutils literal notranslate"><span class="pre">NXsample</span></code>, which can have any name.</p></li>
-<li><p>The class is the same and the name is allowed. So this group in the NXDL file
-<em>matches</em> <code class="docutils literal notranslate"><span class="pre">sample</span></code>, and <code class="docutils literal notranslate"><span class="pre">sample</span></code> is <em>described</em>.</p></li>
+<li><p>The class is the same and the name is allowed. So this group in the NXDL file <em><a class="nx-term reference internal" href="../rules/check.html#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a></em> <code class="docutils literal notranslate"><span class="pre">sample</span></code>, and <code class="docutils literal notranslate"><span class="pre">sample</span></code> is <em><a class="nx-term reference internal" href="../rules/check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></em>.</p></li>
 </ol>
-<p>If the file says that it follows an application definition, such as <a class="reference internal" href="../../classes/applications/NXmx.html#nxmx"><span class="std std-ref">NXmx</span></a>, the
-groups are also compared with the NXDL file of that application definition.</p>
+<p>If the file says that it follows an <a class="nx-term reference internal" href="../rules/nxdl.html#nxdl.class.application" title="An application definition is a NeXus definition with category=&quot;application&quot;, in any folder."><span>application definition</span></a>, such as <a class="reference internal" href="../../classes/applications/NXmx.html#nxmx"><span class="std std-ref">NXmx</span></a>, the groups are also compared with the NXDL file of that <a class="nx-term reference internal" href="../rules/nxdl.html#nxdl.class.application" title="An application definition is a NeXus definition with category=&quot;application&quot;, in any folder."><span>application definition</span></a>.</p>
 </section>
 <section id="where-to-go-next">
 <h2><span class="section-number">3.4.1.3. </span>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
-<p>First read <a class="reference internal" href="reading.html"><span class="doc">Reading the statements</span></a>. It is short, and it explains the words MUST and SHOULD, the
-status of a statement and the syntax of the examples. Then choose:</p>
+<p>First read <a class="reference internal" href="reading.html"><span class="doc">Reading the statements</span></a>. It is short, and it explains the words MUST and SHOULD, the status of a statement and the syntax of the examples. Then choose:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>You want to</p></th>
@@ -150,8 +130,7 @@ status of a statement and the syntax of the examples. Then choose:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>know if a group in your file is correct</p></td>
-<td><p><a class="reference internal" href="../rules/content.html"><span class="doc">Content: what a data file can hold</span></a>, then
-<a class="reference internal" href="../rules/check.html"><span class="doc">Checking a data file against NeXus</span></a></p></td>
+<td><p><a class="reference internal" href="../rules/content.html"><span class="doc">Content: what a data file can hold</span></a>, then <a class="reference internal" href="../rules/check.html"><span class="doc">Checking a data file against NeXus</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>know what a term in an NXDL file means</p></td>
 <td><p><a class="reference internal" href="../rules/nxdl.html"><span class="doc">NXDL: the terms of the NXDL files</span></a></p></td>
@@ -163,18 +142,15 @@ status of a statement and the syntax of the examples. Then choose:</p>
 <td><p><a class="reference internal" href="../statements.html"><span class="doc">All statements</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>write a validator</p></td>
-<td><p>all statements, and <code class="docutils literal notranslate"><span class="pre">rules.json</span></code> in
-<a class="reference internal" href="../statements.html"><span class="doc">All statements</span></a></p></td>
+<td><p>all statements, and <code class="docutils literal notranslate"><span class="pre">rules.json</span></code> in <a class="reference internal" href="../statements.html"><span class="doc">All statements</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>discuss, add or change a statement</p></td>
 <td><p><a class="reference internal" href="layers.html"><span class="doc">Layers and places</span></a>, then <a class="reference internal" href="using.html"><span class="doc">Using and changing the statements</span></a></p></td>
 </tr>
 </tbody>
 </table>
-<p>You do not have to learn the definitions first. In each statement, a defined word is a
-link to its definition.</p>
-<p>All statements are still proposals: the NIAC, the committee that decides about NeXus,
-has not approved them.</p>
+<p>You do not have to learn the definitions first. A defined word has a dotted line: move the mouse over it to see its definition, or click on it.</p>
+<p>All statements are still proposals: the NIAC, the committee that decides about NeXus, has not approved them.</p>
 </section>
 </section>
 

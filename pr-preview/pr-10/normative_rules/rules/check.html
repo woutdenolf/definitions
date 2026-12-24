@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=b9dc1901" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -58,22 +58,18 @@
             
   <section id="checking-a-data-file-against-nexus">
 <h1><span class="section-number">3.4.5. </span>Checking a data file against NeXus<a class="headerlink" href="#checking-a-data-file-against-nexus" title="Link to this heading">¶</a></h1>
-<p>How to decide if a data file is correct. <a class="reference internal" href="../guide/start.html"><span class="doc">Start here</span></a> has a simple example. The
-check gives two results for each group, field and attribute:</p>
+<p>How to decide if a data file is correct. <a class="reference internal" href="../guide/start.html"><span class="doc">Start here</span></a> has a simple example. The check gives two results for each group, field and attribute:</p>
 <ul class="simple">
-<li><p>its <em>coverage</em>: described, undescribed or ignored;</p></li>
-<li><p>its <em>validity</em>: invalid, valid but not recommended, or valid. An ignored item has
-none.</p></li>
+<li><p>its <em><a class="nx-term reference internal" href="#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a></em>: <a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a>, <a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a> or <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a>;</p></li>
+<li><p>its <em><a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a></em>: <a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a>, <a class="nx-term reference internal" href="#check.validity.not-recommended" title="A judged item is valid but not recommended if it is not invalid and breaks a rule with SHOULD or SHOULD NOT."><span>valid but not recommended</span></a>, or <a class="nx-term reference internal" href="#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>valid</span></a>. An <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a> <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> has none.</p></li>
 </ul>
+<p>A program that does this check is called a <em>validator</em>. These statements define the <a class="nx-term reference internal" href="#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a> and the <a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a> of each group, field and attribute. They do not say how a validator shows them to its user: for example, if it gives a warning for an <a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a> field, or lists what it <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a>.</p>
 <section id="overview">
 <span id="normativerules-overview"></span><h2><span class="section-number">3.4.5.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p>The result for a group below the root group, in three steps:</p>
+<p>The result for a group <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, in three steps:</p>
 <ol class="arabic">
-<li><p>Is the group ignored? It is ignored if it is below an ignored group, or in a group
-whose content is not compared (see step 3). It is also ignored if no NXDL file
-describes it here and the class of its parent ignores extra groups. An ignored group
-has no result.</p></li>
-<li><p>If it is not ignored, do these checks. The worst result is the result of the group.</p>
+<li><p>Is the group <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a>? It is <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a> if it is <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> an <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a> group, or in a group in which nothing is compared (see step 3). It is also <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a> if no NXDL file describes it here and the class of its parent <a class="nx-term reference internal" href="nxdl.html#nxdl.ignore-extra.values" title="A base class ignores extra groups if ignoreExtraGroups is true in its own NXDL file. It ignores extra fields if ignoreExtraFields is true there, and it ignores extra attributes if ignoreExtraAttributes is true there. The value in the NXDL file of a class that it extends has no effect."><span>ignores extra groups</span></a>. An <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a> group has no result.</p></li>
+<li><p>If it is not <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a>, do these checks. The worst result is the result of the group.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 12.0%" />
@@ -91,52 +87,50 @@ has no result.</p></li>
 <tbody>
 <tr class="row-even"><td><p>Name</p></td>
 <td><p>a name that fits the pattern</p></td>
-<td><p>valid</p></td>
+<td><p><a class="nx-term reference internal" href="#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>valid</span></a></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>a name that does not fit the pattern</p></td>
-<td><p>invalid</p></td>
+<td><p><a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a></p></td>
 <td><p><a class="reference internal" href="content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a></p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>no name</p></td>
-<td><p>valid but not recommended</p></td>
+<td><p><a class="nx-term reference internal" href="#check.validity.not-recommended" title="A judged item is valid but not recommended if it is not invalid and breaks a rule with SHOULD or SHOULD NOT."><span>valid but not recommended</span></a></p></td>
 <td><p><a class="reference internal" href="content.html#content.group.name"><span class="std std-ref">content.group.name</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Class</p></td>
-<td><p>a base class</p></td>
-<td><p>valid</p></td>
+<td><p>a <a class="nx-term reference internal" href="nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a></p></td>
+<td><p><a class="nx-term reference internal" href="#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>valid</span></a></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>a class that is not a base class</p></td>
-<td><p>invalid</p></td>
+<td><p>a class that is not a <a class="nx-term reference internal" href="nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a></p></td>
+<td><p><a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a></p></td>
 <td><p><a class="reference internal" href="#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a></p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>no class</p></td>
-<td><p>valid but not recommended</p></td>
+<td><p><a class="nx-term reference internal" href="#check.validity.not-recommended" title="A judged item is valid but not recommended if it is not invalid and breaks a rule with SHOULD or SHOULD NOT."><span>valid but not recommended</span></a></p></td>
 <td><p><a class="reference internal" href="content.html#content.group.class"><span class="std std-ref">content.group.class</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>a name and a base class, and an NXDL file describes it here</p></td>
-<td><p>valid</p></td>
+<td><p>a name and a <a class="nx-term reference internal" href="nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>, and an NXDL file describes it here</p></td>
+<td><p><a class="nx-term reference internal" href="#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>valid</span></a></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>a name and a base class, but no NXDL file describes it here</p></td>
-<td><p>invalid</p></td>
+<td><p>a name and a <a class="nx-term reference internal" href="nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>, but no NXDL file describes it here</p></td>
+<td><p><a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a></p></td>
 <td><p><a class="reference internal" href="#check.group.described"><span class="std std-ref">check.group.described</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </li>
-<li><p>If the group has a name and a base class other than <a class="reference internal" href="../../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a>, compare what
-is in the group in the same way. Otherwise, everything in it is ignored.</p></li>
+<li><p>If the group has a name and a <a class="nx-term reference internal" href="nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a> other than <a class="reference internal" href="../../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a>, compare what is in the group in the same way. Otherwise, everything in it is <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a>.</p></li>
 </ol>
-<p>The statements below give the details. “Describes it here” means that a candidate
-matches the group: see <a class="reference internal" href="#check.item.match"><span class="std std-ref">check.item.match</span></a> and <a class="reference internal" href="#check.position.candidate"><span class="std std-ref">check.position.candidate</span></a>.</p>
+<p>The next sections give the details. “Describes it here” means that a <a class="nx-term reference internal" href="#check.position.candidate" title="The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field."><span>candidate</span></a> <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a> the group: see <a class="reference internal" href="#check.item.match"><span class="std std-ref">check.item.match</span></a> and <a class="reference internal" href="#check.position.candidate"><span class="std std-ref">check.position.candidate</span></a>.</p>
 </section>
 <section id="which-nexus-items-can-describe-an-item">
 <span id="normativerules-position"></span><h2><span class="section-number">3.4.5.2. </span>Which NeXus items can describe an item<a class="headerlink" href="#which-nexus-items-can-describe-an-item" title="Link to this heading">¶</a></h2>
@@ -144,18 +138,15 @@ matches the group: see <a class="reference internal" href="#check.item.match"><s
 <h3>check.position.application<a class="headerlink" href="#check.position.application" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>The <strong>entry group</strong> of an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is the nearest group that the <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <a class="reference internal" href="content.html#content.item.below"><span>below</span></a>, other than the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a>, with the class <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a> or <a class="reference internal" href="../../classes/base_classes/NXsubentry.html#nxsubentry"><span class="std std-ref">NXsubentry</span></a>. The <strong>application definition of the entry</strong> is the one that the field <code class="docutils literal notranslate"><span class="pre">definition</span></code> of the <strong>entry group</strong> names. If this field is missing or does not name one <a class="reference internal" href="nxdl.html#nxdl.class.application"><span>application definition</span></a>, there is none.</p>
+<p>The <strong>entry group</strong> of an <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is the nearest group that the <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a>, other than the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, with the class <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a> or <a class="reference internal" href="../../classes/base_classes/NXsubentry.html#nxsubentry"><span class="std std-ref">NXsubentry</span></a>. The <strong>application definition of the entry</strong> is the one that the field <code class="docutils literal notranslate"><span class="pre">definition</span></code> of the <strong>entry group</strong> names. If this field is missing or does not name one <a class="nx-term reference internal" href="nxdl.html#nxdl.class.application" title="An application definition is a NeXus definition with category=&quot;application&quot;, in any folder."><span>application definition</span></a>, there is none.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.position.application"><code class="docutils literal notranslate"><span class="pre">check.position.application</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 7)</p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.position.corresponds"><span>check.position.corresponds</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.position.corresponds"><span>check.position.corresponds</span></a></p>
 </dd>
 </dl>
 </details>
@@ -164,18 +155,15 @@ matches the group: see <a class="reference internal" href="#check.item.match"><s
 <h3>check.root.class<a class="headerlink" href="#check.root.class" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>The <strong>comparison class</strong> of a group is its class. The <strong>comparison class</strong> of the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> is always <a class="reference internal" href="../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>, also if the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> has another class.</p>
+<p>The <strong>comparison class</strong> of a group is its class. The <strong>comparison class</strong> of the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is always <a class="reference internal" href="../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>, also if the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> has another class.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.root.class"><code class="docutils literal notranslate"><span class="pre">check.root.class</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 9)</p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.ignored"><span>check.coverage.ignored</span></a>, <a class="reference internal" href="#check.position.candidate"><span>check.position.candidate</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.coverage.ignored"><span>check.coverage.ignored</span></a>, <a class="reference internal" href="#check.position.candidate"><span>check.position.candidate</span></a></p>
 </dd>
 </dl>
 </details>
@@ -184,63 +172,51 @@ matches the group: see <a class="reference internal" href="#check.item.match"><s
 <h3>check.item.kind<a class="headerlink" href="#check.item.kind" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>The <strong>kind</strong> of an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> or a <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> is group, field or attribute. A link counts as an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> with its own name, and with the <strong>kind</strong> and the other <a class="reference internal" href="content.html#content.item.properties"><span>properties</span></a> of its target. A link without an existing target has no <strong>kind</strong>. In the same way, a <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus link</span></a> has the <strong>kind</strong> and type of its target.</p>
+<p>The <strong>kind</strong> of an <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> or a <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a> is group, field or attribute. A link counts as an <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> with its own name, and with the <strong>kind</strong> and the other <a class="nx-term reference internal" href="content.html#content.item.properties" title="The properties of an item are: the name and the class of a group; the name, data type, shape, value and units of a field; the name, data type, shape and value of an attribute; the name and the target of a link."><span>properties</span></a> of its target. A link without an existing target has no <strong>kind</strong>. In the same way, a <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus link</span></a> has the <strong>kind</strong> and type of its target.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.item.kind"><code class="docutils literal notranslate"><span class="pre">check.item.kind</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 15)</p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.item.match"><span>check.item.match</span></a>, <a class="reference internal" href="nxdl.html#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.item.match"><span>check.item.match</span></a>, <a class="reference internal" href="nxdl.html#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>A link is thus compared at its own place, and a rule for a group is also for a link to a
-group. The place of the target has no effect.</p>
+<p>A link is thus compared at its own place, and a rule for a group is also for a link to a group. The place of the target has no effect.</p>
 <section class="nx-statement nx-definition" id="check.item.match">
 <h3>check.item.match<a class="headerlink" href="#check.item.match" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> <strong>matches</strong> an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> if it has the same <a class="reference internal" href="#check.item.kind"><span>kind</span></a>, if it <a class="reference internal" href="nxdl.html#nxdl.item.name-type"><span>allows the name</span></a> of the <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> and, for a group, if its type is equal to the class of the group. A <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> does not <strong>match</strong> a group without a name or without a class. The regular expression in <a class="reference internal" href="content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a> has no effect on this.</p>
+<p>A <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a> <strong>matches</strong> an <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> if it has the same <a class="nx-term reference internal" href="#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target."><span>kind</span></a>, if it <a class="nx-term reference internal" href="nxdl.html#nxdl.item.name-type" title="A NeXus item with nameType=&quot;specified&quot; allows the name that is equal to its own name. With nameType=&quot;any&quot;, it allows the name of each item. With nameType=&quot;partial&quot;, it allows the name that results if each sequence of capital letters is replaced by other characters or by nothing. Without nameType, a NeXus group without name has nameType=&quot;any&quot;, and each other NeXus item has nameType=&quot;specified&quot;. A NeXus group in a choice has the name of the choice."><span>allows the name</span></a> of the <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> and, for a group, if its type is equal to the class of the group. A <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a> does not <strong>match</strong> a group without a name or without a class. The regular expression in <a class="reference internal" href="content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a> has no effect on this.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.item.match"><code class="docutils literal notranslate"><span class="pre">check.item.match</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 5, 13 and 17)</p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.described"><span>check.coverage.described</span></a>, <a class="reference internal" href="#check.coverage.ignored"><span>check.coverage.ignored</span></a>, <a class="reference internal" href="#check.position.candidate"><span>check.position.candidate</span></a>, <a class="reference internal" href="#check.position.corresponds"><span>check.position.corresponds</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.coverage.described"><span>check.coverage.described</span></a>, <a class="reference internal" href="#check.coverage.ignored"><span>check.coverage.ignored</span></a>, <a class="reference internal" href="#check.position.candidate"><span>check.position.candidate</span></a>, <a class="reference internal" href="#check.position.corresponds"><span>check.position.corresponds</span></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>A group thus never gets a class from its name. Example: <code class="docutils literal notranslate"><span class="pre">/entry/notes</span></code> has the class
-<code class="docutils literal notranslate"><span class="pre">NXdata</span></code>. The NeXus group <code class="docutils literal notranslate"><span class="pre">notes</span></code> of <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> has the type <code class="docutils literal notranslate"><span class="pre">NXnote</span></code>, so it does
-not match. The NeXus group of type <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>, which allows each name, matches.</p>
+<p>A group thus never gets a class from its name. Example: <code class="docutils literal notranslate"><span class="pre">/entry/notes</span></code> has the class <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>. The <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> <code class="docutils literal notranslate"><span class="pre">notes</span></code> of <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> has the type <code class="docutils literal notranslate"><span class="pre">NXnote</span></code>, so it does not <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>match</span></a>. The <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> of type <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>, which allows each name, <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a>.</p>
 <section class="nx-statement nx-definition" id="check.position.corresponds">
 <h3>check.position.corresponds<a class="headerlink" href="#check.position.corresponds" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>The <a class="reference internal" href="#check.position.application"><span>entry group</span></a> <strong>corresponds to</strong> the <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> of the <a class="reference internal" href="#check.position.application"><span>application definition of the entry</span></a>. A group <strong>corresponds to</strong> a <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> if this <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it, and if the group that contains it has the same <a class="reference internal" href="#check.position.application"><span>entry group</span></a>, or is the <a class="reference internal" href="#check.position.application"><span>entry group</span></a>, and <strong>corresponds to</strong> a <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> to which this <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> belongs.</p>
+<p>The <a class="nx-term reference internal" href="#check.position.application" title="The entry group of an item is the nearest group that the item is below, other than the root group, with the class NXentry or NXsubentry. The application definition of the entry is the one that the field definition of the entry group names. If this field is missing or does not name one application definition, there is none."><span>entry group</span></a> <strong>corresponds to</strong> the <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> of the <a class="nx-term reference internal" href="#check.position.application" title="The entry group of an item is the nearest group that the item is below, other than the root group, with the class NXentry or NXsubentry. The application definition of the entry is the one that the field definition of the entry group names. If this field is missing or does not name one application definition, there is none."><span>application definition of the entry</span></a>. A group <strong>corresponds to</strong> a <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> if this <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a> it, and if the group that contains it has the same <a class="nx-term reference internal" href="#check.position.application" title="The entry group of an item is the nearest group that the item is below, other than the root group, with the class NXentry or NXsubentry. The application definition of the entry is the one that the field definition of the entry group names. If this field is missing or does not name one application definition, there is none."><span>entry group</span></a>, or is the <a class="nx-term reference internal" href="#check.position.application" title="The entry group of an item is the nearest group that the item is below, other than the root group, with the class NXentry or NXsubentry. The application definition of the entry is the one that the field definition of the entry group names. If this field is missing or does not name one application definition, there is none."><span>entry group</span></a>, and <strong>corresponds to</strong> a <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> to which this <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> belongs.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.position.corresponds"><code class="docutils literal notranslate"><span class="pre">check.position.corresponds</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 7)</p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.position.candidate"><span>check.position.candidate</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.position.candidate"><span>check.position.candidate</span></a></p>
 </dd>
 </dl>
 </details>
@@ -249,74 +225,76 @@ not match. The NeXus group of type <code class="docutils literal notranslate"><s
 <h3>check.position.candidate<a class="headerlink" href="#check.position.candidate" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>The <strong>candidates</strong> for an <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> in a group are the <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus items</span></a> that <a class="reference internal" href="nxdl.html#nxdl.class.inheritance"><span>belong to</span></a> the <a class="reference internal" href="#check.root.class"><span>comparison class</span></a> of that group, and the <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus items</span></a> that <a class="reference internal" href="nxdl.html#nxdl.class.inheritance"><span>belong to</span></a> each <a class="reference internal" href="nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> that the group <a class="reference internal" href="#check.position.corresponds"><span>corresponds to</span></a>. The <strong>candidates</strong> for an attribute of a field are the attributes that <a class="reference internal" href="nxdl.html#nxdl.class.inheritance"><span>belong to</span></a> each <strong>candidate</strong> that <a class="reference internal" href="#check.item.match"><span>matches</span></a> the field.</p>
+<p>The <strong>candidates</strong> for an <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> in a group are the <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus items</span></a> that <a class="nx-term reference internal" href="nxdl.html#nxdl.class.inheritance" title="A NeXus item belongs to the NeXus definition, or to the other NeXus item, that directly contains it. A NeXus group in a choice belongs to what contains the choice. If a NeXus definition extends another one, what belongs to the extended one also belongs to it. If both contain a NeXus item of the same kind with the same name (or both without a name) and, for a NeXus group, the same type, these are one NeXus item: what belongs to one of them belongs to it."><span>belong to</span></a> the <a class="nx-term reference internal" href="#check.root.class" title="The comparison class of a group is its class. The comparison class of the root group is always NXroot, also if the root group has another class."><span>comparison class</span></a> of that group, and the <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus items</span></a> that <a class="nx-term reference internal" href="nxdl.html#nxdl.class.inheritance" title="A NeXus item belongs to the NeXus definition, or to the other NeXus item, that directly contains it. A NeXus group in a choice belongs to what contains the choice. If a NeXus definition extends another one, what belongs to the extended one also belongs to it. If both contain a NeXus item of the same kind with the same name (or both without a name) and, for a NeXus group, the same type, these are one NeXus item: what belongs to one of them belongs to it."><span>belong to</span></a> each <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> that the group <a class="nx-term reference internal" href="#check.position.corresponds" title="The entry group corresponds to the NeXus group NXentry of the application definition of the entry. A group corresponds to a NeXus group if this NeXus group matches it, and if the group that contains it has the same entry group, or is the entry group, and corresponds to a NeXus group to which this NeXus group belongs."><span>corresponds to</span></a>. The <strong>candidates</strong> for an attribute of a field are the attributes that <a class="nx-term reference internal" href="nxdl.html#nxdl.class.inheritance" title="A NeXus item belongs to the NeXus definition, or to the other NeXus item, that directly contains it. A NeXus group in a choice belongs to what contains the choice. If a NeXus definition extends another one, what belongs to the extended one also belongs to it. If both contain a NeXus item of the same kind with the same name (or both without a name) and, for a NeXus group, the same type, these are one NeXus item: what belongs to one of them belongs to it."><span>belong to</span></a> each <strong>candidate</strong> that <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a> the field.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.position.candidate"><code class="docutils literal notranslate"><span class="pre">check.position.candidate</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 7 and 9)</p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.described"><span>check.coverage.described</span></a>, <a class="reference internal" href="#check.coverage.ignored"><span>check.coverage.ignored</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.coverage.described"><span>check.coverage.described</span></a>, <a class="reference internal" href="#check.coverage.ignored"><span>check.coverage.ignored</span></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>An application definition thus only adds candidates. The rules are the same with and
-without it.</p>
+<p>An <a class="nx-term reference internal" href="nxdl.html#nxdl.class.application" title="An application definition is a NeXus definition with category=&quot;application&quot;, in any folder."><span>application definition</span></a> thus only adds <a class="nx-term reference internal" href="#check.position.candidate" title="The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field."><span>candidates</span></a>. The rules are the same with and without it.</p>
 </section>
 <section id="coverage">
 <span id="normativerules-coverage"></span><h2><span class="section-number">3.4.5.3. </span>Coverage<a class="headerlink" href="#coverage" title="Link to this heading">¶</a></h2>
-<p>Each item is ignored, described or undescribed.</p>
+<section class="nx-statement nx-definition" id="check.coverage.values">
+<h3>check.coverage.values<a class="headerlink" href="#check.coverage.values" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>The <strong>coverage</strong> of an <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a>, <a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a> or <a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a>.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.coverage.values"><code class="docutils literal notranslate"><span class="pre">check.coverage.values</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
 <section class="nx-statement nx-definition" id="check.coverage.ignored">
 <h3>check.coverage.ignored<a class="headerlink" href="#check.coverage.ignored" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>An <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>ignored</strong> in these cases only:</p>
+<p>An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <strong>ignored</strong> in these cases only:</p>
 <ul class="simple">
-<li><p>it is <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> an <strong>ignored</strong> group, or it is an attribute of an <strong>ignored</strong> field;</p></li>
-<li><p>it is <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> a group with the class <a class="reference internal" href="../../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a>;</p></li>
-<li><p>it is <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> a group, not the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a>, that has no name, no class, or a class that is not a <a class="reference internal" href="nxdl.html#nxdl.class.base"><span>base class</span></a>;</p></li>
-<li><p>it is a group in a group whose <a class="reference internal" href="#check.root.class"><span>comparison class</span></a> <a class="reference internal" href="nxdl.html#nxdl.ignore-extra.values"><span>ignores extra groups</span></a>, and no <a class="reference internal" href="#check.position.candidate"><span>candidate</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it;</p></li>
-<li><p>it is a field in a group whose <a class="reference internal" href="#check.root.class"><span>comparison class</span></a> <a class="reference internal" href="nxdl.html#nxdl.ignore-extra.values"><span>ignores extra fields</span></a>, and no <a class="reference internal" href="#check.position.candidate"><span>candidate</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it;</p></li>
-<li><p>it is an attribute of a group whose <a class="reference internal" href="#check.root.class"><span>comparison class</span></a> <a class="reference internal" href="nxdl.html#nxdl.ignore-extra.values"><span>ignores extra attributes</span></a>, or of a field in such a group, and no <a class="reference internal" href="#check.position.candidate"><span>candidate</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it.</p></li>
+<li><p>it is <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> an <strong>ignored</strong> group, or it is an attribute of an <strong>ignored</strong> field;</p></li>
+<li><p>it is <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> a group with the class <a class="reference internal" href="../../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a>;</p></li>
+<li><p>it is <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> a group, not the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, that has no name, no class, or a class that is not a <a class="nx-term reference internal" href="nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>;</p></li>
+<li><p>it is a group in a group whose <a class="nx-term reference internal" href="#check.root.class" title="The comparison class of a group is its class. The comparison class of the root group is always NXroot, also if the root group has another class."><span>comparison class</span></a> <a class="nx-term reference internal" href="nxdl.html#nxdl.ignore-extra.values" title="A base class ignores extra groups if ignoreExtraGroups is true in its own NXDL file. It ignores extra fields if ignoreExtraFields is true there, and it ignores extra attributes if ignoreExtraAttributes is true there. The value in the NXDL file of a class that it extends has no effect."><span>ignores extra groups</span></a>, and no <a class="nx-term reference internal" href="#check.position.candidate" title="The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field."><span>candidate</span></a> <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a> it;</p></li>
+<li><p>it is a field in a group whose <a class="nx-term reference internal" href="#check.root.class" title="The comparison class of a group is its class. The comparison class of the root group is always NXroot, also if the root group has another class."><span>comparison class</span></a> <a class="nx-term reference internal" href="nxdl.html#nxdl.ignore-extra.values" title="A base class ignores extra groups if ignoreExtraGroups is true in its own NXDL file. It ignores extra fields if ignoreExtraFields is true there, and it ignores extra attributes if ignoreExtraAttributes is true there. The value in the NXDL file of a class that it extends has no effect."><span>ignores extra fields</span></a>, and no <a class="nx-term reference internal" href="#check.position.candidate" title="The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field."><span>candidate</span></a> <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a> it;</p></li>
+<li><p>it is an attribute of a group whose <a class="nx-term reference internal" href="#check.root.class" title="The comparison class of a group is its class. The comparison class of the root group is always NXroot, also if the root group has another class."><span>comparison class</span></a> <a class="nx-term reference internal" href="nxdl.html#nxdl.ignore-extra.values" title="A base class ignores extra groups if ignoreExtraGroups is true in its own NXDL file. It ignores extra fields if ignoreExtraFields is true there, and it ignores extra attributes if ignoreExtraAttributes is true there. The value in the NXDL file of a class that it extends has no effect."><span>ignores extra attributes</span></a>, or of a field in such a group, and no <a class="nx-term reference internal" href="#check.position.candidate" title="The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field."><span>candidate</span></a> <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a> it.</p></li>
 </ul>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.coverage.ignored"><code class="docutils literal notranslate"><span class="pre">check.coverage.ignored</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 1, 2, 4 and 6)</p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.described"><span>check.coverage.described</span></a>, <a class="reference internal" href="#check.coverage.undescribed"><span>check.coverage.undescribed</span></a>, <a class="reference internal" href="#check.validity.judged"><span>check.validity.judged</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.coverage.described"><span>check.coverage.described</span></a>, <a class="reference internal" href="#check.coverage.undescribed"><span>check.coverage.undescribed</span></a>, <a class="reference internal" href="#check.coverage.values"><span>check.coverage.values</span></a>, <a class="reference internal" href="#check.validity.judged"><span>check.validity.judged</span></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>The second case is necessary because <code class="docutils literal notranslate"><span class="pre">NXobject</span></code>, and thus <code class="docutils literal notranslate"><span class="pre">NXcollection</span></code>, contains
-NeXus groups such as <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>.</p>
+<p>The second case is necessary because <code class="docutils literal notranslate"><span class="pre">NXobject</span></code>, and thus <code class="docutils literal notranslate"><span class="pre">NXcollection</span></code>, contains <a class="nx-term reference internal" href="nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus groups</span></a> such as <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>.</p>
 <section class="nx-statement nx-definition" id="check.coverage.described">
 <h3>check.coverage.described<a class="headerlink" href="#check.coverage.described" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>An <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>described</strong> if it is not <a class="reference internal" href="#check.coverage.ignored"><span>ignored</span></a> and a <a class="reference internal" href="#check.position.candidate"><span>candidate</span></a> <a class="reference internal" href="#check.item.match"><span>matches</span></a> it. The <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> is always <strong>described</strong>.</p>
+<p>An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <strong>described</strong> if it is not <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a> and a <a class="nx-term reference internal" href="#check.position.candidate" title="The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field."><span>candidate</span></a> <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a> it. The <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is always <strong>described</strong>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.coverage.described"><code class="docutils literal notranslate"><span class="pre">check.coverage.described</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 17)</p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.coverage.undescribed"><span>check.coverage.undescribed</span></a>, <a class="reference internal" href="#check.group.described"><span>check.group.described</span></a>, <a class="reference internal" href="#check.item.described"><span>check.item.described</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.coverage.undescribed"><span>check.coverage.undescribed</span></a>, <a class="reference internal" href="#check.coverage.values"><span>check.coverage.values</span></a>, <a class="reference internal" href="#check.group.described"><span>check.group.described</span></a>, <a class="reference internal" href="#check.item.described"><span>check.item.described</span></a></p>
 </dd>
 </dl>
 </details>
@@ -325,15 +303,15 @@ NeXus groups such as <code class="docutils literal notranslate"><span class="pre
 <h3>check.coverage.undescribed<a class="headerlink" href="#check.coverage.undescribed" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>An <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>undescribed</strong> if it is not <a class="reference internal" href="#check.coverage.ignored"><span>ignored</span></a> and not <a class="reference internal" href="#check.coverage.described"><span>described</span></a>.</p>
+<p>An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <strong>undescribed</strong> if it is not <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a> and not <a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.coverage.undescribed"><code class="docutils literal notranslate"><span class="pre">check.coverage.undescribed</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.coverage.values"><span>check.coverage.values</span></a></p>
 </dd>
 </dl>
 </details>
@@ -341,22 +319,33 @@ NeXus groups such as <code class="docutils literal notranslate"><span class="pre
 </section>
 <section id="validity">
 <span id="normativerules-validity"></span><h2><span class="section-number">3.4.5.4. </span>Validity<a class="headerlink" href="#validity" title="Link to this heading">¶</a></h2>
+<section class="nx-statement nx-definition" id="check.validity.values">
+<h3>check.validity.values<a class="headerlink" href="#check.validity.values" title="Link to this heading">¶</a></h3>
+<p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
+<div class="docutils container">
+<p>The <strong>validity</strong> of a <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a> <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a>, <a class="nx-term reference internal" href="#check.validity.not-recommended" title="A judged item is valid but not recommended if it is not invalid and breaks a rule with SHOULD or SHOULD NOT."><span>valid but not recommended</span></a>, or <a class="nx-term reference internal" href="#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>valid</span></a>. An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> that is not <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a> has no <strong>validity</strong>.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.values"><code class="docutils literal notranslate"><span class="pre">check.validity.values</span></code></a></p>
+</dd>
+</dl>
+</details>
+</section>
 <section class="nx-statement nx-definition" id="check.validity.judged">
 <h3>check.validity.judged<a class="headerlink" href="#check.validity.judged" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>An <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>judged</strong> if it is not <a class="reference internal" href="#check.coverage.ignored"><span>ignored</span></a>. Only a <strong>judged</strong> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> has a validity.</p>
+<p>An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <strong>judged</strong> if it is not <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.judged"><code class="docutils literal notranslate"><span class="pre">check.validity.judged</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.validity.breaks"><span>check.validity.breaks</span></a>, <a class="reference internal" href="#check.validity.invalid"><span>check.validity.invalid</span></a>, <a class="reference internal" href="#check.validity.not-recommended"><span>check.validity.not-recommended</span></a>, <a class="reference internal" href="#check.validity.valid"><span>check.validity.valid</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.validity.breaks"><span>check.validity.breaks</span></a>, <a class="reference internal" href="#check.validity.invalid"><span>check.validity.invalid</span></a>, <a class="reference internal" href="#check.validity.not-recommended"><span>check.validity.not-recommended</span></a>, <a class="reference internal" href="#check.validity.valid"><span>check.validity.valid</span></a>, <a class="reference internal" href="#check.validity.values"><span>check.validity.values</span></a></p>
 </dd>
 </dl>
 </details>
@@ -365,18 +354,15 @@ NeXus groups such as <code class="docutils literal notranslate"><span class="pre
 <h3>check.validity.breaks<a class="headerlink" href="#check.validity.breaks" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A <a class="reference internal" href="#check.validity.judged"><span>judged</span></a> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> <strong>breaks</strong> a rule if the rule is about this <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> and is not true for it. A rule is about the subject of its sentence.</p>
+<p>A <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a> <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> <strong>breaks</strong> a rule if the rule is about this <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> and is not true for it. A rule is about the subject of its sentence.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.breaks"><code class="docutils literal notranslate"><span class="pre">check.validity.breaks</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.validity.invalid"><span>check.validity.invalid</span></a>, <a class="reference internal" href="#check.validity.not-recommended"><span>check.validity.not-recommended</span></a>, <a class="reference internal" href="#check.validity.valid"><span>check.validity.valid</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.validity.invalid"><span>check.validity.invalid</span></a>, <a class="reference internal" href="#check.validity.not-recommended"><span>check.validity.not-recommended</span></a>, <a class="reference internal" href="#check.validity.valid"><span>check.validity.valid</span></a></p>
 </dd>
 </dl>
 </details>
@@ -385,18 +371,15 @@ NeXus groups such as <code class="docutils literal notranslate"><span class="pre
 <h3>check.validity.invalid<a class="headerlink" href="#check.validity.invalid" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A <a class="reference internal" href="#check.validity.judged"><span>judged</span></a> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>invalid</strong> if it <a class="reference internal" href="#check.validity.breaks"><span>breaks</span></a> a rule with <code class="docutils literal notranslate"><span class="pre">MUST</span></code> or <code class="docutils literal notranslate"><span class="pre">MUST</span> <span class="pre">NOT</span></code>.</p>
+<p>A <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a> <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <strong>invalid</strong> if it <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> a rule with <code class="docutils literal notranslate"><span class="pre">MUST</span></code> or <code class="docutils literal notranslate"><span class="pre">MUST</span> <span class="pre">NOT</span></code>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.invalid"><code class="docutils literal notranslate"><span class="pre">check.validity.invalid</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#check.validity.file"><span>check.validity.file</span></a>, <a class="reference internal" href="#check.validity.not-recommended"><span>check.validity.not-recommended</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.validity.file"><span>check.validity.file</span></a>, <a class="reference internal" href="#check.validity.not-recommended"><span>check.validity.not-recommended</span></a>, <a class="reference internal" href="#check.validity.values"><span>check.validity.values</span></a></p>
 </dd>
 </dl>
 </details>
@@ -405,15 +388,15 @@ NeXus groups such as <code class="docutils literal notranslate"><span class="pre
 <h3>check.validity.not-recommended<a class="headerlink" href="#check.validity.not-recommended" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A <a class="reference internal" href="#check.validity.judged"><span>judged</span></a> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>valid but not recommended</strong> if it is not <a class="reference internal" href="#check.validity.invalid"><span>invalid</span></a> and <a class="reference internal" href="#check.validity.breaks"><span>breaks</span></a> a rule with <code class="docutils literal notranslate"><span class="pre">SHOULD</span></code> or <code class="docutils literal notranslate"><span class="pre">SHOULD</span> <span class="pre">NOT</span></code>.</p>
+<p>A <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a> <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <strong>valid but not recommended</strong> if it is not <a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a> and <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> a rule with <code class="docutils literal notranslate"><span class="pre">SHOULD</span></code> or <code class="docutils literal notranslate"><span class="pre">SHOULD</span> <span class="pre">NOT</span></code>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.not-recommended"><code class="docutils literal notranslate"><span class="pre">check.validity.not-recommended</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.validity.values"><span>check.validity.values</span></a></p>
 </dd>
 </dl>
 </details>
@@ -422,34 +405,30 @@ NeXus groups such as <code class="docutils literal notranslate"><span class="pre
 <h3>check.validity.valid<a class="headerlink" href="#check.validity.valid" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A <a class="reference internal" href="#check.validity.judged"><span>judged</span></a> <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a> is <strong>valid</strong> if it <a class="reference internal" href="#check.validity.breaks"><span>breaks</span></a> no rule.</p>
+<p>A <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a> <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is <strong>valid</strong> if it <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> no rule.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.valid"><code class="docutils literal notranslate"><span class="pre">check.validity.valid</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#check.validity.values"><span>check.validity.values</span></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>The validity of an item is about that item only. An invalid group does not make its
-parent invalid.</p>
+<p>The <a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a> of an <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> is about that <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> only. An <a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a> group does not make its parent <a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a>.</p>
 <section class="nx-statement nx-definition" id="check.validity.file">
 <h3>check.validity.file<a class="headerlink" href="#check.validity.file" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A data file is an <strong>invalid file</strong> if at least one of its <a class="reference internal" href="content.html#content.item.kinds"><span>items</span></a> is <a class="reference internal" href="#check.validity.invalid"><span>invalid</span></a>. Otherwise, it is a <strong>valid file</strong>.</p>
+<p>A data file is an <strong>invalid file</strong> if at least one of its <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>items</span></a> is <a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a>. Otherwise, it is a <strong>valid file</strong>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.validity.file"><code class="docutils literal notranslate"><span class="pre">check.validity.file</span></code></a></p>
-</dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </details>
@@ -461,20 +440,17 @@ parent invalid.</p>
 <h3>check.group.base-class<a class="headerlink" href="#check.group.base-class" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A group <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> that has a class MUST have a class that is a <a class="reference internal" href="nxdl.html#nxdl.class.base"><span>base class</span></a>.</p>
+<p>A group <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> that has a class MUST have a class that is a <a class="nx-term reference internal" href="nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.group.base-class"><code class="docutils literal notranslate"><span class="pre">check.group.base-class</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 2)</p>
-</dd>
 </dl>
 </details>
 </section>
-<p>Example. Breaks <a class="reference internal" href="#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>:</p>
+<p>Example. <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> <a class="reference internal" href="#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   det:NXdetecor
 </pre></div>
@@ -483,28 +459,24 @@ parent invalid.</p>
 <h3>check.group.described<a class="headerlink" href="#check.group.described" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A group <a class="reference internal" href="content.html#content.item.below"><span>below</span></a> the <a class="reference internal" href="content.html#content.root.group"><span>root group</span></a> that has a name and a <a class="reference internal" href="nxdl.html#nxdl.class.base"><span>base class</span></a> as its class MUST be <a class="reference internal" href="#check.coverage.described"><span>described</span></a>.</p>
+<p>A group <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> that has a name and a <a class="nx-term reference internal" href="nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a> as its class MUST be <a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.group.described"><code class="docutils literal notranslate"><span class="pre">check.group.described</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 3)</p>
-</dd>
 </dl>
 </details>
 </section>
-<p>The documentation of <a class="reference internal" href="../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a> says that NeXus tools do not validate extra groups in
-the root group. This rule makes them invalid.</p>
-<p>Example. Breaks <a class="reference internal" href="#check.group.described"><span class="std std-ref">check.group.described</span></a>:</p>
+<p>The documentation of <a class="reference internal" href="../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a> says that NeXus tools do not validate extra groups in the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>. This rule makes them <a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a>.</p>
+<p>Example. <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> <a class="reference internal" href="#check.group.described"><span class="std std-ref">check.group.described</span></a>:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   data:NXdata
     sample:NXsample
 </pre></div>
 </div>
-<p>Example. Breaks no rule:</p>
+<p>Example. <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> no rule:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   stuff:NXcollection
     holder:NXsample
@@ -516,20 +488,17 @@ the root group. This rule makes them invalid.</p>
 <h3>check.item.described<a class="headerlink" href="#check.item.described" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A field or attribute SHOULD be <a class="reference internal" href="#check.coverage.described"><span>described</span></a>.</p>
+<p>A field or attribute SHOULD be <a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#check.item.described"><code class="docutils literal notranslate"><span class="pre">check.item.described</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a>, <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1668">#1668</a></p>
-</dd>
 </dl>
 </details>
 </section>
-<p>Example. Breaks <a class="reference internal" href="#check.item.described"><span class="std std-ref">check.item.described</span></a>:</p>
+<p>Example. <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> <a class="reference internal" href="#check.item.described"><span class="std std-ref">check.item.described</span></a>:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   sample:NXsample
     my_value = 5
@@ -560,12 +529,14 @@ the root group. This rule makes them invalid.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#coverage">3.4.5.3. Coverage</a><ul>
+<li><a class="reference internal" href="#check.coverage.values">check.coverage.values</a></li>
 <li><a class="reference internal" href="#check.coverage.ignored">check.coverage.ignored</a></li>
 <li><a class="reference internal" href="#check.coverage.described">check.coverage.described</a></li>
 <li><a class="reference internal" href="#check.coverage.undescribed">check.coverage.undescribed</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#validity">3.4.5.4. Validity</a><ul>
+<li><a class="reference internal" href="#check.validity.values">check.validity.values</a></li>
 <li><a class="reference internal" href="#check.validity.judged">check.validity.judged</a></li>
 <li><a class="reference internal" href="#check.validity.breaks">check.validity.breaks</a></li>
 <li><a class="reference internal" href="#check.validity.invalid">check.validity.invalid</a></li>

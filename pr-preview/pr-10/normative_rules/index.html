@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../_static/nxrules.css?v=b9dc1901" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -57,11 +57,8 @@
             
   <section id="normative-rules">
 <span id="normativerules"></span><h1><span class="section-number">3.4. </span>Normative Rules<a class="headerlink" href="#normative-rules" title="Link to this heading">¶</a></h1>
-<p>This chapter proposes exact rules for NeXus, and definitions of the words in these
-rules. Both are called <em>statements</em>. Each statement has a permanent ID, so that a
-validator, an issue or another document can cite it.</p>
-<p>A statement becomes <em>normative</em> when the NIAC, the committee that decides about NeXus,
-approves it. Files must then follow it. No statement is approved yet.</p>
+<p>This chapter proposes exact rules for NeXus, and definitions of the words in these rules. Both are called <em>statements</em>. Each statement has a permanent ID, so that a validator, an issue or another document can cite it.</p>
+<p>A statement becomes <em>normative</em> when the NIAC, the committee that decides about NeXus, approves it. Files must then follow it. No statement is approved yet.</p>
 <p>If you are new here, read <a class="reference internal" href="guide/start.html"><span class="doc">Start here</span></a> first.</p>
 <div class="toctree-wrapper compound">
 <ul>
@@ -90,22 +87,15 @@ approves it. Files must then follow it. No statement is approved yet.</p>
 <p>Only the statements can become normative. The guide explains them.</p>
 <section id="what-the-statements-cover">
 <span id="normativerules-scope"></span><h2><span class="section-number">3.4.11. </span>What the statements cover<a class="headerlink" href="#what-the-statements-cover" title="Link to this heading">¶</a></h2>
-<p>The statements are new, and their number grows one topic at a time. Today they answer
-these questions:</p>
+<p>The statements are new, and their number grows one topic at a time. Today they answer these questions:</p>
 <ul class="simple">
-<li><p>Must a group have a name and a class, and which ones are allowed? See
-<a class="reference internal" href="rules/content.html#content.group.name"><span class="std std-ref">content.group.name</span></a>, <a class="reference internal" href="rules/content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a>,
-<a class="reference internal" href="rules/content.html#content.group.class"><span class="std std-ref">content.group.class</span></a> and <a class="reference internal" href="rules/check.html#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>.</p></li>
-<li><p>Can a group contain a group, field or attribute that its class or the application
-definition does not describe? See <a class="reference internal" href="rules/check.html#check.group.described"><span class="std std-ref">check.group.described</span></a> and
-<a class="reference internal" href="rules/check.html#check.item.described"><span class="std std-ref">check.item.described</span></a>.</p></li>
-<li><p>Which class does the root group have? See <a class="reference internal" href="rules/content.html#content.root.class"><span class="std std-ref">content.root.class</span></a>.</p></li>
+<li><p>Must a group have a name and a class, and which ones are allowed? See <a class="reference internal" href="rules/content.html#content.group.name"><span class="std std-ref">content.group.name</span></a>, <a class="reference internal" href="rules/content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a>, <a class="reference internal" href="rules/content.html#content.group.class"><span class="std std-ref">content.group.class</span></a> and <a class="reference internal" href="rules/check.html#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>.</p></li>
+<li><p>Can a group contain a group, field or attribute that its class or the <a class="nx-term reference internal" href="rules/nxdl.html#nxdl.class.application" title="An application definition is a NeXus definition with category=&quot;application&quot;, in any folder."><span>application definition</span></a> does not describe? See <a class="reference internal" href="rules/check.html#check.group.described"><span class="std std-ref">check.group.described</span></a> and <a class="reference internal" href="rules/check.html#check.item.described"><span class="std std-ref">check.item.described</span></a>.</p></li>
+<li><p>Which class does the <a class="nx-term reference internal" href="rules/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> have? See <a class="reference internal" href="rules/content.html#content.root.class"><span class="std std-ref">content.root.class</span></a>.</p></li>
 <li><p>What can the attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> name? See <a class="reference internal" href="rules/vocab.html#vocab.default.last-group"><span class="std std-ref">vocab.default.last-group</span></a>.</p></li>
-<li><p>How do HDF5, HDF4, XML and Zarr store the name and the class of a group? See
-<a class="reference internal" href="rules/storage/index.html"><span class="doc">Storage: how each file format holds the content</span></a>.</p></li>
+<li><p>How do HDF5, HDF4, XML and Zarr store the name and the class of a group? See <a class="reference internal" href="rules/storage/index.html"><span class="doc">Storage: how each file format holds the content</span></a>.</p></li>
 </ul>
-<p>All other subjects, such as units, data types and links, have no statements here yet.
-For these, the other chapters of this manual and the NXDL files apply.</p>
+<p>All other subjects, such as units, data types and links, have no statements here yet. For these, the other chapters of this manual and the NXDL files apply.</p>
 </section>
 </section>
 

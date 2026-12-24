@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=b9dc1901" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -60,8 +60,7 @@
 <span id="normativerules-layers"></span><h1><span class="section-number">3.4.9. </span>Layers and places<a class="headerlink" href="#layers-and-places" title="Link to this heading">¶</a></h1>
 <section id="layers">
 <h2><span class="section-number">3.4.9.1. </span>Layers<a class="headerlink" href="#layers" title="Link to this heading">¶</a></h2>
-<p>The word “group” can mean several things. Before you discuss a statement, say which
-layer it is about. The question in the last column decides:</p>
+<p>The word “group” can mean several things. Before you discuss a statement, say which layer it is about. The question in the last column decides:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Layer</p></th>
@@ -73,45 +72,33 @@ changes when you change …</p></th>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>XSD</p></td>
-<td><p>the grammar of NXDL,
-<code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p></td>
-<td><p>the declaration of the
-XML element <code class="docutils literal notranslate"><span class="pre">group</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code>, but no NXDL
-file</p></td>
+<td><p>the grammar of NXDL, <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p></td>
+<td><p>the declaration of the XML element <code class="docutils literal notranslate"><span class="pre">group</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code>, but no NXDL file</p></td>
 </tr>
 <tr class="row-odd"><td><p>NXDL</p></td>
-<td><p>the language of the NXDL
-files</p></td>
+<td><p>the language of the NXDL files</p></td>
 <td><p>the term <code class="docutils literal notranslate"><span class="pre">group</span></code></p></td>
-<td><p>what a term means in all
-NXDL files</p></td>
+<td><p>what a term means in all NXDL files</p></td>
 </tr>
 <tr class="row-even"><td><p>NeXus</p></td>
 <td><p>the classes</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">notes</span></code> in
-<code class="docutils literal notranslate"><span class="pre">NXentry</span></code>, of type
-<code class="docutils literal notranslate"><span class="pre">NXnote</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">notes</span></code> in <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>, of type <code class="docutils literal notranslate"><span class="pre">NXnote</span></code></p></td>
 <td><p>one class</p></td>
 </tr>
-<tr class="row-odd"><td><p>content</p></td>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="../rules/content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a></p></td>
 <td><p>what a data file holds</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/entry/notes</span></code>, of
-class <code class="docutils literal notranslate"><span class="pre">NXnote</span></code></p></td>
-<td><p>what was measured or
-recorded</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/entry/notes</span></code>, of class <code class="docutils literal notranslate"><span class="pre">NXnote</span></code></p></td>
+<td><p>what was measured or recorded</p></td>
 </tr>
 <tr class="row-even"><td><p>storage</p></td>
 <td><p>how a file format holds it</p></td>
-<td><p>the HDF5 group
-<code class="docutils literal notranslate"><span class="pre">/entry/notes</span></code></p></td>
-<td><p>the file format, but not the
-content</p></td>
+<td><p>the HDF5 group <code class="docutils literal notranslate"><span class="pre">/entry/notes</span></code></p></td>
+<td><p>the file format, but not the <a class="nx-term reference internal" href="../rules/content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a></p></td>
 </tr>
 </tbody>
 </table>
-<p>In the statements, “group”, “field”, “attribute” and “link” are content. The same words
-on the NeXus layer are “NeXus group”, “NeXus item” and so on.</p>
+<p>In the statements, “group”, “field”, “attribute” and “link” are <a class="nx-term reference internal" href="../rules/content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a>. The same words on the NeXus layer are “<a class="nx-term reference internal" href="../rules/nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a>”, “<a class="nx-term reference internal" href="../rules/nxdl.html#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a>” and so on.</p>
 </section>
 <section id="places">
 <span id="normativerules-places"></span><h2><span class="section-number">3.4.9.2. </span>Places<a class="headerlink" href="#places" title="Link to this heading">¶</a></h2>
@@ -125,69 +112,50 @@ on the NeXus layer are “NeXus group”, “NeXus item” and so on.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">content</span></code></p></td>
-<td><p>What can a data file hold? The
-answer needs no class and no file
-format.</p></td>
+<td><p>What can a data file hold? The answer needs no class and no file format.</p></td>
 <td><p><a class="reference internal" href="../rules/content.html"><span class="doc">Content: what a data file can hold</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nxdl</span></code></p></td>
-<td><p>What does a term in an NXDL file
-mean?</p></td>
+<td><p>What does a term in an NXDL file mean?</p></td>
 <td><p><a class="reference internal" href="../rules/nxdl.html"><span class="doc">NXDL: the terms of the NXDL files</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vocab</span></code></p></td>
-<td><p>What does one class, or a convention
-that classes share, say?</p></td>
+<td><p>What does one class, or a convention that classes share, say?</p></td>
 <td><p><a class="reference internal" href="../rules/vocab.html"><span class="doc">Classes and shared conventions</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
-<td><p>What is the result when a data file
-is checked against NeXus?</p></td>
+<td><p>What is the result when a data file is checked against NeXus?</p></td>
 <td><p><a class="reference internal" href="../rules/check.html"><span class="doc">Checking a data file against NeXus</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">storage.&lt;format&gt;</span></code></p></td>
-<td><p>How does HDF5, HDF4, XML or Zarr
-hold the content?</p></td>
+<td><p>How does HDF5, HDF4, XML or Zarr hold the <a class="nx-term reference internal" href="../rules/content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a>?</p></td>
 <td><p><a class="reference internal" href="../rules/storage/index.html"><span class="doc">Storage: how each file format holds the content</span></a></p></td>
 </tr>
 </tbody>
 </table>
-<p>The other parts of the ID are the subject and a name: <code class="docutils literal notranslate"><span class="pre">content.group.class</span></code> is about
-the class of a group. The subject is:</p>
+<p>The other parts of the ID are the subject and a name: <code class="docutils literal notranslate"><span class="pre">content.group.class</span></code> is about the class of a group. The subject is:</p>
 <ul class="simple">
-<li><p>in <code class="docutils literal notranslate"><span class="pre">content</span></code> and <code class="docutils literal notranslate"><span class="pre">storage</span></code>, what the statement is about: <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">root</span></code>, one
-kind of item such as <code class="docutils literal notranslate"><span class="pre">group</span></code> or <code class="docutils literal notranslate"><span class="pre">field</span></code>, or <code class="docutils literal notranslate"><span class="pre">item</span></code> for more than one kind;</p></li>
-<li><p>in <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, a class in lower case, such as <code class="docutils literal notranslate"><span class="pre">nxdata</span></code>, or a shared convention, such
-as <code class="docutils literal notranslate"><span class="pre">default</span></code>;</p></li>
+<li><p>in <code class="docutils literal notranslate"><span class="pre">content</span></code> and <code class="docutils literal notranslate"><span class="pre">storage</span></code>, what the statement is about: <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">root</span></code>, one <a class="nx-term reference internal" href="../rules/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target."><span>kind</span></a> of <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> such as <code class="docutils literal notranslate"><span class="pre">group</span></code> or <code class="docutils literal notranslate"><span class="pre">field</span></code>, or <code class="docutils literal notranslate"><span class="pre">item</span></code> for more than one <a class="nx-term reference internal" href="../rules/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target."><span>kind</span></a>;</p></li>
+<li><p>in <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, a class in lower case, such as <code class="docutils literal notranslate"><span class="pre">nxdata</span></code>, or a shared convention, such as <code class="docutils literal notranslate"><span class="pre">default</span></code>;</p></li>
 <li><p>in <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>, <code class="docutils literal notranslate"><span class="pre">item</span></code>, or a term of NXDL, such as <code class="docutils literal notranslate"><span class="pre">ignore-extra</span></code>;</p></li>
-<li><p>in <code class="docutils literal notranslate"><span class="pre">check</span></code>, the same as in <code class="docutils literal notranslate"><span class="pre">content</span></code>, or a step of the check, such as
-<code class="docutils literal notranslate"><span class="pre">coverage</span></code>.</p></li>
+<li><p>in <code class="docutils literal notranslate"><span class="pre">check</span></code>, the same as in <code class="docutils literal notranslate"><span class="pre">content</span></code>, or a step of the check, such as <code class="docutils literal notranslate"><span class="pre">coverage</span></code>.</p></li>
 </ul>
 <p>If two places seem possible:</p>
 <ol class="arabic simple">
 <li><p>Split the statement until each part is about one thing.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nxdl</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? What a term <em>means</em> is <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>. What follows for a data file
-is <code class="docutils literal notranslate"><span class="pre">check</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">vocab</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? If it is true for one class or one attribute only, it is
-<code class="docutils literal notranslate"><span class="pre">vocab</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> or <code class="docutils literal notranslate"><span class="pre">vocab</span></code>? If it is true for each item of a kind, whatever its class,
-it is <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nxdl</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? What a term <em>means</em> is <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>. What follows for a data file is <code class="docutils literal notranslate"><span class="pre">check</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vocab</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? If it is true for one class or one attribute only, it is <code class="docutils literal notranslate"><span class="pre">vocab</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> or <code class="docutils literal notranslate"><span class="pre">vocab</span></code>? If it is true for each <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> of a <a class="nx-term reference internal" href="../rules/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target."><span>kind</span></a>, whatever its class, it is <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></li>
 </ol>
 </section>
 <section id="what-needs-no-statement">
 <span id="normativerules-nostatement"></span><h2><span class="section-number">3.4.9.3. </span>What needs no statement<a class="headerlink" href="#what-needs-no-statement" title="Link to this heading">¶</a></h2>
-<p>Most requirements of NeXus are about one item of one class, such as the units of one
-field. If an NXDL file can express such a requirement, the NXDL file is its only source.
-The statements say what the terms of NXDL mean for each class, and do not repeat what an
-NXDL file says.</p>
-<p>A requirement of one class needs a statement in <code class="docutils literal notranslate"><span class="pre">vocab</span></code> only if NXDL has no term for
-it. Example: the length of the attribute <code class="docutils literal notranslate"><span class="pre">axes</span></code> of <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> depends on another item.</p>
+<p>Most requirements of NeXus are about one <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> of one class, such as the units of one field. If an NXDL file can express such a requirement, the NXDL file is its only source. The statements say what the terms of NXDL mean for each class, and do not repeat what an NXDL file says.</p>
+<p>A requirement of one class needs a statement in <code class="docutils literal notranslate"><span class="pre">vocab</span></code> only if NXDL has no term for it. Example: the length of the attribute <code class="docutils literal notranslate"><span class="pre">axes</span></code> of <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> depends on another <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a>.</p>
 </section>
 <section id="layers-and-places-are-different">
 <h2><span class="section-number">3.4.9.4. </span>Layers and places are different<a class="headerlink" href="#layers-and-places-are-different" title="Link to this heading">¶</a></h2>
-<p>The places are not the layers: the NeXus layer has the place <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, and <code class="docutils literal notranslate"><span class="pre">check</span></code> is
-about two layers. There is no place for the XSD. A statement that <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> encodes
-says so in “Encoded by”.</p>
+<p>The places are not the layers: the NeXus layer has the place <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, and <code class="docutils literal notranslate"><span class="pre">check</span></code> is about two layers. There is no place for the XSD. A statement that <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> encodes says so in “Encoded by”.</p>
 </section>
 </section>
 

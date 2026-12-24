@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=b9dc1901" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -58,7 +58,7 @@
             
   <section id="storage-how-each-file-format-holds-the-content">
 <h1><span class="section-number">3.4.6. </span>Storage: how each file format holds the content<a class="headerlink" href="#storage-how-each-file-format-holds-the-content" title="Link to this heading">¶</a></h1>
-<p>How a file format holds the content. Each file format has its own page:</p>
+<p>How a file format holds the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a>. Each file format has its own page:</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="hdf5.html">3.4.6.1. HDF5</a></li>
@@ -80,51 +80,36 @@
 <tbody>
 <tr class="row-even"><td><p>HDF5</p></td>
 <td><p>an HDF5 group</p></td>
-<td><p>the attribute
-<code class="docutils literal notranslate"><span class="pre">NX_class</span></code></p></td>
-<td><p>the name of the
-group</p></td>
+<td><p>the attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code></p></td>
+<td><p>the name of the group</p></td>
 <td><p>a dataset</p></td>
 </tr>
 <tr class="row-odd"><td><p>HDF4</p></td>
 <td><p>a vgroup</p></td>
-<td><p>the class of the
-vgroup</p></td>
-<td><p>the name of the
-vgroup</p></td>
-<td><p>a scientific data
-set (SDS)</p></td>
+<td><p>the class of the vgroup</p></td>
+<td><p>the name of the vgroup</p></td>
+<td><p>a scientific data set (SDS)</p></td>
 </tr>
 <tr class="row-even"><td><p>XML</p></td>
-<td><p>an element with the
-XML attribute
-<code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
-<td><p>the name of the
-element</p></td>
-<td><p>the XML attribute
-<code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
-<td><p>an element without
-the XML attribute
-<code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>an element with the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>the name of the element</p></td>
+<td><p>the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>an element without the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Zarr</p></td>
 <td><p>a Zarr group</p></td>
-<td><p>the attribute
-<code class="docutils literal notranslate"><span class="pre">NX_class</span></code></p></td>
-<td><p>the name of the
-group</p></td>
+<td><p>the attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code></p></td>
+<td><p>the name of the group</p></td>
 <td><p>a Zarr array</p></td>
 </tr>
 </tbody>
 </table>
-<p>The root group, and the elements and objects that hold a link, are exceptions: see the
-statements.</p>
-<p>What a format cannot hold is not a rule: a file cannot break it. Examples:</p>
+<p>The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, and the elements and objects that hold a link, are exceptions: see the statements.</p>
+<p>What a format cannot hold is not a rule: a file cannot <a class="nx-term reference internal" href="../check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> it. Examples:</p>
 <ul class="simple">
-<li><p>In HDF5 and Zarr, each group below the root group has a name.</p></li>
+<li><p>In HDF5 and Zarr, each group <a class="nx-term reference internal" href="../content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> has a name.</p></li>
 <li><p>In XML, each group has a class.</p></li>
-<li><p>In HDF5 and Zarr, two groups, fields or links in one group cannot have the same name.
-In HDF4 and XML, they can.</p></li>
+<li><p>In HDF5 and Zarr, two groups, fields or links in one group cannot have the same name. In HDF4 and XML, they can.</p></li>
 </ul>
 </section>
 

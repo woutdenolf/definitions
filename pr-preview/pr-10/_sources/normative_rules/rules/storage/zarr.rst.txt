@@ -5,14 +5,12 @@ Zarr
 These statements are for the Zarr formats 2 and 3.
 
 .. definition:: storage.zarr.item.kinds
-   :issue: #1687, #1670
 
    In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an
    attribute is a user attribute of a Zarr group or a Zarr array. The root group is the
    root of the hierarchy.
 
 .. definition:: storage.zarr.group.class
-   :issue: #1687 (questions 8 and 19)
 
    In a Zarr hierarchy, the class of a group is the value of its user attribute
    ``NX_class``. A group without this attribute has no class, but a root group without
@@ -21,7 +19,6 @@ These statements are for the Zarr formats 2 and 3.
    class.
 
 .. definition:: storage.zarr.item.properties
-   :issue: #1687
 
    The user attributes ``NX_class``, ``units`` and ``target`` are not attributes of the
    content. They hold the class of a group, the units of a field and the target of a
@@ -31,7 +28,6 @@ The Zarr formats have no links. The attribute ``target`` is reserved, but how a 
 hierarchy holds a link is not decided here.
 
 .. rule:: storage.zarr.group.class-value
-   :issue: #1687 (question 19)
 
    A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have one
    string that is not empty as the value of this attribute, as a string or as a list

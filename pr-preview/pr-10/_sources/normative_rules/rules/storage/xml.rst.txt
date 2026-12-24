@@ -7,7 +7,6 @@ recommend XML. The old files were written with the :ref:`NeXus API <NAPI>`, whic
 longer maintained.
 
 .. definition:: storage.xml.item.kinds
-   :issue: #1687
 
    In an XML file, the root group is the element ``NXroot``. An element in a group is a
    link if its name is ``NAPIlink``. Otherwise, it is a group if it has the XML
@@ -15,26 +14,22 @@ longer maintained.
    group or a field.
 
 .. definition:: storage.xml.group.name
-   :issue: #1687 (question 11)
 
    In an XML file, the name of a group is the value of its XML attribute ``name``. A
    group with an empty value is a group without a name. Without this XML attribute, the
    root group has no name. The name of a field is the name of its element.
 
 .. definition:: storage.xml.group.class
-   :issue: #1687
 
    In an XML file, the class of a group is the name of its element.
 
 .. definition:: storage.xml.item.link
-   :issue: #1687
 
    In an XML file, the target of a link is the value of the XML attribute ``target`` of
    its element. The name of a link is the value of its XML attribute ``name``. Without
    this XML attribute, it is the name of the target.
 
 .. definition:: storage.xml.item.properties
-   :issue: #1687
 
    The XML attributes ``name``, ``NX_class``, ``NAPItype``, ``units`` and ``target``,
    and those that declare or use an XML namespace, are not attributes of the content.

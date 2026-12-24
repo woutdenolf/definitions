@@ -18,7 +18,7 @@ Is a statement about NeXus true?
 You find             Then
 ==================== ===================================================================
 a decided statement  It is the answer, unless another text of NeXus disagrees (see
-                     below). Cite its ID.
+                     the text after this table). Cite its ID.
 a proposed statement It is not decided. The other chapters and the NXDL files apply. Say
                      what is proposed, and cite its ID.
 nothing              There is no statement for it. The other chapters and the NXDL
@@ -40,19 +40,19 @@ Add or change a statement
 2. Check that it :ref:`needs a statement <NormativeRules-NoStatement>`. Find the place,
    and look for statements on the same subject. Change one of them if you can, instead
    of adding an exception somewhere else.
-3. Decide the kind. If a file can break it, it is a rule. If it says what a word means,
-   it is a definition.
+3. Decide if it is a rule or a definition. If a file can break it, it is a rule. If it
+   says what a word means, it is a definition.
 4. Write one sentence with one key word for a rule. Start with the item that the rule is
    about. Write an exception in the rule itself.
-5. Use a defined word in its defined meaning only, and do not use another word for the
-   same thing. If you need a new word, add a definition.
+5. Use a defined word in its defined meaning only, also outside the statements: each one
+   becomes a link. Do not use another word for the same thing. If you need a new word,
+   add a definition.
 6. If you change a definition, read each statement in its list "Used by".
-7. Give the number of the issue. Add an example that breaks the rule.
+7. Add an example that breaks the rule.
 8. If the change is about the name or the class of a group, update
-   ``rules/check_groups.csv``. If it is the first statement of a topic, update the
-   list in :ref:`NormativeRules-Scope`.
-9. Search the ID and the question number (for example "question 1") in this chapter, and
-   update what depends on it.
+   ``rules/check_groups.csv``. If it is the first statement of a topic, update the list
+   in :ref:`NormativeRules-Scope`.
+9. Search the ID in this chapter, and update what depends on it.
 10. Run ``make test`` and ``make prepare html``.
 
 The syntax is in ``dev_tools/ext/nxrules.py``. Example:
@@ -60,7 +60,6 @@ The syntax is in ``dev_tools/ext/nxrules.py``. Example:
 .. code-block:: rst
 
    .. rule:: content.group.class
-      :issue: #1687 (question 1)
 
       <the statement>
 

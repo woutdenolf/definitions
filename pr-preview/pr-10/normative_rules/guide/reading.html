@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=b9dc1901" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -61,56 +61,42 @@
 <section id="what-must-follow-the-rules">
 <span id="normativerules-conformance"></span><h2><span class="section-number">3.4.8.1. </span>What must follow the rules<a class="headerlink" href="#what-must-follow-the-rules" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><em>Data files</em>: the files with data that you check against NeXus, in any file format,
-such as HDF5 or Zarr.</p></li>
-<li><p><em>NXDL files</em>. There is no rule for them yet. <a class="reference internal" href="../rules/nxdl.html"><span class="doc">NXDL: the terms of the NXDL files</span></a> has only
-definitions.</p></li>
+<li><p><em>Data files</em>: the files with data that you check against NeXus, in any file format, such as HDF5 or Zarr.</p></li>
+<li><p><em>NXDL files</em>. There is no rule for them yet. <a class="reference internal" href="../rules/nxdl.html"><span class="doc">NXDL: the terms of the NXDL files</span></a> has only definitions.</p></li>
 </ul>
-<p>The rules say what is correct in a file. They do not say how a validator or another
-program works, or which messages it gives.</p>
+<p>The rules say what is correct in a file. They do not say what the user of a validator or another program sees, such as the messages.</p>
 </section>
 <section id="how-to-read-a-statement">
 <span id="normativerules-reading"></span><h2><span class="section-number">3.4.8.2. </span>How to read a statement<a class="headerlink" href="#how-to-read-a-statement" title="Link to this heading">¶</a></h2>
 <p>There are two kinds of statements:</p>
 <ul class="simple">
 <li><p>A <em>rule</em> says what a file must, should or may do. It has exactly one key word.</p></li>
-<li><p>A <em>definition</em> says what a word means. A file cannot break it. In the statements, each
-defined word is a link to its definition.</p></li>
+<li><p>A <em>definition</em> says what a word means. A file cannot <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> it. In this chapter, a defined word has a dotted line. Move the mouse over it to see the definition, or click on it.</p></li>
 </ul>
-<p>The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
-<a class="reference external" href="https://www.rfc-editor.org/info/bcp14">BCP 14</a>, when they are in capitals. In short:</p>
+<p>The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of <a class="reference external" href="https://www.rfc-editor.org/info/bcp14">BCP 14</a>, when they are in capitals. In short:</p>
 <ul class="simple">
 <li><p>MUST: a requirement, without exceptions.</p></li>
 <li><p>SHOULD: a recommendation. There can be good reasons not to follow it.</p></li>
-<li><p>MAY: it is allowed. A file cannot break a rule with MAY.</p></li>
+<li><p>MAY: it is allowed. A file cannot <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> a rule with MAY.</p></li>
 </ul>
-<p>Each statement is in a box. The label at the top says if it is a rule or a definition,
-and its status. Text outside the boxes only explains the statements. Open “ID, issue and
-use” in the box to see:</p>
+<p>Each statement is in a box. The label at the top says if it is a rule or a definition, and its status. Text outside the boxes only explains the statements. Open “Details” in the box to see:</p>
 <ul class="simple">
-<li><p><em>ID</em>: the permanent name of the statement, which is also its heading. It is a link to
-the address to use when you cite the statement.</p></li>
-<li><p><em>Issue</em>: where the statement is discussed, such as issue #1687 on GitHub.</p></li>
-<li><p><em>Decision</em>: the notes of the NIAC meeting that approved it. A proposed statement has
-none.</p></li>
+<li><p><em>ID</em>: the permanent name of the statement, which is also its heading. It is a link to the address to use when you cite the statement.</p></li>
+<li><p><em>Decision</em>: the notes of the NIAC meeting that approved it. A proposed statement has none.</p></li>
 <li><p><em>Encoded by</em>: the part of <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> or of another file that says the same.</p></li>
 <li><p><em>Used by</em>: the statements that use this one.</p></li>
 </ul>
 <p>Each statement has a status:</p>
 <ul class="simple">
-<li><p><em>proposed</em>: the NIAC, the committee that decides about NeXus, has not approved it. It
-is not normative, and it can change.</p></li>
-<li><p><em>decided</em>: the NIAC has approved it. It is normative. If another text of NeXus
-disagrees, see <a class="reference internal" href="using.html#normativerules-using"><span class="std std-ref">Using and changing the statements</span></a>.</p></li>
+<li><p><em>proposed</em>: the NIAC, the committee that decides about NeXus, has not approved it. It is not normative, and it can change.</p></li>
+<li><p><em>decided</em>: the NIAC has approved it. It is normative. If another text of NeXus disagrees, see <a class="reference internal" href="using.html#normativerules-using"><span class="std std-ref">Using and changing the statements</span></a>.</p></li>
 <li><p><em>withdrawn</em>: it no longer applies. Its ID is not used again.</p></li>
 </ul>
 <p>Only the statements are normative. Examples, tables and other text explain them.</p>
 </section>
 <section id="how-to-read-an-example">
 <span id="normativerules-cases"></span><h2><span class="section-number">3.4.8.3. </span>How to read an example<a class="headerlink" href="#how-to-read-an-example" title="Link to this heading">¶</a></h2>
-<p>An example is a small data file. It breaks the rules that its title names, and no other
-rule. A line contains the lines below it that have more spaces at the start. The syntax
-is:</p>
+<p>An example is a small data file. It <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> the rules that its title names, and no other rule. A line contains the next lines that have more spaces at the start. The syntax is:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Line</p></th>
@@ -134,10 +120,10 @@ is:</p>
 <td><p>an attribute of the group or field that contains it</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">-&gt;</span> <span class="pre">/entry/y</span></code></p></td>
-<td><p>a link to another item</p></td>
+<td><p>a link to another <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/:NXroot</span></code></p></td>
-<td><p>the root group. This line is optional</p></td>
+<td><p>the <a class="nx-term reference internal" href="../rules/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>. This line is optional</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;NX_class</span> <span class="pre">=</span> <span class="pre">5</span></code></p></td>
 <td><p>the class as the file stores it, to show a wrong value</p></td>

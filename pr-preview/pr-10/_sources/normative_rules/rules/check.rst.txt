@@ -9,6 +9,11 @@ check gives two results for each group, field and attribute:
 - its *validity*: invalid, valid but not recommended, or valid. An ignored item has
   none.
 
+A program that does this check is called a *validator*. These statements define the
+coverage and the validity of each group, field and attribute. They do not say how a
+validator shows them to its user: for example, if it gives a warning for an undescribed
+field, or lists what it ignored.
+
 .. _NormativeRules-Overview:
 
 Overview
@@ -16,10 +21,10 @@ Overview
 
 The result for a group below the root group, in three steps:
 
-1. Is the group ignored? It is ignored if it is below an ignored group, or in a group
-   whose content is not compared (see step 3). It is also ignored if no NXDL file
-   describes it here and the class of its parent ignores extra groups. An ignored group
-   has no result.
+1. Is the group ignored? It is ignored if it is below an ignored group, or in a group in
+   which nothing is compared (see step 3). It is also ignored if no NXDL file describes
+   it here and the class of its parent ignores extra groups. An ignored group has no
+   result.
 2. If it is not ignored, do these checks. The worst result is the result of the group.
 
    .. csv-table::
@@ -30,8 +35,8 @@ The result for a group below the root group, in three steps:
 3. If the group has a name and a base class other than :ref:`NXcollection`, compare what
    is in the group in the same way. Otherwise, everything in it is ignored.
 
-The statements below give the details. "Describes it here" means that a candidate
-matches the group: see :ref:`check.item.match` and :ref:`check.position.candidate`.
+The next sections give the details. "Describes it here" means that a candidate matches
+the group: see :ref:`check.item.match` and :ref:`check.position.candidate`.
 
 .. _NormativeRules-Position:
 
@@ -39,7 +44,6 @@ Which NeXus items can describe an item
 ######################################
 
 .. definition:: check.position.application
-   :issue: #1687 (question 7)
    :words: application definition of the entry, entry group
 
    The entry group of an item is the nearest group that the item is below, other than
@@ -49,14 +53,12 @@ Which NeXus items can describe an item
    none.
 
 .. definition:: check.root.class
-   :issue: #1687 (question 9)
    :words: comparison class
 
    The comparison class of a group is its class. The comparison class of the root group
    is always :ref:`NXroot`, also if the root group has another class.
 
 .. definition:: check.item.kind
-   :issue: #1687 (question 15)
    :words: kind
 
    The kind of an item or a NeXus item is group, field or attribute. A link counts as an
@@ -68,7 +70,6 @@ A link is thus compared at its own place, and a rule for a group is also for a l
 group. The place of the target has no effect.
 
 .. definition:: check.item.match
-   :issue: #1687 (questions 5, 13 and 17)
    :words: match, matches
 
    A NeXus item matches an item if it has the same kind, if it allows the name of the
@@ -81,7 +82,6 @@ A group thus never gets a class from its name. Example: ``/entry/notes`` has the
 not match. The NeXus group of type ``NXdata``, which allows each name, matches.
 
 .. definition:: check.position.corresponds
-   :issue: #1687 (question 7)
    :words: corresponds to, correspond to
 
    The entry group corresponds to the NeXus group ``NXentry`` of the application
@@ -90,7 +90,6 @@ not match. The NeXus group of type ``NXdata``, which allows each name, matches.
    entry group, and corresponds to a NeXus group to which this NeXus group belongs.
 
 .. definition:: check.position.candidate
-   :issue: #1687 (questions 7 and 9)
    :words: candidate, candidates
 
    The candidates for an item in a group are the NeXus items that belong to the
@@ -106,10 +105,12 @@ without it.
 Coverage
 ########
 
-Each item is ignored, described or undescribed.
+.. definition:: check.coverage.values
+   :words: coverage
+
+   The coverage of an item is ignored, described or undescribed.
 
 .. definition:: check.coverage.ignored
-   :issue: #1687 (questions 1, 2, 4 and 6)
    :words: ignored
 
    An item is ignored in these cases only:
@@ -129,14 +130,12 @@ The second case is necessary because ``NXobject``, and thus ``NXcollection``, co
 NeXus groups such as ``NXdata``.
 
 .. definition:: check.coverage.described
-   :issue: #1687 (question 17)
    :words: described
 
    An item is described if it is not ignored and a candidate matches it. The root group
    is always described.
 
 .. definition:: check.coverage.undescribed
-   :issue: #1687
    :words: undescribed
 
    An item is undescribed if it is not ignored and not described.
@@ -146,34 +145,35 @@ NeXus groups such as ``NXdata``.
 Validity
 ########
 
+.. definition:: check.validity.values
+   :words: validity
+
+   The validity of a judged item is invalid, valid but not recommended, or valid. An
+   item that is not judged has no validity.
+
 .. definition:: check.validity.judged
-   :issue: #1687
    :words: judged
 
-   An item is judged if it is not ignored. Only a judged item has a validity.
+   An item is judged if it is not ignored.
 
 .. definition:: check.validity.breaks
-   :issue: #1687
    :words: breaks, break
 
    A judged item breaks a rule if the rule is about this item and is not true for it. A
    rule is about the subject of its sentence.
 
 .. definition:: check.validity.invalid
-   :issue: #1687
    :words: invalid
 
    A judged item is invalid if it breaks a rule with ``MUST`` or ``MUST NOT``.
 
 .. definition:: check.validity.not-recommended
-   :issue: #1687
    :words: valid but not recommended
 
    A judged item is valid but not recommended if it is not invalid and breaks a rule
    with ``SHOULD`` or ``SHOULD NOT``.
 
 .. definition:: check.validity.valid
-   :issue: #1687
    :words: valid
 
    A judged item is valid if it breaks no rule.
@@ -182,7 +182,6 @@ The validity of an item is about that item only. An invalid group does not make 
 parent invalid.
 
 .. definition:: check.validity.file
-   :issue: #1687
    :words: valid file, invalid file
 
    A data file is an invalid file if at least one of its items is invalid. Otherwise, it
@@ -192,7 +191,6 @@ Rules
 #####
 
 .. rule:: check.group.base-class
-   :issue: #1687 (question 2)
 
    A group below the root group that has a class MUST have a class that is a base class.
 
@@ -203,7 +201,6 @@ Rules
      det:NXdetecor
 
 .. rule:: check.group.described
-   :issue: #1687 (question 3)
 
    A group below the root group that has a name and a base class as its class MUST be
    described.
@@ -227,7 +224,6 @@ the root group. This rule makes them invalid.
        det:NXdetecor
 
 .. rule:: check.item.described
-   :issue: #1687, #1668
 
    A field or attribute SHOULD be described.
 

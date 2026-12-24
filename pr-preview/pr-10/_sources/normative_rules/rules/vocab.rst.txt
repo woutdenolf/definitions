@@ -5,7 +5,6 @@ Classes and shared conventions
 What one class says, and the conventions that classes share.
 
 .. rule:: vocab.default.last-group
-   :issue: #1687 (question 14)
 
    The attribute ``default`` MUST be the name of a group in the same group, and this
    group has the class :ref:`NXdata`, the class :ref:`NXentry`, or an attribute

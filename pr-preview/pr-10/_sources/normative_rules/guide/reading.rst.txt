@@ -12,8 +12,8 @@ What must follow the rules
 - *NXDL files*. There is no rule for them yet. :doc:`../rules/nxdl` has only
   definitions.
 
-The rules say what is correct in a file. They do not say how a validator or another
-program works, or which messages it gives.
+The rules say what is correct in a file. They do not say what the user of a validator or
+another program sees, such as the messages.
 
 .. _NormativeRules-Reading:
 
@@ -23,8 +23,9 @@ How to read a statement
 There are two kinds of statements:
 
 - A *rule* says what a file must, should or may do. It has exactly one key word.
-- A *definition* says what a word means. A file cannot break it. In the statements, each
-  defined word is a link to its definition.
+- A *definition* says what a word means. A file cannot break it. In this chapter, a
+  defined word has a dotted line. Move the mouse over it to see the definition, or click
+  on it.
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 `BCP 14 <https://www.rfc-editor.org/info/bcp14>`__, when they are in capitals. In short:
@@ -34,12 +35,11 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 - MAY: it is allowed. A file cannot break a rule with MAY.
 
 Each statement is in a box. The label at the top says if it is a rule or a definition,
-and its status. Text outside the boxes only explains the statements. Open "ID, issue and
-use" in the box to see:
+and its status. Text outside the boxes only explains the statements. Open "Details" in
+the box to see:
 
 - *ID*: the permanent name of the statement, which is also its heading. It is a link to
   the address to use when you cite the statement.
-- *Issue*: where the statement is discussed, such as issue #1687 on GitHub.
 - *Decision*: the notes of the NIAC meeting that approved it. A proposed statement has
   none.
 - *Encoded by*: the part of ``nxdl.xsd`` or of another file that says the same.
@@ -61,8 +61,7 @@ How to read an example
 ######################
 
 An example is a small data file. It breaks the rules that its title names, and no other
-rule. A line contains the lines below it that have more spaces at the start. The syntax
-is:
+rule. A line contains the next lines that have more spaces at the start. The syntax is:
 
 ====================== =====================================================
 Line                   Meaning

@@ -53,8 +53,8 @@ Group      Result                  Why
 
 "Valid" does not mean complete: no rule checks yet if something is missing in a file.
 
-Follow one of the links to a rule. You see the rule, its ID, its status, the issue in
-which it is discussed, and an example that breaks it.
+Follow one of the links to a rule. You see the rule, its ID, its status, and an example
+that breaks it.
 
 How a group is checked
 ######################
@@ -90,8 +90,8 @@ write a validator                             all statements, and ``rules.json``
 discuss, add or change a statement            :doc:`layers`, then :doc:`using`
 ============================================= ==========================================
 
-You do not have to learn the definitions first. In each statement, a defined word is a
-link to its definition.
+You do not have to learn the definitions first. A defined word has a dotted line: move
+the mouse over it to see its definition, or click on it.
 
 All statements are still proposals: the NIAC, the committee that decides about NeXus,
 has not approved them.

@@ -5,7 +5,6 @@ NXDL: the terms of the NXDL files
 What the terms of an NXDL file mean.
 
 .. definition:: nxdl.class.definition
-   :issue: #1687
    :words: NeXus definition, NeXus definitions
 
    A NeXus definition is what one NXDL file defines, in one release of the NeXus
@@ -13,7 +12,6 @@ What the terms of an NXDL file mean.
    release.
 
 .. definition:: nxdl.class.base
-   :issue: #1687 (question 18)
    :encoded-by: ``category`` in ``nxdl.xsd``
    :words: base class, base classes
 
@@ -23,7 +21,6 @@ What the terms of an NXDL file mean.
 A class name without an NXDL file, such as a typing error, is thus not a base class.
 
 .. definition:: nxdl.class.application
-   :issue: #1687 (question 18)
    :encoded-by: ``category`` in ``nxdl.xsd``
    :words: application definition, application definitions
 
@@ -31,7 +28,6 @@ A class name without an NXDL file, such as a typing error, is thus not a base cl
    any folder.
 
 .. definition:: nxdl.item.kinds
-   :issue: #1687
    :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links
 
    A NeXus item is a group, field, attribute or link that an NXDL file declares, also
@@ -39,7 +35,6 @@ A class name without an NXDL file, such as a typing error, is thus not a base cl
    NeXus item that is a link.
 
 .. definition:: nxdl.class.inheritance
-   :issue: #1687
    :encoded-by: ``extends`` in ``nxdl.xsd``
    :words: belongs to, belong to
 
@@ -54,7 +49,6 @@ Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a group of 
 ``NXdata``. This NeXus group thus belongs to ``NXcollection``.
 
 .. definition:: nxdl.item.name-type
-   :issue: #1687 (question 17)
    :encoded-by: ``nameType`` in ``nxdl.xsd``
    :words: allows the name
 
@@ -71,7 +65,6 @@ reserve the names of the other NeXus items: see the example at
 :ref:`check.item.match`.
 
 .. definition:: nxdl.ignore-extra.values
-   :issue: #1687 (questions 6 and 16)
    :encoded-by: ``ignoreExtraGroups``, ``ignoreExtraFields`` and
       ``ignoreExtraAttributes`` in ``nxdl.xsd``
    :words: ignores extra groups, ignores extra fields, ignores extra attributes

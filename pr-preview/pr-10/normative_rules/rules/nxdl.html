@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=b9dc1901" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -65,16 +65,13 @@
 <div class="docutils container">
 <p>A <strong>NeXus definition</strong> is what one NXDL file defines, in one release of the <strong>NeXus definitions</strong>. A comparison of a data file with <strong>NeXus definitions</strong> is always for one release.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#nxdl.class.definition"><code class="docutils literal notranslate"><span class="pre">nxdl.class.definition</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#nxdl.class.application"><span>nxdl.class.application</span></a>, <a class="reference internal" href="#nxdl.class.base"><span>nxdl.class.base</span></a>, <a class="reference internal" href="#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#nxdl.class.application"><span>nxdl.class.application</span></a>, <a class="reference internal" href="#nxdl.class.base"><span>nxdl.class.base</span></a>, <a class="reference internal" href="#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a></p>
 </dd>
 </dl>
 </details>
@@ -83,45 +80,39 @@
 <h2><span class="section-number">3.4.3.2. </span>nxdl.class.base<a class="headerlink" href="#nxdl.class.base" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A <strong>base class</strong> is a <a class="reference internal" href="#nxdl.class.definition"><span>NeXus definition</span></a> with <code class="docutils literal notranslate"><span class="pre">category=&quot;base&quot;</span></code>, in any folder. The class of a group is a <strong>base class</strong> if it is equal to the name of a <strong>base class</strong>.</p>
+<p>A <strong>base class</strong> is a <a class="nx-term reference internal" href="#nxdl.class.definition" title="A NeXus definition is what one NXDL file defines, in one release of the NeXus definitions. A comparison of a data file with NeXus definitions is always for one release."><span>NeXus definition</span></a> with <code class="docutils literal notranslate"><span class="pre">category=&quot;base&quot;</span></code>, in any folder. The class of a group is a <strong>base class</strong> if it is equal to the name of a <strong>base class</strong>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#nxdl.class.base"><code class="docutils literal notranslate"><span class="pre">nxdl.class.base</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 18)</p>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">category</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
 </dd>
-<dt class="field-odd">Encoded by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">category</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
-</dd>
-<dt class="field-even">Used by<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="check.html#check.coverage.ignored"><span>check.coverage.ignored</span></a>, <a class="reference internal" href="check.html#check.group.base-class"><span>check.group.base-class</span></a>, <a class="reference internal" href="check.html#check.group.described"><span>check.group.described</span></a>, <a class="reference internal" href="#nxdl.ignore-extra.values"><span>nxdl.ignore-extra.values</span></a>, <a class="reference internal" href="storage/hdf5.html#storage.hdf5.group.class"><span>storage.hdf5.group.class</span></a>, <a class="reference internal" href="storage/zarr.html#storage.zarr.group.class"><span>storage.zarr.group.class</span></a></p>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="check.html#check.coverage.ignored"><span>check.coverage.ignored</span></a>, <a class="reference internal" href="check.html#check.group.base-class"><span>check.group.base-class</span></a>, <a class="reference internal" href="check.html#check.group.described"><span>check.group.described</span></a>, <a class="reference internal" href="#nxdl.ignore-extra.values"><span>nxdl.ignore-extra.values</span></a>, <a class="reference internal" href="storage/hdf5.html#storage.hdf5.group.class"><span>storage.hdf5.group.class</span></a>, <a class="reference internal" href="storage/zarr.html#storage.zarr.group.class"><span>storage.zarr.group.class</span></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>A class name without an NXDL file, such as a typing error, is thus not a base class.</p>
+<p>A class name without an NXDL file, such as a typing error, is thus not a <a class="nx-term reference internal" href="#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
 <section class="nx-statement nx-definition" id="nxdl.class.application">
 <h2><span class="section-number">3.4.3.3. </span>nxdl.class.application<a class="headerlink" href="#nxdl.class.application" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>An <strong>application definition</strong> is a <a class="reference internal" href="#nxdl.class.definition"><span>NeXus definition</span></a> with <code class="docutils literal notranslate"><span class="pre">category=&quot;application&quot;</span></code>, in any folder.</p>
+<p>An <strong>application definition</strong> is a <a class="nx-term reference internal" href="#nxdl.class.definition" title="A NeXus definition is what one NXDL file defines, in one release of the NeXus definitions. A comparison of a data file with NeXus definitions is always for one release."><span>NeXus definition</span></a> with <code class="docutils literal notranslate"><span class="pre">category=&quot;application&quot;</span></code>, in any folder.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#nxdl.class.application"><code class="docutils literal notranslate"><span class="pre">nxdl.class.application</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 18)</p>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">category</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
 </dd>
-<dt class="field-odd">Encoded by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">category</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
-</dd>
-<dt class="field-even">Used by<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="check.html#check.position.application"><span>check.position.application</span></a></p>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="check.html#check.position.application"><span>check.position.application</span></a></p>
 </dd>
 </dl>
 </details>
@@ -132,16 +123,13 @@
 <div class="docutils container">
 <p>A <strong>NeXus item</strong> is a group, field, attribute or link that an NXDL file declares, also inside a <code class="docutils literal notranslate"><span class="pre">choice</span></code>. A <strong>NeXus group</strong> is a <strong>NeXus item</strong> that is a group. A <strong>NeXus link</strong> is a <strong>NeXus item</strong> that is a link.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#nxdl.item.kinds"><code class="docutils literal notranslate"><span class="pre">nxdl.item.kinds</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="check.html#check.item.kind"><span>check.item.kind</span></a>, <a class="reference internal" href="check.html#check.item.match"><span>check.item.match</span></a>, <a class="reference internal" href="check.html#check.position.candidate"><span>check.position.candidate</span></a>, <a class="reference internal" href="check.html#check.position.corresponds"><span>check.position.corresponds</span></a>, <a class="reference internal" href="#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a>, <a class="reference internal" href="#nxdl.item.name-type"><span>nxdl.item.name-type</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="check.html#check.item.kind"><span>check.item.kind</span></a>, <a class="reference internal" href="check.html#check.item.match"><span>check.item.match</span></a>, <a class="reference internal" href="check.html#check.position.candidate"><span>check.position.candidate</span></a>, <a class="reference internal" href="check.html#check.position.corresponds"><span>check.position.corresponds</span></a>, <a class="reference internal" href="#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a>, <a class="reference internal" href="#nxdl.item.name-type"><span>nxdl.item.name-type</span></a></p>
 </dd>
 </dl>
 </details>
@@ -150,79 +138,65 @@
 <h2><span class="section-number">3.4.3.5. </span>nxdl.class.inheritance<a class="headerlink" href="#nxdl.class.inheritance" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a> <strong>belongs to</strong> the <a class="reference internal" href="#nxdl.class.definition"><span>NeXus definition</span></a>, or to the other <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a>, that directly contains it. A <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus group</span></a> in a <code class="docutils literal notranslate"><span class="pre">choice</span></code> <strong>belongs to</strong> what contains the <code class="docutils literal notranslate"><span class="pre">choice</span></code>. If a <a class="reference internal" href="#nxdl.class.definition"><span>NeXus definition</span></a> extends another one, what <strong>belongs to</strong> the extended one also <strong>belongs to</strong> it. If both contain a <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a> of the same <a class="reference internal" href="check.html#check.item.kind"><span>kind</span></a> with the same name (or both without a name) and, for a <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus group</span></a>, the same type, these are one <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a>: what <strong>belongs to</strong> one of them <strong>belongs to</strong> it.</p>
+<p>A <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a> <strong>belongs to</strong> the <a class="nx-term reference internal" href="#nxdl.class.definition" title="A NeXus definition is what one NXDL file defines, in one release of the NeXus definitions. A comparison of a data file with NeXus definitions is always for one release."><span>NeXus definition</span></a>, or to the other <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a>, that directly contains it. A <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> in a <code class="docutils literal notranslate"><span class="pre">choice</span></code> <strong>belongs to</strong> what contains the <code class="docutils literal notranslate"><span class="pre">choice</span></code>. If a <a class="nx-term reference internal" href="#nxdl.class.definition" title="A NeXus definition is what one NXDL file defines, in one release of the NeXus definitions. A comparison of a data file with NeXus definitions is always for one release."><span>NeXus definition</span></a> extends another one, what <strong>belongs to</strong> the extended one also <strong>belongs to</strong> it. If both contain a <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a> of the same <a class="nx-term reference internal" href="check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target."><span>kind</span></a> with the same name (or both without a name) and, for a <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a>, the same type, these are one <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a>: what <strong>belongs to</strong> one of them <strong>belongs to</strong> it.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#nxdl.class.inheritance"><code class="docutils literal notranslate"><span class="pre">nxdl.class.inheritance</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">extends</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
 </dd>
-<dt class="field-odd">Encoded by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">extends</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
-</dd>
-<dt class="field-even">Used by<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="check.html#check.position.candidate"><span>check.position.candidate</span></a></p>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="check.html#check.position.candidate"><span>check.position.candidate</span></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>Example: <a class="reference internal" href="../../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a> extends <a class="reference internal" href="../../classes/base_classes/NXobject.html#nxobject"><span class="std std-ref">NXobject</span></a>, which contains a group of type
-<code class="docutils literal notranslate"><span class="pre">NXdata</span></code>. This NeXus group thus belongs to <code class="docutils literal notranslate"><span class="pre">NXcollection</span></code>.</p>
+<p>Example: <a class="reference internal" href="../../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a> extends <a class="reference internal" href="../../classes/base_classes/NXobject.html#nxobject"><span class="std std-ref">NXobject</span></a>, which contains a group of type <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>. This <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> thus <a class="nx-term reference internal" href="#nxdl.class.inheritance" title="A NeXus item belongs to the NeXus definition, or to the other NeXus item, that directly contains it. A NeXus group in a choice belongs to what contains the choice. If a NeXus definition extends another one, what belongs to the extended one also belongs to it. If both contain a NeXus item of the same kind with the same name (or both without a name) and, for a NeXus group, the same type, these are one NeXus item: what belongs to one of them belongs to it."><span>belongs to</span></a> <code class="docutils literal notranslate"><span class="pre">NXcollection</span></code>.</p>
 <section class="nx-statement nx-definition" id="nxdl.item.name-type">
 <h2><span class="section-number">3.4.3.6. </span>nxdl.item.name-type<a class="headerlink" href="#nxdl.item.name-type" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a> with <code class="docutils literal notranslate"><span class="pre">nameType=&quot;specified&quot;</span></code> <strong>allows the name</strong> that is equal to its own name. With <code class="docutils literal notranslate"><span class="pre">nameType=&quot;any&quot;</span></code>, it <strong>allows the name</strong> of each <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a>. With <code class="docutils literal notranslate"><span class="pre">nameType=&quot;partial&quot;</span></code>, it <strong>allows the name</strong> that results if each sequence of capital letters is replaced by other characters or by nothing. Without <code class="docutils literal notranslate"><span class="pre">nameType</span></code>, a <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus group</span></a> without <code class="docutils literal notranslate"><span class="pre">name</span></code> has <code class="docutils literal notranslate"><span class="pre">nameType=&quot;any&quot;</span></code>, and each other <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a> has <code class="docutils literal notranslate"><span class="pre">nameType=&quot;specified&quot;</span></code>. A <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus group</span></a> in a <code class="docutils literal notranslate"><span class="pre">choice</span></code> has the name of the <code class="docutils literal notranslate"><span class="pre">choice</span></code>.</p>
+<p>A <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a> with <code class="docutils literal notranslate"><span class="pre">nameType=&quot;specified&quot;</span></code> <strong>allows the name</strong> that is equal to its own name. With <code class="docutils literal notranslate"><span class="pre">nameType=&quot;any&quot;</span></code>, it <strong>allows the name</strong> of each <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a>. With <code class="docutils literal notranslate"><span class="pre">nameType=&quot;partial&quot;</span></code>, it <strong>allows the name</strong> that results if each sequence of capital letters is replaced by other characters or by nothing. Without <code class="docutils literal notranslate"><span class="pre">nameType</span></code>, a <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> without <code class="docutils literal notranslate"><span class="pre">name</span></code> has <code class="docutils literal notranslate"><span class="pre">nameType=&quot;any&quot;</span></code>, and each other <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus item</span></a> has <code class="docutils literal notranslate"><span class="pre">nameType=&quot;specified&quot;</span></code>. A <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus group</span></a> in a <code class="docutils literal notranslate"><span class="pre">choice</span></code> has the name of the <code class="docutils literal notranslate"><span class="pre">choice</span></code>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#nxdl.item.name-type"><code class="docutils literal notranslate"><span class="pre">nxdl.item.name-type</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 17)</p>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">nameType</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
 </dd>
-<dt class="field-odd">Encoded by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">nameType</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
-</dd>
-<dt class="field-even">Used by<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="check.html#check.item.match"><span>check.item.match</span></a></p>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="check.html#check.item.match"><span>check.item.match</span></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>The text in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> says “any name not already used in group”. Here, this does not
-reserve the names of the other NeXus items: see the example at
-<a class="reference internal" href="check.html#check.item.match"><span class="std std-ref">check.item.match</span></a>.</p>
+<p>The text in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> says “any name not already used in group”. Here, this does not reserve the names of the other <a class="nx-term reference internal" href="#nxdl.item.kinds" title="A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a choice. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link."><span>NeXus items</span></a>: see the example at <a class="reference internal" href="check.html#check.item.match"><span class="std std-ref">check.item.match</span></a>.</p>
 <section class="nx-statement nx-definition" id="nxdl.ignore-extra.values">
 <h2><span class="section-number">3.4.3.7. </span>nxdl.ignore-extra.values<a class="headerlink" href="#nxdl.ignore-extra.values" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>A <a class="reference internal" href="#nxdl.class.base"><span>base class</span></a> <strong>ignores extra groups</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code> is true in its own NXDL file. It <strong>ignores extra fields</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code> is true there, and it <strong>ignores extra attributes</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code> is true there. The value in the NXDL file of a class that it extends has no effect.</p>
+<p>A <a class="nx-term reference internal" href="#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a> <strong>ignores extra groups</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code> is true in its own NXDL file. It <strong>ignores extra fields</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code> is true there, and it <strong>ignores extra attributes</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code> is true there. The value in the NXDL file of a class that it extends has no effect.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#nxdl.ignore-extra.values"><code class="docutils literal notranslate"><span class="pre">nxdl.ignore-extra.values</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 6 and 16)</p>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code>, <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code> and <code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
 </dd>
-<dt class="field-odd">Encoded by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code>, <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code> and
-<code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
-</dd>
-<dt class="field-even">Used by<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="check.html#check.coverage.ignored"><span>check.coverage.ignored</span></a></p>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="check.html#check.coverage.ignored"><span>check.coverage.ignored</span></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>These values say which items NeXus ignores: see <a class="reference internal" href="check.html#check.coverage.ignored"><span class="std std-ref">check.coverage.ignored</span></a>. They
-do not say which warnings a validator gives.</p>
+<p>These values say which <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>items</span></a> NeXus ignores: see <a class="reference internal" href="check.html#check.coverage.ignored"><span class="std std-ref">check.coverage.ignored</span></a>. They do not say which warnings a validator gives.</p>
 </section>
 
 

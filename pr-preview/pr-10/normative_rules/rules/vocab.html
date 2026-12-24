@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=b9dc1901" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -65,21 +65,16 @@
 <div class="docutils container">
 <p>The attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> MUST be the name of a group in the same group, and this group has the class <a class="reference internal" href="../../classes/base_classes/NXdata.html#nxdata"><span class="std std-ref">NXdata</span></a>, the class <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a>, or an attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> for which this rule is true.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../statements.html#vocab.default.last-group"><code class="docutils literal notranslate"><span class="pre">vocab.default.last-group</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 14)</p>
-</dd>
 </dl>
 </details>
 </section>
-<p>That <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> can be the last group comes from <a class="reference internal" href="../../datarules.html"><span class="doc">Rules for Storing Data Items in NeXus Files</span></a>. The rule has no
-effect if these groups are ignored. What <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> requires from the last group is not
-covered yet: see <a class="reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">What the statements cover</span></a>.</p>
-<p>Example. Breaks no rule:</p>
+<p>That <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> can be the last group comes from <a class="reference internal" href="../../datarules.html"><span class="doc">Rules for Storing Data Items in NeXus Files</span></a>. The rule has no effect if these groups are <a class="nx-term reference internal" href="check.html#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class NXcollection; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a>. What <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> requires from the last group is not covered yet: see <a class="reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">What the statements cover</span></a>.</p>
+<p>Example. <a class="nx-term reference internal" href="check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> no rule:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   @default = "stuff"
   stuff:NXcollection
@@ -89,7 +84,7 @@ covered yet: see <a class="reference internal" href="../index.html#normativerule
       scan:NXdata
 </pre></div>
 </div>
-<p>Example. Breaks <a class="reference internal" href="#vocab.default.last-group"><span class="std std-ref">vocab.default.last-group</span></a>:</p>
+<p>Example. <a class="nx-term reference internal" href="check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> <a class="reference internal" href="#vocab.default.last-group"><span class="std std-ref">vocab.default.last-group</span></a>:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   @default = "sample"
   sample:NXsample

@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=5d39d8e3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=b9dc1901" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -59,25 +59,18 @@
             
   <section id="hdf4">
 <h1><span class="section-number">3.4.6.2. </span>HDF4<a class="headerlink" href="#hdf4" title="Link to this heading">¶</a></h1>
-<p>These statements are for old files, so that these files keep their meaning. They do not
-recommend HDF4. The old files were written with the <a class="reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no
-longer maintained.</p>
-<p>They also restate and complete the chapter <a class="reference internal" href="../../../fileformat.html#fileformat"><span class="std std-ref">Physical File format</span></a>. That chapter says that
-HDF4 does not support attributes of a group. HDF4 supports them, and old files have
-them.</p>
+<p>These statements are for old files, so that these files keep their meaning. They do not recommend HDF4. The old files were written with the <a class="reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no longer maintained.</p>
+<p>They also restate and complete the chapter <a class="reference internal" href="../../../fileformat.html#fileformat"><span class="std std-ref">Physical File format</span></a>. That chapter says that HDF4 does not support attributes of a group. HDF4 supports them, and old files have them.</p>
 <section class="nx-statement nx-definition" id="storage.hdf4.item.kinds">
 <h2>storage.hdf4.item.kinds<a class="headerlink" href="#storage.hdf4.item.kinds" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of <a class="reference internal" href="#storage.hdf4.item.link"><span class="std std-ref">storage.hdf4.item.link</span></a> are links. The <a class="reference internal" href="../content.html#content.root.group"><span>root group</span></a> contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class <code class="docutils literal notranslate"><span class="pre">CDF0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Var0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Dim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">UDim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">RI0.0</span></code>, and a coordinate variable of the HDF4 library, are not <a class="reference internal" href="../content.html#content.item.kinds"><span>items</span></a>.</p>
+<p>In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of <a class="reference internal" href="#storage.hdf4.item.link"><span class="std std-ref">storage.hdf4.item.link</span></a> are links. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class <code class="docutils literal notranslate"><span class="pre">CDF0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Var0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Dim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">UDim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">RI0.0</span></code>, and a coordinate variable of the HDF4 library, are not <a class="nx-term reference internal" href="../content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>items</span></a>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.hdf4.item.kinds"><code class="docutils literal notranslate"><span class="pre">storage.hdf4.item.kinds</span></code></a></p>
-</dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </details>
@@ -87,15 +80,12 @@ them.</p>
 <h2>storage.hdf4.group.name<a class="headerlink" href="#storage.hdf4.group.name" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>In an HDF4 file, the name of a group is the name of its vgroup. A vgroup with an empty name is a group without a name. The <a class="reference internal" href="../content.html#content.root.group"><span>root group</span></a> has no name. The name of a field is the name of its SDS.</p>
+<p>In an HDF4 file, the name of a group is the name of its vgroup. A vgroup with an empty name is a group without a name. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> has no name. The name of a field is the name of its SDS.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.hdf4.group.name"><code class="docutils literal notranslate"><span class="pre">storage.hdf4.group.name</span></code></a></p>
-</dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </details>
@@ -104,15 +94,12 @@ them.</p>
 <h2>storage.hdf4.group.class<a class="headerlink" href="#storage.hdf4.group.class" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>In an HDF4 file, the class of a group is the class of its vgroup. A vgroup with an empty class is a group without a class. The class of the <a class="reference internal" href="../content.html#content.root.group"><span>root group</span></a> is the value of the global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, without null characters at the end. Without this attribute, it is <a class="reference internal" href="../../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>.</p>
+<p>In an HDF4 file, the class of a group is the class of its vgroup. A vgroup with an empty class is a group without a class. The class of the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is the value of the global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, without null characters at the end. Without this attribute, it is <a class="reference internal" href="../../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.hdf4.group.class"><code class="docutils literal notranslate"><span class="pre">storage.hdf4.group.class</span></code></a></p>
-</dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </details>
@@ -123,16 +110,13 @@ them.</p>
 <div class="docutils container">
 <p>In an HDF4 file, a vgroup with the class <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> and an SDS with the attribute <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> are links. Their own name is the name of the link. The two numbers in their attribute <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> are the tag and the reference number of the target. A vgroup or an SDS that is in more than one group is a link in each of these groups, except in the group in the path that its attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> gives.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.hdf4.item.link"><code class="docutils literal notranslate"><span class="pre">storage.hdf4.item.link</span></code></a></p>
 </dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
-</dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#storage.hdf4.item.kinds"><span>storage.hdf4.item.kinds</span></a></p>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#storage.hdf4.item.kinds"><span>storage.hdf4.item.kinds</span></a></p>
 </dd>
 </dl>
 </details>
@@ -141,15 +125,12 @@ them.</p>
 <h2>storage.hdf4.item.properties<a class="headerlink" href="#storage.hdf4.item.properties" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>The global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> and the HDF4 attributes <code class="docutils literal notranslate"><span class="pre">units</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> are not attributes of the <a class="reference internal" href="../content.html#content.file.content"><span>content</span></a>. They hold the class of the <a class="reference internal" href="../content.html#content.root.group"><span>root group</span></a>, the units of a field and the target of a link.</p>
+<p>The global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> and the HDF4 attributes <code class="docutils literal notranslate"><span class="pre">units</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> are not attributes of the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a>. They hold the class of the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, the units of a field and the target of a link.</p>
 </div>
-<details><summary>ID, issue and use</summary>
+<details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.hdf4.item.properties"><code class="docutils literal notranslate"><span class="pre">storage.hdf4.item.properties</span></code></a></p>
-</dd>
-<dt class="field-even">Issue<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
 </dd>
 </dl>
 </details>

@@ -39,3 +39,15 @@
     cursor: pointer;
     color: #555;
 }
+
+/* A defined word: a link in the color of the text */
+a.reference.nx-term,
+a.reference.nx-term:visited {
+    color: inherit;
+    text-decoration: underline dotted #999;
+    text-underline-offset: 0.2em;
+}
+
+a.reference.nx-term:hover {
+    text-decoration: underline solid;
+}
