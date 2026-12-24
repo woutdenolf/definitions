@@ -36,14 +36,16 @@ longer maintained.
    ``NAPItype`` holds the data type and the shape of a field. ``NX_class`` has no
    effect.
 
-These parts of XML files are not decided here:
+Not decided here
+################
 
 - the XML attribute ``napimount``, which makes a link to another file;
 - the data type of an attribute, such as ``NX_INT32:1``;
 - the elements ``columns`` and ``row``, which hold a table;
 - the XML attribute ``type``, which some older files have instead of ``NAPItype``.
 
-Example of an XML file:
+Example
+#######
 
 .. code-block:: xml
 

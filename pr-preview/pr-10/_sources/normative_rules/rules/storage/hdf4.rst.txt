@@ -20,7 +20,9 @@ them.
    ``RIG0.0`` or ``RI0.0``, and a coordinate variable of the HDF4 library, are not
    items.
 
-The HDF4 library makes the objects in the last sentence for itself.
+   .. explanation::
+
+      The HDF4 library makes the objects in the last sentence for itself.
 
 .. definition:: storage.hdf4.group.name
 
@@ -49,4 +51,7 @@ The HDF4 library makes the objects in the last sentence for itself.
    ``NAPIlink`` are not attributes of the content. They hold the class of the root
    group, the units of a field and the target of a link.
 
-The attribute ``napimount``, which makes a link to another file, is not decided here.
+Not decided here
+################
+
+- the attribute ``napimount``, which makes a link to another file.

@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=b9dc1901" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=24e1e819" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -61,8 +61,8 @@
 <section id="is-a-statement-about-nexus-true">
 <h2><span class="section-number">3.4.10.1. </span>Is a statement about NeXus true?<a class="headerlink" href="#is-a-statement-about-nexus-true" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>Say which <a class="reference internal" href="layers.html#normativerules-layers"><span class="std std-ref">layer</span></a> the statement is about. Split it if it is about more than one.</p></li>
-<li><p>Find the <a class="reference internal" href="layers.html#normativerules-places"><span class="std std-ref">place</span></a>, and search its page. The answer can need more than one statement: follow “Used by”. If a word is not clear, follow the link to its definition.</p></li>
+<li><p>Say which <a class="nx-term reference internal" href="layers.html#normativerules-layers"><span class="std std-ref">layer</span></a> the statement is about. Split it if it is about more than one.</p></li>
+<li><p>Find the <a class="nx-term reference internal" href="layers.html#normativerules-places"><span class="std std-ref">place</span></a>, and search its page. The answer can need more than one statement: follow “Used by”. If a word is not clear, follow the link to its definition.</p></li>
 <li><p>Read the status of what you find:</p></li>
 </ol>
 <table class="docutils align-default">
@@ -84,19 +84,19 @@
 </tbody>
 </table>
 <p>If a decided statement and another text of NeXus disagree, open an issue. The other text applies until the NIAC gives the statements on that topic precedence.</p>
-<p>To cite a statement in this manual, use its ID as the target: <code class="docutils literal notranslate"><span class="pre">:ref:`content.group.class`</span></code> gives <a class="reference internal" href="../rules/content.html#content.group.class"><span class="std std-ref">content.group.class</span></a>. Elsewhere, use its address in <a class="reference internal" href="../statements.html#normativerules-list"><span class="std std-ref">All statements</span></a>.</p>
+<p>To cite a statement in this manual, use its ID as the target: <code class="docutils literal notranslate"><span class="pre">:ref:`content.group.class`</span></code> gives <a class="nx-term reference internal" href="../rules/content.html#content.group.class" title="A group below the root group SHOULD have a class."><span class="std std-ref">content.group.class</span></a>. Elsewhere, use its address in <a class="nx-term reference internal" href="../statements.html#normativerules-list"><span class="std std-ref">All statements</span></a>.</p>
 </section>
 <section id="add-or-change-a-statement">
 <h2><span class="section-number">3.4.10.2. </span>Add or change a statement<a class="headerlink" href="#add-or-change-a-statement" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Open an issue with an example file and the possible answers.</p></li>
-<li><p>Check that it <a class="reference internal" href="layers.html#normativerules-nostatement"><span class="std std-ref">needs a statement</span></a>. Find the place, and look for statements on the same subject. Change one of them if you can, instead of adding an exception somewhere else.</p></li>
+<li><p>Check that it <a class="nx-term reference internal" href="layers.html#normativerules-nostatement"><span class="std std-ref">needs a statement</span></a>. Find the place, and look for statements on the same subject. Change one of them if you can, instead of adding an exception somewhere else.</p></li>
 <li><p>Decide if it is a rule or a definition. If a file can <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> it, it is a rule. If it says what a word means, it is a definition.</p></li>
 <li><p>Write one sentence with one key word for a rule. Start with the <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>item</span></a> that the rule is about. Write an exception in the rule itself.</p></li>
 <li><p>Use a defined word in its defined meaning only, also outside the statements: each one becomes a link. Do not use another word for the same thing. If you need a new word, add a definition.</p></li>
 <li><p>If you change a definition, read each statement in its list “Used by”.</p></li>
 <li><p>Add an example that <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> the rule.</p></li>
-<li><p>If the change is about the name or the class of a group, update <code class="docutils literal notranslate"><span class="pre">rules/check_groups.csv</span></code>. If it is the first statement of a topic, update the list in <a class="reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">What the statements cover</span></a>.</p></li>
+<li><p>If the change is about the name or the class of a group, update <code class="docutils literal notranslate"><span class="pre">rules/check_groups.csv</span></code>. If it is the first statement of a topic, update the list in <a class="nx-term reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">What the statements cover</span></a>.</p></li>
 <li><p>Search the ID in this chapter, and update what depends on it.</p></li>
 <li><p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">prepare</span> <span class="pre">html</span></code>.</p></li>
 </ol>
@@ -105,10 +105,14 @@
 
    &lt;the statement&gt;
 
-<span class="p">..</span> <span class="ow">case</span><span class="p">::</span>
-   <span class="nc">:breaks:</span> content.group.class
+<span class="p">   ..</span> <span class="ow">explanation</span><span class="p">::</span>
 
-   &lt;a small file&gt;
+      &lt;why, or what follows from it&gt;
+
+<span class="p">   ..</span> <span class="ow">case</span><span class="p">::</span>
+      <span class="nc">:breaks:</span> content.group.class
+
+      &lt;a small file&gt;
 </pre></div>
 </div>
 <p>If a page becomes too long, split it. The IDs do not change.</p>
@@ -129,7 +133,7 @@
 <li><p>a decided statement uses a statement that is not decided, or any statement uses a withdrawn one;</p></li>
 <li><p>a file can <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> a rule, but no example does.</p></li>
 </ul>
-<p>The tests fail if the table in <a class="reference internal" href="../rules/check.html#normativerules-overview"><span class="std std-ref">Overview</span></a> misses a rule for groups, or disagrees with a key word.</p>
+<p>The tests fail if the table in <a class="nx-term reference internal" href="../rules/check.html#normativerules-overview"><span class="std std-ref">Overview</span></a> misses a rule for groups, or disagrees with a key word.</p>
 <p>These checks cannot find each contradiction. A reviewer thus also reads the other statements on the same page, those that use the same words, and the examples.</p>
 </section>
 </section>

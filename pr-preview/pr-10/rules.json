@@ -25,7 +25,7 @@
         "  det:NXdetecor"
       ],
       "format": null,
-      "line": 200
+      "line": 211
     },
     {
       "breaks": [
@@ -38,7 +38,7 @@
         "    sample:NXsample"
       ],
       "format": null,
-      "line": 214
+      "line": 227
     },
     {
       "breaks": [],
@@ -51,7 +51,7 @@
         "    det:NXdetecor"
       ],
       "format": null,
-      "line": 221
+      "line": 234
     },
     {
       "breaks": [
@@ -64,7 +64,7 @@
         "    my_value = 5"
       ],
       "format": null,
-      "line": 233
+      "line": 246
     },
     {
       "breaks": [
@@ -78,7 +78,7 @@
         "    scan:NXdata"
       ],
       "format": null,
-      "line": 69
+      "line": 73
     },
     {
       "breaks": [
@@ -90,7 +90,7 @@
         "  :NXdata"
       ],
       "format": null,
-      "line": 83
+      "line": 90
     },
     {
       "breaks": [
@@ -102,7 +102,7 @@
         "  my-group:NXdata"
       ],
       "format": null,
-      "line": 98
+      "line": 107
     },
     {
       "breaks": [
@@ -114,7 +114,7 @@
         "  entry:NXentry"
       ],
       "format": null,
-      "line": 113
+      "line": 124
     },
     {
       "breaks": [],
@@ -125,7 +125,7 @@
         "    @NX_class = [\"NXdata\"]"
       ],
       "format": "hdf5",
-      "line": 38
+      "line": 36
     },
     {
       "breaks": [
@@ -139,7 +139,7 @@
         "    @NX_class = 5"
       ],
       "format": "hdf5",
-      "line": 45
+      "line": 43
     },
     {
       "breaks": [
@@ -153,7 +153,7 @@
         "    @NX_class = {\"name\": \"NXdata\"}"
       ],
       "format": "zarr",
-      "line": 39
+      "line": 36
     },
     {
       "breaks": [],
@@ -168,7 +168,7 @@
         "      scan:NXdata"
       ],
       "format": null,
-      "line": 20
+      "line": 22
     },
     {
       "breaks": [
@@ -181,7 +181,7 @@
         "  sample:NXsample"
       ],
       "format": null,
-      "line": 30
+      "line": 32
     }
   ],
   "statements": {

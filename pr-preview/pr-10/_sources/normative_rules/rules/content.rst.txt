@@ -25,10 +25,12 @@ Terms
    type, shape, value and units of a field; the name, data type, shape and value of an
    attribute; the name and the target of a link.
 
-A property is a part of the item itself. An attribute is a separate item, such as
-``default``. The test: without a property, you cannot identify the item or read its
-value. A file format can store a property as an attribute, such as ``NX_class`` in HDF5.
-That does not make it an attribute of the content.
+   .. explanation::
+
+      A property is a part of the item itself. An attribute is a separate item, such as
+      ``default``. The test: without a property, you cannot identify the item or read
+      its value. A file format can store a property as an attribute, such as
+      ``NX_class`` in HDF5. That does not make it an attribute of the content.
 
 .. definition:: content.root.group
    :words: root group
@@ -53,8 +55,10 @@ That does not make it an attribute of the content.
    attribute. The root group always has a content path. Another item has none if it has
    no name, or if it is below a group without a name that is not the root group.
 
-The name of the root group is thus not a part of a content path. Examples:
-``/entry/data``, ``/entry/data@signal``.
+   .. explanation::
+
+      The name of the root group is thus not a part of a content path. Examples:
+      ``/entry/data``, ``/entry/data@signal``.
 
 Groups
 ######
@@ -63,25 +67,28 @@ Groups
 
    A group below the root group SHOULD have a class.
 
-.. case::
-   :breaks: content.group.class
+   .. case::
+      :breaks: content.group.class
 
-   entry:NXentry
-     my_notes
-       temperature = 20
-       scan:NXdata
+      entry:NXentry
+        my_notes
+          temperature = 20
+          scan:NXdata
 
 .. rule:: content.group.name
 
    A group below the root group SHOULD have a name.
 
-HDF5 and Zarr always store a name. XML and HDF4 files can have a group without a name.
+   .. explanation::
 
-.. case::
-   :breaks: content.group.name
+      HDF5 and Zarr always store a name. XML and HDF4 files can have a group without a
+      name.
 
-   entry:NXentry
-     :NXdata
+   .. case::
+      :breaks: content.group.name
+
+      entry:NXentry
+        :NXdata
 
 .. rule:: content.group.name-pattern
    :encoded-by: ``validItemName`` in ``nxdl.xsd``, for the names in a class
@@ -90,13 +97,15 @@ HDF5 and Zarr always store a name. XML and HDF4 files can have a group without a
    characters that fits the regular expression
    ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
 
-This is the pattern of :ref:`Data Rules <validItemName>`.
+   .. explanation::
 
-.. case::
-   :breaks: content.group.name-pattern
+      This is the pattern of :ref:`Data Rules <validItemName>`.
 
-   entry:NXentry
-     my-group:NXdata
+   .. case::
+      :breaks: content.group.name-pattern
+
+      entry:NXentry
+        my-group:NXdata
 
 The root group
 ##############
@@ -105,13 +114,15 @@ The root group
 
    The root group MUST have the class :ref:`NXroot`.
 
-A file format can let a file omit this class: see :ref:`storage.hdf5.group.class`.
+   .. explanation::
 
-.. case::
-   :breaks: content.root.class
+      A file format can let a file omit this class: see :ref:`storage.hdf5.group.class`.
 
-   /:NXentry
-     entry:NXentry
+   .. case::
+      :breaks: content.root.class
+
+      /:NXentry
+        entry:NXentry
 
 .. rule:: content.root.name
 

@@ -18,7 +18,10 @@ What the terms of an NXDL file mean.
    A base class is a NeXus definition with ``category="base"``, in any folder. The class
    of a group is a base class if it is equal to the name of a base class.
 
-A class name without an NXDL file, such as a typing error, is thus not a base class.
+   .. explanation::
+
+      A class name without an NXDL file, such as a typing error, is thus not a base
+      class.
 
 .. definition:: nxdl.class.application
    :encoded-by: ``category`` in ``nxdl.xsd``
@@ -45,8 +48,10 @@ A class name without an NXDL file, such as a typing error, is thus not a base cl
    name (or both without a name) and, for a NeXus group, the same type, these are one
    NeXus item: what belongs to one of them belongs to it.
 
-Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a group of type
-``NXdata``. This NeXus group thus belongs to ``NXcollection``.
+   .. explanation::
+
+      Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a group of
+      type ``NXdata``. This NeXus group thus belongs to ``NXcollection``.
 
 .. definition:: nxdl.item.name-type
    :encoded-by: ``nameType`` in ``nxdl.xsd``
@@ -60,9 +65,11 @@ Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a group of 
    ``nameType="specified"``. A NeXus group in a ``choice`` has the name of the
    ``choice``.
 
-The text in ``nxdl.xsd`` says "any name not already used in group". Here, this does not
-reserve the names of the other NeXus items: see the example at
-:ref:`check.item.match`.
+   .. explanation::
+
+      The text in ``nxdl.xsd`` says "any name not already used in group". Here, this
+      does not reserve the names of the other NeXus items: see the example at
+      :ref:`check.item.match`.
 
 .. definition:: nxdl.ignore-extra.values
    :encoded-by: ``ignoreExtraGroups``, ``ignoreExtraFields`` and
@@ -74,5 +81,7 @@ reserve the names of the other NeXus items: see the example at
    extra attributes if ``ignoreExtraAttributes`` is true there. The value in the NXDL
    file of a class that it extends has no effect.
 
-These values say which items NeXus ignores: see :ref:`check.coverage.ignored`. They
-do not say which warnings a validator gives.
+   .. explanation::
+
+      These values say which items NeXus ignores: see :ref:`check.coverage.ignored`.
+      They do not say which warnings a validator gives.

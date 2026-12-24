@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=b9dc1901" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=24e1e819" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -59,7 +59,7 @@
             
   <section id="hdf5">
 <h1><span class="section-number">3.4.6.1. </span>HDF5<a class="headerlink" href="#hdf5" title="Link to this heading">¶</a></h1>
-<p>These statements restate and complete the chapter <a class="reference internal" href="../../../fileformat.html#fileformat"><span class="std std-ref">Physical File format</span></a>. That chapter calls itself a guide. The proposal is that it becomes a part of the NeXus standard.</p>
+<p>These statements restate and complete the chapter <a class="nx-term reference internal" href="../../../fileformat.html#fileformat"><span class="std std-ref">Physical File format</span></a>. That chapter calls itself a guide. The proposal is that it becomes a part of the NeXus standard.</p>
 <section class="nx-statement nx-definition" id="storage.hdf5.item.kinds">
 <h2>storage.hdf5.item.kinds<a class="headerlink" href="#storage.hdf5.item.kinds" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
@@ -69,7 +69,7 @@
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.hdf5.item.kinds"><code class="docutils literal notranslate"><span class="pre">storage.hdf5.item.kinds</span></code></a></p>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.hdf5.item.kinds" title="In an HDF5 file, a group is an HDF5 group, a field is an HDF5 dataset, and an attribute is an HDF5 attribute. The root group is the HDF5 root group."><code class="docutils literal notranslate"><span class="pre">storage.hdf5.item.kinds</span></code></a></p>
 </dd>
 </dl>
 </details>
@@ -78,12 +78,12 @@
 <h2>storage.hdf5.group.class<a class="headerlink" href="#storage.hdf5.group.class" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>In an HDF5 file, the class of a group is the value of its HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="reference internal" href="../../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="reference internal" href="#storage.hdf5.group.class-value"><span class="std std-ref">storage.hdf5.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
+<p>In an HDF5 file, the class of a group is the value of its HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element."><span class="std std-ref">storage.hdf5.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
 </div>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.hdf5.group.class"><code class="docutils literal notranslate"><span class="pre">storage.hdf5.group.class</span></code></a></p>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.hdf5.group.class" title="In an HDF5 file, the class of a group is the value of its HDF5 attribute NX_class. A group without this attribute has no class, but a root group without it has the class NXroot. A group with a value that storage.hdf5.group.class-value does not allow has a class that is not a base class."><code class="docutils literal notranslate"><span class="pre">storage.hdf5.group.class</span></code></a></p>
 </dd>
 </dl>
 </details>
@@ -97,41 +97,46 @@
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.hdf5.item.properties"><code class="docutils literal notranslate"><span class="pre">storage.hdf5.item.properties</span></code></a></p>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.hdf5.item.properties" title="The HDF5 attributes NX_class, units and target are not attributes of the content. They hold the class of a group, the units of a field and the target of a link."><code class="docutils literal notranslate"><span class="pre">storage.hdf5.item.properties</span></code></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>How an HDF5 file holds a link is not decided here.</p>
 <section class="nx-statement nx-rule" id="storage.hdf5.group.class-value">
 <h2>storage.hdf5.group.class-value<a class="headerlink" href="#storage.hdf5.group.class-value" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Rule</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
 <p>A group in an HDF5 file that has the HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element.</p>
 </div>
-<details><summary>Details</summary>
-<dl class="field-list simple">
-<dt class="field-odd">ID<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.hdf5.group.class-value"><code class="docutils literal notranslate"><span class="pre">storage.hdf5.group.class-value</span></code></a></p>
-</dd>
-<dt class="field-even">Used by<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#storage.hdf5.group.class"><span>storage.hdf5.group.class</span></a></p>
-</dd>
-</dl>
-</details>
-</section>
-<p>Example in HDF5. <a class="nx-term reference internal" href="../check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> no rule:</p>
+<p><strong>Correct</strong></p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   data
     @NX_class = ["NXdata"]
 </pre></div>
 </div>
-<p>Example in HDF5. <a class="nx-term reference internal" href="../check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> <a class="reference internal" href="#storage.hdf5.group.class-value"><span class="std std-ref">storage.hdf5.group.class-value</span></a>, <a class="reference internal" href="../check.html#check.group.base-class"><span class="std std-ref">check.group.base-class</span></a>:</p>
+<p><strong>Wrong</strong>. Also <a class="nx-term reference internal" href="../check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> <a class="nx-term reference internal" href="../check.html#check.group.base-class" title="A group below the root group that has a class MUST have a class that is a base class."><span class="std std-ref">check.group.base-class</span></a></p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   data
     @NX_class = 5
 </pre></div>
 </div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element."><code class="docutils literal notranslate"><span class="pre">storage.hdf5.group.class-value</span></code></a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="nx-term reference internal" href="#storage.hdf5.group.class" title="In an HDF5 file, the class of a group is the value of its HDF5 attribute NX_class. A group without this attribute has no class, but a root group without it has the class NXroot. A group with a value that storage.hdf5.group.class-value does not allow has a class that is not a base class."><span>storage.hdf5.group.class</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
+<section id="not-decided-here">
+<h2>Not decided here<a class="headerlink" href="#not-decided-here" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>how an HDF5 file holds a link.</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -149,6 +154,7 @@
 <li><a class="reference internal" href="#storage.hdf5.group.class">storage.hdf5.group.class</a></li>
 <li><a class="reference internal" href="#storage.hdf5.item.properties">storage.hdf5.item.properties</a></li>
 <li><a class="reference internal" href="#storage.hdf5.group.class-value">storage.hdf5.group.class-value</a></li>
+<li><a class="reference internal" href="#not-decided-here">Not decided here</a></li>
 </ul>
 </li>
 </ul>

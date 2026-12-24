@@ -40,7 +40,16 @@
     color: #555;
 }
 
-/* A defined word: a link in the color of the text */
+.nx-explanation {
+    font-size: 90%;
+    margin: 1em 0;
+}
+
+.nx-explanation > p {
+    margin: 0.2em 0;
+}
+
+/* A link to a definition, a statement or a class, in the color of the text */
 a.reference.nx-term,
 a.reference.nx-term:visited {
     color: inherit;

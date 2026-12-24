@@ -63,10 +63,14 @@ The syntax is in ``dev_tools/ext/nxrules.py``. Example:
 
       <the statement>
 
-   .. case::
-      :breaks: content.group.class
+      .. explanation::
 
-      <a small file>
+         <why, or what follows from it>
+
+      .. case::
+         :breaks: content.group.class
+
+         <a small file>
 
 If a page becomes too long, split it. The IDs do not change.
 

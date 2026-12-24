@@ -24,19 +24,22 @@ These statements are for the Zarr formats 2 and 3.
    content. They hold the class of a group, the units of a field and the target of a
    link.
 
-The Zarr formats have no links. The attribute ``target`` is reserved, but how a Zarr
-hierarchy holds a link is not decided here.
-
 .. rule:: storage.zarr.group.class-value
 
    A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have one
    string that is not empty as the value of this attribute, as a string or as a list
    with one element.
 
-.. case::
-   :format: zarr
-   :breaks: storage.zarr.group.class-value check.group.base-class
+   .. case::
+      :format: zarr
+      :breaks: storage.zarr.group.class-value check.group.base-class
 
-   entry:NXentry
-     data
-       @NX_class = {"name": "NXdata"}
+      entry:NXentry
+        data
+          @NX_class = {"name": "NXdata"}
+
+Not decided here
+################
+
+- how a Zarr hierarchy holds a link. The Zarr formats have no links. The attribute
+  ``target`` is reserved for this.

@@ -24,25 +24,28 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
    content. They hold the class of a group, the units of a field and the target of a
    link.
 
-How an HDF5 file holds a link is not decided here.
-
 .. rule:: storage.hdf5.group.class-value
 
    A group in an HDF5 file that has the HDF5 attribute ``NX_class`` MUST have one string
    that is not empty as the value of this attribute, as a scalar or as an array with one
    element.
 
-.. case::
-   :format: hdf5
+   .. case::
+      :format: hdf5
 
-   entry:NXentry
-     data
-       @NX_class = ["NXdata"]
+      entry:NXentry
+        data
+          @NX_class = ["NXdata"]
 
-.. case::
-   :format: hdf5
-   :breaks: storage.hdf5.group.class-value check.group.base-class
+   .. case::
+      :format: hdf5
+      :breaks: storage.hdf5.group.class-value check.group.base-class
 
-   entry:NXentry
-     data
-       @NX_class = 5
+      entry:NXentry
+        data
+          @NX_class = 5
+
+Not decided here
+################
+
+- how an HDF5 file holds a link.

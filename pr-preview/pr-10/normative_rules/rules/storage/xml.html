@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=b9dc1901" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=24e1e819" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -59,7 +59,7 @@
             
   <section id="xml">
 <h1><span class="section-number">3.4.6.3. </span>XML<a class="headerlink" href="#xml" title="Link to this heading">¶</a></h1>
-<p>These statements are for old files, so that these files keep their meaning. They do not recommend XML. The old files were written with the <a class="reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no longer maintained.</p>
+<p>These statements are for old files, so that these files keep their meaning. They do not recommend XML. The old files were written with the <a class="nx-term reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no longer maintained.</p>
 <section class="nx-statement nx-definition" id="storage.xml.item.kinds">
 <h2>storage.xml.item.kinds<a class="headerlink" href="#storage.xml.item.kinds" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
@@ -69,7 +69,7 @@
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.item.kinds"><code class="docutils literal notranslate"><span class="pre">storage.xml.item.kinds</span></code></a></p>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.item.kinds" title="In an XML file, the root group is the element NXroot. An element in a group is a link if its name is NAPIlink. Otherwise, it is a group if it has the XML attribute name, and a field if it does not. An attribute is an XML attribute of a group or a field."><code class="docutils literal notranslate"><span class="pre">storage.xml.item.kinds</span></code></a></p>
 </dd>
 </dl>
 </details>
@@ -83,7 +83,7 @@
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.group.name"><code class="docutils literal notranslate"><span class="pre">storage.xml.group.name</span></code></a></p>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.group.name" title="In an XML file, the name of a group is the value of its XML attribute name. A group with an empty value is a group without a name. Without this XML attribute, the root group has no name. The name of a field is the name of its element."><code class="docutils literal notranslate"><span class="pre">storage.xml.group.name</span></code></a></p>
 </dd>
 </dl>
 </details>
@@ -97,7 +97,7 @@
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.group.class"><code class="docutils literal notranslate"><span class="pre">storage.xml.group.class</span></code></a></p>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.group.class" title="In an XML file, the class of a group is the name of its element."><code class="docutils literal notranslate"><span class="pre">storage.xml.group.class</span></code></a></p>
 </dd>
 </dl>
 </details>
@@ -111,7 +111,7 @@
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.item.link"><code class="docutils literal notranslate"><span class="pre">storage.xml.item.link</span></code></a></p>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.item.link" title="In an XML file, the target of a link is the value of the XML attribute target of its element. The name of a link is the value of its XML attribute name. Without this XML attribute, it is the name of the target."><code class="docutils literal notranslate"><span class="pre">storage.xml.item.link</span></code></a></p>
 </dd>
 </dl>
 </details>
@@ -125,19 +125,22 @@
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../statements.html#storage.xml.item.properties"><code class="docutils literal notranslate"><span class="pre">storage.xml.item.properties</span></code></a></p>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.xml.item.properties" title="The XML attributes name, NX_class, NAPItype, units and target, and those that declare or use an XML namespace, are not attributes of the content. NAPItype holds the data type and the shape of a field. NX_class has no effect."><code class="docutils literal notranslate"><span class="pre">storage.xml.item.properties</span></code></a></p>
 </dd>
 </dl>
 </details>
 </section>
-<p>These parts of XML files are not decided here:</p>
+<section id="not-decided-here">
+<h2>Not decided here<a class="headerlink" href="#not-decided-here" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>the XML attribute <code class="docutils literal notranslate"><span class="pre">napimount</span></code>, which makes a link to another file;</p></li>
 <li><p>the data type of an attribute, such as <code class="docutils literal notranslate"><span class="pre">NX_INT32:1</span></code>;</p></li>
 <li><p>the elements <code class="docutils literal notranslate"><span class="pre">columns</span></code> and <code class="docutils literal notranslate"><span class="pre">row</span></code>, which hold a table;</p></li>
 <li><p>the XML attribute <code class="docutils literal notranslate"><span class="pre">type</span></code>, which some older files have instead of <code class="docutils literal notranslate"><span class="pre">NAPItype</span></code>.</p></li>
 </ul>
-<p>Example of an XML file:</p>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;NXroot&gt;</span>
 <span class="w">  </span><span class="nt">&lt;NXentry</span><span class="w"> </span><span class="na">name=</span><span class="s">"entry"</span><span class="w"> </span><span class="na">default=</span><span class="s">"data"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;title&gt;</span>A<span class="w"> </span>title<span class="nt">&lt;/title&gt;</span>
@@ -149,6 +152,7 @@
 <span class="nt">&lt;/NXroot&gt;</span>
 </pre></div>
 </div>
+</section>
 </section>
 
 
@@ -167,6 +171,8 @@
 <li><a class="reference internal" href="#storage.xml.group.class">storage.xml.group.class</a></li>
 <li><a class="reference internal" href="#storage.xml.item.link">storage.xml.item.link</a></li>
 <li><a class="reference internal" href="#storage.xml.item.properties">storage.xml.item.properties</a></li>
+<li><a class="reference internal" href="#not-decided-here">Not decided here</a></li>
+<li><a class="reference internal" href="#example">Example</a></li>
 </ul>
 </li>
 </ul>

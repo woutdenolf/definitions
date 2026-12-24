@@ -66,8 +66,10 @@ Which NeXus items can describe an item
    link without an existing target has no kind. In the same way, a NeXus link has the
    kind and type of its target.
 
-A link is thus compared at its own place, and a rule for a group is also for a link to a
-group. The place of the target has no effect.
+   .. explanation::
+
+      A link is thus compared at its own place, and a rule for a group is also for a
+      link to a group. The place of the target has no effect.
 
 .. definition:: check.item.match
    :words: match, matches
@@ -77,9 +79,12 @@ group. The place of the target has no effect.
    does not match a group without a name or without a class. The regular expression in
    :ref:`content.group.name-pattern` has no effect on this.
 
-A group thus never gets a class from its name. Example: ``/entry/notes`` has the class
-``NXdata``. The NeXus group ``notes`` of ``NXentry`` has the type ``NXnote``, so it does
-not match. The NeXus group of type ``NXdata``, which allows each name, matches.
+   .. explanation::
+
+      A group thus never gets a class from its name. Example: ``/entry/notes`` has the
+      class ``NXdata``. The NeXus group ``notes`` of ``NXentry`` has the type
+      ``NXnote``, so it does not match. The NeXus group of type ``NXdata``, which allows
+      each name, matches.
 
 .. definition:: check.position.corresponds
    :words: corresponds to, correspond to
@@ -97,8 +102,10 @@ not match. The NeXus group of type ``NXdata``, which allows each name, matches.
    that the group corresponds to. The candidates for an attribute of a field are the
    attributes that belong to each candidate that matches the field.
 
-An application definition thus only adds candidates. The rules are the same with and
-without it.
+   .. explanation::
+
+      An application definition thus only adds candidates. The rules are the same with
+      and without it.
 
 .. _NormativeRules-Coverage:
 
@@ -126,8 +133,10 @@ Coverage
    - it is an attribute of a group whose comparison class ignores extra attributes, or
      of a field in such a group, and no candidate matches it.
 
-The second case is necessary because ``NXobject``, and thus ``NXcollection``, contains
-NeXus groups such as ``NXdata``.
+   .. explanation::
+
+      The second case is necessary because ``NXobject``, and thus ``NXcollection``,
+      contains NeXus groups such as ``NXdata``.
 
 .. definition:: check.coverage.described
    :words: described
@@ -150,6 +159,11 @@ Validity
 
    The validity of a judged item is invalid, valid but not recommended, or valid. An
    item that is not judged has no validity.
+
+   .. explanation::
+
+      The validity of an item is about that item only. An invalid group does not make
+      its parent invalid.
 
 .. definition:: check.validity.judged
    :words: judged
@@ -178,9 +192,6 @@ Validity
 
    A judged item is valid if it breaks no rule.
 
-The validity of an item is about that item only. An invalid group does not make its
-parent invalid.
-
 .. definition:: check.validity.file
    :words: valid file, invalid file
 
@@ -194,42 +205,44 @@ Rules
 
    A group below the root group that has a class MUST have a class that is a base class.
 
-.. case::
-   :breaks: check.group.base-class
+   .. case::
+      :breaks: check.group.base-class
 
-   entry:NXentry
-     det:NXdetecor
+      entry:NXentry
+        det:NXdetecor
 
 .. rule:: check.group.described
 
    A group below the root group that has a name and a base class as its class MUST be
    described.
 
-The documentation of :ref:`NXroot` says that NeXus tools do not validate extra groups in
-the root group. This rule makes them invalid.
+   .. explanation::
 
-.. case::
-   :breaks: check.group.described
+      The documentation of :ref:`NXroot` says that NeXus tools do not validate extra
+      groups in the root group. This rule makes them invalid.
 
-   entry:NXentry
-     data:NXdata
-       sample:NXsample
+   .. case::
+      :breaks: check.group.described
 
-.. case::
+      entry:NXentry
+        data:NXdata
+          sample:NXsample
 
-   entry:NXentry
-     stuff:NXcollection
-       holder:NXsample
-       notes
-       det:NXdetecor
+   .. case::
+
+      entry:NXentry
+        stuff:NXcollection
+          holder:NXsample
+          notes
+          det:NXdetecor
 
 .. rule:: check.item.described
 
    A field or attribute SHOULD be described.
 
-.. case::
-   :breaks: check.item.described
+   .. case::
+      :breaks: check.item.described
 
-   entry:NXentry
-     sample:NXsample
-       my_value = 5
+      entry:NXentry
+        sample:NXsample
+          my_value = 5
