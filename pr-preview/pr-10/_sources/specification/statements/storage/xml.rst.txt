@@ -11,8 +11,9 @@ were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
 
    - The root group is the element ``NXroot``.
    - A link is an element ``NAPIlink`` in a group.
-   - Another element in a group is a group if it has the XML attribute ``name``, and a
-     field if it does not.
+   - Another element in a group is a group if it has the XML attribute ``name``.
+   - Another element in a group is a field if it does not have the XML attribute
+     ``name``.
    - An attribute is an XML attribute of a group or a field, except as
      :ref:`storage.xml.item.properties` says.
 
@@ -45,7 +46,8 @@ were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
    These XML attributes are not attributes of the content:
 
    - an XML attribute that holds a property of an item;
-   - an XML attribute that declares or uses an XML namespace;
+   - an XML attribute that declares an XML namespace;
+   - an XML attribute that uses an XML namespace;
    - the XML attribute ``NX_class``, which has no effect.
 
 .. term:: storage.xml.field.units

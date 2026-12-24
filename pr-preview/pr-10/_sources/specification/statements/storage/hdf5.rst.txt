@@ -49,7 +49,10 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
    it for which both of these are true:
 
    - the value is one string that is not empty;
-   - the value is stored as a scalar or as an array with one element.
+   - the value is stored in one of these ways:
+
+     - as a scalar;
+     - as an array with one element.
 
    .. case::
       :format: hdf5

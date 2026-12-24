@@ -50,9 +50,10 @@ Add or change a statement
    rule is about. Write an exception in the rule itself. Say what is correct in a file,
    never what a validator or another program does, such as "gives a warning".
 5. Write short sentences with plain words. Write cases, conditions and parts as a bullet
-   list, if the list cannot become longer. Use a defined word in its defined meaning
-   only, also outside the statements: each one becomes a link. Do not use another word
-   for the same thing. If you need a new word, add a term.
+   list, if the list cannot become longer. Put one of them in each bullet, without
+   overlap, and do not combine them with "and" or "or". Use a defined word in its
+   defined meaning only, also outside the statements: each one becomes a link. Do not
+   use another word for the same thing. If you need a new word, add a term.
 6. If you change a term, read each statement in its list "Used by".
 7. Add an example that follows the rule and one that breaks it, with the expected result
    for each item: see :ref:`Specification-Cases`. Check that the statement is so exact

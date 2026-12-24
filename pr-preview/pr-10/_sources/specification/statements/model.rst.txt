@@ -59,13 +59,17 @@ What a NeXus definition can say about a NeXus class, in any language.
 
 .. term:: model.item.name-pattern
 
-   The name of a NeXus definition, and the name of a NeXus item that has one, fits the
-   regular expression in :ref:`content.item.name-pattern`.
+   These names fit the regular expression in :ref:`content.item.name-pattern`:
+
+   - the name of a NeXus definition;
+   - the name of a NeXus item that has one.
 
 .. term:: model.item.name-length
 
-   The name of a NeXus definition, and the name of a NeXus item that has one, has at
-   most 63 characters.
+   These names have at most 63 characters:
+
+   - the name of a NeXus definition;
+   - the name of a NeXus item that has one.
 
    .. explanation::
 
@@ -96,7 +100,8 @@ What a NeXus definition can say about a NeXus class, in any language.
 
    A NeXus item belongs to:
 
-   - the NeXus definition, or the other NeXus item, that directly contains it;
+   - the NeXus definition that directly contains it;
+   - the other NeXus item that directly contains it;
    - each NeXus definition that extends a NeXus definition to which it belongs.
 
    If a NeXus definition extends another one, directly or through other ones, each can
@@ -112,8 +117,9 @@ What a NeXus definition can say about a NeXus class, in any language.
 
      - two NeXus groups with the same type and the same name;
      - two NeXus groups with the same type and without a name;
-     - two NeXus items with the same name that are both for fields, both for attributes
-       or both for links.
+     - two NeXus items for fields, with the same name;
+     - two NeXus items for attributes, with the same name;
+     - two NeXus items for links, with the same name.
 
    What belongs to each of the two belongs to this one NeXus item.
 

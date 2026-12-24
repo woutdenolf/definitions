@@ -27,7 +27,10 @@ Terms
    :words: field, fields
    :link-once:
 
-   A field is a part of a data file that has a value and that a group directly contains.
+   A field is a part of a data file for which both of these are true:
+
+   - it has a value;
+   - a group directly contains it.
 
 .. term:: content.attribute.meaning
    :words: attribute, attributes
@@ -49,8 +52,9 @@ Terms
    The content of a data file is:
 
    - the root group;
+   - the properties of the root group;
    - all items below the root group;
-   - the properties of the root group and of these items.
+   - the properties of these items.
 
    .. explanation::
 
@@ -112,27 +116,6 @@ Terms
           my_link -> /entry/data
         data:NXdata
           x = [1, 2]
-
-.. term:: content.item.path
-   :words: content path, content paths
-
-   The content path of an item is:
-
-   - for the root group: ``/``;
-   - for another group, a field or a link: ``/``, the names of the groups between the
-     root group and the item, and the name of the item, with ``/`` between the names;
-   - for an attribute: the content path of its group or field, ``@`` and the name of the
-     attribute.
-
-   The root group always has a content path. Another item has none in these cases:
-
-   - it has no name;
-   - it is below a group without a name that is not the root group.
-
-   .. explanation::
-
-      The name of the root group is thus not a part of a content path. Examples:
-      ``/entry/data``, ``/entry/data@signal``.
 
 Groups
 ######

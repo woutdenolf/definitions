@@ -34,38 +34,52 @@ Which NeXus items can describe an item
 ######################################
 
 .. term:: check.file.release
+   :words: compared release
 
-   A check of a data file uses the NeXus definitions of one release.
+   The compared release is the one release of NeXus with which a data file is compared.
+   In this comparison, only the base classes in the compared release count as base
+   classes.
+
+   .. explanation::
+
+      The NeXus definitions can differ between releases. Example: a class can be a base
+      class in one release only.
 
 .. term:: check.position.application
    :words: application definition of the entry, entry group
 
-   The entry group of an item is a group that the item is below and that has the class
-   :ref:`NXentry` or :ref:`NXsubentry`. If there is more than one, it is the nearest
-   one. The root group is never an entry group. The application definition of the entry
-   is the one that the field ``definition`` of the entry group names. There is no
-   application definition of the entry in these cases:
+   The entry group of an item is the nearest group for which all of these are true:
+
+   - the item is below the group;
+   - the group is not the root group;
+   - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.
+
+   The application definition of the entry is the one in the compared release that the
+   field ``definition`` of the entry group names. There is no application definition of
+   the entry in these cases:
 
    - there is no entry group;
    - the field ``definition`` is missing;
-   - the field ``definition`` does not name one application definition.
+   - the field ``definition`` does not name one application definition in the compared
+     release.
 
 .. term:: check.root.class
    :words: comparison class
 
-   The comparison class of a group is the NeXus class with the name that is the class of
-   the group. The comparison class of the root group is always :ref:`NXroot`, also if
-   the root group has another class.
+   The comparison class of a group is the NeXus class in the compared release with the
+   name that is the class of the group. The comparison class of the root group is always
+   :ref:`NXroot`, also if the root group has another class.
 
 .. term:: check.item.kind
    :words: kind
 
    The kind of an item or a NeXus item is group, field or attribute. For links:
 
-   - A link counts as an item with its own name, and with the kind and the other
-     properties of its target. A link without an existing target has no kind.
-   - A NeXus link has the kind and type of its target. A NeXus link without an existing
-     target has no kind.
+   - A link counts as an item with its own name.
+   - The kind and the other properties of a link are those of its target.
+   - A link without an existing target has no kind.
+   - The kind and the type of a NeXus link are those of its target.
+   - A NeXus link without an existing target has no kind.
 
    .. explanation::
 
@@ -90,9 +104,13 @@ Which NeXus items can describe an item
    - if the item is a group, the type of the NeXus group is equal to the class of the
      group.
 
-   A NeXus item does not match a group without a name or without a class. The rules
-   :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have no effect
-   on this.
+   A NeXus item does not match these items:
+
+   - a group without a name;
+   - a group without a class.
+
+   The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have
+   no effect on this.
 
    .. explanation::
 
@@ -165,7 +183,8 @@ Coverage
 
    An item is ignored in these cases only:
 
-   - it is below an ignored group, or it is an attribute of an ignored field;
+   - it is below an ignored group;
+   - it is an attribute of an ignored field;
    - it is below a group whose comparison class ignores its content;
    - it is below a group, not the root group, for which one of these is true:
 
@@ -173,13 +192,18 @@ Coverage
      - the group has no class;
      - the group has a class that is not a base class;
 
-   - no candidate matches it, and one of these is true:
+   - no candidate matches it, in one of these cases:
 
      - it is a group in a group whose comparison class ignores extra groups;
      - it is a field in a group whose comparison class ignores extra fields;
      - it is an attribute of a group whose comparison class ignores extra attributes;
      - it is an attribute of a field in a group whose comparison class ignores extra
        attributes.
+
+   .. explanation::
+
+      An attribute of an ignored group is below that group, so the first case includes
+      it. An attribute of a field is not below the field, so it has its own case.
 
    .. case::
       :highlight: 3, 7, 8, 10
@@ -198,13 +222,20 @@ Coverage
 .. term:: check.coverage.described
    :words: described
 
-   An item is described if it is not ignored and a candidate matches it. The root group
-   is always described.
+   An item is described if both of these are true:
+
+   - it is not ignored;
+   - a candidate matches it.
+
+   The root group is always described.
 
 .. term:: check.coverage.undescribed
    :words: undescribed
 
-   An item is undescribed if it is not ignored and not described.
+   An item is undescribed if both of these are true:
+
+   - it is not ignored;
+   - it is not described.
 
 .. _Specification-Validity:
 
@@ -230,19 +261,31 @@ Validity
 .. term:: check.validity.breaks
    :words: breaks, break
 
-   A judged item breaks a rule if the rule is about this item and is not true for it. A
-   rule is about the subject of its sentence.
+   A judged item breaks a rule if both of these are true:
+
+   - the rule is about this item;
+   - the rule is not true for this item.
+
+   A rule is about the subject of its sentence.
 
 .. term:: check.validity.invalid
    :words: invalid
 
-   A judged item is invalid if it breaks a rule with ``MUST`` or ``MUST NOT``.
+   A judged item is invalid if it breaks a rule with one of these key words:
+
+   - ``MUST``;
+   - ``MUST NOT``.
 
 .. term:: check.validity.not-recommended
    :words: valid but not recommended
 
-   A judged item is valid but not recommended if it is not invalid and breaks a rule
-   with ``SHOULD`` or ``SHOULD NOT``.
+   A judged item is valid but not recommended if both of these are true:
+
+   - it is not invalid;
+   - it breaks a rule with one of these key words:
+
+     - ``SHOULD``;
+     - ``SHOULD NOT``.
 
 .. term:: check.validity.valid
    :words: valid
@@ -275,8 +318,11 @@ Rules
 
 .. rule:: check.group.described
 
-   A group below the root group that has a name and a base class as its class MUST be
-   described.
+   A group MUST be described if all of these are true:
+
+   - it is below the root group;
+   - it has a name;
+   - its class is a base class.
 
    .. explanation::
 
@@ -328,3 +374,8 @@ Rules
 
       entry:NXentry
         @my_note = "test"  # undescribed, check.attribute.described
+
+Not decided here
+################
+
+- which release of NeXus must be the compared release.
