@@ -12,7 +12,7 @@ What must follow the rules
 - *NXDL files*, if a rule is about them.
 
 The rules say what is correct in a file. They do not say what the user of a validator or
-another program sees, such as the messages.
+another program sees, such as messages or errors.
 
 .. _Specification-Reading:
 
