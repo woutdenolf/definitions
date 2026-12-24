@@ -2,6 +2,21 @@
   "cases": [
     {
       "breaks": [
+        "content.group.class",
+        "matching.group.base-class"
+      ],
+      "docname": "normative_rules/guide/start",
+      "file": [
+        "entry:NXentry",
+        "  sample:NXsample",
+        "  det:NXdetecor",
+        "  other"
+      ],
+      "format": null,
+      "line": 26
+    },
+    {
+      "breaks": [
         "content.group.class"
       ],
       "docname": "normative_rules/rules/content",
@@ -60,7 +75,7 @@
         "  det:NXdetecor"
       ],
       "format": null,
-      "line": 196
+      "line": 199
     },
     {
       "breaks": [
@@ -73,7 +88,7 @@
         "    sample:NXsample"
       ],
       "format": null,
-      "line": 211
+      "line": 214
     },
     {
       "breaks": [],
@@ -86,7 +101,7 @@
         "    det:NXdetecor"
       ],
       "format": null,
-      "line": 218
+      "line": 221
     },
     {
       "breaks": [
@@ -99,7 +114,7 @@
         "    my_value = 5"
       ],
       "format": null,
-      "line": 231
+      "line": 234
     },
     {
       "breaks": [],
@@ -239,7 +254,7 @@
       "docname": "normative_rules/rules/content",
       "kind": "definition",
       "source": "#1687 (question 11)",
-      "statement": "The content path of the root group is ``/``. The content path of another group, a field or a link is ``/``, the names of the groups between the root group and the item, and the name of the item, with ``/`` between the names. The content path of an attribute is the content path of its group or field, ``@`` and the name of the attribute. Another item than the root group has no content path if it has no name, or if it is below a group without a name that is not the root group.",
+      "statement": "The content path of the root group is ``/``. The content path of another group, a field or a link is ``/``, the names of the groups between the root group and the item, and the name of the item, with ``/`` between the names. The content path of an attribute is the content path of its group or field, ``@`` and the name of the attribute. The root group always has a content path. Another item has none if it has no name, or if it is below a group without a name that is not the root group.",
       "status": "proposed",
       "uses": [
         "content.item.below",

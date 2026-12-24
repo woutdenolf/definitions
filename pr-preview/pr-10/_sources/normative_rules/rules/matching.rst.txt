@@ -1,9 +1,10 @@
-========
-Matching
-========
+================================================
+Matching: comparing a data file with the classes
+================================================
 
-How the content of a file is compared with the classes. The comparison gives two results
-for each item:
+For each group, field or attribute in a data file, these statements say which part of an
+NXDL file describes it. :doc:`../guide/start` has a simple example. The comparison gives
+two results for each item:
 
 - its *coverage*: described, undescribed or ignored;
 - its *validity*: invalid, valid but not recommended, or valid. An ignored item has
@@ -15,10 +16,12 @@ Overview
 ########
 
 This table applies the statements of this chapter to a group in the root group, or in a
-group that has a name and a base class and in which not everything is ignored. "Class"
-is *base* for a base class, and *other* for each other class. "Matches" says if a
-candidate matches the group. "Extra" says if the class of the parent ignores extra
-groups. An empty cell means that the value has no effect.
+group that has a name and a base class and in which not everything is ignored. "Name"
+says if the name fits :ref:`content.group.name-pattern`. "Class" is *base* for a base
+class, and *other* for each other class. "Matches" says if a candidate matches the
+group. A candidate is a group in an NXDL file that can describe it. "Extra" says if the
+class of the parent ignores extra groups. An empty cell means that the value has no
+effect.
 
 .. csv-table::
    :file: matching_groups.csv

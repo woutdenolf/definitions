@@ -1,6 +1,6 @@
-=======
-Content
-=======
+==================================
+Content: what a data file can hold
+==================================
 
 What a data file can hold, in any file format.
 
@@ -56,8 +56,8 @@ That does not make it an attribute of the content.
    field or a link is ``/``, the names of the groups between the root group and the
    item, and the name of the item, with ``/`` between the names. The content path of an
    attribute is the content path of its group or field, ``@`` and the name of the
-   attribute. Another item than the root group has no content path if it has no name, or
-   if it is below a group without a name that is not the root group.
+   attribute. The root group always has a content path. Another item has none if it has
+   no name, or if it is below a group without a name that is not the root group.
 
 The name of the root group is thus not a part of a content path. Examples:
 ``/entry/data``, ``/entry/data@signal``.

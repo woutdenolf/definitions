@@ -7,7 +7,8 @@ Reading the rules
 What must follow the rules
 ##########################
 
-- *Data files*, in any file format.
+- *Data files*: the files with data that you check against NeXus, in any file format,
+  such as HDF5 or Zarr.
 - *NXDL files*. There is no rule for them yet. :doc:`../rules/nxdl` has only
   definitions.
 
@@ -32,9 +33,12 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 - SHOULD: a recommendation. There can be good reasons not to follow it.
 - MAY: it is allowed. A file cannot break a rule with MAY.
 
+A source such as "#1687" is the number of an issue on GitHub.
+
 Each statement has a status:
 
-- *proposed*: the NIAC has not approved it. It is not normative, and it can change.
+- *proposed*: the NIAC, the committee that decides about NeXus, has not approved it. It
+  is not normative, and it can change.
 - *decided*: the NIAC has approved it. It is normative. If another text of NeXus
   disagrees, see :ref:`NormativeRules-Using`.
 - *withdrawn*: it no longer applies. Its ID is not used again.
@@ -60,7 +64,7 @@ Line                   Meaning
 ``@default = "data"``  an attribute of the group or field that contains it
 ``x -> /entry/y``      a link to another item
 ``/:NXroot``           the root group. This line is optional
-``@NX_class = 5``      the stored attribute, if the value is the example
+``@NX_class = 5``      the class as the file stores it, to show a wrong value
 ====================== =====================================================
 
 An example is for all file formats, or for the one that its title names.

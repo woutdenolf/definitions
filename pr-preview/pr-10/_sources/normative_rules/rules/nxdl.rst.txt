@@ -1,6 +1,6 @@
-====
-NXDL
-====
+=================================
+NXDL: the terms of the NXDL files
+=================================
 
 What the terms of an NXDL file mean.
 

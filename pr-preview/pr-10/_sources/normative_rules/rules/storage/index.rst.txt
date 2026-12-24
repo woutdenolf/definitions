@@ -1,6 +1,6 @@
-=======
-Storage
-=======
+===============================================
+Storage: how each file format holds the content
+===============================================
 
 How a file format holds the content. Each file format has its own page:
 

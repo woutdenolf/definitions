@@ -50,7 +50,7 @@ Add or change a statement
 7. Give the issue as the source. Add an example that breaks the rule.
 8. If the change is about the name or the class of a group, update
    ``rules/matching_groups.csv``. If it is the first statement of a topic, update the
-   table in :ref:`NormativeRules-Scope`.
+   list in :ref:`NormativeRules-Scope`.
 9. Search the ID and the question number (for example "question 1") in this chapter, and
    update what depends on it.
 10. Run ``make test`` and ``make prepare html``.

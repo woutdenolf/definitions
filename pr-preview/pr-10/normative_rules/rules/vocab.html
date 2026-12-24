@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.3. Classes and shared conventions &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.4. Classes and shared conventions &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
@@ -28,8 +28,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.4. Matching" href="matching.html" />
-    <link rel="prev" title="3.4.2. NXDL" href="nxdl.html" /> 
+    <link rel="next" title="3.4.5. Matching: comparing a data file with the classes" href="matching.html" />
+    <link rel="prev" title="3.4.3. NXDL: the terms of the NXDL files" href="nxdl.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -38,15 +38,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="matching.html" title="3.4.4. Matching"
+          <a href="matching.html" title="3.4.5. Matching: comparing a data file with the classes"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="nxdl.html" title="3.4.2. NXDL"
+          <a href="nxdl.html" title="3.4.3. NXDL: the terms of the NXDL files"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.3. </span>Classes and shared conventions</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.4. </span>Classes and shared conventions</a></li> 
       </ul>
     </div>  
 
@@ -56,10 +56,10 @@
           <div class="body" role="main">
             
   <section id="classes-and-shared-conventions">
-<h1><span class="section-number">3.4.3. </span>Classes and shared conventions<a class="headerlink" href="#classes-and-shared-conventions" title="Link to this heading">¶</a></h1>
+<h1><span class="section-number">3.4.4. </span>Classes and shared conventions<a class="headerlink" href="#classes-and-shared-conventions" title="Link to this heading">¶</a></h1>
 <p>What one class says, and the conventions that classes share.</p>
 <section id="vocab.default.last-group">
-<h2><span class="section-number">3.4.3.1. </span>vocab.default.last-group (rule, proposed)<a class="headerlink" href="#vocab.default.last-group" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">3.4.4.1. </span>vocab.default.last-group (rule, proposed)<a class="headerlink" href="#vocab.default.last-group" title="Link to this heading">¶</a></h2>
 <div class="nx-rule docutils container">
 <p>The attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> MUST be the name of a group in the same group, and this group has the class <a class="reference internal" href="../../classes/base_classes/NXdata.html#nxdata"><span class="std std-ref">NXdata</span></a>, the class <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a>, or an attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> for which this rule is true.</p>
 </div>
@@ -70,7 +70,7 @@
 </dl>
 </section>
 <p>It has no effect if these groups are ignored. What <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> requires from the last
-group is not covered yet: see <a class="reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">Scope</span></a>.</p>
+group is not covered yet: see <a class="reference internal" href="../index.html#normativerules-scope"><span class="std std-ref">What the rules cover</span></a>.</p>
 <p>Example. Breaks no rule:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
   @default = "stuff"
@@ -99,8 +99,8 @@ group is not covered yet: see <a class="reference internal" href="../index.html#
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.3. Classes and shared conventions</a><ul>
-<li><a class="reference internal" href="#vocab.default.last-group">3.4.3.1. vocab.default.last-group (rule, proposed)</a></li>
+<li><a class="reference internal" href="#">3.4.4. Classes and shared conventions</a><ul>
+<li><a class="reference internal" href="#vocab.default.last-group">3.4.4.1. vocab.default.last-group (rule, proposed)</a></li>
 </ul>
 </li>
 </ul>
@@ -109,12 +109,12 @@ group is not covered yet: see <a class="reference internal" href="../index.html#
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="nxdl.html"
-                          title="previous chapter"><span class="section-number">3.4.2. </span>NXDL</a></p>
+                          title="previous chapter"><span class="section-number">3.4.3. </span>NXDL: the terms of the NXDL files</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="matching.html"
-                          title="next chapter"><span class="section-number">3.4.4. </span>Matching</a></p>
+                          title="next chapter"><span class="section-number">3.4.5. </span>Matching: comparing a data file with the classes</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -185,15 +185,15 @@ group is not covered yet: see <a class="reference internal" href="../index.html#
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="matching.html" title="3.4.4. Matching"
+          <a href="matching.html" title="3.4.5. Matching: comparing a data file with the classes"
              >next</a> |</li>
         <li class="right" >
-          <a href="nxdl.html" title="3.4.2. NXDL"
+          <a href="nxdl.html" title="3.4.3. NXDL: the terms of the NXDL files"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.3. </span>Classes and shared conventions</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.4. </span>Classes and shared conventions</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

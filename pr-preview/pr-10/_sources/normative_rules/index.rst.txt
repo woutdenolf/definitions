@@ -4,8 +4,18 @@
 Normative Rules
 ===============
 
-This chapter says exactly what NeXus requires. Each statement has a permanent ID, so
-that a validator, an issue or another document can cite it.
+This chapter proposes exact rules for NeXus. Each statement has a permanent ID, so that
+a validator, an issue or another document can cite it.
+
+A statement becomes *normative* when the NIAC, the committee that decides about NeXus,
+approves it. Files must then follow it. No statement is approved yet.
+
+If you are new here, read :doc:`guide/start` first.
+
+.. toctree::
+   :maxdepth: 1
+
+   guide/start
 
 .. toctree::
    :caption: The rules
@@ -26,36 +36,25 @@ that a validator, an issue or another document can cite it.
    guide/layers
    guide/using
 
-Only the statements in the rules are normative. The guide explains them.
+Only the statements in the rules can become normative. The guide explains them.
 
 .. _NormativeRules-Scope:
 
-Scope
-#####
+What the rules cover
+####################
 
-The statements are written one topic at a time. The first topic is the name and the
-class of a group. This table shows which topics have statements:
+The rules are new, and they grow one topic at a time. Today they answer these questions:
 
-=================================================== ====================================
-Topic                                               Statements
-=================================================== ====================================
-Name and class of a group                           yes
-Which items NeXus describes or ignores              yes
-The attribute ``default``                           yes, but not what ``NXdata``
-                                                    requires
-Several NeXus items that match one item             no
-Changes to a class in an application definition     no
-What a class or an application definition requires  no
-Names of fields and attributes                      no
-Links and their targets                             no
-Data types, values and enumerations                 no
-Units                                               no
-Dimensions and symbols                              no
-``NXdata`` and the default plot                     no
-Positions, ``depends_on`` and ``NXtransformations`` no
-Other shared conventions, such as uncertainties     no
-Storage in HDF5, HDF4, XML and Zarr                 only items, names, classes, units
-What an NXDL file must contain                      no
-=================================================== ====================================
+- Must a group have a name and a class, and which ones are allowed? See
+  :ref:`content.group.name`, :ref:`content.group.name-pattern`,
+  :ref:`content.group.class` and :ref:`matching.group.base-class`.
+- Can a group contain a group, field or attribute that its class or the application
+  definition does not describe? See :ref:`matching.group.described` and
+  :ref:`matching.item.described`.
+- Which class does the root group have? See :ref:`content.root.class`.
+- What can the attribute ``default`` name? See :ref:`vocab.default.last-group`.
+- How do HDF5, HDF4, XML and Zarr store the name and the class of a group? See
+  :doc:`rules/storage/index`.
 
-A topic without statements is not decided here. See :ref:`NormativeRules-Using`.
+All other subjects, such as units, data types and links, have no rules here yet. For
+these, the other chapters of this manual and the NXDL files apply.

@@ -1,0 +1,91 @@
+==========
+Start here
+==========
+
+The rules say when a data file is correct. There are two kinds of files:
+
+- A *data file* holds the data of an experiment, for example an HDF5 file or a Zarr
+  store. This is the file that you check against NeXus.
+- An *NXDL file* is a part of NeXus. It defines one class, such as :ref:`NXentry`: which
+  groups, fields and attributes it can contain.
+
+This page explains the idea with one example, and then says which page to read next.
+
+An example
+##########
+
+This is the content of a small data file, written as text. It can be an HDF5 file or a
+file in another format. Each line is a group, with its name and its class. The class
+says what the group holds. An HDF5 file stores it in the attribute ``NX_class``. The
+groups ``sample``, ``det`` and ``other`` are in the group ``entry``. The group ``entry``
+is in the root group, ``/``, which has the class ``NXroot``.
+
+.. case::
+   :breaks: content.group.class matching.group.base-class
+
+   entry:NXentry
+     sample:NXsample
+     det:NXdetecor
+     other
+
+The rules give a result for each group:
+
+========== ======================= =====================================================
+Group      Result                  Why
+========== ======================= =====================================================
+``entry``  valid                   The base class :ref:`NXroot` describes a group of
+                                   class ``NXentry``.
+``sample`` valid                   The base class :ref:`NXentry` describes a group of
+                                   class ``NXsample``.
+``det``    invalid                 ``NXdetecor`` is a typing error: there is no such
+                                   class. This breaks a rule with MUST:
+                                   :ref:`matching.group.base-class`.
+``other``  valid but not           It has no class. This breaks a rule with SHOULD:
+           recommended             :ref:`content.group.class`.
+========== ======================= =====================================================
+
+"Valid" does not mean complete: no rule checks yet if something is missing in a file.
+
+Follow one of the links to a rule. You see the rule, its status, its source, and an
+example that breaks it.
+
+What "matching" means
+#####################
+
+The results for ``entry`` and ``sample`` come from a comparison of the groups in the
+file with the groups in the NXDL files. This comparison is called *matching*. For the
+group ``sample``:
+
+1. ``sample`` is in ``entry``, and ``entry`` has the class ``NXentry``. So look in the
+   NXDL file of ``NXentry``.
+2. That file contains a group of type ``NXsample``, which can have any name.
+3. The class is the same and the name is allowed. So this group in the NXDL file
+   *matches* ``sample``, and ``sample`` is *described*.
+
+If the file says that it follows an application definition, such as :ref:`NXmx`, the
+groups are also compared with the NXDL file of that application definition.
+
+Where to go next
+################
+
+First read :doc:`reading`. It is short, and it explains the words MUST and SHOULD, the
+status of a statement and the syntax of the examples. Then choose:
+
+============================================= ==========================================
+You want to                                   Read
+============================================= ==========================================
+know if a group in your file is correct       :doc:`../rules/content`, then
+                                              :doc:`../rules/matching`
+know what a term in an NXDL file means        :doc:`../rules/nxdl`
+know how a file format stores a group         :doc:`../rules/storage/index`
+find the statement with a certain ID          :doc:`../statements`
+write a validator                             all the rules, and ``rules.json`` in
+                                              :doc:`../statements`
+discuss, add or change a statement            :doc:`layers`, then :doc:`using`
+============================================= ==========================================
+
+You do not have to learn the definitions first. In each statement, a defined word is a
+link to its definition.
+
+All statements are still proposals: the NIAC, the committee that decides about NeXus,
+has not approved them.

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.4. Matching &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.5. Matching: comparing a data file with the classes &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
@@ -28,8 +28,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.5. Storage" href="storage/index.html" />
-    <link rel="prev" title="3.4.3. Classes and shared conventions" href="vocab.html" /> 
+    <link rel="next" title="3.4.6. Storage: how each file format holds the content" href="storage/index.html" />
+    <link rel="prev" title="3.4.4. Classes and shared conventions" href="vocab.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -38,15 +38,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="storage/index.html" title="3.4.5. Storage"
+          <a href="storage/index.html" title="3.4.6. Storage: how each file format holds the content"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="vocab.html" title="3.4.3. Classes and shared conventions"
+          <a href="vocab.html" title="3.4.4. Classes and shared conventions"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.4. </span>Matching</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.5. </span>Matching: comparing a data file with the classes</a></li> 
       </ul>
     </div>  
 
@@ -55,22 +55,25 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <section id="matching">
-<h1><span class="section-number">3.4.4. </span>Matching<a class="headerlink" href="#matching" title="Link to this heading">¶</a></h1>
-<p>How the content of a file is compared with the classes. The comparison gives two results
-for each item:</p>
+  <section id="matching-comparing-a-data-file-with-the-classes">
+<h1><span class="section-number">3.4.5. </span>Matching: comparing a data file with the classes<a class="headerlink" href="#matching-comparing-a-data-file-with-the-classes" title="Link to this heading">¶</a></h1>
+<p>For each group, field or attribute in a data file, these statements say which part of an
+NXDL file describes it. <a class="reference internal" href="../guide/start.html"><span class="doc">Start here</span></a> has a simple example. The comparison gives
+two results for each item:</p>
 <ul class="simple">
 <li><p>its <em>coverage</em>: described, undescribed or ignored;</p></li>
 <li><p>its <em>validity</em>: invalid, valid but not recommended, or valid. An ignored item has
 none.</p></li>
 </ul>
 <section id="overview">
-<span id="normativerules-overview"></span><h2><span class="section-number">3.4.4.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<span id="normativerules-overview"></span><h2><span class="section-number">3.4.5.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>This table applies the statements of this chapter to a group in the root group, or in a
-group that has a name and a base class and in which not everything is ignored. “Class”
-is <em>base</em> for a base class, and <em>other</em> for each other class. “Matches” says if a
-candidate matches the group. “Extra” says if the class of the parent ignores extra
-groups. An empty cell means that the value has no effect.</p>
+group that has a name and a base class and in which not everything is ignored. “Name”
+says if the name fits <a class="reference internal" href="content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a>. “Class” is <em>base</em> for a base
+class, and <em>other</em> for each other class. “Matches” says if a candidate matches the
+group. A candidate is a group in an NXDL file that can describe it. “Extra” says if the
+class of the parent ignores extra groups. An empty cell means that the value has no
+effect.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Name</p></th>
@@ -198,7 +201,7 @@ groups. An empty cell means that the value has no effect.</p>
 agrees with the rules in the last column.</p>
 </section>
 <section id="which-nexus-items-can-describe-an-item">
-<span id="normativerules-position"></span><h2><span class="section-number">3.4.4.2. </span>Which NeXus items can describe an item<a class="headerlink" href="#which-nexus-items-can-describe-an-item" title="Link to this heading">¶</a></h2>
+<span id="normativerules-position"></span><h2><span class="section-number">3.4.5.2. </span>Which NeXus items can describe an item<a class="headerlink" href="#which-nexus-items-can-describe-an-item" title="Link to this heading">¶</a></h2>
 <section id="matching.position.application">
 <h3>matching.position.application (definition, proposed)<a class="headerlink" href="#matching.position.application" title="Link to this heading">¶</a></h3>
 <div class="nx-definition docutils container">
@@ -292,7 +295,7 @@ not match. The NeXus group of type <code class="docutils literal notranslate"><s
 without it.</p>
 </section>
 <section id="coverage">
-<span id="normativerules-coverage"></span><h2><span class="section-number">3.4.4.3. </span>Coverage<a class="headerlink" href="#coverage" title="Link to this heading">¶</a></h2>
+<span id="normativerules-coverage"></span><h2><span class="section-number">3.4.5.3. </span>Coverage<a class="headerlink" href="#coverage" title="Link to this heading">¶</a></h2>
 <p>Each item is ignored, described or undescribed.</p>
 <section id="matching.coverage.ignored">
 <h3>matching.coverage.ignored (definition, proposed)<a class="headerlink" href="#matching.coverage.ignored" title="Link to this heading">¶</a></h3>
@@ -345,7 +348,7 @@ NeXus groups such as <code class="docutils literal notranslate"><span class="pre
 </section>
 </section>
 <section id="validity">
-<span id="normativerules-validity"></span><h2><span class="section-number">3.4.4.4. </span>Validity<a class="headerlink" href="#validity" title="Link to this heading">¶</a></h2>
+<span id="normativerules-validity"></span><h2><span class="section-number">3.4.5.4. </span>Validity<a class="headerlink" href="#validity" title="Link to this heading">¶</a></h2>
 <section id="matching.validity.judged">
 <h3>matching.validity.judged (definition, proposed)<a class="headerlink" href="#matching.validity.judged" title="Link to this heading">¶</a></h3>
 <div class="nx-definition docutils container">
@@ -425,7 +428,7 @@ parent invalid.</p>
 </section>
 </section>
 <section id="rules">
-<h2><span class="section-number">3.4.4.5. </span>Rules<a class="headerlink" href="#rules" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">3.4.5.5. </span>Rules<a class="headerlink" href="#rules" title="Link to this heading">¶</a></h2>
 <section id="matching.group.base-class">
 <h3>matching.group.base-class (rule, proposed)<a class="headerlink" href="#matching.group.base-class" title="Link to this heading">¶</a></h3>
 <div class="nx-rule docutils container">
@@ -499,9 +502,9 @@ the root group. This rule makes them invalid.</p>
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.4. Matching</a><ul>
-<li><a class="reference internal" href="#overview">3.4.4.1. Overview</a></li>
-<li><a class="reference internal" href="#which-nexus-items-can-describe-an-item">3.4.4.2. Which NeXus items can describe an item</a><ul>
+<li><a class="reference internal" href="#">3.4.5. Matching: comparing a data file with the classes</a><ul>
+<li><a class="reference internal" href="#overview">3.4.5.1. Overview</a></li>
+<li><a class="reference internal" href="#which-nexus-items-can-describe-an-item">3.4.5.2. Which NeXus items can describe an item</a><ul>
 <li><a class="reference internal" href="#matching.position.application">matching.position.application (definition, proposed)</a></li>
 <li><a class="reference internal" href="#matching.root.class">matching.root.class (definition, proposed)</a></li>
 <li><a class="reference internal" href="#matching.item.kind">matching.item.kind (definition, proposed)</a></li>
@@ -510,13 +513,13 @@ the root group. This rule makes them invalid.</p>
 <li><a class="reference internal" href="#matching.position.candidate">matching.position.candidate (definition, proposed)</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#coverage">3.4.4.3. Coverage</a><ul>
+<li><a class="reference internal" href="#coverage">3.4.5.3. Coverage</a><ul>
 <li><a class="reference internal" href="#matching.coverage.ignored">matching.coverage.ignored (definition, proposed)</a></li>
 <li><a class="reference internal" href="#matching.coverage.described">matching.coverage.described (definition, proposed)</a></li>
 <li><a class="reference internal" href="#matching.coverage.undescribed">matching.coverage.undescribed (definition, proposed)</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#validity">3.4.4.4. Validity</a><ul>
+<li><a class="reference internal" href="#validity">3.4.5.4. Validity</a><ul>
 <li><a class="reference internal" href="#matching.validity.judged">matching.validity.judged (definition, proposed)</a></li>
 <li><a class="reference internal" href="#matching.validity.breaks">matching.validity.breaks (definition, proposed)</a></li>
 <li><a class="reference internal" href="#matching.validity.invalid">matching.validity.invalid (definition, proposed)</a></li>
@@ -525,7 +528,7 @@ the root group. This rule makes them invalid.</p>
 <li><a class="reference internal" href="#matching.validity.file">matching.validity.file (definition, proposed)</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#rules">3.4.4.5. Rules</a><ul>
+<li><a class="reference internal" href="#rules">3.4.5.5. Rules</a><ul>
 <li><a class="reference internal" href="#matching.group.base-class">matching.group.base-class (rule, proposed)</a></li>
 <li><a class="reference internal" href="#matching.group.described">matching.group.described (rule, proposed)</a></li>
 <li><a class="reference internal" href="#matching.item.described">matching.item.described (rule, proposed)</a></li>
@@ -539,12 +542,12 @@ the root group. This rule makes them invalid.</p>
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="vocab.html"
-                          title="previous chapter"><span class="section-number">3.4.3. </span>Classes and shared conventions</a></p>
+                          title="previous chapter"><span class="section-number">3.4.4. </span>Classes and shared conventions</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="storage/index.html"
-                          title="next chapter"><span class="section-number">3.4.5. </span>Storage</a></p>
+                          title="next chapter"><span class="section-number">3.4.6. </span>Storage: how each file format holds the content</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -615,15 +618,15 @@ the root group. This rule makes them invalid.</p>
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="storage/index.html" title="3.4.5. Storage"
+          <a href="storage/index.html" title="3.4.6. Storage: how each file format holds the content"
              >next</a> |</li>
         <li class="right" >
-          <a href="vocab.html" title="3.4.3. Classes and shared conventions"
+          <a href="vocab.html" title="3.4.4. Classes and shared conventions"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.4. </span>Matching</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.5. </span>Matching: comparing a data file with the classes</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

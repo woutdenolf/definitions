@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.7. Reading the rules &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.8. Reading the rules &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
@@ -28,8 +28,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.8. Layers and places" href="layers.html" />
-    <link rel="prev" title="3.4.6. All statements" href="../statements.html" /> 
+    <link rel="next" title="3.4.9. Layers and places" href="layers.html" />
+    <link rel="prev" title="3.4.7. All statements" href="../statements.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -38,15 +38,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="layers.html" title="3.4.8. Layers and places"
+          <a href="layers.html" title="3.4.9. Layers and places"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="../statements.html" title="3.4.6. All statements"
+          <a href="../statements.html" title="3.4.7. All statements"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7. </span>Reading the rules</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.8. </span>Reading the rules</a></li> 
       </ul>
     </div>  
 
@@ -56,19 +56,20 @@
           <div class="body" role="main">
             
   <section id="reading-the-rules">
-<h1><span class="section-number">3.4.7. </span>Reading the rules<a class="headerlink" href="#reading-the-rules" title="Link to this heading">¶</a></h1>
+<h1><span class="section-number">3.4.8. </span>Reading the rules<a class="headerlink" href="#reading-the-rules" title="Link to this heading">¶</a></h1>
 <section id="what-must-follow-the-rules">
-<span id="normativerules-conformance"></span><h2><span class="section-number">3.4.7.1. </span>What must follow the rules<a class="headerlink" href="#what-must-follow-the-rules" title="Link to this heading">¶</a></h2>
+<span id="normativerules-conformance"></span><h2><span class="section-number">3.4.8.1. </span>What must follow the rules<a class="headerlink" href="#what-must-follow-the-rules" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><em>Data files</em>, in any file format.</p></li>
-<li><p><em>NXDL files</em>. There is no rule for them yet. <a class="reference internal" href="../rules/nxdl.html"><span class="doc">NXDL</span></a> has only
+<li><p><em>Data files</em>: the files with data that you check against NeXus, in any file format,
+such as HDF5 or Zarr.</p></li>
+<li><p><em>NXDL files</em>. There is no rule for them yet. <a class="reference internal" href="../rules/nxdl.html"><span class="doc">NXDL: the terms of the NXDL files</span></a> has only
 definitions.</p></li>
 </ul>
 <p>The rules say what is correct in a file. They do not say how a validator or another
 program works, or which messages it gives.</p>
 </section>
 <section id="how-to-read-a-statement">
-<span id="normativerules-reading"></span><h2><span class="section-number">3.4.7.2. </span>How to read a statement<a class="headerlink" href="#how-to-read-a-statement" title="Link to this heading">¶</a></h2>
+<span id="normativerules-reading"></span><h2><span class="section-number">3.4.8.2. </span>How to read a statement<a class="headerlink" href="#how-to-read-a-statement" title="Link to this heading">¶</a></h2>
 <p>There are two kinds of statements:</p>
 <ul class="simple">
 <li><p>A <em>rule</em> says what a file must, should or may do. It has exactly one key word.</p></li>
@@ -82,9 +83,11 @@ defined word is a link to its definition.</p></li>
 <li><p>SHOULD: a recommendation. There can be good reasons not to follow it.</p></li>
 <li><p>MAY: it is allowed. A file cannot break a rule with MAY.</p></li>
 </ul>
+<p>A source such as “#1687” is the number of an issue on GitHub.</p>
 <p>Each statement has a status:</p>
 <ul class="simple">
-<li><p><em>proposed</em>: the NIAC has not approved it. It is not normative, and it can change.</p></li>
+<li><p><em>proposed</em>: the NIAC, the committee that decides about NeXus, has not approved it. It
+is not normative, and it can change.</p></li>
 <li><p><em>decided</em>: the NIAC has approved it. It is normative. If another text of NeXus
 disagrees, see <a class="reference internal" href="using.html#normativerules-using"><span class="std std-ref">Using and changing the rules</span></a>.</p></li>
 <li><p><em>withdrawn</em>: it no longer applies. Its ID is not used again.</p></li>
@@ -92,7 +95,7 @@ disagrees, see <a class="reference internal" href="using.html#normativerules-usi
 <p>Only the statements are normative. Examples, tables and other text explain them.</p>
 </section>
 <section id="how-to-read-an-example">
-<span id="normativerules-cases"></span><h2><span class="section-number">3.4.7.3. </span>How to read an example<a class="headerlink" href="#how-to-read-an-example" title="Link to this heading">¶</a></h2>
+<span id="normativerules-cases"></span><h2><span class="section-number">3.4.8.3. </span>How to read an example<a class="headerlink" href="#how-to-read-an-example" title="Link to this heading">¶</a></h2>
 <p>An example is a small data file. It breaks the rules that its title names, and no other
 rule. A line contains the lines below it that have more spaces at the start. The syntax
 is:</p>
@@ -125,7 +128,7 @@ is:</p>
 <td><p>the root group. This line is optional</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;NX_class</span> <span class="pre">=</span> <span class="pre">5</span></code></p></td>
-<td><p>the stored attribute, if the value is the example</p></td>
+<td><p>the class as the file stores it, to show a wrong value</p></td>
 </tr>
 </tbody>
 </table>
@@ -143,10 +146,10 @@ is:</p>
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.7. Reading the rules</a><ul>
-<li><a class="reference internal" href="#what-must-follow-the-rules">3.4.7.1. What must follow the rules</a></li>
-<li><a class="reference internal" href="#how-to-read-a-statement">3.4.7.2. How to read a statement</a></li>
-<li><a class="reference internal" href="#how-to-read-an-example">3.4.7.3. How to read an example</a></li>
+<li><a class="reference internal" href="#">3.4.8. Reading the rules</a><ul>
+<li><a class="reference internal" href="#what-must-follow-the-rules">3.4.8.1. What must follow the rules</a></li>
+<li><a class="reference internal" href="#how-to-read-a-statement">3.4.8.2. How to read a statement</a></li>
+<li><a class="reference internal" href="#how-to-read-an-example">3.4.8.3. How to read an example</a></li>
 </ul>
 </li>
 </ul>
@@ -155,12 +158,12 @@ is:</p>
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="../statements.html"
-                          title="previous chapter"><span class="section-number">3.4.6. </span>All statements</a></p>
+                          title="previous chapter"><span class="section-number">3.4.7. </span>All statements</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="layers.html"
-                          title="next chapter"><span class="section-number">3.4.8. </span>Layers and places</a></p>
+                          title="next chapter"><span class="section-number">3.4.9. </span>Layers and places</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -231,15 +234,15 @@ is:</p>
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="layers.html" title="3.4.8. Layers and places"
+          <a href="layers.html" title="3.4.9. Layers and places"
              >next</a> |</li>
         <li class="right" >
-          <a href="../statements.html" title="3.4.6. All statements"
+          <a href="../statements.html" title="3.4.7. All statements"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7. </span>Reading the rules</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.8. </span>Reading the rules</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
