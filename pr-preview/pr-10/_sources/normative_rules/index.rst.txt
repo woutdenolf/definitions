@@ -23,6 +23,7 @@ If you are new here, read :doc:`guide/start` first.
    :maxdepth: 1
 
    rules/content
+   rules/model
    rules/nxdl
    rules/vocab
    rules/check
@@ -34,7 +35,7 @@ If you are new here, read :doc:`guide/start` first.
    :maxdepth: 1
 
    guide/reading
-   guide/layers
+   guide/levels
    guide/using
 
 Only the statements can become normative. The guide explains them.
@@ -47,3 +48,4 @@ What the statements cover
 The statements are new, and their number grows one topic at a time. See the rules in
 :ref:`NormativeRules-Overview`, and all statements in :doc:`statements`. For a subject
 without a decided statement, the other chapters of this manual and the NXDL files apply.
+If they disagree with a decided statement, see :ref:`NormativeRules-Using`.

@@ -31,12 +31,13 @@ group ``entry``. The group ``entry`` is in the root group, ``/``, which has the 
 ``NXroot``.
 
 .. case::
-   :breaks: content.group.class check.group.base-class
 
    entry:NXentry
      sample:NXsample
-     det:NXdetecor
-     other
+     det:NXdetecor  # undescribed, check.group.base-class
+     other  # undescribed, content.group.class
+
+The text after ``#`` is not in the file. It is the expected result of the check.
 
 The group ``det`` has a typing error in its class: ``NXdetecor`` does not exist. The
 group ``other`` has no class. They break these rules:
@@ -81,12 +82,14 @@ You want to                                   Read
 ============================================= ==========================================
 know if a group in your file is correct       :doc:`../rules/content`, then
                                               :doc:`../rules/check`
+know what a class can say                     :doc:`../rules/model`
 know what a term in an NXDL file means        :doc:`../rules/nxdl`
+know the rules of one class or convention     :doc:`../rules/vocab`
 know how a file format stores a group         :doc:`../rules/storage/index`
 find the statement with a certain ID          :doc:`../statements`
 write a validator                             all statements, and ``rules.json`` in
                                               :doc:`../statements`
-discuss, add or change a statement            :doc:`layers`, then :doc:`using`
+discuss, add or change a statement            :doc:`levels`, then :doc:`using`
 ============================================= ==========================================
 
 You do not have to learn the definitions first. A defined word has a dotted line: move

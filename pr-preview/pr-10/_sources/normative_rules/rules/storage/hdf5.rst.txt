@@ -39,10 +39,9 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
 
    .. case::
       :format: hdf5
-      :breaks: storage.hdf5.group.class-value check.group.base-class
 
       entry:NXentry
-        data
+        data  # undescribed, storage.hdf5.group.class-value, check.group.base-class
           @NX_class = 5
 
 Not decided here

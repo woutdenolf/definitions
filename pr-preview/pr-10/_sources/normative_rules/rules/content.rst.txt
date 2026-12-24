@@ -10,13 +10,18 @@ Terms
 .. definition:: content.file.content
    :words: content
 
-   The content of a data file is everything that stays the same when the file is
-   converted to another file format.
+   The content of a data file is the root group, all items below it, and the properties
+   of the root group and of these items.
+
+   .. explanation::
+
+      The content does not depend on the file format: it stays the same when the file is
+      converted to another file format.
 
 .. definition:: content.item.kinds
    :words: item, items
 
-   An item is a group, a field, an attribute or a link in the content of a data file.
+   An item is a group, a field, an attribute or a link in a data file.
 
 .. definition:: content.item.properties
    :words: property, properties
@@ -68,12 +73,11 @@ Groups
    A group below the root group SHOULD have a class.
 
    .. case::
-      :breaks: content.group.class
 
       entry:NXentry
-        my_notes
-          temperature = 20
-          scan:NXdata
+        my_notes  # undescribed, content.group.class
+          temperature = 20  # ignored
+          scan:NXdata  # ignored
 
 .. rule:: content.group.name
 
@@ -85,10 +89,9 @@ Groups
       name.
 
    .. case::
-      :breaks: content.group.name
 
       entry:NXentry
-        :NXdata
+        :NXdata  # undescribed, content.group.name
 
 .. rule:: content.group.name-pattern
 
@@ -102,10 +105,9 @@ Groups
       for the names in an NXDL file.
 
    .. case::
-      :breaks: content.group.name-pattern
 
       entry:NXentry
-        my-group:NXdata
+        my-group:NXdata  # content.group.name-pattern
 
 The root group
 ##############
@@ -119,9 +121,8 @@ The root group
       A file format can let a file omit this class: see :ref:`storage.hdf5.group.class`.
 
    .. case::
-      :breaks: content.root.class
 
-      /:NXentry
+      /:NXentry  # content.root.class
         entry:NXentry
 
 .. rule:: content.root.name

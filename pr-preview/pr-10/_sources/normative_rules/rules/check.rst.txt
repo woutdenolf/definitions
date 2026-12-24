@@ -33,6 +33,10 @@ These are all rules that an item can break:
 Which NeXus items can describe an item
 ######################################
 
+.. definition:: check.file.release
+
+   A check of a data file uses the NeXus definitions of one release.
+
 .. definition:: check.position.application
    :words: application definition of the entry, entry group
 
@@ -54,7 +58,7 @@ Which NeXus items can describe an item
    The kind of an item or a NeXus item is group, field or attribute. A link counts as an
    item with its own name, and with the kind and the other properties of its target. A
    link without an existing target has no kind. In the same way, a NeXus link has the
-   kind and type of its target.
+   kind and type of its target, and it has no kind without an existing target.
 
    .. explanation::
 
@@ -71,18 +75,23 @@ Which NeXus items can describe an item
 
    .. explanation::
 
-      A group thus never gets a class from its name. Example: ``/entry/notes`` has the
-      class ``NXdata``. The NeXus group ``notes`` of ``NXentry`` has the type
-      ``NXnote``, so it does not match. The NeXus group of type ``NXdata``, which allows
-      each name, matches.
+      A group thus never gets a class from its name. In the example, the NeXus group
+      ``notes`` of ``NXentry`` has the type ``NXnote``, so it does not match. The NeXus
+      group of type ``NXdata``, which allows each name, matches.
+
+   .. case::
+
+      entry:NXentry
+        notes:NXdata
 
 .. definition:: check.position.corresponds
    :words: corresponds to, correspond to
 
-   The entry group corresponds to the NeXus group ``NXentry`` of the application
-   definition of the entry. A group corresponds to a NeXus group if this NeXus group
-   matches it, and if the group that contains it has the same entry group, or is the
-   entry group, and corresponds to a NeXus group to which this NeXus group belongs.
+   The entry group corresponds to each NeXus group of type ``NXentry`` that belongs to
+   the application definition of the entry, whatever its name. A group corresponds to a
+   NeXus group if this NeXus group matches it, and if the group that contains it has the
+   same entry group, or is the entry group, and corresponds to a NeXus group to which
+   this NeXus group belongs.
 
 .. definition:: check.position.candidate
    :words: candidate, candidates
@@ -113,7 +122,7 @@ Coverage
    An item is ignored in these cases only:
 
    - it is below an ignored group, or it is an attribute of an ignored field;
-   - it is below a group with the class :ref:`NXcollection`;
+   - it is below a group whose comparison class ignores its content;
    - it is below a group, not the root group, that has no name, no class, or a class
      that is not a base class;
    - it is a group in a group whose comparison class ignores extra groups, and no
@@ -123,10 +132,18 @@ Coverage
    - it is an attribute of a group whose comparison class ignores extra attributes, or
      of a field in such a group, and no candidate matches it.
 
-   .. explanation::
+   .. case::
 
-      The second case is necessary because ``NXobject``, and thus ``NXcollection``,
-      contains NeXus groups such as ``NXdata``.
+      entry:NXentry
+        data:NXdata
+          @my_note = "test"  # ignored
+          sample:NXsample  # undescribed, check.group.described
+        sample:NXsample
+          axes:NXtransformations
+            beam:NXbeam  # ignored
+              distance = 2.5  # ignored
+        other  # undescribed, content.group.class
+          x = 1  # ignored
 
 .. definition:: check.coverage.described
    :words: described
@@ -196,10 +213,9 @@ Rules
    A group below the root group that has a class MUST have a class that is a base class.
 
    .. case::
-      :breaks: check.group.base-class
 
       entry:NXentry
-        det:NXdetecor
+        det:NXdetecor  # undescribed, check.group.base-class
 
 .. rule:: check.group.described
 
@@ -212,27 +228,17 @@ Rules
       groups in the root group. This rule makes them invalid.
 
    .. case::
-      :breaks: check.group.described
 
       entry:NXentry
         data:NXdata
-          sample:NXsample
-
-   .. case::
-
-      entry:NXentry
-        stuff:NXcollection
-          holder:NXsample
-          notes
-          det:NXdetecor
+          sample:NXsample  # undescribed, check.group.described
 
 .. rule:: check.item.described
 
    A field or attribute SHOULD be described.
 
    .. case::
-      :breaks: check.item.described
 
       entry:NXentry
         sample:NXsample
-          my_value = 5
+          my_value = 5  # undescribed, check.item.described

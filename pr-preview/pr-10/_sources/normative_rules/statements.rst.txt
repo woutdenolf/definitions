@@ -15,6 +15,7 @@ This address opens this page at the row of the statement. The ID in the row is a
 the statement on its own page, with its examples. The address stays the same if the
 statement moves to another page.
 
-All statements and examples are also in the file `rules.json <../rules.json>`__.
+All statements and examples are also in the file `rules.json <../rules.json>`__. Its
+``format-version`` changes when a program that reads the file must change.
 
 .. list-of-statements::

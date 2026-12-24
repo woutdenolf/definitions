@@ -7,8 +7,8 @@ Using and changing the statements
 Is a statement about NeXus true?
 ################################
 
-1. Say which :ref:`layer <NormativeRules-Layers>` the statement is about. Split it if it
-   is about more than one.
+1. Say which :ref:`level <NormativeRules-Levels>` the statement is about, and if it is
+   about the meaning or about how it is written. Split it if it is about more than one.
 2. Find the :ref:`place <NormativeRules-Places>`, and search its page. The answer can
    need more than one statement: follow "Used by". If a word is not clear, follow the
    link to its definition.
@@ -48,7 +48,9 @@ Add or change a statement
    becomes a link. Do not use another word for the same thing. If you need a new word,
    add a definition.
 6. If you change a definition, read each statement in its list "Used by".
-7. Add an example that breaks the rule.
+7. Add an example that breaks the rule, with the expected result for each item: see
+   :ref:`NormativeRules-Cases`. Check that the statement is so exact that a few lines of
+   code can give this result. If there can be two answers, the statement is not ready.
 8. Do not repeat or summarize a statement in other text: the text would not change with
    the statement. Link to its ID, or show it with ``.. quote-statements:: <IDs>``.
 9. Search the ID in this chapter and in the XSD files, and update what depends on it. If
@@ -69,9 +71,9 @@ The syntax is in ``dev_tools/ext/nxrules.py``. Example:
          <why, or what follows from it>
 
       .. case::
-         :breaks: content.group.class
 
-         <a small file>
+         entry:NXentry
+           other  # undescribed, content.group.class
 
 If a page becomes too long, split it. The IDs do not change.
 
@@ -93,6 +95,8 @@ The build of the manual fails if:
 - definitions use each other in a circle;
 - a decided statement uses a statement that is not decided, or any statement uses a
   withdrawn one;
+- a statement about a meaning depends on how a file is written: see
+  :ref:`NormativeRules-Levels`;
 - a file can break a rule, but no example does.
 
 These checks cannot find each contradiction. A reviewer thus also reads the other

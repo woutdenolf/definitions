@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.6. Storage: how each file format holds the content &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.7. Storage: how each file format holds the content &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="copyright" title="Copyright" href="../../../copyright.html" />
-    <link rel="next" title="3.4.6.1. HDF5" href="hdf5.html" />
-    <link rel="prev" title="3.4.5. Checking a data file against NeXus" href="../check.html" /> 
+    <link rel="next" title="3.4.7.1. HDF5" href="hdf5.html" />
+    <link rel="prev" title="3.4.6. Checking a data file against NeXus" href="../check.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,15 +39,15 @@
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="hdf5.html" title="3.4.6.1. HDF5"
+          <a href="hdf5.html" title="3.4.7.1. HDF5"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="../check.html" title="3.4.5. Checking a data file against NeXus"
+          <a href="../check.html" title="3.4.6. Checking a data file against NeXus"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" accesskey="U"><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>Storage: how each file format holds the content</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a></li> 
       </ul>
     </div>  
 
@@ -57,14 +57,14 @@
           <div class="body" role="main">
             
   <section id="storage-how-each-file-format-holds-the-content">
-<h1><span class="section-number">3.4.6. </span>Storage: how each file format holds the content<a class="headerlink" href="#storage-how-each-file-format-holds-the-content" title="Link to this heading">¶</a></h1>
-<p>How a file format holds the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a>. Each file format has its own page:</p>
+<h1><span class="section-number">3.4.7. </span>Storage: how each file format holds the content<a class="headerlink" href="#storage-how-each-file-format-holds-the-content" title="Link to this heading">¶</a></h1>
+<p>How a file format holds the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>. Each file format has its own page:</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="hdf5.html">3.4.6.1. HDF5</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hdf4.html">3.4.6.2. HDF4</a></li>
-<li class="toctree-l1"><a class="reference internal" href="xml.html">3.4.6.3. XML</a></li>
-<li class="toctree-l1"><a class="reference internal" href="zarr.html">3.4.6.4. Zarr</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdf5.html">3.4.7.1. HDF5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdf4.html">3.4.7.2. HDF4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="xml.html">3.4.7.3. XML</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zarr.html">3.4.7.4. Zarr</a></li>
 </ul>
 </div>
 <p>What is a group, a field and an attribute?</p>
@@ -87,7 +87,7 @@
 </tr>
 <tr class="row-odd"><td><p><a class="nx-term reference internal" href="hdf4.html#storage.hdf4.item.kinds" title="In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of storage.hdf4.item.link are links. The root group contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class CDF0.0, Var0.0, Dim0.0, UDim0.0, RIG0.0 or RI0.0, and a coordinate variable of the HDF4 library, are not items."><span>storage.hdf4.item.kinds</span></a></p></td>
 <td><div class="docutils container">
-<p>In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of <a class="nx-term reference internal" href="hdf4.html#storage.hdf4.item.link" title="In an HDF4 file, a vgroup with the class NAPIlink and an SDS with the attribute NAPIlink are links. Their own name is the name of the link. The two numbers in their attribute NAPIlink are the tag and the reference number of the target. A vgroup or an SDS that is in more than one group is a link in each of these groups, except in the group in the path that its attribute target gives."><span class="std std-ref">storage.hdf4.item.link</span></a> are links. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class <code class="docutils literal notranslate"><span class="pre">CDF0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Var0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Dim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">UDim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">RI0.0</span></code>, and a coordinate variable of the HDF4 library, are not <a class="nx-term reference internal" href="../content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>items</span></a>.</p>
+<p>In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of <a class="nx-term reference internal" href="hdf4.html#storage.hdf4.item.link" title="In an HDF4 file, a vgroup with the class NAPIlink and an SDS with the attribute NAPIlink are links. Their own name is the name of the link. The two numbers in their attribute NAPIlink are the tag and the reference number of the target. A vgroup or an SDS that is in more than one group is a link in each of these groups, except in the group in the path that its attribute target gives."><span class="std std-ref">storage.hdf4.item.link</span></a> are links. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class <code class="docutils literal notranslate"><span class="pre">CDF0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Var0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Dim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">UDim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">RI0.0</span></code>, and a coordinate variable of the HDF4 library, are not <a class="nx-term reference internal" href="../content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a>.</p>
 </div>
 </td>
 </tr>
@@ -119,7 +119,7 @@
 <tbody>
 <tr class="row-even"><td><p><a class="nx-term reference internal" href="hdf5.html#storage.hdf5.group.class" title="In an HDF5 file, the class of a group is the value of its HDF5 attribute NX_class. A group without this attribute has no class, but a root group without it has the class NXroot. A group with a value that storage.hdf5.group.class-value does not allow has a class that is not a base class."><span>storage.hdf5.group.class</span></a></p></td>
 <td><div class="docutils container">
-<p>In an HDF5 file, the class of a group is the value of its HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="hdf5.html#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element."><span class="std std-ref">storage.hdf5.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
+<p>In an HDF5 file, the class of a group is the value of its HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="hdf5.html#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element."><span class="std std-ref">storage.hdf5.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
 </div>
 </td>
 </tr>
@@ -137,7 +137,7 @@
 </tr>
 <tr class="row-odd"><td><p><a class="nx-term reference internal" href="zarr.html#storage.zarr.group.class" title="In a Zarr hierarchy, the class of a group is the value of its user attribute NX_class. A group without this attribute has no class, but a root group without it has the class NXroot. A group with a value that storage.zarr.group.class-value does not allow has a class that is not a base class."><span>storage.zarr.group.class</span></a></p></td>
 <td><div class="docutils container">
-<p>In a Zarr hierarchy, the class of a group is the value of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="zarr.html#storage.zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element."><span class="std std-ref">storage.zarr.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
+<p>In a Zarr hierarchy, the class of a group is the value of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="zarr.html#storage.zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element."><span class="std std-ref">storage.zarr.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
 </div>
 </td>
 </tr>
@@ -161,12 +161,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="../check.html"
-                          title="previous chapter"><span class="section-number">3.4.5. </span>Checking a data file against NeXus</a></p>
+                          title="previous chapter"><span class="section-number">3.4.6. </span>Checking a data file against NeXus</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="hdf5.html"
-                          title="next chapter"><span class="section-number">3.4.6.1. </span>HDF5</a></p>
+                          title="next chapter"><span class="section-number">3.4.7.1. </span>HDF5</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -237,15 +237,15 @@
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="hdf5.html" title="3.4.6.1. HDF5"
+          <a href="hdf5.html" title="3.4.7.1. HDF5"
              >next</a> |</li>
         <li class="right" >
-          <a href="../check.html" title="3.4.5. Checking a data file against NeXus"
+          <a href="../check.html" title="3.4.6. Checking a data file against NeXus"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>Storage: how each file format holds the content</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

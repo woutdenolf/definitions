@@ -4,31 +4,51 @@ Classes and shared conventions
 
 What one class says, and the conventions that classes share.
 
-.. rule:: vocab.default.last-group
+.. definition:: vocab.nxcollection.content
 
-   The attribute ``default`` MUST be the name of a group in the same group, and this
-   group has the class :ref:`NXdata`, the class :ref:`NXentry`, or an attribute
-   ``default`` for which this rule is true.
+   The class :ref:`NXcollection` ignores its content.
 
    .. explanation::
 
-      That ``NXentry`` can be the last group comes from :doc:`/datarules`. The rule has
-      no effect if these groups are ignored. What ``NXdata`` requires from the last
-      group is not covered yet: see :ref:`NormativeRules-Scope`.
+      ``NXcollection`` extends :ref:`NXobject`, which contains NeXus groups such as
+      ``NXdata``. Without this statement, a group ``NXdata`` in an ``NXcollection``
+      would not be ignored.
+
+   .. case::
+
+      entry:NXentry
+        stuff:NXcollection
+          scan:NXdata  # ignored
+          holder:NXsample  # ignored
+          notes  # ignored
+          det:NXdetecor  # ignored
+            x = 1  # ignored
+
+.. rule:: vocab.default.last-group
+
+   The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or
+   :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is the
+   name of a group in the group that has this attribute. If the named group has one of
+   these classes, the steps stop. If not, the next step uses its attribute ``default``.
+
+   .. explanation::
+
+      That ``NXentry`` can be the last group comes from :doc:`/datarules`. The steps can
+      go through ignored groups. What ``NXdata`` requires from the last group is not
+      covered yet.
 
    .. case::
 
       entry:NXentry
         @default = "stuff"
         stuff:NXcollection
-          @default = "raw"
-          raw
-            @default = "scan"
-            scan:NXdata
+          @default = "raw"  # ignored
+          raw  # ignored
+            @default = "scan"  # ignored
+            scan:NXdata  # ignored
 
    .. case::
-      :breaks: vocab.default.last-group
 
       entry:NXentry
-        @default = "sample"
+        @default = "sample"  # vocab.default.last-group
         sample:NXsample

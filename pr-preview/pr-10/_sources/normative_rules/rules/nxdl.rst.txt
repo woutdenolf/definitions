@@ -1,81 +1,59 @@
-=================================
-NXDL: the terms of the NXDL files
-=================================
+==================================================
+NXDL: how an NXDL file writes what a class can say
+==================================================
 
-What the terms of an NXDL file mean.
+See :doc:`model` for what each part means.
 
-.. definition:: nxdl.class.definition
-   :words: NeXus definition, NeXus definitions
+.. definition:: nxdl.class.file
 
-   A NeXus definition is what one NXDL file defines, in one release of the NeXus
-   definitions. A comparison of a data file with NeXus definitions is always for one
-   release.
-
-.. definition:: nxdl.class.base
-   :words: base class, base classes
-
-   A base class is a NeXus definition with ``category="base"``, in any folder. The class
-   of a group is a base class if it is equal to the name of a base class.
+   An NXDL file holds one NeXus definition. The XML attributes ``name`` and ``category``
+   of its root element are the name and the category of the NeXus definition. The XML
+   attribute ``extends`` is the name of the NeXus definition that it extends. The folder
+   of the file has no effect.
 
    .. explanation::
 
-      A class name without an NXDL file, such as a typing error, is thus not a base
-      class.
-
-.. definition:: nxdl.class.application
-   :words: application definition, application definitions
-
-   An application definition is a NeXus definition with ``category="application"``, in
-   any folder.
+      A NeXus definition in the folder ``contributed_definitions`` is thus a base class
+      or an application definition, like the others.
 
 .. definition:: nxdl.item.kinds
-   :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links
 
-   A NeXus item is a group, field, attribute or link that an NXDL file declares, also
-   inside a ``choice``. A NeXus group is a NeXus item that is a group. A NeXus link is a
-   NeXus item that is a link.
+   In an NXDL file, each XML element ``group``, ``field``, ``attribute`` or ``link`` is
+   a NeXus item. It contains the NeXus items in its XML element. Its XML attribute
+   ``name`` is its name, but see :ref:`nxdl.item.choice`. The XML attribute ``type`` of
+   a ``group`` is the type of the NeXus group, and the XML attribute ``target`` of a
+   ``link`` leads to the target of the NeXus link.
 
-.. definition:: nxdl.class.inheritance
-   :words: belongs to, belong to
+.. definition:: nxdl.item.choice
 
-   A NeXus item belongs to the NeXus definition, or to the other NeXus item, that
-   directly contains it. A NeXus group in a ``choice`` belongs to what contains the
-   ``choice``. If a NeXus definition extends another one, what belongs to the extended
-   one also belongs to it. If both contain a NeXus item of the same kind with the same
-   name (or both without a name) and, for a NeXus group, the same type, these are one
-   NeXus item: what belongs to one of them belongs to it.
-
-   .. explanation::
-
-      Example: :ref:`NXcollection` extends :ref:`NXobject`, which contains a group of
-      type ``NXdata``. This NeXus group thus belongs to ``NXcollection``.
+   Each ``group`` in the XML element ``choice`` is a NeXus group with the name of the
+   ``choice``. The NeXus definition or the NeXus item that has the ``choice`` in its XML
+   element directly contains this NeXus group.
 
 .. definition:: nxdl.item.name-type
-   :words: allows the name
 
-   A NeXus item with ``nameType="specified"`` allows the name that is equal to its own
-   name. With ``nameType="any"``, it allows the name of each item. With
-   ``nameType="partial"``, it allows the name that results if each sequence of capital
-   letters is replaced by other characters or by nothing. Without ``nameType``, a NeXus
-   group without ``name`` has ``nameType="any"``, and each other NeXus item has
-   ``nameType="specified"``. A NeXus group in a ``choice`` has the name of the
-   ``choice``.
+   With ``nameType="specified"``, a NeXus item allows the name that is equal to its own
+   name. With ``nameType="partial"``, its own name is a pattern in which each sequence
+   of capital letters is a free part, and it allows the name of an item that fits this
+   pattern. With ``nameType="any"``, it allows all names. Without ``nameType``, a NeXus
+   group without a name has ``nameType="any"``, and each other NeXus item has
+   ``nameType="specified"``.
 
    .. explanation::
 
-      The text in ``nxdl.xsd`` says "any name not already used in group". Here, this
-      does not reserve the names of the other NeXus items: see the example at
-      :ref:`check.item.match`.
+      ``nxdl.xsd`` declares the default ``specified``, and says in its text that a group
+      without a name is different. An XML parser that fills in the defaults of
+      ``nxdl.xsd`` does not know this.
 
-.. definition:: nxdl.ignore-extra.values
-   :words: ignores extra groups, ignores extra fields, ignores extra attributes
+.. definition:: nxdl.class.ignore-extra
 
    A base class ignores extra groups if ``ignoreExtraGroups`` is true in its own NXDL
    file. It ignores extra fields if ``ignoreExtraFields`` is true there, and it ignores
-   extra attributes if ``ignoreExtraAttributes`` is true there. The value in the NXDL
-   file of a class that it extends has no effect.
+   extra attributes if ``ignoreExtraAttributes`` is true there.
 
-   .. explanation::
+NXDL has no term for a base class that ignores its content.
 
-      These values say which items NeXus ignores: see :ref:`check.coverage.ignored`.
-      They do not say which warnings a validator gives.
+Not decided here
+################
+
+- how to read the path in ``target`` of a ``link``.

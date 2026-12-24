@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.6.2. HDF4 &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.7.2. HDF4 &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="copyright" title="Copyright" href="../../../copyright.html" />
-    <link rel="next" title="3.4.6.3. XML" href="xml.html" />
-    <link rel="prev" title="3.4.6.1. HDF5" href="hdf5.html" /> 
+    <link rel="next" title="3.4.7.3. XML" href="xml.html" />
+    <link rel="prev" title="3.4.7.1. HDF5" href="hdf5.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,16 +39,16 @@
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="xml.html" title="3.4.6.3. XML"
+          <a href="xml.html" title="3.4.7.3. XML"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="hdf5.html" title="3.4.6.1. HDF5"
+          <a href="hdf5.html" title="3.4.7.1. HDF5"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.6. </span>Storage: how each file format holds the content</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6.2. </span>HDF4</a></li> 
+          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7.2. </span>HDF4</a></li> 
       </ul>
     </div>  
 
@@ -58,14 +58,14 @@
           <div class="body" role="main">
             
   <section id="hdf4">
-<h1><span class="section-number">3.4.6.2. </span>HDF4<a class="headerlink" href="#hdf4" title="Link to this heading">¶</a></h1>
+<h1><span class="section-number">3.4.7.2. </span>HDF4<a class="headerlink" href="#hdf4" title="Link to this heading">¶</a></h1>
 <p>These statements are for old files, so that these files keep their meaning. They do not recommend HDF4. The old files were written with the <a class="nx-term reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no longer maintained.</p>
 <p>They also restate and complete the chapter <a class="nx-term reference internal" href="../../../fileformat.html#fileformat"><span class="std std-ref">Physical File format</span></a>. That chapter says that HDF4 does not support attributes of a group. HDF4 supports them, and old files have them.</p>
 <section class="nx-statement nx-definition" id="storage.hdf4.item.kinds">
 <h2>storage.hdf4.item.kinds<a class="headerlink" href="#storage.hdf4.item.kinds" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of <a class="nx-term reference internal" href="#storage.hdf4.item.link" title="In an HDF4 file, a vgroup with the class NAPIlink and an SDS with the attribute NAPIlink are links. Their own name is the name of the link. The two numbers in their attribute NAPIlink are the tag and the reference number of the target. A vgroup or an SDS that is in more than one group is a link in each of these groups, except in the group in the path that its attribute target gives."><span class="std std-ref">storage.hdf4.item.link</span></a> are links. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class <code class="docutils literal notranslate"><span class="pre">CDF0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Var0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Dim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">UDim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">RI0.0</span></code>, and a coordinate variable of the HDF4 library, are not <a class="nx-term reference internal" href="../content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in the content of a data file."><span>items</span></a>.</p>
+<p>In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of <a class="nx-term reference internal" href="#storage.hdf4.item.link" title="In an HDF4 file, a vgroup with the class NAPIlink and an SDS with the attribute NAPIlink are links. Their own name is the name of the link. The two numbers in their attribute NAPIlink are the tag and the reference number of the target. A vgroup or an SDS that is in more than one group is a link in each of these groups, except in the group in the path that its attribute target gives."><span class="std std-ref">storage.hdf4.item.link</span></a> are links. The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class <code class="docutils literal notranslate"><span class="pre">CDF0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Var0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Dim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">UDim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">RI0.0</span></code>, and a coordinate variable of the HDF4 library, are not <a class="nx-term reference internal" href="../content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a>.</p>
 </div>
 <div class="nx-explanation docutils container">
 <p><strong>Explanation</strong></p>
@@ -128,7 +128,7 @@
 <h2>storage.hdf4.item.properties<a class="headerlink" href="#storage.hdf4.item.properties" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>The global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> and the HDF4 attributes <code class="docutils literal notranslate"><span class="pre">units</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> are not attributes of the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a>. They hold the class of the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, the units of a field and the target of a link.</p>
+<p>The global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> and the HDF4 attributes <code class="docutils literal notranslate"><span class="pre">units</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> are not attributes of the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>. They hold the class of the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, the units of a field and the target of a link.</p>
 </div>
 <details><summary>Details</summary>
 <dl class="field-list simple">
@@ -156,7 +156,7 @@
   <div>
     <h3><a href="../../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.6.2. HDF4</a><ul>
+<li><a class="reference internal" href="#">3.4.7.2. HDF4</a><ul>
 <li><a class="reference internal" href="#storage.hdf4.item.kinds">storage.hdf4.item.kinds</a></li>
 <li><a class="reference internal" href="#storage.hdf4.group.name">storage.hdf4.group.name</a></li>
 <li><a class="reference internal" href="#storage.hdf4.group.class">storage.hdf4.group.class</a></li>
@@ -171,12 +171,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="hdf5.html"
-                          title="previous chapter"><span class="section-number">3.4.6.1. </span>HDF5</a></p>
+                          title="previous chapter"><span class="section-number">3.4.7.1. </span>HDF5</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="xml.html"
-                          title="next chapter"><span class="section-number">3.4.6.3. </span>XML</a></p>
+                          title="next chapter"><span class="section-number">3.4.7.3. </span>XML</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -247,16 +247,16 @@
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="xml.html" title="3.4.6.3. XML"
+          <a href="xml.html" title="3.4.7.3. XML"
              >next</a> |</li>
         <li class="right" >
-          <a href="hdf5.html" title="3.4.6.1. HDF5"
+          <a href="hdf5.html" title="3.4.7.1. HDF5"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.6. </span>Storage: how each file format holds the content</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6.2. </span>HDF4</a></li> 
+          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7.2. </span>HDF4</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

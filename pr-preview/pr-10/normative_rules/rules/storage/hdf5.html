@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.6.1. HDF5 &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.7.1. HDF5 &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="copyright" title="Copyright" href="../../../copyright.html" />
-    <link rel="next" title="3.4.6.2. HDF4" href="hdf4.html" />
-    <link rel="prev" title="3.4.6. Storage: how each file format holds the content" href="index.html" /> 
+    <link rel="next" title="3.4.7.2. HDF4" href="hdf4.html" />
+    <link rel="prev" title="3.4.7. Storage: how each file format holds the content" href="index.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,16 +39,16 @@
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="hdf4.html" title="3.4.6.2. HDF4"
+          <a href="hdf4.html" title="3.4.7.2. HDF4"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="index.html" title="3.4.6. Storage: how each file format holds the content"
+          <a href="index.html" title="3.4.7. Storage: how each file format holds the content"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.6. </span>Storage: how each file format holds the content</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6.1. </span>HDF5</a></li> 
+          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7.1. </span>HDF5</a></li> 
       </ul>
     </div>  
 
@@ -58,7 +58,7 @@
           <div class="body" role="main">
             
   <section id="hdf5">
-<h1><span class="section-number">3.4.6.1. </span>HDF5<a class="headerlink" href="#hdf5" title="Link to this heading">¶</a></h1>
+<h1><span class="section-number">3.4.7.1. </span>HDF5<a class="headerlink" href="#hdf5" title="Link to this heading">¶</a></h1>
 <p>These statements restate and complete the chapter <a class="nx-term reference internal" href="../../../fileformat.html#fileformat"><span class="std std-ref">Physical File format</span></a>. That chapter calls itself a guide. The proposal is that it becomes a part of the NeXus standard.</p>
 <section class="nx-statement nx-definition" id="storage.hdf5.item.kinds">
 <h2>storage.hdf5.item.kinds<a class="headerlink" href="#storage.hdf5.item.kinds" title="Link to this heading">¶</a></h2>
@@ -78,7 +78,7 @@
 <h2>storage.hdf5.group.class<a class="headerlink" href="#storage.hdf5.group.class" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>In an HDF5 file, the class of a group is the value of its HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element."><span class="std std-ref">storage.hdf5.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../nxdl.html#nxdl.class.base" title="A base class is a NeXus definition with category=&quot;base&quot;, in any folder. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
+<p>In an HDF5 file, the class of a group is the value of its HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without it has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="nx-term reference internal" href="#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element."><span class="std std-ref">storage.hdf5.group.class-value</span></a> does not allow has a class that is not a <a class="nx-term reference internal" href="../model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
 </div>
 <details><summary>Details</summary>
 <dl class="field-list simple">
@@ -92,7 +92,7 @@
 <h2>storage.hdf5.item.properties<a class="headerlink" href="#storage.hdf5.item.properties" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind">Definition</strong> <span class="nx-status">proposed</span></p>
 <div class="docutils container">
-<p>The HDF5 attributes <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, <code class="docutils literal notranslate"><span class="pre">units</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code> are not attributes of the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is everything that stays the same when the file is converted to another file format."><span>content</span></a>. They hold the class of a group, the units of a field and the target of a link.</p>
+<p>The HDF5 attributes <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, <code class="docutils literal notranslate"><span class="pre">units</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code> are not attributes of the <a class="nx-term reference internal" href="../content.html#content.file.content" title="The content of a data file is the root group, all items below it, and the properties of the root group and of these items."><span>content</span></a>. They hold the class of a group, the units of a field and the target of a link.</p>
 </div>
 <details><summary>Details</summary>
 <dl class="field-list simple">
@@ -116,7 +116,7 @@
 </div>
 <p><strong>Wrong</strong>. Also <a class="nx-term reference internal" href="../check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> <a class="nx-term reference internal" href="../check.html#check.group.base-class" title="A group below the root group that has a class MUST have a class that is a base class."><span class="std std-ref">check.group.base-class</span></a></p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
-  data
+  data  # undescribed, storage.hdf5.group.class-value, check.group.base-class
     @NX_class = 5
 </pre></div>
 </div>
@@ -149,7 +149,7 @@
   <div>
     <h3><a href="../../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.6.1. HDF5</a><ul>
+<li><a class="reference internal" href="#">3.4.7.1. HDF5</a><ul>
 <li><a class="reference internal" href="#storage.hdf5.item.kinds">storage.hdf5.item.kinds</a></li>
 <li><a class="reference internal" href="#storage.hdf5.group.class">storage.hdf5.group.class</a></li>
 <li><a class="reference internal" href="#storage.hdf5.item.properties">storage.hdf5.item.properties</a></li>
@@ -163,12 +163,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="index.html"
-                          title="previous chapter"><span class="section-number">3.4.6. </span>Storage: how each file format holds the content</a></p>
+                          title="previous chapter"><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="hdf4.html"
-                          title="next chapter"><span class="section-number">3.4.6.2. </span>HDF4</a></p>
+                          title="next chapter"><span class="section-number">3.4.7.2. </span>HDF4</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -239,16 +239,16 @@
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="hdf4.html" title="3.4.6.2. HDF4"
+          <a href="hdf4.html" title="3.4.7.2. HDF4"
              >next</a> |</li>
         <li class="right" >
-          <a href="index.html" title="3.4.6. Storage: how each file format holds the content"
+          <a href="index.html" title="3.4.7. Storage: how each file format holds the content"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
-          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.6. </span>Storage: how each file format holds the content</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6.1. </span>HDF5</a></li> 
+          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7.1. </span>HDF5</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

@@ -32,10 +32,9 @@ These statements are for the Zarr formats 2 and 3.
 
    .. case::
       :format: zarr
-      :breaks: storage.zarr.group.class-value check.group.base-class
 
       entry:NXentry
-        data
+        data  # undescribed, storage.zarr.group.class-value, check.group.base-class
           @NX_class = {"name": "NXdata"}
 
 Not decided here
