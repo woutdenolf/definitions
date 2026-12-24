@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=24e1e819" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=144cf6b9" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -201,8 +201,13 @@
 </div>
 <div class="nx-explanation docutils container">
 <p><strong>Explanation</strong></p>
-<p>A link is thus compared at its own place, and a rule for a group is also for a link to a group. The place of the target has no effect.</p>
+<p>A link is thus compared at its own place, and a rule for a group is also for a link to a group. The place of the target has no effect. In the example, an <code class="docutils literal notranslate"><span class="pre">NXsample</span></code> can be in an <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>, but not in an <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>.</p>
 </div>
+<p><strong>Example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>                 # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>sample:NXsample</span>             # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>data:NXdata</span>                 # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span class="nx-wrong">my_link -&gt; /entry/sample</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#check.group.described" title="A group below the root group that has a name and a base class as its class MUST be described."><span class="std std-ref">check.group.described</span></a></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
@@ -225,10 +230,8 @@
 <p>A group thus never gets a class from its name. In the example, the <a class="nx-term reference internal" href="model.html#model.item.kinds" title="A NeXus item is a group, field, attribute or link that a NeXus definition contains, directly or in another NeXus item. A NeXus group is a NeXus item that is a group. It has a type, which is the name of a class. A NeXus link is a NeXus item that is a link. It has a target, which is another NeXus item. Each NeXus item has a name, but a NeXus group can also have none."><span>NeXus group</span></a> <code class="docutils literal notranslate"><span class="pre">notes</span></code> of <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> has the type <code class="docutils literal notranslate"><span class="pre">NXnote</span></code>, so it does not <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>match</span></a>. The <a class="nx-term reference internal" href="model.html#model.item.kinds" title="A NeXus item is a group, field, attribute or link that a NeXus definition contains, directly or in another NeXus item. A NeXus group is a NeXus item that is a group. It has a type, which is the name of a class. A NeXus link is a NeXus item that is a link. It has a target, which is another NeXus item. Each NeXus item has a name, but a NeXus group can also have none."><span>NeXus group</span></a> of type <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>, which allows each name, <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a>.</p>
 </div>
 <p><strong>Example</strong></p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
-  notes:NXdata
-</pre></div>
-</div>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>   # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>notes:NXdata</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
@@ -268,8 +271,14 @@
 </div>
 <div class="nx-explanation docutils container">
 <p><strong>Explanation</strong></p>
-<p>An <a class="nx-term reference internal" href="model.html#model.class.application" title="An application definition is a NeXus definition with the category application."><span>application definition</span></a> thus only adds <a class="nx-term reference internal" href="#check.position.candidate" title="The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field."><span>candidates</span></a>. The rules are the same with and without it.</p>
+<p>An <a class="nx-term reference internal" href="model.html#model.class.application" title="An application definition is a NeXus definition with the category application."><span>application definition</span></a> thus only adds <a class="nx-term reference internal" href="#check.position.candidate" title="The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field."><span>candidates</span></a>. The rules are the same with and without it. In the example, <a class="nx-term reference internal" href="../../classes/base_classes/NXentry.html#nxentry" title="(required) NXentry describes the measurement."><span class="std std-ref">NXentry</span></a> does not contain a group of type <code class="docutils literal notranslate"><span class="pre">NXsource</span></code>, but the <a class="nx-term reference internal" href="model.html#model.class.application" title="An application definition is a NeXus definition with the category application."><span>application definition</span></a> <a class="nx-term reference internal" href="../../classes/applications/NXmx.html#nxmx" title="functional application definition for macromolecular crystallography"><span class="std std-ref">NXmx</span></a> adds one.</p>
 </div>
+<p><strong>Example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>          # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>definition = &quot;NXmx&quot;</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>source:NXsource</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+<span>other_entry:NXentry</span>    # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-wrong">source:NXsource</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#check.group.described" title="A group below the root group that has a name and a base class as its class MUST be described."><span class="std std-ref">check.group.described</span></a></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
@@ -312,19 +321,17 @@
 <li><p>it is an attribute of a group whose <a class="nx-term reference internal" href="#check.root.class" title="The comparison class of a group is its class. The comparison class of the root group is always NXroot, also if the root group has another class."><span>comparison class</span></a> <a class="nx-term reference internal" href="model.html#model.class.ignore-extra" title="A base class can say that it ignores extra groups, that it ignores extra fields and that it ignores extra attributes, each one separately. A NeXus definition that extends it does not inherit this."><span>ignores extra attributes</span></a>, or of a field in such a group, and no <a class="nx-term reference internal" href="#check.position.candidate" title="The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field."><span>candidate</span></a> <a class="nx-term reference internal" href="#check.item.match" title="A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in content.group.name-pattern has no effect on this."><span>matches</span></a> it.</p></li>
 </ul>
 </div>
-<p><strong>Example</strong>. <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>Breaks</span></a> <a class="nx-term reference internal" href="#check.group.described" title="A group below the root group that has a name and a base class as its class MUST be described."><span class="std std-ref">check.group.described</span></a>, <a class="nx-term reference internal" href="content.html#content.group.class" title="A group below the root group SHOULD have a class."><span class="std std-ref">content.group.class</span></a></p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
-  data:NXdata
-    @my_note = "test"  # ignored
-    sample:NXsample  # undescribed, check.group.described
-  sample:NXsample
-    axes:NXtransformations
-      beam:NXbeam  # ignored
-        distance = 2.5  # ignored
-  other  # undescribed, content.group.class
-    x = 1  # ignored
-</pre></div>
-</div>
+<p><strong>Example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>               # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>data:NXdata</span>               # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span>&#64;my_note = &quot;test&quot;</span>       # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a></span>
+    <span class="nx-wrong">sample:NXsample</span>         # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#check.group.described" title="A group below the root group that has a name and a base class as its class MUST be described."><span class="std std-ref">check.group.described</span></a>
+  <span>sample:NXsample</span>           # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span>axes:NXtransformations</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+      <span>beam:NXbeam</span>           # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a></span>
+        <span>distance = 2.5</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a></span>
+  <span class="nx-wrong">other</span>                     # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="content.html#content.group.class" title="A group below the root group SHOULD have a class."><span class="std std-ref">content.group.class</span></a>
+    <span>x = 1</span>                   # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a></span></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
@@ -499,11 +506,12 @@
 <div class="docutils container">
 <p>A group <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> that has a class MUST have a class that is a <a class="nx-term reference internal" href="model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the name of a base class."><span>base class</span></a>.</p>
 </div>
-<p><strong>Wrong</strong></p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
-  det:NXdetecor  # undescribed, check.group.base-class
-</pre></div>
-</div>
+<p><strong>Correct example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-correct">sample:NXsample</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span></pre>
+<p><strong>Wrong example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-wrong">sample:NXsampel</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#check.group.base-class" title="A group below the root group that has a class MUST have a class that is a base class."><span class="std std-ref">check.group.base-class</span></a></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
@@ -522,12 +530,14 @@
 <p><strong>Explanation</strong></p>
 <p>The documentation of <a class="nx-term reference internal" href="../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a> says that NeXus tools do not validate extra groups in the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>. This rule makes them <a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with MUST or MUST NOT."><span>invalid</span></a>.</p>
 </div>
-<p><strong>Wrong</strong></p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
-  data:NXdata
-    sample:NXsample  # undescribed, check.group.described
-</pre></div>
-</div>
+<p><strong>Correct example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>data:NXdata</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-correct">sample:NXsample</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span></pre>
+<p><strong>Wrong example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>        # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>data:NXdata</span>        # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span class="nx-wrong">sample:NXsample</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#check.group.described" title="A group below the root group that has a name and a base class as its class MUST be described."><span class="std std-ref">check.group.described</span></a></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
@@ -542,12 +552,14 @@
 <div class="docutils container">
 <p>A field or attribute SHOULD be <a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a>.</p>
 </div>
-<p><strong>Wrong</strong></p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
-  sample:NXsample
-    my_value = 5  # undescribed, check.item.described
-</pre></div>
-</div>
+<p><strong>Correct example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>          # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>sample:NXsample</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span class="nx-correct">temperature = 300</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span></pre>
+<p><strong>Wrong example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>sample:NXsample</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span class="nx-wrong">my_value = 5</span>   # <span class="nx-coverage"><a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#check.item.described" title="A field or attribute SHOULD be described."><span class="std std-ref">check.item.described</span></a></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>

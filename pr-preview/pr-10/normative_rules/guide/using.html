@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=24e1e819" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=144cf6b9" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -95,9 +95,9 @@
 <li><p>Write a rule as one sentence with one key word. Start with the <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> that the rule is about. Write an exception in the rule itself.</p></li>
 <li><p>Use a defined word in its defined meaning only, also outside the statements: each one becomes a link. Do not use another word for the same thing. If you need a new word, add a definition.</p></li>
 <li><p>If you change a definition, read each statement in its list “Used by”.</p></li>
-<li><p>Add an example that <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> the rule, with the expected result for each <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a>: see <a class="nx-term reference internal" href="reading.html#normativerules-cases"><span class="std std-ref">How to read an example</span></a>. Check that the statement is so exact that a few lines of code can give this result. If there can be two answers, the statement is not ready.</p></li>
+<li><p>Add a correct and a wrong example, with the expected result for each <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a>: see <a class="nx-term reference internal" href="reading.html#normativerules-cases"><span class="std std-ref">How to read an example</span></a>. Check that the statement is so exact that a few lines of code can give this result. If there can be two answers, the statement is not ready.</p></li>
 <li><p>Do not repeat or summarize a statement in other text: the text would not change with the statement. Link to its ID, or show it with <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">quote-statements::</span> <span class="pre">&lt;IDs&gt;</span></code>.</p></li>
-<li><p>Search the ID in this chapter and in the XSD files, and update what depends on it. If a part of an XSD file encodes the statement, cite the address of the statement there, in <code class="docutils literal notranslate"><span class="pre">&lt;xs:appinfo</span> <span class="pre">source=&quot;...&quot;&gt;</span></code>.</p></li>
+<li><p>Search the ID in this chapter and in the XSD files, and update what depends on it. If a part of an XSD file encodes the statement, cite the ID there: <code class="docutils literal notranslate"><span class="pre">&lt;statement&gt;ID&lt;/statement&gt;</span></code> in <code class="docutils literal notranslate"><span class="pre">&lt;xs:appinfo&gt;</span></code>.</p></li>
 <li><p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">prepare</span> <span class="pre">html</span></code> in your copy of the repository <a class="reference external" href="https://github.com/nexusformat/definitions">nexusformat/definitions</a>.</p></li>
 </ol>
 <p>The pages are in <code class="docutils literal notranslate"><span class="pre">manual/source/normative_rules</span></code> in this repository, and the syntax is in <code class="docutils literal notranslate"><span class="pre">dev_tools/ext/nxrules.py</span></code>. Example:</p>
@@ -110,11 +110,18 @@
       &lt;why, or what follows from it&gt;
 
 <span class="p">   ..</span> <span class="ow">case</span><span class="p">::</span>
+      <span class="nc">:mark:</span> 2
+
+      entry:NXentry
+        other:NXcollection
+
+<span class="p">   ..</span> <span class="ow">case</span><span class="p">::</span>
 
       entry:NXentry
         other  # undescribed, content.group.class
 </pre></div>
 </div>
+<p>In an example, you can leave out the result of an <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> that is <a class="nx-term reference internal" href="../rules/check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a> and <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> no rule. The page shows it. The page marks the <a class="nx-term reference internal" href="../rules/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a> that <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> a rule. The option <code class="docutils literal notranslate"><span class="pre">:mark:</span></code> marks other lines, for example the line to look at in the correct example.</p>
 <p>If a page becomes too long, split it. The IDs do not change.</p>
 <p>The ID and the status:</p>
 <ul class="simple">
@@ -132,7 +139,7 @@
 <li><p>definitions use each other in a circle;</p></li>
 <li><p>a decided statement uses a statement that is not decided, or any statement uses a withdrawn one;</p></li>
 <li><p>a statement about a meaning depends on how a file is written: see <a class="nx-term reference internal" href="levels.html#normativerules-levels"><span class="std std-ref">Levels and places</span></a>;</p></li>
-<li><p>a file can <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> a rule, but no example does.</p></li>
+<li><p>a rule that a file can <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>break</span></a> has no correct or no wrong example.</p></li>
 </ul>
 <p>These checks cannot find each contradiction. A reviewer thus also reads the other statements on the same page, those that use the same words, and the examples.</p>
 </section>

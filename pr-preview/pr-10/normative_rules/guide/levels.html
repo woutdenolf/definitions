@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=24e1e819" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=144cf6b9" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -159,6 +159,17 @@
 <li><p>in <code class="docutils literal notranslate"><span class="pre">vocab</span></code>, a class in lower case, such as <code class="docutils literal notranslate"><span class="pre">nxdata</span></code>, or a shared convention, such as <code class="docutils literal notranslate"><span class="pre">default</span></code>;</p></li>
 <li><p>in <code class="docutils literal notranslate"><span class="pre">check</span></code>, the same as in <code class="docutils literal notranslate"><span class="pre">content</span></code>, or a step of the check, such as <code class="docutils literal notranslate"><span class="pre">coverage</span></code>.</p></li>
 </ul>
+<p>An ID has only lower-case letters, digits, dots and hyphens. Write a name from NeXus or NXDL in the same way: <code class="docutils literal notranslate"><span class="pre">minOccurs</span></code> becomes <code class="docutils literal notranslate"><span class="pre">min-occurs</span></code>, and <code class="docutils literal notranslate"><span class="pre">depends_on</span></code> becomes <code class="docutils literal notranslate"><span class="pre">depends-on</span></code>. This regular expression gives the exact format. Spaces and new lines in it have no meaning. The build of the manual fails for an ID with another format:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>(
+    (content|check|storage\.(hdf5|hdf4|xml|zarr))
+    \.(file|root|item|group|field|attribute|link)
+  | check\.(coverage|position|validity)
+  | (model|nxdl)\.(class|item)
+  | vocab\.[a-z][a-z0-9]*(-[a-z0-9]+)*
+)
+\.[a-z][a-z0-9]*(-[a-z0-9]+)*
+</pre></div>
+</div>
 <p>If two places seem possible:</p>
 <ol class="arabic simple">
 <li><p>Split the statement until each part is about one thing.</p></li>

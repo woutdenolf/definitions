@@ -32,6 +32,7 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
 
    .. case::
       :format: hdf5
+      :mark: 3
 
       entry:NXentry
         data
@@ -39,6 +40,7 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
 
    .. case::
       :format: hdf5
+      :mark: 3
 
       entry:NXentry
         data  # undescribed, storage.hdf5.group.class-value, check.group.base-class

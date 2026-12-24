@@ -63,7 +63,15 @@ Which NeXus items can describe an item
    .. explanation::
 
       A link is thus compared at its own place, and a rule for a group is also for a
-      link to a group. The place of the target has no effect.
+      link to a group. The place of the target has no effect. In the example, an
+      ``NXsample`` can be in an ``NXentry``, but not in an ``NXdata``.
+
+   .. case::
+
+      entry:NXentry
+        sample:NXsample
+        data:NXdata
+          my_link -> /entry/sample  # undescribed, check.group.described
 
 .. definition:: check.item.match
    :words: match, matches
@@ -104,7 +112,16 @@ Which NeXus items can describe an item
    .. explanation::
 
       An application definition thus only adds candidates. The rules are the same with
-      and without it.
+      and without it. In the example, :ref:`NXentry` does not contain a group of type
+      ``NXsource``, but the application definition :ref:`NXmx` adds one.
+
+   .. case::
+
+      entry:NXentry
+        definition = "NXmx"
+        source:NXsource
+      other_entry:NXentry
+        source:NXsource  # undescribed, check.group.described
 
 .. _NormativeRules-Coverage:
 
@@ -213,9 +230,15 @@ Rules
    A group below the root group that has a class MUST have a class that is a base class.
 
    .. case::
+      :mark: 2
 
       entry:NXentry
-        det:NXdetecor  # undescribed, check.group.base-class
+        sample:NXsample
+
+   .. case::
+
+      entry:NXentry
+        sample:NXsampel  # undescribed, check.group.base-class
 
 .. rule:: check.group.described
 
@@ -228,6 +251,13 @@ Rules
       groups in the root group. This rule makes them invalid.
 
    .. case::
+      :mark: 3
+
+      entry:NXentry
+        data:NXdata
+        sample:NXsample
+
+   .. case::
 
       entry:NXentry
         data:NXdata
@@ -236,6 +266,13 @@ Rules
 .. rule:: check.item.described
 
    A field or attribute SHOULD be described.
+
+   .. case::
+      :mark: 3
+
+      entry:NXentry
+        sample:NXsample
+          temperature = 300
 
    .. case::
 

@@ -60,3 +60,36 @@ a.reference.nx-term:visited {
 a.reference.nx-term:hover {
     text-decoration: underline solid;
 }
+
+pre.nx-example {
+    background-color: #eee;
+    font-size: 0.9em;
+    padding-left: 2em;
+    position: relative;
+}
+
+/* The part that breaks a rule, and the matching part of the correct example */
+.nx-wrong {
+    background-color: #f8cfc4;
+}
+
+.nx-correct {
+    background-color: #c8e8cd;
+}
+
+.nx-wrong::before,
+.nx-correct::before {
+    font-weight: bold;
+    left: 0.6em;
+    position: absolute;
+}
+
+.nx-wrong::before {
+    color: #a83a00;
+    content: "\2717";
+}
+
+.nx-correct::before {
+    color: #14692a;
+    content: "\2713";
+}

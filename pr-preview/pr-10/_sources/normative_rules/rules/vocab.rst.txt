@@ -38,6 +38,7 @@ What one class says, and the conventions that classes share.
       covered yet.
 
    .. case::
+      :mark: 2
 
       entry:NXentry
         @default = "stuff"

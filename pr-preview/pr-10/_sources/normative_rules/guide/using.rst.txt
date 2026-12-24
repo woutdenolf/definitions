@@ -48,14 +48,14 @@ Add or change a statement
    becomes a link. Do not use another word for the same thing. If you need a new word,
    add a definition.
 6. If you change a definition, read each statement in its list "Used by".
-7. Add an example that breaks the rule, with the expected result for each item: see
+7. Add a correct and a wrong example, with the expected result for each item: see
    :ref:`NormativeRules-Cases`. Check that the statement is so exact that a few lines of
    code can give this result. If there can be two answers, the statement is not ready.
 8. Do not repeat or summarize a statement in other text: the text would not change with
    the statement. Link to its ID, or show it with ``.. quote-statements:: <IDs>``.
 9. Search the ID in this chapter and in the XSD files, and update what depends on it. If
-   a part of an XSD file encodes the statement, cite the address of the statement there,
-   in ``<xs:appinfo source="...">``.
+   a part of an XSD file encodes the statement, cite the ID there:
+   ``<statement>ID</statement>`` in ``<xs:appinfo>``.
 10. Run ``make test`` and ``make prepare html`` in your copy of the repository
     `nexusformat/definitions <https://github.com/nexusformat/definitions>`__.
 
@@ -73,9 +73,19 @@ in ``dev_tools/ext/nxrules.py``. Example:
          <why, or what follows from it>
 
       .. case::
+         :mark: 2
+
+         entry:NXentry
+           other:NXcollection
+
+      .. case::
 
          entry:NXentry
            other  # undescribed, content.group.class
+
+In an example, you can leave out the result of an item that is described and breaks no
+rule. The page shows it. The page marks the items that break a rule. The option
+``:mark:`` marks other lines, for example the line to look at in the correct example.
 
 If a page becomes too long, split it. The IDs do not change.
 
@@ -99,7 +109,7 @@ The build of the manual fails if:
   withdrawn one;
 - a statement about a meaning depends on how a file is written: see
   :ref:`NormativeRules-Levels`;
-- a file can break a rule, but no example does.
+- a rule that a file can break has no correct or no wrong example.
 
 These checks cannot find each contradiction. A reviewer thus also reads the other
 statements on the same page, those that use the same words, and the examples.

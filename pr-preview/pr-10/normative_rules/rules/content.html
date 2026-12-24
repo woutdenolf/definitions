@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=24e1e819" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=144cf6b9" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -181,13 +181,16 @@
 <div class="docutils container">
 <p>A group <a class="nx-term reference internal" href="#content.item.below" title="An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link."><span>below</span></a> the <a class="nx-term reference internal" href="#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> SHOULD have a class.</p>
 </div>
-<p><strong>Wrong</strong></p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
-  my_notes  # undescribed, content.group.class
-    temperature = 20  # ignored
-    scan:NXdata  # ignored
-</pre></div>
-</div>
+<p><strong>Correct example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>            # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-correct">my_notes:NXcollection</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+    <span>temperature = 20</span>     # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a></span>
+    <span>scan:NXdata</span>          # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a></span></pre>
+<p><strong>Wrong example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>         # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-wrong">my_notes</span>            # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#content.group.class" title="A group below the root group SHOULD have a class."><span class="std std-ref">content.group.class</span></a>
+    <span>temperature = 20</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a></span>
+    <span>scan:NXdata</span>       # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it."><span>ignored</span></a></span></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
@@ -206,11 +209,12 @@
 <p><strong>Explanation</strong></p>
 <p>HDF5 and Zarr always store a name. XML and HDF4 files can have a group without a name.</p>
 </div>
-<p><strong>Wrong</strong></p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
-  :NXdata  # undescribed, content.group.name
-</pre></div>
-</div>
+<p><strong>Correct example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-correct">data:NXdata</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span></pre>
+<p><strong>Wrong example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-wrong">:NXdata</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.undescribed" title="An item is undescribed if it is not ignored and not described."><span>undescribed</span></a></span>, <a class="nx-term reference internal" href="#content.group.name" title="A group below the root group SHOULD have a name."><span class="std std-ref">content.group.name</span></a></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
@@ -229,11 +233,12 @@
 <p><strong>Explanation</strong></p>
 <p>This is the pattern of <a class="nx-term reference internal" href="../../datarules.html#validitemname"><span class="std std-ref">Data Rules</span></a>. <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> checks it for the names in an NXDL file.</p>
 </div>
-<p><strong>Wrong</strong></p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
-  my-group:NXdata  # content.group.name-pattern
-</pre></div>
-</div>
+<p><strong>Correct example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-correct">my_group:NXdata</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span></pre>
+<p><strong>Wrong example</strong></p>
+<pre class="nx-example literal-block"><span>entry:NXentry</span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span class="nx-wrong">my-group:NXdata</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>, <a class="nx-term reference internal" href="#content.group.name-pattern" title="A group below the root group that has a name MUST have a name of at most 63 characters that fits the regular expression ^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$."><span class="std std-ref">content.group.name-pattern</span></a></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>
@@ -261,11 +266,12 @@
 <p><strong>Explanation</strong></p>
 <p>A file format can let a file omit this class: see <a class="nx-term reference internal" href="storage/hdf5.html#storage.hdf5.group.class" title="In an HDF5 file, the class of a group is the value of its HDF5 attribute NX_class. A group without this attribute has no class, but a root group without it has the class NXroot. A group with a value that storage.hdf5.group.class-value does not allow has a class that is not a base class."><span class="std std-ref">storage.hdf5.group.class</span></a>.</p>
 </div>
-<p><strong>Wrong</strong></p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>/:NXentry  # content.root.class
-  entry:NXentry
-</pre></div>
-</div>
+<p><strong>Correct example</strong></p>
+<pre class="nx-example literal-block"><span class="nx-correct">/:NXroot</span>         # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>
+  <span>entry:NXentry</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span></pre>
+<p><strong>Wrong example</strong></p>
+<pre class="nx-example literal-block"><span class="nx-wrong">/:NXentry</span>        # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span>, <a class="nx-term reference internal" href="#content.root.class" title="The root group MUST have the class NXroot."><span class="std std-ref">content.root.class</span></a>
+  <span>entry:NXentry</span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="check.html#check.coverage.described" title="An item is described if it is not ignored and a candidate matches it. The root group is always described."><span>described</span></a></span></pre>
 <details><summary>Details</summary>
 <dl class="field-list simple">
 <dt class="field-odd">ID<span class="colon">:</span></dt>

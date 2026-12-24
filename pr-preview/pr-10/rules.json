@@ -29,7 +29,38 @@
         }
       ],
       "format": null,
-      "line": 36
+      "line": 36,
+      "statement": null
+    },
+    {
+      "docname": "normative_rules/rules/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata"
+        },
+        {
+          "breaks": [
+            "check.group.described"
+          ],
+          "coverage": "undescribed",
+          "text": "    my_link -> /entry/sample"
+        }
+      ],
+      "format": null,
+      "line": 72,
+      "statement": "check.item.kind"
     },
     {
       "docname": "normative_rules/rules/check",
@@ -46,7 +77,43 @@
         }
       ],
       "format": null,
-      "line": 85
+      "line": 93,
+      "statement": "check.item.match"
+    },
+    {
+      "docname": "normative_rules/rules/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  definition = \"NXmx\""
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  source:NXsource"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "other_entry:NXentry"
+        },
+        {
+          "breaks": [
+            "check.group.described"
+          ],
+          "coverage": "undescribed",
+          "text": "  source:NXsource"
+        }
+      ],
+      "format": null,
+      "line": 121,
+      "statement": "check.position.candidate"
     },
     {
       "docname": "normative_rules/rules/check",
@@ -107,7 +174,26 @@
         }
       ],
       "format": null,
-      "line": 138
+      "line": 155,
+      "statement": "check.coverage.ignored"
+    },
+    {
+      "docname": "normative_rules/rules/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample"
+        }
+      ],
+      "format": null,
+      "line": 235,
+      "statement": "check.group.base-class"
     },
     {
       "docname": "normative_rules/rules/check",
@@ -122,11 +208,35 @@
             "check.group.base-class"
           ],
           "coverage": "undescribed",
-          "text": "  det:NXdetecor"
+          "text": "  sample:NXsampel"
         }
       ],
       "format": null,
-      "line": 218
+      "line": 241,
+      "statement": "check.group.base-class"
+    },
+    {
+      "docname": "normative_rules/rules/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample"
+        }
+      ],
+      "format": null,
+      "line": 256,
+      "statement": "check.group.described"
     },
     {
       "docname": "normative_rules/rules/check",
@@ -150,7 +260,31 @@
         }
       ],
       "format": null,
-      "line": 233
+      "line": 263,
+      "statement": "check.group.described"
+    },
+    {
+      "docname": "normative_rules/rules/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    temperature = 300"
+        }
+      ],
+      "format": null,
+      "line": 273,
+      "statement": "check.item.described"
     },
     {
       "docname": "normative_rules/rules/check",
@@ -174,7 +308,36 @@
         }
       ],
       "format": null,
-      "line": 243
+      "line": 280,
+      "statement": "check.item.described"
+    },
+    {
+      "docname": "normative_rules/rules/content",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  my_notes:NXcollection"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    temperature = 20"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    scan:NXdata"
+        }
+      ],
+      "format": null,
+      "line": 78,
+      "statement": "content.group.class"
     },
     {
       "docname": "normative_rules/rules/content",
@@ -203,7 +366,26 @@
         }
       ],
       "format": null,
-      "line": 78
+      "line": 86,
+      "statement": "content.group.class"
+    },
+    {
+      "docname": "normative_rules/rules/content",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata"
+        }
+      ],
+      "format": null,
+      "line": 102,
+      "statement": "content.group.name"
     },
     {
       "docname": "normative_rules/rules/content",
@@ -222,7 +404,26 @@
         }
       ],
       "format": null,
-      "line": 94
+      "line": 108,
+      "statement": "content.group.name"
+    },
+    {
+      "docname": "normative_rules/rules/content",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  my_group:NXdata"
+        }
+      ],
+      "format": null,
+      "line": 124,
+      "statement": "content.group.name-pattern"
     },
     {
       "docname": "normative_rules/rules/content",
@@ -241,7 +442,26 @@
         }
       ],
       "format": null,
-      "line": 110
+      "line": 130,
+      "statement": "content.group.name-pattern"
+    },
+    {
+      "docname": "normative_rules/rules/content",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "/:NXroot"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  entry:NXentry"
+        }
+      ],
+      "format": null,
+      "line": 146,
+      "statement": "content.root.class"
     },
     {
       "docname": "normative_rules/rules/content",
@@ -260,7 +480,8 @@
         }
       ],
       "format": null,
-      "line": 126
+      "line": 152,
+      "statement": "content.root.class"
     },
     {
       "docname": "normative_rules/rules/storage/hdf5",
@@ -282,7 +503,8 @@
         }
       ],
       "format": "hdf5",
-      "line": 36
+      "line": 36,
+      "statement": "storage.hdf5.group.class-value"
     },
     {
       "docname": "normative_rules/rules/storage/hdf5",
@@ -307,7 +529,31 @@
         }
       ],
       "format": "hdf5",
-      "line": 43
+      "line": 44,
+      "statement": "storage.hdf5.group.class-value"
+    },
+    {
+      "docname": "normative_rules/rules/storage/zarr",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data"
+        },
+        {
+          "breaks": [],
+          "coverage": null,
+          "text": "    @NX_class = [\"NXdata\"]"
+        }
+      ],
+      "format": "zarr",
+      "line": 36,
+      "statement": "storage.zarr.group.class-value"
     },
     {
       "docname": "normative_rules/rules/storage/zarr",
@@ -332,7 +578,8 @@
         }
       ],
       "format": "zarr",
-      "line": 36
+      "line": 44,
+      "statement": "storage.zarr.group.class-value"
     },
     {
       "docname": "normative_rules/rules/vocab",
@@ -374,7 +621,8 @@
         }
       ],
       "format": null,
-      "line": 20
+      "line": 20,
+      "statement": "vocab.nxcollection.content"
     },
     {
       "docname": "normative_rules/rules/vocab",
@@ -416,7 +664,8 @@
         }
       ],
       "format": null,
-      "line": 43
+      "line": 43,
+      "statement": "vocab.default.last-group"
     },
     {
       "docname": "normative_rules/rules/vocab",
@@ -440,7 +689,8 @@
         }
       ],
       "format": null,
-      "line": 53
+      "line": 54,
+      "statement": "vocab.default.last-group"
     }
   ],
   "format-version": 1,

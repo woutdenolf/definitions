@@ -73,6 +73,14 @@ Groups
    A group below the root group SHOULD have a class.
 
    .. case::
+      :mark: 2
+
+      entry:NXentry
+        my_notes:NXcollection
+          temperature = 20  # ignored
+          scan:NXdata  # ignored
+
+   .. case::
 
       entry:NXentry
         my_notes  # undescribed, content.group.class
@@ -87,6 +95,12 @@ Groups
 
       HDF5 and Zarr always store a name. XML and HDF4 files can have a group without a
       name.
+
+   .. case::
+      :mark: 2
+
+      entry:NXentry
+        data:NXdata
 
    .. case::
 
@@ -105,6 +119,12 @@ Groups
       for the names in an NXDL file.
 
    .. case::
+      :mark: 2
+
+      entry:NXentry
+        my_group:NXdata
+
+   .. case::
 
       entry:NXentry
         my-group:NXdata  # content.group.name-pattern
@@ -119,6 +139,12 @@ The root group
    .. explanation::
 
       A file format can let a file omit this class: see :ref:`storage.hdf5.group.class`.
+
+   .. case::
+      :mark: 1
+
+      /:NXroot
+        entry:NXentry
 
    .. case::
 
