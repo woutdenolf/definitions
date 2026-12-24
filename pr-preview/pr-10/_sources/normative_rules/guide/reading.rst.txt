@@ -42,7 +42,7 @@ and the text outside the boxes are not normative. Open "Details" in the box to s
   the address to use when you cite the statement.
 - *Decision*: the notes of the NIAC meeting that approved it. A proposed statement has
   none.
-- *Encoded by*: the part of ``nxdl.xsd`` or of another file that says the same.
+- *Encoded by*: the parts of ``nxdl.xsd`` or ``nxdlTypes.xsd`` that cite the statement.
 - *Used by*: the statements that use this one.
 
 Each statement has a status:

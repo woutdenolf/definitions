@@ -12,7 +12,6 @@ What the terms of an NXDL file mean.
    release.
 
 .. definition:: nxdl.class.base
-   :encoded-by: ``category`` in ``nxdl.xsd``
    :words: base class, base classes
 
    A base class is a NeXus definition with ``category="base"``, in any folder. The class
@@ -24,7 +23,6 @@ What the terms of an NXDL file mean.
       class.
 
 .. definition:: nxdl.class.application
-   :encoded-by: ``category`` in ``nxdl.xsd``
    :words: application definition, application definitions
 
    An application definition is a NeXus definition with ``category="application"``, in
@@ -38,7 +36,6 @@ What the terms of an NXDL file mean.
    NeXus item that is a link.
 
 .. definition:: nxdl.class.inheritance
-   :encoded-by: ``extends`` in ``nxdl.xsd``
    :words: belongs to, belong to
 
    A NeXus item belongs to the NeXus definition, or to the other NeXus item, that
@@ -54,7 +51,6 @@ What the terms of an NXDL file mean.
       type ``NXdata``. This NeXus group thus belongs to ``NXcollection``.
 
 .. definition:: nxdl.item.name-type
-   :encoded-by: ``nameType`` in ``nxdl.xsd``
    :words: allows the name
 
    A NeXus item with ``nameType="specified"`` allows the name that is equal to its own
@@ -72,8 +68,6 @@ What the terms of an NXDL file mean.
       :ref:`check.item.match`.
 
 .. definition:: nxdl.ignore-extra.values
-   :encoded-by: ``ignoreExtraGroups``, ``ignoreExtraFields`` and
-      ``ignoreExtraAttributes`` in ``nxdl.xsd``
    :words: ignores extra groups, ignores extra fields, ignores extra attributes
 
    A base class ignores extra groups if ``ignoreExtraGroups`` is true in its own NXDL

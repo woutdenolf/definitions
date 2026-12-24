@@ -51,7 +51,9 @@ Add or change a statement
 7. Add an example that breaks the rule.
 8. Do not repeat or summarize a statement in other text: the text would not change with
    the statement. Link to its ID, or show it with ``.. quote-statements:: <IDs>``.
-9. Search the ID in this chapter, and update what depends on it.
+9. Search the ID in this chapter and in the XSD files, and update what depends on it. If
+   a part of an XSD file encodes the statement, cite the address of the statement there,
+   in ``<xs:appinfo source="...">``.
 10. Run ``make test`` and ``make prepare html``.
 
 The syntax is in ``dev_tools/ext/nxrules.py``. Example:

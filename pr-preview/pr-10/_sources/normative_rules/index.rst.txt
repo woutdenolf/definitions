@@ -6,7 +6,7 @@ Normative Rules
 
 This chapter proposes exact rules for NeXus, and definitions of the words in these
 rules. Both are called *statements*. Each statement has a permanent ID, so that a
-validator, an issue or another document can cite it.
+validator, an XSD file of NeXus or another document can cite it.
 
 A statement becomes *normative* when the NIAC, the committee that decides about NeXus,
 approves it. Until then, its status is *proposed*, and it does not apply.

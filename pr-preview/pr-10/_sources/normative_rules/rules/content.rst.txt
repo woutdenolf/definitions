@@ -91,7 +91,6 @@ Groups
         :NXdata
 
 .. rule:: content.group.name-pattern
-   :encoded-by: ``validItemName`` in ``nxdl.xsd``, for the names in a class
 
    A group below the root group that has a name MUST have a name of at most 63
    characters that fits the regular expression
@@ -99,7 +98,8 @@ Groups
 
    .. explanation::
 
-      This is the pattern of :ref:`Data Rules <validItemName>`.
+      This is the pattern of :ref:`Data Rules <validItemName>`. ``nxdl.xsd`` checks it
+      for the names in an NXDL file.
 
    .. case::
       :breaks: content.group.name-pattern

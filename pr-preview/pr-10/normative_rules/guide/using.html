@@ -97,7 +97,7 @@
 <li><p>If you change a definition, read each statement in its list “Used by”.</p></li>
 <li><p>Add an example that <a class="nx-term reference internal" href="../rules/check.html#check.validity.breaks" title="A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence."><span>breaks</span></a> the rule.</p></li>
 <li><p>Do not repeat or summarize a statement in other text: the text would not change with the statement. Link to its ID, or show it with <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">quote-statements::</span> <span class="pre">&lt;IDs&gt;</span></code>.</p></li>
-<li><p>Search the ID in this chapter, and update what depends on it.</p></li>
+<li><p>Search the ID in this chapter and in the XSD files, and update what depends on it. If a part of an XSD file encodes the statement, cite the address of the statement there, in <code class="docutils literal notranslate"><span class="pre">&lt;xs:appinfo</span> <span class="pre">source=&quot;...&quot;&gt;</span></code>.</p></li>
 <li><p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">prepare</span> <span class="pre">html</span></code>.</p></li>
 </ol>
 <p>The syntax is in <code class="docutils literal notranslate"><span class="pre">dev_tools/ext/nxrules.py</span></code>. Example:</p>
