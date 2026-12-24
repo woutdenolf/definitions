@@ -95,26 +95,31 @@ What a NeXus definition can say about a NeXus class, in any language.
 .. term:: model.class.ignore
    :words: ignores extra groups, ignores extra fields, ignores extra attributes, ignores its content
 
-   A base class can say these things about what is below a group with this class:
+   A base class can say these things about a group with this class:
 
    - It ignores extra groups, it ignores extra fields or it ignores extra attributes.
      It can say each of these separately.
    - It ignores its content. This is everything below the group, also what a NeXus item
-     matches. The NeXus definition of such a base class contains no NeXus items.
+     matches. The NeXus definition of such a base class itself contains no NeXus items,
+     but it can extend a NeXus definition that does.
 
    A NeXus definition that extends the base class does not inherit this.
 
    .. explanation::
 
-      :ref:`check.coverage.ignored` says which items are extra. The difference between
-      the two is what NeXus describes:
+      :ref:`check.coverage.ignored` says which items are extra. An item that a NeXus item
+      matches is not extra. It is ignored only if the base class ignores its content, as
+      :ref:`NXcollection` does:
 
-      - The base class :ref:`NXcollection` ignores its content. It extends
-        :ref:`NXobject`, which contains a NeXus group of type ``NXdata``. A group
-        ``NXdata`` in an ``NXcollection`` is thus not extra, but it is ignored.
+      - ``NXcollection`` extends :ref:`NXobject`, which contains a NeXus group of type
+        ``NXdata``. A group ``NXdata`` in an ``NXcollection`` is not extra, but it is
+        ignored.
       - The application definition :ref:`NXspe` says that the ``NXcollection`` with the
         name ``NXSPE_info`` contains the field ``fixed_energy``. This tells people what to
         write in the file. The field is still ignored, so it cannot break a rule.
+
+      The NeXus definition of ``NXcollection`` itself contains no NeXus items, because
+      readers would think that these are checked.
 
       The name ``NXcollection`` is a poor choice: "collection" does not say that the
       content is ignored. NeXus has had this class since 2010 and there are many files

@@ -6,26 +6,30 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  sample:NXsample"
+          "text": "  sample:NXsample",
+          "validity": "valid"
         },
         {
           "breaks": [
             "check.group.base-class"
           ],
           "coverage": "undescribed",
-          "text": "  det:NXdetecor"
+          "text": "  det:NXdetecor",
+          "validity": "invalid"
         },
         {
           "breaks": [
             "content.group.class"
           ],
           "coverage": "undescribed",
-          "text": "  other"
+          "text": "  other",
+          "validity": "not-recommended"
         }
       ],
       "format": null,
@@ -38,24 +42,28 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  sample:NXsample"
+          "text": "  sample:NXsample",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  data:NXdata"
+          "text": "  data:NXdata",
+          "validity": "valid"
         },
         {
           "breaks": [
             "check.group.described"
           ],
           "coverage": "undescribed",
-          "text": "    my_link -> /entry/sample"
+          "text": "    my_link -> /entry/sample",
+          "validity": "invalid"
         }
       ],
       "format": null,
@@ -68,12 +76,14 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  notes:NXdata"
+          "text": "  notes:NXdata",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -86,29 +96,34 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  definition = \"NXmx\""
+          "text": "  definition = \"NXmx\"",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  source:NXsource"
+          "text": "  source:NXsource",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "other_entry:NXentry"
+          "text": "other_entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [
             "check.group.described"
           ],
           "coverage": "undescribed",
-          "text": "  source:NXsource"
+          "text": "  source:NXsource",
+          "validity": "invalid"
         }
       ],
       "format": null,
@@ -121,56 +136,66 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  data:NXdata"
+          "text": "  data:NXdata",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    @my_note = \"test\""
+          "text": "    @my_note = \"test\"",
+          "validity": null
         },
         {
           "breaks": [
             "check.group.described"
           ],
           "coverage": "undescribed",
-          "text": "    sample:NXsample"
+          "text": "    sample:NXsample",
+          "validity": "invalid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  sample:NXsample"
+          "text": "  sample:NXsample",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "    axes:NXtransformations"
+          "text": "    axes:NXtransformations",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "      beam:NXbeam"
+          "text": "      beam:NXbeam",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "        distance = 2.5"
+          "text": "        distance = 2.5",
+          "validity": null
         },
         {
           "breaks": [
             "content.group.class"
           ],
           "coverage": "undescribed",
-          "text": "  other"
+          "text": "  other",
+          "validity": "not-recommended"
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    x = 1"
+          "text": "    x = 1",
+          "validity": null
         }
       ],
       "format": null,
@@ -183,12 +208,14 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  sample:NXsample"
+          "text": "  sample:NXsample",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -201,14 +228,16 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [
             "check.group.base-class"
           ],
           "coverage": "undescribed",
-          "text": "  sample:NXsampel"
+          "text": "  sample:NXsampel",
+          "validity": "invalid"
         }
       ],
       "format": null,
@@ -221,17 +250,20 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  data:NXdata"
+          "text": "  data:NXdata",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  sample:NXsample"
+          "text": "  sample:NXsample",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -244,19 +276,22 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  data:NXdata"
+          "text": "  data:NXdata",
+          "validity": "valid"
         },
         {
           "breaks": [
             "check.group.described"
           ],
           "coverage": "undescribed",
-          "text": "    sample:NXsample"
+          "text": "    sample:NXsample",
+          "validity": "invalid"
         }
       ],
       "format": null,
@@ -269,17 +304,20 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  sample:NXsample"
+          "text": "  sample:NXsample",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "    temperature = 300"
+          "text": "    temperature = 300",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -292,19 +330,22 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  sample:NXsample"
+          "text": "  sample:NXsample",
+          "validity": "valid"
         },
         {
           "breaks": [
             "check.field.described"
           ],
           "coverage": "undescribed",
-          "text": "    my_value = 5"
+          "text": "    my_value = 5",
+          "validity": "not-recommended"
         }
       ],
       "format": null,
@@ -317,17 +358,20 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  @default = \"data\""
+          "text": "  @default = \"data\"",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  data:NXdata"
+          "text": "  data:NXdata",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -340,14 +384,16 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [
             "check.attribute.described"
           ],
           "coverage": "undescribed",
-          "text": "  @my_note = \"test\""
+          "text": "  @my_note = \"test\"",
+          "validity": "not-recommended"
         }
       ],
       "format": null,
@@ -360,22 +406,26 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  my_notes:NXcollection"
+          "text": "  my_notes:NXcollection",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    temperature = 20"
+          "text": "    temperature = 20",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    scan:NXdata"
+          "text": "    scan:NXdata",
+          "validity": null
         }
       ],
       "format": null,
@@ -388,24 +438,28 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [
             "content.group.class"
           ],
           "coverage": "undescribed",
-          "text": "  my_notes"
+          "text": "  my_notes",
+          "validity": "not-recommended"
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    temperature = 20"
+          "text": "    temperature = 20",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    scan:NXdata"
+          "text": "    scan:NXdata",
+          "validity": null
         }
       ],
       "format": null,
@@ -418,12 +472,14 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  data:NXdata"
+          "text": "  data:NXdata",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -436,14 +492,16 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [
             "content.group.name"
           ],
           "coverage": "undescribed",
-          "text": "  :NXdata"
+          "text": "  :NXdata",
+          "validity": "not-recommended"
         }
       ],
       "format": null,
@@ -456,22 +514,26 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  my_group:NXdata"
+          "text": "  my_group:NXdata",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "    my_signal = [1, 2]"
+          "text": "    my_signal = [1, 2]",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "    @my_axis_indices = 0"
+          "text": "    @my_axis_indices = 0",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -484,28 +546,32 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [
             "content.item.name-pattern"
           ],
           "coverage": "described",
-          "text": "  my-group:NXdata"
+          "text": "  my-group:NXdata",
+          "validity": "invalid"
         },
         {
           "breaks": [
             "content.item.name-pattern"
           ],
           "coverage": "described",
-          "text": "    my-signal = [1, 2]"
+          "text": "    my-signal = [1, 2]",
+          "validity": "invalid"
         },
         {
           "breaks": [
             "content.item.name-pattern"
           ],
           "coverage": "described",
-          "text": "    @my-axis_indices = 0"
+          "text": "    @my-axis_indices = 0",
+          "validity": "invalid"
         }
       ],
       "format": null,
@@ -518,7 +584,8 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "tomography_of_sample_12:NXentry"
+          "text": "tomography_of_sample_12:NXentry",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -533,7 +600,8 @@
             "content.item.name-length"
           ],
           "coverage": "described",
-          "text": "tomography_of_the_first_sample_with_very_high_resolution_part_12:NXentry"
+          "text": "tomography_of_the_first_sample_with_very_high_resolution_part_12:NXentry",
+          "validity": "not-recommended"
         }
       ],
       "format": null,
@@ -546,27 +614,32 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  instrument:NXinstrument"
+          "text": "  instrument:NXinstrument",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "    detector:NXdetector"
+          "text": "    detector:NXdetector",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "      data = [1, 2]"
+          "text": "      data = [1, 2]",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "        @long_name = \"Detector counts\""
+          "text": "        @long_name = \"Detector counts\"",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -579,22 +652,26 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  instrument:NXinstrument"
+          "text": "  instrument:NXinstrument",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "    detector:NXdetector"
+          "text": "    detector:NXdetector",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "      data = [1, 2]"
+          "text": "      data = [1, 2]",
+          "validity": "valid"
         },
         {
           "breaks": [
@@ -602,7 +679,8 @@
             "check.attribute.described"
           ],
           "coverage": "undescribed",
-          "text": "        @NX_class = \"SDS\""
+          "text": "        @NX_class = \"SDS\"",
+          "validity": "not-recommended"
         }
       ],
       "format": null,
@@ -615,12 +693,14 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "/:NXroot"
+          "text": "/:NXroot",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  entry:NXentry"
+          "text": "  entry:NXentry",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -635,12 +715,14 @@
             "content.root.class"
           ],
           "coverage": "described",
-          "text": "/:NXentry"
+          "text": "/:NXentry",
+          "validity": "invalid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  entry:NXentry"
+          "text": "  entry:NXentry",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -653,41 +735,48 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  stuff:NXcollection"
+          "text": "  stuff:NXcollection",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    scan:NXdata"
+          "text": "    scan:NXdata",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    holder:NXsample"
+          "text": "    holder:NXsample",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    notes"
+          "text": "    notes",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    det:NXdetecor"
+          "text": "    det:NXdetecor",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "      x = 1"
+          "text": "      x = 1",
+          "validity": null
         }
       ],
       "format": null,
-      "line": 126,
+      "line": 131,
       "statement": "model.class.ignore"
     },
     {
@@ -696,26 +785,30 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  definition = \"NXspe\""
+          "text": "  definition = \"NXspe\"",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  NXSPE_info:NXcollection"
+          "text": "  NXSPE_info:NXcollection",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    fixed_energy = 25"
+          "text": "    fixed_energy = 25",
+          "validity": null
         }
       ],
       "format": null,
-      "line": 136,
+      "line": 141,
       "statement": "model.class.ignore"
     },
     {
@@ -724,17 +817,20 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  data"
+          "text": "  data",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": null,
-          "text": "    @NX_class = [\"NXdata\"]"
+          "text": "    @NX_class = [\"NXdata\"]",
+          "validity": null
         }
       ],
       "format": "hdf5",
@@ -747,7 +843,8 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [
@@ -755,12 +852,14 @@
             "check.group.base-class"
           ],
           "coverage": "undescribed",
-          "text": "  data"
+          "text": "  data",
+          "validity": "invalid"
         },
         {
           "breaks": [],
           "coverage": null,
-          "text": "    @NX_class = 5"
+          "text": "    @NX_class = 5",
+          "validity": null
         }
       ],
       "format": "hdf5",
@@ -773,17 +872,20 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  data"
+          "text": "  data",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": null,
-          "text": "    @NX_class = [\"NXdata\"]"
+          "text": "    @NX_class = [\"NXdata\"]",
+          "validity": null
         }
       ],
       "format": "zarr",
@@ -796,7 +898,8 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [
@@ -804,12 +907,14 @@
             "check.group.base-class"
           ],
           "coverage": "undescribed",
-          "text": "  data"
+          "text": "  data",
+          "validity": "invalid"
         },
         {
           "breaks": [],
           "coverage": null,
-          "text": "    @NX_class = {\"name\": \"NXdata\"}"
+          "text": "    @NX_class = {\"name\": \"NXdata\"}",
+          "validity": null
         }
       ],
       "format": "zarr",
@@ -822,37 +927,44 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  @default = \"stuff\""
+          "text": "  @default = \"stuff\"",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  stuff:NXcollection"
+          "text": "  stuff:NXcollection",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    @default = \"raw\""
+          "text": "    @default = \"raw\"",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "    raw"
+          "text": "    raw",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "      @default = \"scan\""
+          "text": "      @default = \"scan\"",
+          "validity": null
         },
         {
           "breaks": [],
           "coverage": "ignored",
-          "text": "      scan:NXdata"
+          "text": "      scan:NXdata",
+          "validity": null
         }
       ],
       "format": null,
@@ -865,22 +977,26 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "/:NXroot"
+          "text": "/:NXroot",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  @default = \"entry\""
+          "text": "  @default = \"entry\"",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  entry:NXentry"
+          "text": "  entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "    data:NXdata"
+          "text": "    data:NXdata",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -893,19 +1009,22 @@
         {
           "breaks": [],
           "coverage": "described",
-          "text": "entry:NXentry"
+          "text": "entry:NXentry",
+          "validity": "valid"
         },
         {
           "breaks": [
             "vocab.default.last-group"
           ],
           "coverage": "described",
-          "text": "  @default = \"sample\""
+          "text": "  @default = \"sample\"",
+          "validity": "invalid"
         },
         {
           "breaks": [],
           "coverage": "described",
-          "text": "  sample:NXsample"
+          "text": "  sample:NXsample",
+          "validity": "valid"
         }
       ],
       "format": null,
@@ -1515,7 +1634,7 @@
       "docname": "specification/statements/model",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A base class can say these things about what is below a group with this class:  - It ignores extra groups, it ignores extra fields or it ignores extra attributes. It can say each of these separately. - It ignores its content. This is everything below the group, also what a NeXus item matches. The NeXus definition of such a base class contains no NeXus items.  A NeXus definition that extends the base class does not inherit this.",
+      "statement": "A base class can say these things about a group with this class:  - It ignores extra groups, it ignores extra fields or it ignores extra attributes. It can say each of these separately. - It ignores its content. This is everything below the group, also what a NeXus item matches. The NeXus definition of such a base class itself contains no NeXus items, but it can extend a NeXus definition that does.  A NeXus definition that extends the base class does not inherit this.",
       "status": "proposed",
       "uses": [
         "check.item.match",

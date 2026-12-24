@@ -638,8 +638,9 @@ Attributes of definitionType
     
 
     Only for a base class. If ``ignoreContent="true"``, everything in a
-    group with this class is ignored, also what an extended NXDL file declares.
-    This NXDL file itself thus declares no groups, fields, attributes or links.
+    group with this class is ignored. This includes what is declared in the
+    NXDL file that this one extends, or in an application definition.
+    This NXDL file itself declares no groups, fields, attributes or links.
     The ``ignoreExtra*`` attributes are only about what is not declared.
     An NXDL file that extends this one does not inherit ``ignoreContent``.
     

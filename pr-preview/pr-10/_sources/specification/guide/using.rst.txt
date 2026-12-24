@@ -53,8 +53,8 @@ Add or change a statement
    becomes a link. Do not use another word for the same thing. If you need a new word,
    add a term.
 6. If you change a term, read each statement in its list "Used by".
-7. Add a correct and a wrong example, with the expected result for each item: see
-   :ref:`Specification-Cases`. Check that the statement is so exact that a few lines of
+7. Add an example that follows the rule and one that breaks it, with the expected result
+   for each item: see :ref:`Specification-Cases`. Check that the statement is so exact that a few lines of
    code can give this result. If there can be two answers, the statement is not ready.
    Write this code in ``dev_tools/tests/test_rule_examples.py``, which checks the
    expected result of each example.
@@ -80,7 +80,7 @@ in ``dev_tools/ext/nxrules.py``. Example:
          <why, or what follows from it>
 
       .. case::
-         :mark: 2
+         :highlight: 2
 
          entry:NXentry
            other:NXcollection
@@ -91,8 +91,10 @@ in ``dev_tools/ext/nxrules.py``. Example:
            other  # undescribed, content.group.class
 
 In an example, you can leave out the result of an item that is described and breaks no
-rule. The page shows it. The page marks the items that break a rule. The option
-``:mark:`` marks other lines, for example the line to look at in the correct example.
+rule. The manual shows it. The web page also shows the validity of each judged item, and
+highlights the items that break a rule. The option ``:highlight:`` highlights other
+lines instead, for example in an example that follows the rule. Its value is one or more
+line numbers. The first line of the example is 1.
 
 If a page becomes too long, split it, and keep the IDs.
 
@@ -136,7 +138,7 @@ The build of the manual fails if:
   withdrawn one;
 - a statement about a meaning depends on how a file is written: see
   :ref:`Specification-Levels`;
-- a rule that a file can break has no correct or no wrong example.
+- a rule that a file can break has no example that follows it, or none that breaks it.
 
 These checks cannot find each contradiction. A reviewer thus also reads the other
 statements on the same page, those that use the same words, and the examples.

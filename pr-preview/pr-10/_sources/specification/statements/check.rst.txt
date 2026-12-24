@@ -232,7 +232,7 @@ Rules
    A group below the root group that has a class MUST have a class that is a base class.
 
    .. case::
-      :mark: 2
+      :highlight: 2
 
       entry:NXentry
         sample:NXsample
@@ -253,7 +253,7 @@ Rules
       groups in the root group. This rule makes them invalid.
 
    .. case::
-      :mark: 3
+      :highlight: 3
 
       entry:NXentry
         data:NXdata
@@ -270,7 +270,7 @@ Rules
    A field SHOULD be described.
 
    .. case::
-      :mark: 3
+      :highlight: 3
 
       entry:NXentry
         sample:NXsample
@@ -287,7 +287,7 @@ Rules
    An attribute SHOULD be described.
 
    .. case::
-      :mark: 2
+      :highlight: 2
 
       entry:NXentry
         @default = "data"

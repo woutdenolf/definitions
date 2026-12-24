@@ -22,7 +22,7 @@ What one NeXus class says, and the conventions that NeXus classes share.
       attribute ``signal``.
 
    .. case::
-      :mark: 2
+      :highlight: 2
 
       entry:NXentry
         @default = "stuff"
@@ -33,7 +33,7 @@ What one NeXus class says, and the conventions that NeXus classes share.
             scan:NXdata  # ignored
 
    .. case::
-      :mark: 2
+      :highlight: 2
 
       /:NXroot
         @default = "entry"

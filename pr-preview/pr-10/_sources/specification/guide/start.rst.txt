@@ -37,7 +37,9 @@ group ``entry``. The group ``entry`` is in the root group, ``/``, which has the 
      det:NXdetecor  # undescribed, check.group.base-class
      other  # undescribed, content.group.class
 
-The text after ``#`` is not in the file. It is the expected result of the check.
+The text after ``#`` is not in the file. It is the expected result of the check. On the
+web page, a mark at the start of the line and a color also show this result: see
+:ref:`Specification-Cases`.
 
 The group ``det`` has a typing error in its class: ``NXdetecor`` does not exist. The
 group ``other`` has no class. They break these rules:

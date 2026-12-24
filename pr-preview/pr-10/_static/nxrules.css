@@ -69,28 +69,50 @@ pre.nx-example {
     white-space: pre-wrap;
 }
 
-/* The part that breaks a rule, and the matching part of the correct example */
-.nx-wrong {
-    background-color: #f8cfc4;
-}
-
-.nx-correct {
-    background-color: #c8e8cd;
-}
-
-.nx-wrong::before,
-.nx-correct::before {
+/* The mark at the start of a line is the validity of the item, and links to its term */
+.nx-mark {
     font-weight: bold;
-    left: 0.6em;
+    left: 0;
     position: absolute;
+    text-align: center;
+    width: 2em;
 }
 
-.nx-wrong::before {
-    color: #a83a00;
+.nx-mark.nx-invalid::before {
+    color: #b3261e;
     content: "\2717";
 }
 
-.nx-correct::before {
+.nx-mark.nx-not-recommended::before {
+    color: #9a5b00;
+    content: "!";
+}
+
+.nx-mark.nx-valid::before {
     color: #14692a;
     content: "\2713";
+}
+
+/* The tooltip of an item is its result in words. A dotted line is only for links */
+.nx-example abbr {
+    border-bottom: none;
+    cursor: help;
+    text-decoration: none;
+}
+
+/* The part to look at, in the color of its validity if it has one */
+.nx-highlight {
+    background-color: #d3dce8;
+}
+
+.nx-highlight.nx-invalid {
+    background-color: #f8cfc4;
+}
+
+.nx-highlight.nx-not-recommended {
+    background-color: #fde0ad;
+}
+
+.nx-highlight.nx-valid {
+    background-color: #c8e8cd;
 }

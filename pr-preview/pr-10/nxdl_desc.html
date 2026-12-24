@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="_static/nxrules.css?v=874cc4f9" />
+    <link rel="stylesheet" type="text/css" href="_static/nxrules.css?v=4cec9459" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -381,8 +381,9 @@ otherwise <code class="docutils literal notranslate"><span class="pre">extends=&
 <h4>&#64;ignoreContent<a class="headerlink" href="#ignorecontent" title="Link to this heading">¶</a></h4>
 <blockquote>
 <div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreContent=&quot;true&quot;</span></code>, everything in a
-group with this class is ignored, also what an extended NXDL file declares.
-This NXDL file itself thus declares no groups, fields, attributes or links.
+group with this class is ignored. This includes what is declared in the
+NXDL file that this one extends, or in an application definition.
+This NXDL file itself declares no groups, fields, attributes or links.
 The <code class="docutils literal notranslate"><span class="pre">ignoreExtra*</span></code> attributes are only about what is not declared.
 An NXDL file that extends this one does not inherit <code class="docutils literal notranslate"><span class="pre">ignoreContent</span></code>.</p>
 </div></blockquote>

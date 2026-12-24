@@ -63,9 +63,9 @@ Each statement has a status:
 How to read an example
 ######################
 
-An example is a small data file. A *correct example* does not break the rule in the same
-box, and a *wrong example* breaks it. On the web page, a check mark or a cross shows the
-part to look at. A line contains the next lines that have more spaces at the start. The
+An example is a small data file. In the box of a rule, the title says if the example
+follows this rule or breaks it. On the web page, the lines to look at have a colored
+background. A line contains the next lines that have more spaces at the start. The
 syntax is:
 
 ====================== =====================================================
@@ -84,6 +84,23 @@ Line                   Meaning
 The text after ``#`` is not in the file. It is the expected result for the item on that
 line: first its coverage, which is described, undescribed or ignored, and then the IDs
 of the rules that it breaks. An item without an ID breaks no rule.
+
+The key words of these rules give the validity of the item:
+
+.. quote-statements::
+   check.validity.invalid check.validity.not-recommended check.validity.valid
+
+On the web page, a mark at the start of the line shows the validity. Move the mouse over
+an item to see its result in words.
+
+=========================== ======================================================
+Mark                        Validity
+=========================== ======================================================
+red, a cross                invalid
+orange, an exclamation mark valid but not recommended
+green, a check mark         valid
+no mark                     none: the item is ignored, or the line is not an item
+=========================== ======================================================
 
 An example is for all file formats, or for the one that its title names. All examples
 are in ``rules.json`` (see :doc:`../statements`), so that a validator can use them as

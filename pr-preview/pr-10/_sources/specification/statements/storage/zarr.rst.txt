@@ -44,7 +44,7 @@ These statements are for the Zarr formats 2 and 3.
 
    .. case::
       :format: zarr
-      :mark: 3
+      :highlight: 3
 
       entry:NXentry
         data
@@ -52,7 +52,7 @@ These statements are for the Zarr formats 2 and 3.
 
    .. case::
       :format: zarr
-      :mark: 3
+      :highlight: 3
 
       entry:NXentry
         data  # undescribed, storage.zarr.group.class-value, check.group.base-class
