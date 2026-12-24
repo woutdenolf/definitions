@@ -1,0 +1,126 @@
+/* A box for each statement. What is outside a box only explains the statements. */
+.nx-statement {
+    margin: 2em 0;
+    padding: 0.5em 1em;
+    border: 1px solid #ccc;
+    border-left: 4px solid #999;
+}
+
+.nx-kind,
+.nx-status {
+    padding: 0.1em 0.6em;
+    border: 1px solid #666;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.nx-kind {
+    background: #666;
+    color: #fff;
+}
+
+.nx-statement.nx-rule {
+    border-left-color: #a33a00;
+}
+
+.nx-rule .nx-kind {
+    border-color: #a33a00;
+    background: #a33a00;
+}
+
+.nx-statement.nx-mapping {
+    border-left-color: #00606b;
+}
+
+.nx-mapping .nx-kind {
+    border-color: #00606b;
+    background: #00606b;
+}
+
+.nx-statement > h2,
+.nx-statement > h3,
+.nx-statement > h4 {
+    margin-top: 0.2em;
+}
+
+.nx-statement > details > summary {
+    width: auto;
+    height: auto;
+    cursor: pointer;
+    color: #555;
+}
+
+.nx-explanation {
+    font-size: 90%;
+    margin: 1em 0;
+}
+
+.nx-explanation > p {
+    margin: 0.2em 0;
+}
+
+/* A link to a term, a statement or a class, in the color of the text */
+a.reference.nx-term,
+a.reference.nx-term:visited {
+    color: inherit;
+    text-decoration: underline dotted #999;
+    text-underline-offset: 0.2em;
+}
+
+a.reference.nx-term:hover {
+    text-decoration: underline solid;
+}
+
+pre.nx-example {
+    background-color: #eee;
+    font-size: 0.9em;
+    padding-left: 2em;
+    position: relative;
+    white-space: pre-wrap;
+}
+
+/* The mark at the start of a line is the validity of the item, and links to its term */
+.nx-mark {
+    font-weight: bold;
+    left: 0;
+    position: absolute;
+    text-align: center;
+    width: 2em;
+}
+
+.nx-mark.nx-invalid::before {
+    color: #b3261e;
+    content: "\2717";
+}
+
+.nx-mark.nx-not-recommended::before {
+    color: #9a5b00;
+    content: "!";
+}
+
+.nx-mark.nx-valid::before {
+    color: #14692a;
+    content: "\2713";
+}
+
+/* The part to look at, in the color of its validity if it has one */
+.nx-highlight {
+    background-color: #d3dce8;
+}
+
+.nx-highlight.nx-invalid {
+    background-color: #f8cfc4;
+}
+
+.nx-highlight.nx-not-recommended {
+    background-color: #fde0ad;
+}
+
+.nx-highlight.nx-valid {
+    background-color: #c8e8cd;
+}
+
+/* The same width for all tables in the chapter, also if their text is short */
+table.nx-table {
+    width: 100%;
+}
