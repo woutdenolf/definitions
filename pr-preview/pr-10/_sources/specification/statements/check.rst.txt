@@ -378,4 +378,7 @@ Rules
 Not decided here
 ################
 
-- which release of NeXus must be the compared release.
+- which release is the compared release. The attribute ``NeXus_release`` of
+  :ref:`NXroot` can name a release, but it is optional.
+- what follows if the attribute ``version`` of the field ``definition`` is not the
+  version of the application definition in the compared release.
