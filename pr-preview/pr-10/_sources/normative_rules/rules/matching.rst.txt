@@ -1,0 +1,233 @@
+========
+Matching
+========
+
+How the content of a file is compared with the classes. The comparison gives two results
+for each item:
+
+- its *coverage*: described, undescribed or ignored;
+- its *validity*: invalid, valid but not recommended, or valid. An ignored item has
+  none.
+
+.. _NormativeRules-Overview:
+
+Overview
+########
+
+This table applies the statements of this chapter to a group in the root group, or in a
+group that has a name and a base class and in which not everything is ignored. "Class"
+is *base* for a base class, and *other* for each other class. "Matches" says if a
+candidate matches the group. "Extra" says if the class of the parent ignores extra
+groups. An empty cell means that the value has no effect.
+
+.. csv-table::
+   :file: matching_groups.csv
+   :header-rows: 1
+
+A test checks that each possible group is in exactly one row, and that the validity
+agrees with the rules in the last column.
+
+.. _NormativeRules-Position:
+
+Which NeXus items can describe an item
+######################################
+
+.. definition:: matching.position.application
+   :source: #1687 (question 7); ``NXsubentry`` is not a question of #1687
+   :words: application definition of the entry, entry group
+
+   The entry group of an item is the nearest group that the item is below, other than
+   the root group, with the class :ref:`NXentry` or :ref:`NXsubentry`. The application
+   definition of the entry is the one that the field ``definition`` of the entry group
+   names. If this field is missing or does not name one application definition, there is
+   none.
+
+.. definition:: matching.root.class
+   :source: #1687 (question 9)
+   :words: comparison class
+
+   The comparison class of a group is its class. The comparison class of the root group
+   is always :ref:`NXroot`, also if the root group has another class.
+
+.. definition:: matching.item.kind
+   :source: #1687 (question 15)
+   :words: kind
+
+   The kind of an item or a NeXus item is group, field or attribute. A link counts as an
+   item with its own name, and with the kind and the other properties of its target. A
+   link without an existing target has no kind. In the same way, a NeXus link has the
+   kind and type of its target.
+
+A link is thus compared at its own place, and a rule for a group is also for a link to a
+group. The place of the target has no effect.
+
+.. definition:: matching.item.match
+   :source: #1687 (questions 5, 13 and 17)
+   :words: match, matches
+
+   A NeXus item matches an item if it has the same kind, if it allows the name of the
+   item and, for a group, if its type is equal to the class of the group. A NeXus item
+   does not match a group without a name or without a class. The regular expression in
+   :ref:`content.group.name-pattern` has no effect on this.
+
+A group thus never gets a class from its name. Example: ``/entry/notes`` has the class
+``NXdata``. The NeXus group ``notes`` of ``NXentry`` has the type ``NXnote``, so it does
+not match. The NeXus group of type ``NXdata``, which allows each name, matches.
+
+.. definition:: matching.position.corresponds
+   :source: #1687 (question 7)
+   :words: corresponds to, correspond to
+
+   The entry group corresponds to the NeXus group ``NXentry`` of the application
+   definition of the entry. A group corresponds to a NeXus group if this NeXus group
+   matches it, and if the group that contains it has the same entry group, or is the
+   entry group, and corresponds to a NeXus group to which this NeXus group belongs.
+
+.. definition:: matching.position.candidate
+   :source: #1687 (questions 7 and 9)
+   :words: candidate, candidates
+
+   The candidates for an item in a group are the NeXus items that belong to the
+   comparison class of that group, and the NeXus items that belong to each NeXus group
+   that the group corresponds to. The candidates for an attribute of a field are the
+   attributes that belong to each candidate that matches the field.
+
+An application definition thus only adds candidates. The rules are the same with and
+without it.
+
+.. _NormativeRules-Coverage:
+
+Coverage
+########
+
+Each item is ignored, described or undescribed.
+
+.. definition:: matching.coverage.ignored
+   :source: #1687 (questions 1, 2, 4 and 6)
+   :words: ignored
+
+   An item is ignored in these cases only:
+
+   - it is below an ignored group, or it is an attribute of an ignored field;
+   - it is below a group with the class :ref:`NXcollection`;
+   - it is below a group, not the root group, that has no name, no class, or a class
+     that is not a base class;
+   - it is a group in a group whose comparison class ignores extra groups, and no
+     candidate matches it;
+   - it is a field in a group whose comparison class ignores extra fields, and no
+     candidate matches it;
+   - it is an attribute of a group whose comparison class ignores extra attributes, or
+     of a field in such a group, and no candidate matches it.
+
+The second case is necessary because ``NXobject``, and thus ``NXcollection``, contains
+NeXus groups such as ``NXdata``.
+
+.. definition:: matching.coverage.described
+   :source: #1687 (question 17)
+   :words: described
+
+   An item is described if it is not ignored and a candidate matches it. The root group
+   is always described.
+
+.. definition:: matching.coverage.undescribed
+   :source: #1687
+   :words: undescribed
+
+   An item is undescribed if it is not ignored and not described.
+
+.. _NormativeRules-Validity:
+
+Validity
+########
+
+.. definition:: matching.validity.judged
+   :source: #1687
+   :words: judged
+
+   An item is judged if it is not ignored. Only a judged item has a validity.
+
+.. definition:: matching.validity.breaks
+   :source: #1687
+   :words: breaks, break
+
+   A judged item breaks a rule if the rule is about this item and is not true for it. A
+   rule is about the subject of its sentence.
+
+.. definition:: matching.validity.invalid
+   :source: #1687
+   :words: invalid
+
+   A judged item is invalid if it breaks a rule with ``MUST`` or ``MUST NOT``.
+
+.. definition:: matching.validity.not-recommended
+   :source: #1687
+   :words: valid but not recommended
+
+   A judged item is valid but not recommended if it is not invalid and breaks a rule
+   with ``SHOULD`` or ``SHOULD NOT``.
+
+.. definition:: matching.validity.valid
+   :source: #1687
+   :words: valid
+
+   A judged item is valid if it breaks no rule.
+
+The validity of an item is about that item only. An invalid group does not make its
+parent invalid.
+
+.. definition:: matching.validity.file
+   :source: not a question of #1687
+   :words: valid file, invalid file
+
+   A data file is an invalid file if at least one of its items is invalid. Otherwise, it
+   is a valid file.
+
+Rules
+#####
+
+.. rule:: matching.group.base-class
+   :source: #1687 (question 2)
+
+   A group below the root group that has a class MUST have a class that is a base class.
+
+.. case::
+   :breaks: matching.group.base-class
+
+   entry:NXentry
+     det:NXdetecor
+
+.. rule:: matching.group.described
+   :source: #1687 (question 3)
+
+   A group below the root group that has a name and a base class as its class MUST be
+   described.
+
+The documentation of :ref:`NXroot` says that NeXus tools do not validate extra groups in
+the root group. This rule makes them invalid.
+
+.. case::
+   :breaks: matching.group.described
+
+   entry:NXentry
+     data:NXdata
+       sample:NXsample
+
+.. case::
+
+   entry:NXentry
+     stuff:NXcollection
+       holder:NXsample
+       notes
+       det:NXdetecor
+
+.. rule:: matching.item.described
+   :source: not a question of #1687; see #1668
+
+   A field or attribute SHOULD be described.
+
+.. case::
+   :breaks: matching.item.described
+
+   entry:NXentry
+     sample:NXsample
+       my_value = 5

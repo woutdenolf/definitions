@@ -1,0 +1,638 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4.6. All statements &#8212; nexus v2026.01 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" type="text/css" href="../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/bolditalic.css?v=504f8cd9" />
+    <link rel="stylesheet" href="../_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/rubric.css" type="text/css" />
+    <script src="../_static/documentation_options.js?v=167d9c14"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="3.4.7. Reading the rules" href="guide/reading.html" />
+    <link rel="prev" title="3.4.5.4. Zarr" href="rules/storage/zarr.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="guide/reading.html" title="3.4.7. Reading the rules"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="rules/storage/zarr.html" title="3.4.5.4. Zarr"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="index.html" accesskey="U"><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>All statements</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="all-statements">
+<span id="normativerules-list"></span><h1><span class="section-number">3.4.6. </span>All statements<a class="headerlink" href="#all-statements" title="Link to this heading">¶</a></h1>
+<p>To cite a statement outside this manual, use the address of its row in this table: the
+address of this page, <code class="docutils literal notranslate"><span class="pre">#</span></code> and the ID. Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>https://manual.nexusformat.org/normative_rules/statements.html#content.group.class
+</pre></div>
+</div>
+<p>This address opens this page at the row of the statement. The ID in the row is a link to
+the statement on its own page, with its source and examples. The address stays the same
+if the statement moves to another page.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 46.0%" />
+<col style="width: 14.0%" />
+<col style="width: 14.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even" id="content.file.content"><td><p><a class="reference internal" href="rules/content.html#content.file.content"><span>content.file.content</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The <strong>content</strong> of a data file is everything that stays the same when the file is converted to another file format.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="content.group.class"><td><p><a class="reference internal" href="rules/content.html#content.group.class"><span>content.group.class</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>A group <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a> the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> SHOULD have a class.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="content.group.name"><td><p><a class="reference internal" href="rules/content.html#content.group.name"><span>content.group.name</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>A group <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a> the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> SHOULD have a name.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="content.group.name-pattern"><td><p><a class="reference internal" href="rules/content.html#content.group.name-pattern"><span>content.group.name-pattern</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>A group <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a> the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> that has a name MUST have a name of at most 63 characters that fits the regular expression <code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$</span></code>.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="content.item.below"><td><p><a class="reference internal" href="rules/content.html#content.item.below"><span>content.item.below</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>An <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is <strong>below</strong> a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is <strong>below</strong> another group that the group directly contains. What is in the target of a link is not <strong>below</strong> the group of the link.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="content.item.kinds"><td><p><a class="reference internal" href="rules/content.html#content.item.kinds"><span>content.item.kinds</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>An <strong>item</strong> is a group, a field, an attribute or a link in the <a class="reference internal" href="rules/content.html#content.file.content"><span>content</span></a> of a data file.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="content.item.path"><td><p><a class="reference internal" href="rules/content.html#content.item.path"><span>content.item.path</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The <strong>content path</strong> of the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> is <code class="docutils literal notranslate"><span class="pre">/</span></code>. The <strong>content path</strong> of another group, a field or a link is <code class="docutils literal notranslate"><span class="pre">/</span></code>, the names of the groups between the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> and the <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a>, and the name of the <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a>, with <code class="docutils literal notranslate"><span class="pre">/</span></code> between the names. The <strong>content path</strong> of an attribute is the <strong>content path</strong> of its group or field, <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> and the name of the attribute. Another <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> than the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> has no <strong>content path</strong> if it has no name, or if it is <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a> a group without a name that is not the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="content.item.properties"><td><p><a class="reference internal" href="rules/content.html#content.item.properties"><span>content.item.properties</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The <strong>properties</strong> of an <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> are: the name and the class of a group; the name, data type, shape, value and units of a field; the name, data type, shape and value of an attribute; the name and the target of a link.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="content.root.class"><td><p><a class="reference internal" href="rules/content.html#content.root.class"><span>content.root.class</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>The <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> MUST have the class <a class="reference internal" href="../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="content.root.group"><td><p><a class="reference internal" href="rules/content.html#content.root.group"><span>content.root.group</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The <strong>root group</strong> is the one group that is not in another group.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="content.root.name"><td><p><a class="reference internal" href="rules/content.html#content.root.name"><span>content.root.name</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>The <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> MAY have a name.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="matching.coverage.described"><td><p><a class="reference internal" href="rules/matching.html#matching.coverage.described"><span>matching.coverage.described</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>An <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is <strong>described</strong> if it is not <a class="reference internal" href="rules/matching.html#matching.coverage.ignored"><span>ignored</span></a> and a <a class="reference internal" href="rules/matching.html#matching.position.candidate"><span>candidate</span></a> <a class="reference internal" href="rules/matching.html#matching.item.match"><span>matches</span></a> it. The <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> is always <strong>described</strong>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="matching.coverage.ignored"><td><p><a class="reference internal" href="rules/matching.html#matching.coverage.ignored"><span>matching.coverage.ignored</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>An <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is <strong>ignored</strong> in these cases only:</p>
+<ul class="simple">
+<li><p>it is <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a> an <strong>ignored</strong> group, or it is an attribute of an <strong>ignored</strong> field;</p></li>
+<li><p>it is <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a> a group with the class <a class="reference internal" href="../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a>;</p></li>
+<li><p>it is <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a> a group, not the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a>, that has no name, no class, or a class that is not a <a class="reference internal" href="rules/nxdl.html#nxdl.class.base"><span>base class</span></a>;</p></li>
+<li><p>it is a group in a group whose <a class="reference internal" href="rules/matching.html#matching.root.class"><span>comparison class</span></a> <a class="reference internal" href="rules/nxdl.html#nxdl.ignore-extra.values"><span>ignores extra groups</span></a>, and no <a class="reference internal" href="rules/matching.html#matching.position.candidate"><span>candidate</span></a> <a class="reference internal" href="rules/matching.html#matching.item.match"><span>matches</span></a> it;</p></li>
+<li><p>it is a field in a group whose <a class="reference internal" href="rules/matching.html#matching.root.class"><span>comparison class</span></a> <a class="reference internal" href="rules/nxdl.html#nxdl.ignore-extra.values"><span>ignores extra fields</span></a>, and no <a class="reference internal" href="rules/matching.html#matching.position.candidate"><span>candidate</span></a> <a class="reference internal" href="rules/matching.html#matching.item.match"><span>matches</span></a> it;</p></li>
+<li><p>it is an attribute of a group whose <a class="reference internal" href="rules/matching.html#matching.root.class"><span>comparison class</span></a> <a class="reference internal" href="rules/nxdl.html#nxdl.ignore-extra.values"><span>ignores extra attributes</span></a>, or of a field in such a group, and no <a class="reference internal" href="rules/matching.html#matching.position.candidate"><span>candidate</span></a> <a class="reference internal" href="rules/matching.html#matching.item.match"><span>matches</span></a> it.</p></li>
+</ul>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="matching.coverage.undescribed"><td><p><a class="reference internal" href="rules/matching.html#matching.coverage.undescribed"><span>matching.coverage.undescribed</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>An <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is <strong>undescribed</strong> if it is not <a class="reference internal" href="rules/matching.html#matching.coverage.ignored"><span>ignored</span></a> and not <a class="reference internal" href="rules/matching.html#matching.coverage.described"><span>described</span></a>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="matching.group.base-class"><td><p><a class="reference internal" href="rules/matching.html#matching.group.base-class"><span>matching.group.base-class</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>A group <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a> the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> that has a class MUST have a class that is a <a class="reference internal" href="rules/nxdl.html#nxdl.class.base"><span>base class</span></a>.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="matching.group.described"><td><p><a class="reference internal" href="rules/matching.html#matching.group.described"><span>matching.group.described</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>A group <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a> the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> that has a name and a <a class="reference internal" href="rules/nxdl.html#nxdl.class.base"><span>base class</span></a> as its class MUST be <a class="reference internal" href="rules/matching.html#matching.coverage.described"><span>described</span></a>.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="matching.item.described"><td><p><a class="reference internal" href="rules/matching.html#matching.item.described"><span>matching.item.described</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>A field or attribute SHOULD be <a class="reference internal" href="rules/matching.html#matching.coverage.described"><span>described</span></a>.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="matching.item.kind"><td><p><a class="reference internal" href="rules/matching.html#matching.item.kind"><span>matching.item.kind</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The <strong>kind</strong> of an <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> or a <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> is group, field or attribute. A link counts as an <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> with its own name, and with the <strong>kind</strong> and the other <a class="reference internal" href="rules/content.html#content.item.properties"><span>properties</span></a> of its target. A link without an existing target has no <strong>kind</strong>. In the same way, a <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus link</span></a> has the <strong>kind</strong> and type of its target.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="matching.item.match"><td><p><a class="reference internal" href="rules/matching.html#matching.item.match"><span>matching.item.match</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> <strong>matches</strong> an <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> if it has the same <a class="reference internal" href="rules/matching.html#matching.item.kind"><span>kind</span></a>, if it <a class="reference internal" href="rules/nxdl.html#nxdl.item.name-type"><span>allows the name</span></a> of the <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> and, for a group, if its type is equal to the class of the group. A <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> does not <strong>match</strong> a group without a name or without a class. The regular expression in <a class="reference internal" href="rules/content.html#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a> has no effect on this.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="matching.position.application"><td><p><a class="reference internal" href="rules/matching.html#matching.position.application"><span>matching.position.application</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The <strong>entry group</strong> of an <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is the nearest group that the <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is <a class="reference internal" href="rules/content.html#content.item.below"><span>below</span></a>, other than the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a>, with the class <a class="reference internal" href="../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a> or <a class="reference internal" href="../classes/base_classes/NXsubentry.html#nxsubentry"><span class="std std-ref">NXsubentry</span></a>. The <strong>application definition of the entry</strong> is the one that the field <code class="docutils literal notranslate"><span class="pre">definition</span></code> of the <strong>entry group</strong> names. If this field is missing or does not name one <a class="reference internal" href="rules/nxdl.html#nxdl.class.application"><span>application definition</span></a>, there is none.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="matching.position.candidate"><td><p><a class="reference internal" href="rules/matching.html#matching.position.candidate"><span>matching.position.candidate</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The <strong>candidates</strong> for an <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> in a group are the <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus items</span></a> that <a class="reference internal" href="rules/nxdl.html#nxdl.class.inheritance"><span>belong to</span></a> the <a class="reference internal" href="rules/matching.html#matching.root.class"><span>comparison class</span></a> of that group, and the <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus items</span></a> that <a class="reference internal" href="rules/nxdl.html#nxdl.class.inheritance"><span>belong to</span></a> each <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> that the group <a class="reference internal" href="rules/matching.html#matching.position.corresponds"><span>corresponds to</span></a>. The <strong>candidates</strong> for an attribute of a field are the attributes that <a class="reference internal" href="rules/nxdl.html#nxdl.class.inheritance"><span>belong to</span></a> each <strong>candidate</strong> that <a class="reference internal" href="rules/matching.html#matching.item.match"><span>matches</span></a> the field.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="matching.position.corresponds"><td><p><a class="reference internal" href="rules/matching.html#matching.position.corresponds"><span>matching.position.corresponds</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The <a class="reference internal" href="rules/matching.html#matching.position.application"><span>entry group</span></a> <strong>corresponds to</strong> the <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> <code class="docutils literal notranslate"><span class="pre">NXentry</span></code> of the <a class="reference internal" href="rules/matching.html#matching.position.application"><span>application definition of the entry</span></a>. A group <strong>corresponds to</strong> a <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> if this <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> <a class="reference internal" href="rules/matching.html#matching.item.match"><span>matches</span></a> it, and if the group that contains it has the same <a class="reference internal" href="rules/matching.html#matching.position.application"><span>entry group</span></a>, or is the <a class="reference internal" href="rules/matching.html#matching.position.application"><span>entry group</span></a>, and <strong>corresponds to</strong> a <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> to which this <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> belongs.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="matching.root.class"><td><p><a class="reference internal" href="rules/matching.html#matching.root.class"><span>matching.root.class</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The <strong>comparison class</strong> of a group is its class. The <strong>comparison class</strong> of the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> is always <a class="reference internal" href="../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>, also if the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> has another class.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="matching.validity.breaks"><td><p><a class="reference internal" href="rules/matching.html#matching.validity.breaks"><span>matching.validity.breaks</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="rules/matching.html#matching.validity.judged"><span>judged</span></a> <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> <strong>breaks</strong> a rule if the rule is about this <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> and is not true for it. A rule is about the subject of its sentence.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="matching.validity.file"><td><p><a class="reference internal" href="rules/matching.html#matching.validity.file"><span>matching.validity.file</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A data file is an <strong>invalid file</strong> if at least one of its <a class="reference internal" href="rules/content.html#content.item.kinds"><span>items</span></a> is <a class="reference internal" href="rules/matching.html#matching.validity.invalid"><span>invalid</span></a>. Otherwise, it is a <strong>valid file</strong>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="matching.validity.invalid"><td><p><a class="reference internal" href="rules/matching.html#matching.validity.invalid"><span>matching.validity.invalid</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="rules/matching.html#matching.validity.judged"><span>judged</span></a> <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is <strong>invalid</strong> if it <a class="reference internal" href="rules/matching.html#matching.validity.breaks"><span>breaks</span></a> a rule with <code class="docutils literal notranslate"><span class="pre">MUST</span></code> or <code class="docutils literal notranslate"><span class="pre">MUST</span> <span class="pre">NOT</span></code>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="matching.validity.judged"><td><p><a class="reference internal" href="rules/matching.html#matching.validity.judged"><span>matching.validity.judged</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>An <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is <strong>judged</strong> if it is not <a class="reference internal" href="rules/matching.html#matching.coverage.ignored"><span>ignored</span></a>. Only a <strong>judged</strong> <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> has a validity.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="matching.validity.not-recommended"><td><p><a class="reference internal" href="rules/matching.html#matching.validity.not-recommended"><span>matching.validity.not-recommended</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="rules/matching.html#matching.validity.judged"><span>judged</span></a> <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is <strong>valid but not recommended</strong> if it is not <a class="reference internal" href="rules/matching.html#matching.validity.invalid"><span>invalid</span></a> and <a class="reference internal" href="rules/matching.html#matching.validity.breaks"><span>breaks</span></a> a rule with <code class="docutils literal notranslate"><span class="pre">SHOULD</span></code> or <code class="docutils literal notranslate"><span class="pre">SHOULD</span> <span class="pre">NOT</span></code>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="matching.validity.valid"><td><p><a class="reference internal" href="rules/matching.html#matching.validity.valid"><span>matching.validity.valid</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="rules/matching.html#matching.validity.judged"><span>judged</span></a> <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a> is <strong>valid</strong> if it <a class="reference internal" href="rules/matching.html#matching.validity.breaks"><span>breaks</span></a> no rule.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="nxdl.class.application"><td><p><a class="reference internal" href="rules/nxdl.html#nxdl.class.application"><span>nxdl.class.application</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>An <strong>application definition</strong> is a <a class="reference internal" href="rules/nxdl.html#nxdl.class.definition"><span>NeXus definition</span></a> with <code class="docutils literal notranslate"><span class="pre">category=&quot;application&quot;</span></code>, in any folder.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="nxdl.class.base"><td><p><a class="reference internal" href="rules/nxdl.html#nxdl.class.base"><span>nxdl.class.base</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <strong>base class</strong> is a <a class="reference internal" href="rules/nxdl.html#nxdl.class.definition"><span>NeXus definition</span></a> with <code class="docutils literal notranslate"><span class="pre">category=&quot;base&quot;</span></code>, in any folder. The class of a group is a <strong>base class</strong> if it is equal to the name of a <strong>base class</strong>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="nxdl.class.definition"><td><p><a class="reference internal" href="rules/nxdl.html#nxdl.class.definition"><span>nxdl.class.definition</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <strong>NeXus definition</strong> is what one NXDL file defines, in one release of the <strong>NeXus definitions</strong>. A comparison of a data file with <strong>NeXus definitions</strong> is always for one release.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="nxdl.class.inheritance"><td><p><a class="reference internal" href="rules/nxdl.html#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> <strong>belongs to</strong> the <a class="reference internal" href="rules/nxdl.html#nxdl.class.definition"><span>NeXus definition</span></a>, or to the other <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a>, that directly contains it. A <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> in a <code class="docutils literal notranslate"><span class="pre">choice</span></code> <strong>belongs to</strong> what contains the <code class="docutils literal notranslate"><span class="pre">choice</span></code>. If a <a class="reference internal" href="rules/nxdl.html#nxdl.class.definition"><span>NeXus definition</span></a> extends another one, what <strong>belongs to</strong> the extended one also <strong>belongs to</strong> it. If both contain a <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> of the same <a class="reference internal" href="rules/matching.html#matching.item.kind"><span>kind</span></a> with the same name (or both without a name) and, for a <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a>, the same type, these are one <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a>: what <strong>belongs to</strong> one of them <strong>belongs to</strong> it.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="nxdl.ignore-extra.values"><td><p><a class="reference internal" href="rules/nxdl.html#nxdl.ignore-extra.values"><span>nxdl.ignore-extra.values</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="rules/nxdl.html#nxdl.class.base"><span>base class</span></a> <strong>ignores extra groups</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code> is true in its own NXDL file. It <strong>ignores extra fields</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code> is true there, and it <strong>ignores extra attributes</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code> is true there. The value in the NXDL file of a class that it extends has no effect.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="nxdl.item.kinds"><td><p><a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>nxdl.item.kinds</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <strong>NeXus item</strong> is a group, field, attribute or link that an NXDL file declares, also inside a <code class="docutils literal notranslate"><span class="pre">choice</span></code>. A <strong>NeXus group</strong> is a <strong>NeXus item</strong> that is a group. A <strong>NeXus link</strong> is a <strong>NeXus item</strong> that is a link.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="nxdl.item.name-type"><td><p><a class="reference internal" href="rules/nxdl.html#nxdl.item.name-type"><span>nxdl.item.name-type</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> with <code class="docutils literal notranslate"><span class="pre">nameType=&quot;specified&quot;</span></code> <strong>allows the name</strong> that is equal to its own name. With <code class="docutils literal notranslate"><span class="pre">nameType=&quot;any&quot;</span></code>, it <strong>allows the name</strong> of each <a class="reference internal" href="rules/content.html#content.item.kinds"><span>item</span></a>. With <code class="docutils literal notranslate"><span class="pre">nameType=&quot;partial&quot;</span></code>, it <strong>allows the name</strong> that results if each sequence of capital letters is replaced by other characters or by nothing. Without <code class="docutils literal notranslate"><span class="pre">nameType</span></code>, a <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> without <code class="docutils literal notranslate"><span class="pre">name</span></code> has <code class="docutils literal notranslate"><span class="pre">nameType=&quot;any&quot;</span></code>, and each other <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus item</span></a> has <code class="docutils literal notranslate"><span class="pre">nameType=&quot;specified&quot;</span></code>. A <a class="reference internal" href="rules/nxdl.html#nxdl.item.kinds"><span>NeXus group</span></a> in a <code class="docutils literal notranslate"><span class="pre">choice</span></code> has the name of the <code class="docutils literal notranslate"><span class="pre">choice</span></code>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="storage.hdf4.group.class"><td><p><a class="reference internal" href="rules/storage/hdf4.html#storage.hdf4.group.class"><span>storage.hdf4.group.class</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an HDF4 file, the class of a group is the class of its vgroup. A vgroup with an empty class is a group without a class. The class of the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> is the value of the global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, without null characters at the end. Without this attribute, it is <a class="reference internal" href="../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="storage.hdf4.group.name"><td><p><a class="reference internal" href="rules/storage/hdf4.html#storage.hdf4.group.name"><span>storage.hdf4.group.name</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an HDF4 file, the name of a group is the name of its vgroup. A vgroup with an empty name is a group without a name. The <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> has no name. The name of a field is the name of its SDS.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="storage.hdf4.item.kinds"><td><p><a class="reference internal" href="rules/storage/hdf4.html#storage.hdf4.item.kinds"><span>storage.hdf4.item.kinds</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of <a class="reference internal" href="rules/storage/hdf4.html#storage.hdf4.item.link"><span class="std std-ref">storage.hdf4.item.link</span></a> are links. The <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class <code class="docutils literal notranslate"><span class="pre">CDF0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Var0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Dim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">UDim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">RI0.0</span></code>, and a coordinate variable of the HDF4 library, are not <a class="reference internal" href="rules/content.html#content.item.kinds"><span>items</span></a>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="storage.hdf4.item.link"><td><p><a class="reference internal" href="rules/storage/hdf4.html#storage.hdf4.item.link"><span>storage.hdf4.item.link</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an HDF4 file, a vgroup with the class <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> and an SDS with the attribute <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> are links. Their own name is the name of the link. The two numbers in their attribute <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> are the tag and the reference number of the target. A vgroup or an SDS that is in more than one group is a link in each of these groups, except in the group in the path that its attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> gives.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="storage.hdf4.item.properties"><td><p><a class="reference internal" href="rules/storage/hdf4.html#storage.hdf4.item.properties"><span>storage.hdf4.item.properties</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> and the HDF4 attributes <code class="docutils literal notranslate"><span class="pre">units</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> are not attributes of the <a class="reference internal" href="rules/content.html#content.file.content"><span>content</span></a>. They hold the class of the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a>, the units of a field and the target of a link.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="storage.hdf5.group.class"><td><p><a class="reference internal" href="rules/storage/hdf5.html#storage.hdf5.group.class"><span>storage.hdf5.group.class</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an HDF5 file, the class of a group is the value of its HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> without it has the class <a class="reference internal" href="../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="reference internal" href="rules/storage/hdf5.html#storage.hdf5.group.class-value"><span class="std std-ref">storage.hdf5.group.class-value</span></a> does not allow has a class that is not a <a class="reference internal" href="rules/nxdl.html#nxdl.class.base"><span>base class</span></a>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="storage.hdf5.group.class-value"><td><p><a class="reference internal" href="rules/storage/hdf5.html#storage.hdf5.group.class-value"><span>storage.hdf5.group.class-value</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>A group in an HDF5 file that has the HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="storage.hdf5.item.kinds"><td><p><a class="reference internal" href="rules/storage/hdf5.html#storage.hdf5.item.kinds"><span>storage.hdf5.item.kinds</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an HDF5 file, a group is an HDF5 group, a field is an HDF5 dataset, and an attribute is an HDF5 attribute. The <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> is the HDF5 <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="storage.hdf5.item.properties"><td><p><a class="reference internal" href="rules/storage/hdf5.html#storage.hdf5.item.properties"><span>storage.hdf5.item.properties</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The HDF5 attributes <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, <code class="docutils literal notranslate"><span class="pre">units</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code> are not attributes of the <a class="reference internal" href="rules/content.html#content.file.content"><span>content</span></a>. They hold the class of a group, the units of a field and the target of a link.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="storage.xml.group.class"><td><p><a class="reference internal" href="rules/storage/xml.html#storage.xml.group.class"><span>storage.xml.group.class</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an XML file, the class of a group is the name of its element.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="storage.xml.group.name"><td><p><a class="reference internal" href="rules/storage/xml.html#storage.xml.group.name"><span>storage.xml.group.name</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an XML file, the name of a group is the value of its XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>. A group with an empty value is a group without a name. Without this XML attribute, the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> has no name. The name of a field is the name of its element.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="storage.xml.item.kinds"><td><p><a class="reference internal" href="rules/storage/xml.html#storage.xml.item.kinds"><span>storage.xml.item.kinds</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an XML file, the <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> is the element <code class="docutils literal notranslate"><span class="pre">NXroot</span></code>. An element in a group is a link if its name is <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code>. Otherwise, it is a group if it has the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>, and a field if it does not. An attribute is an XML attribute of a group or a field.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="storage.xml.item.link"><td><p><a class="reference internal" href="rules/storage/xml.html#storage.xml.item.link"><span>storage.xml.item.link</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In an XML file, the target of a link is the value of the XML attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> of its element. The name of a link is the value of its XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>. Without this XML attribute, it is the name of the target.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="storage.xml.item.properties"><td><p><a class="reference internal" href="rules/storage/xml.html#storage.xml.item.properties"><span>storage.xml.item.properties</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The XML attributes <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, <code class="docutils literal notranslate"><span class="pre">NAPItype</span></code>, <code class="docutils literal notranslate"><span class="pre">units</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code>, and those that declare or use an XML namespace, are not attributes of the <a class="reference internal" href="rules/content.html#content.file.content"><span>content</span></a>. <code class="docutils literal notranslate"><span class="pre">NAPItype</span></code> holds the data type and the shape of a field. <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> has no effect.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="storage.zarr.group.class"><td><p><a class="reference internal" href="rules/storage/zarr.html#storage.zarr.group.class"><span>storage.zarr.group.class</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In a Zarr hierarchy, the class of a group is the value of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>. A group without this attribute has no class, but a <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> without it has the class <a class="reference internal" href="../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>. A group with a value that <a class="reference internal" href="rules/storage/zarr.html#storage.zarr.group.class-value"><span class="std std-ref">storage.zarr.group.class-value</span></a> does not allow has a class that is not a <a class="reference internal" href="rules/nxdl.html#nxdl.class.base"><span>base class</span></a>.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="storage.zarr.group.class-value"><td><p><a class="reference internal" href="rules/storage/zarr.html#storage.zarr.group.class-value"><span>storage.zarr.group.class-value</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>A group in a Zarr hierarchy that has the user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="storage.zarr.item.kinds"><td><p><a class="reference internal" href="rules/storage/zarr.html#storage.zarr.item.kinds"><span>storage.zarr.item.kinds</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an attribute is a user attribute of a Zarr group or a Zarr array. The <a class="reference internal" href="rules/content.html#content.root.group"><span>root group</span></a> is the root of the hierarchy.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-odd" id="storage.zarr.item.properties"><td><p><a class="reference internal" href="rules/storage/zarr.html#storage.zarr.item.properties"><span>storage.zarr.item.properties</span></a></p></td>
+<td><div class="nx-definition docutils container">
+<p>The user attributes <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, <code class="docutils literal notranslate"><span class="pre">units</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code> are not attributes of the <a class="reference internal" href="rules/content.html#content.file.content"><span>content</span></a>. They hold the class of a group, the units of a field and the target of a link.</p>
+</div>
+</td>
+<td><p>definition</p></td>
+<td><p>proposed</p></td>
+</tr>
+<tr class="row-even" id="vocab.default.last-group"><td><p><a class="reference internal" href="rules/vocab.html#vocab.default.last-group"><span>vocab.default.last-group</span></a></p></td>
+<td><div class="nx-rule docutils container">
+<p>The attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> MUST be the name of a group in the same group, and this group has the class <a class="reference internal" href="../classes/base_classes/NXdata.html#nxdata"><span class="std std-ref">NXdata</span></a>, the class <a class="reference internal" href="../classes/base_classes/NXentry.html#nxentry"><span class="std std-ref">NXentry</span></a>, or an attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> for which this rule is true.</p>
+</div>
+</td>
+<td><p>rule</p></td>
+<td><p>proposed</p></td>
+</tr>
+</tbody>
+</table>
+<p>All statements and examples are also in the file <a class="reference external" href="../rules.json">rules.json</a>.</p>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="rules/storage/zarr.html"
+                          title="previous chapter"><span class="section-number">3.4.5.4. </span>Zarr</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="guide/reading.html"
+                          title="next chapter"><span class="section-number">3.4.7. </span>Reading the rules</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/definitions/issues/new">Get help</a></p>
+    <ul class="this-page-menu">
+    <style>
+		  .avatar-container {
+		    display: flex;
+		    align-items: center;
+		  }
+		
+		  .avatar {
+		    width: 32px;
+		    height: 32px;
+		    border-radius: 50%;
+		    margin-right: 5px;
+		  }
+		</style>
+		
+    
+    
+		<div class="avatar-container">
+      
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<div id="google_search" style="display: none">
+	<hr />
+	<h3>Google search</h3>
+	<form method="get" action="https://www.google.com/search">
+		<table border="0" align="center" cellpadding="0">
+			<tr>
+				<td>
+					<input type="text"   name="q" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td align="center" style="font-size:75%">
+					<input type="radio"  name="sitesearch" value="" />global
+					<input type="radio"  name="sitesearch"
+						value="manual.nexusformat.org" 
+						checked />NeXus manual
+					<input type="submit" value="Go" />
+					<br />
+				</td>
+			</tr>
+		</table>
+	</form>                                
+</div>
+<script type="text/javascript">$('#google_search').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="guide/reading.html" title="3.4.7. Reading the rules"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="rules/storage/zarr.html" title="3.4.5.4. Zarr"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>All statements</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; <a href="../copyright.html">Copyright</a> 1996-2026, NIAC, https://www.nexusformat.org.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

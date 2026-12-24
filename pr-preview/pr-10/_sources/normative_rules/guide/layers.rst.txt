@@ -1,0 +1,95 @@
+.. _NormativeRules-Layers:
+
+=================
+Layers and places
+=================
+
+Layers
+######
+
+The word "group" can mean several things. Before you discuss a statement, say which
+layer it is about. The question in the last column decides:
+
+======= ========================== ======================== ============================
+Layer   What it is                 A group on this layer    It is on this layer if it
+                                                            changes when you change ...
+======= ========================== ======================== ============================
+XSD     the grammar of NXDL,       the declaration of the   ``nxdl.xsd``, but no NXDL
+        ``nxdl.xsd``               XML element ``group``    file
+NXDL    the language of the NXDL   the term ``group``       what a term means in all
+        files                                               NXDL files
+NeXus   the classes                ``notes`` in             one class
+                                   ``NXentry``, of type
+                                   ``NXnote``
+content what a data file holds     ``/entry/notes``, of     what was measured or
+                                   class ``NXnote``         recorded
+storage how a file format holds it the HDF5 group           the file format, but not the
+                                   ``/entry/notes``         content
+======= ========================== ======================== ============================
+
+In the statements, "group", "field", "attribute" and "link" are content. The same words
+on the NeXus layer are "NeXus group", "NeXus item" and so on.
+
+.. _NormativeRules-Places:
+
+Places
+######
+
+Each statement is in one place. The first part of its ID is the place:
+
+==================== ==================================== =============================
+Place                Its statements answer                Page
+==================== ==================================== =============================
+``content``          What can a data file hold? The       :doc:`../rules/content`
+                     answer needs no class and no file
+                     format.
+``nxdl``             What does a term in an NXDL file     :doc:`../rules/nxdl`
+                     mean?
+``vocab``            What does one class, or a convention :doc:`../rules/vocab`
+                     that classes share, say?
+``matching``         How is the content of a file         :doc:`../rules/matching`
+                     compared with the classes?
+``storage.<format>`` How does HDF5, HDF4, XML or Zarr     :doc:`../rules/storage/index`
+                     hold the content?
+==================== ==================================== =============================
+
+The other parts of the ID are the subject and a name: ``content.group.class`` is about
+the class of a group. The subject is:
+
+- in ``content`` and ``storage``, what the statement is about: ``file``, ``root``, one
+  kind of item such as ``group`` or ``field``, or ``item`` for more than one kind;
+- in ``vocab``, a class in lower case, such as ``nxdata``, or a shared convention, such
+  as ``default``;
+- in ``nxdl``, ``class``, ``item``, or a term of NXDL, such as ``ignore-extra``;
+- in ``matching``, the same as in ``content``, or a step of the comparison, such as
+  ``coverage``.
+
+If two places seem possible:
+
+1. Split the statement until each part is about one thing.
+2. ``nxdl`` or ``matching``? What a term *means* is ``nxdl``. What follows for a data
+   file is ``matching``.
+3. ``vocab`` or ``matching``? If it is true for one class or one attribute only, it is
+   ``vocab``.
+4. ``content`` or ``vocab``? If it is true for each item of a kind, whatever its class,
+   it is ``content``.
+
+.. _NormativeRules-NoStatement:
+
+What needs no statement
+#######################
+
+Most requirements of NeXus are about one item of one class, such as the units of one
+field. If an NXDL file can express such a requirement, the NXDL file is its only source.
+The statements say what the terms of NXDL mean for each class, and do not repeat what an
+NXDL file says.
+
+A requirement of one class needs a statement in ``vocab`` only if NXDL has no term for
+it. Example: the length of the attribute ``axes`` of ``NXdata`` depends on another item.
+
+Layers and places are different
+###############################
+
+The places are not the layers: the NeXus layer has the place ``vocab``, and ``matching``
+is about two layers. There is no place for the XSD. A statement that ``nxdl.xsd``
+encodes says so in "Encoded by".

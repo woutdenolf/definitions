@@ -1,0 +1,375 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4.1. Content &#8212; nexus v2026.01 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bolditalic.css?v=504f8cd9" />
+    <link rel="stylesheet" href="../../_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/rubric.css" type="text/css" />
+    <script src="../../_static/documentation_options.js?v=167d9c14"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="3.4.2. NXDL" href="nxdl.html" />
+    <link rel="prev" title="3.4. Normative Rules" href="../index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="nxdl.html" title="3.4.2. NXDL"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../index.html" title="3.4. Normative Rules"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.1. </span>Content</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="content">
+<h1><span class="section-number">3.4.1. </span>Content<a class="headerlink" href="#content" title="Link to this heading">¶</a></h1>
+<p>What a data file can hold, in any file format.</p>
+<section id="terms">
+<h2><span class="section-number">3.4.1.1. </span>Terms<a class="headerlink" href="#terms" title="Link to this heading">¶</a></h2>
+<section id="content.file.content">
+<h3>content.file.content (definition, proposed)<a class="headerlink" href="#content.file.content" title="Link to this heading">¶</a></h3>
+<div class="nx-definition docutils container">
+<p>The <strong>content</strong> of a data file is everything that stays the same when the file is converted to another file format.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#content.item.kinds"><span>content.item.kinds</span></a>, <a class="reference internal" href="storage/hdf4.html#storage.hdf4.item.properties"><span>storage.hdf4.item.properties</span></a>, <a class="reference internal" href="storage/hdf5.html#storage.hdf5.item.properties"><span>storage.hdf5.item.properties</span></a>, <a class="reference internal" href="storage/xml.html#storage.xml.item.properties"><span>storage.xml.item.properties</span></a>, <a class="reference internal" href="storage/zarr.html#storage.zarr.item.properties"><span>storage.zarr.item.properties</span></a></p>
+</dd>
+</dl>
+</section>
+<section id="content.item.kinds">
+<h3>content.item.kinds (definition, proposed)<a class="headerlink" href="#content.item.kinds" title="Link to this heading">¶</a></h3>
+<div class="nx-definition docutils container">
+<p>An <strong>item</strong> is a group, a field, an attribute or a link in the <a class="reference internal" href="#content.file.content"><span>content</span></a> of a data file.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#content.item.below"><span>content.item.below</span></a>, <a class="reference internal" href="#content.item.path"><span>content.item.path</span></a>, <a class="reference internal" href="#content.item.properties"><span>content.item.properties</span></a>, <a class="reference internal" href="matching.html#matching.coverage.described"><span>matching.coverage.described</span></a>, <a class="reference internal" href="matching.html#matching.coverage.ignored"><span>matching.coverage.ignored</span></a>, <a class="reference internal" href="matching.html#matching.coverage.undescribed"><span>matching.coverage.undescribed</span></a>, <a class="reference internal" href="matching.html#matching.item.kind"><span>matching.item.kind</span></a>, <a class="reference internal" href="matching.html#matching.item.match"><span>matching.item.match</span></a>, <a class="reference internal" href="matching.html#matching.position.application"><span>matching.position.application</span></a>, <a class="reference internal" href="matching.html#matching.position.candidate"><span>matching.position.candidate</span></a>, <a class="reference internal" href="matching.html#matching.validity.breaks"><span>matching.validity.breaks</span></a>, <a class="reference internal" href="matching.html#matching.validity.file"><span>matching.validity.file</span></a>, <a class="reference internal" href="matching.html#matching.validity.invalid"><span>matching.validity.invalid</span></a>, <a class="reference internal" href="matching.html#matching.validity.judged"><span>matching.validity.judged</span></a>, <a class="reference internal" href="matching.html#matching.validity.not-recommended"><span>matching.validity.not-recommended</span></a>, <a class="reference internal" href="matching.html#matching.validity.valid"><span>matching.validity.valid</span></a>, <a class="reference internal" href="nxdl.html#nxdl.item.name-type"><span>nxdl.item.name-type</span></a>, <a class="reference internal" href="storage/hdf4.html#storage.hdf4.item.kinds"><span>storage.hdf4.item.kinds</span></a></p>
+</dd>
+</dl>
+</section>
+<section id="content.item.properties">
+<h3>content.item.properties (definition, proposed)<a class="headerlink" href="#content.item.properties" title="Link to this heading">¶</a></h3>
+<div class="nx-definition docutils container">
+<p>The <strong>properties</strong> of an <a class="reference internal" href="#content.item.kinds"><span>item</span></a> are: the name and the class of a group; the name, data type, shape, value and units of a field; the name, data type, shape and value of an attribute; the name and the target of a link.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="matching.html#matching.item.kind"><span>matching.item.kind</span></a></p>
+</dd>
+</dl>
+</section>
+<p>A property is a part of the item itself. An attribute is a separate item, such as
+<code class="docutils literal notranslate"><span class="pre">default</span></code>. The test: without a property, you cannot identify the item or read its
+value. A file format can store a property as an attribute, such as <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> in HDF5.
+That does not make it an attribute of the content.</p>
+<section id="content.root.group">
+<h3>content.root.group (definition, proposed)<a class="headerlink" href="#content.root.group" title="Link to this heading">¶</a></h3>
+<div class="nx-definition docutils container">
+<p>The <strong>root group</strong> is the one group that is not in another group.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#content.group.class"><span>content.group.class</span></a>, <a class="reference internal" href="#content.group.name"><span>content.group.name</span></a>, <a class="reference internal" href="#content.group.name-pattern"><span>content.group.name-pattern</span></a>, <a class="reference internal" href="#content.item.path"><span>content.item.path</span></a>, <a class="reference internal" href="#content.root.class"><span>content.root.class</span></a>, <a class="reference internal" href="#content.root.name"><span>content.root.name</span></a>, <a class="reference internal" href="matching.html#matching.coverage.described"><span>matching.coverage.described</span></a>, <a class="reference internal" href="matching.html#matching.coverage.ignored"><span>matching.coverage.ignored</span></a>, <a class="reference internal" href="matching.html#matching.group.base-class"><span>matching.group.base-class</span></a>, <a class="reference internal" href="matching.html#matching.group.described"><span>matching.group.described</span></a>, <a class="reference internal" href="matching.html#matching.position.application"><span>matching.position.application</span></a>, <a class="reference internal" href="matching.html#matching.root.class"><span>matching.root.class</span></a>, <a class="reference internal" href="storage/hdf4.html#storage.hdf4.group.class"><span>storage.hdf4.group.class</span></a>, <a class="reference internal" href="storage/hdf4.html#storage.hdf4.group.name"><span>storage.hdf4.group.name</span></a>, <a class="reference internal" href="storage/hdf4.html#storage.hdf4.item.kinds"><span>storage.hdf4.item.kinds</span></a>, <a class="reference internal" href="storage/hdf4.html#storage.hdf4.item.properties"><span>storage.hdf4.item.properties</span></a>, <a class="reference internal" href="storage/hdf5.html#storage.hdf5.group.class"><span>storage.hdf5.group.class</span></a>, <a class="reference internal" href="storage/hdf5.html#storage.hdf5.item.kinds"><span>storage.hdf5.item.kinds</span></a>, <a class="reference internal" href="storage/xml.html#storage.xml.group.name"><span>storage.xml.group.name</span></a>, <a class="reference internal" href="storage/xml.html#storage.xml.item.kinds"><span>storage.xml.item.kinds</span></a>, <a class="reference internal" href="storage/zarr.html#storage.zarr.group.class"><span>storage.zarr.group.class</span></a>, <a class="reference internal" href="storage/zarr.html#storage.zarr.item.kinds"><span>storage.zarr.item.kinds</span></a></p>
+</dd>
+</dl>
+</section>
+<section id="content.item.below">
+<h3>content.item.below (definition, proposed)<a class="headerlink" href="#content.item.below" title="Link to this heading">¶</a></h3>
+<div class="nx-definition docutils container">
+<p>An <a class="reference internal" href="#content.item.kinds"><span>item</span></a> is <strong>below</strong> a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is <strong>below</strong> another group that the group directly contains. What is in the target of a link is not <strong>below</strong> the group of the link.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#content.group.class"><span>content.group.class</span></a>, <a class="reference internal" href="#content.group.name"><span>content.group.name</span></a>, <a class="reference internal" href="#content.group.name-pattern"><span>content.group.name-pattern</span></a>, <a class="reference internal" href="#content.item.path"><span>content.item.path</span></a>, <a class="reference internal" href="matching.html#matching.coverage.ignored"><span>matching.coverage.ignored</span></a>, <a class="reference internal" href="matching.html#matching.group.base-class"><span>matching.group.base-class</span></a>, <a class="reference internal" href="matching.html#matching.group.described"><span>matching.group.described</span></a>, <a class="reference internal" href="matching.html#matching.position.application"><span>matching.position.application</span></a></p>
+</dd>
+</dl>
+</section>
+<section id="content.item.path">
+<h3>content.item.path (definition, proposed)<a class="headerlink" href="#content.item.path" title="Link to this heading">¶</a></h3>
+<div class="nx-definition docutils container">
+<p>The <strong>content path</strong> of the <a class="reference internal" href="#content.root.group"><span>root group</span></a> is <code class="docutils literal notranslate"><span class="pre">/</span></code>. The <strong>content path</strong> of another group, a field or a link is <code class="docutils literal notranslate"><span class="pre">/</span></code>, the names of the groups between the <a class="reference internal" href="#content.root.group"><span>root group</span></a> and the <a class="reference internal" href="#content.item.kinds"><span>item</span></a>, and the name of the <a class="reference internal" href="#content.item.kinds"><span>item</span></a>, with <code class="docutils literal notranslate"><span class="pre">/</span></code> between the names. The <strong>content path</strong> of an attribute is the <strong>content path</strong> of its group or field, <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> and the name of the attribute. Another <a class="reference internal" href="#content.item.kinds"><span>item</span></a> than the <a class="reference internal" href="#content.root.group"><span>root group</span></a> has no <strong>content path</strong> if it has no name, or if it is <a class="reference internal" href="#content.item.below"><span>below</span></a> a group without a name that is not the <a class="reference internal" href="#content.root.group"><span>root group</span></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 11)</p>
+</dd>
+</dl>
+</section>
+<p>The name of the root group is thus not a part of a content path. Examples:
+<code class="docutils literal notranslate"><span class="pre">/entry/data</span></code>, <code class="docutils literal notranslate"><span class="pre">/entry/data&#64;signal</span></code>.</p>
+</section>
+<section id="groups">
+<h2><span class="section-number">3.4.1.2. </span>Groups<a class="headerlink" href="#groups" title="Link to this heading">¶</a></h2>
+<section id="content.group.class">
+<h3>content.group.class (rule, proposed)<a class="headerlink" href="#content.group.class" title="Link to this heading">¶</a></h3>
+<div class="nx-rule docutils container">
+<p>A group <a class="reference internal" href="#content.item.below"><span>below</span></a> the <a class="reference internal" href="#content.root.group"><span>root group</span></a> SHOULD have a class.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 1)</p>
+</dd>
+</dl>
+</section>
+<p>Example. Breaks <a class="reference internal" href="#content.group.class"><span class="std std-ref">content.group.class</span></a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
+  my_notes
+    temperature = 20
+    scan:NXdata
+</pre></div>
+</div>
+<section id="content.group.name">
+<h3>content.group.name (rule, proposed)<a class="headerlink" href="#content.group.name" title="Link to this heading">¶</a></h3>
+<div class="nx-rule docutils container">
+<p>A group <a class="reference internal" href="#content.item.below"><span>below</span></a> the <a class="reference internal" href="#content.root.group"><span>root group</span></a> SHOULD have a name.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 4)</p>
+</dd>
+</dl>
+</section>
+<p>HDF5 and Zarr always store a name. XML and HDF4 files can have a group without a name.</p>
+<p>Example. Breaks <a class="reference internal" href="#content.group.name"><span class="std std-ref">content.group.name</span></a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
+  :NXdata
+</pre></div>
+</div>
+<section id="content.group.name-pattern">
+<h3>content.group.name-pattern (rule, proposed)<a class="headerlink" href="#content.group.name-pattern" title="Link to this heading">¶</a></h3>
+<div class="nx-rule docutils container">
+<p>A group <a class="reference internal" href="#content.item.below"><span>below</span></a> the <a class="reference internal" href="#content.root.group"><span>root group</span></a> that has a name MUST have a name of at most 63 characters that fits the regular expression <code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$</span></code>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 5), <a class="reference internal" href="../../datarules.html#validitemname"><span class="std std-ref">Data Rules</span></a></p>
+</dd>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">validItemName</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code>, for the names in a class</p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="matching.html#matching.item.match"><span>matching.item.match</span></a></p>
+</dd>
+</dl>
+</section>
+<p>Example. Breaks <a class="reference internal" href="#content.group.name-pattern"><span class="std std-ref">content.group.name-pattern</span></a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>entry:NXentry
+  my-group:NXdata
+</pre></div>
+</div>
+</section>
+<section id="the-root-group">
+<h2><span class="section-number">3.4.1.3. </span>The root group<a class="headerlink" href="#the-root-group" title="Link to this heading">¶</a></h2>
+<section id="content.root.class">
+<h3>content.root.class (rule, proposed)<a class="headerlink" href="#content.root.class" title="Link to this heading">¶</a></h3>
+<div class="nx-rule docutils container">
+<p>The <a class="reference internal" href="#content.root.group"><span>root group</span></a> MUST have the class <a class="reference internal" href="../../classes/base_classes/NXroot.html#nxroot"><span class="std std-ref">NXroot</span></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 8 and 9)</p>
+</dd>
+</dl>
+</section>
+<p>A file format can let a file omit this class: see <a class="reference internal" href="storage/hdf5.html#storage.hdf5.group.class"><span class="std std-ref">storage.hdf5.group.class</span></a>.</p>
+<p>Example. Breaks <a class="reference internal" href="#content.root.class"><span class="std std-ref">content.root.class</span></a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>/:NXentry
+  entry:NXentry
+</pre></div>
+</div>
+<section id="content.root.name">
+<h3>content.root.name (rule, proposed)<a class="headerlink" href="#content.root.name" title="Link to this heading">¶</a></h3>
+<div class="nx-rule docutils container">
+<p>The <a class="reference internal" href="#content.root.group"><span>root group</span></a> MAY have a name.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 10 and 11)</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">3.4.1. Content</a><ul>
+<li><a class="reference internal" href="#terms">3.4.1.1. Terms</a><ul>
+<li><a class="reference internal" href="#content.file.content">content.file.content (definition, proposed)</a></li>
+<li><a class="reference internal" href="#content.item.kinds">content.item.kinds (definition, proposed)</a></li>
+<li><a class="reference internal" href="#content.item.properties">content.item.properties (definition, proposed)</a></li>
+<li><a class="reference internal" href="#content.root.group">content.root.group (definition, proposed)</a></li>
+<li><a class="reference internal" href="#content.item.below">content.item.below (definition, proposed)</a></li>
+<li><a class="reference internal" href="#content.item.path">content.item.path (definition, proposed)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#groups">3.4.1.2. Groups</a><ul>
+<li><a class="reference internal" href="#content.group.class">content.group.class (rule, proposed)</a></li>
+<li><a class="reference internal" href="#content.group.name">content.group.name (rule, proposed)</a></li>
+<li><a class="reference internal" href="#content.group.name-pattern">content.group.name-pattern (rule, proposed)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-root-group">3.4.1.3. The root group</a><ul>
+<li><a class="reference internal" href="#content.root.class">content.root.class (rule, proposed)</a></li>
+<li><a class="reference internal" href="#content.root.name">content.root.name (rule, proposed)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="../index.html"
+                          title="previous chapter"><span class="section-number">3.4. </span>Normative Rules</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="nxdl.html"
+                          title="next chapter"><span class="section-number">3.4.2. </span>NXDL</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/definitions/issues/new">Get help</a></p>
+    <ul class="this-page-menu">
+    <style>
+		  .avatar-container {
+		    display: flex;
+		    align-items: center;
+		  }
+		
+		  .avatar {
+		    width: 32px;
+		    height: 32px;
+		    border-radius: 50%;
+		    margin-right: 5px;
+		  }
+		</style>
+		
+    
+    
+		<div class="avatar-container">
+      
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<div id="google_search" style="display: none">
+	<hr />
+	<h3>Google search</h3>
+	<form method="get" action="https://www.google.com/search">
+		<table border="0" align="center" cellpadding="0">
+			<tr>
+				<td>
+					<input type="text"   name="q" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td align="center" style="font-size:75%">
+					<input type="radio"  name="sitesearch" value="" />global
+					<input type="radio"  name="sitesearch"
+						value="manual.nexusformat.org" 
+						checked />NeXus manual
+					<input type="submit" value="Go" />
+					<br />
+				</td>
+			</tr>
+		</table>
+	</form>                                
+</div>
+<script type="text/javascript">$('#google_search').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="nxdl.html" title="3.4.2. NXDL"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../index.html" title="3.4. Normative Rules"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.1. </span>Content</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; <a href="../../copyright.html">Copyright</a> 1996-2026, NIAC, https://www.nexusformat.org.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

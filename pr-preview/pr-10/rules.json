@@ -1,0 +1,797 @@
+{
+  "cases": [
+    {
+      "breaks": [
+        "content.group.class"
+      ],
+      "docname": "normative_rules/rules/content",
+      "file": [
+        "entry:NXentry",
+        "  my_notes",
+        "    temperature = 20",
+        "    scan:NXdata"
+      ],
+      "format": null,
+      "line": 76
+    },
+    {
+      "breaks": [
+        "content.group.name"
+      ],
+      "docname": "normative_rules/rules/content",
+      "file": [
+        "entry:NXentry",
+        "  :NXdata"
+      ],
+      "format": null,
+      "line": 91
+    },
+    {
+      "breaks": [
+        "content.group.name-pattern"
+      ],
+      "docname": "normative_rules/rules/content",
+      "file": [
+        "entry:NXentry",
+        "  my-group:NXdata"
+      ],
+      "format": null,
+      "line": 105
+    },
+    {
+      "breaks": [
+        "content.root.class"
+      ],
+      "docname": "normative_rules/rules/content",
+      "file": [
+        "/:NXentry",
+        "  entry:NXentry"
+      ],
+      "format": null,
+      "line": 121
+    },
+    {
+      "breaks": [
+        "matching.group.base-class"
+      ],
+      "docname": "normative_rules/rules/matching",
+      "file": [
+        "entry:NXentry",
+        "  det:NXdetecor"
+      ],
+      "format": null,
+      "line": 196
+    },
+    {
+      "breaks": [
+        "matching.group.described"
+      ],
+      "docname": "normative_rules/rules/matching",
+      "file": [
+        "entry:NXentry",
+        "  data:NXdata",
+        "    sample:NXsample"
+      ],
+      "format": null,
+      "line": 211
+    },
+    {
+      "breaks": [],
+      "docname": "normative_rules/rules/matching",
+      "file": [
+        "entry:NXentry",
+        "  stuff:NXcollection",
+        "    holder:NXsample",
+        "    notes",
+        "    det:NXdetecor"
+      ],
+      "format": null,
+      "line": 218
+    },
+    {
+      "breaks": [
+        "matching.item.described"
+      ],
+      "docname": "normative_rules/rules/matching",
+      "file": [
+        "entry:NXentry",
+        "  sample:NXsample",
+        "    my_value = 5"
+      ],
+      "format": null,
+      "line": 231
+    },
+    {
+      "breaks": [],
+      "docname": "normative_rules/rules/storage/hdf5",
+      "file": [
+        "entry:NXentry",
+        "  data",
+        "    @NX_class = [\"NXdata\"]"
+      ],
+      "format": "hdf5",
+      "line": 43
+    },
+    {
+      "breaks": [
+        "storage.hdf5.group.class-value",
+        "matching.group.base-class"
+      ],
+      "docname": "normative_rules/rules/storage/hdf5",
+      "file": [
+        "entry:NXentry",
+        "  data",
+        "    @NX_class = 5"
+      ],
+      "format": "hdf5",
+      "line": 50
+    },
+    {
+      "breaks": [
+        "storage.zarr.group.class-value",
+        "matching.group.base-class"
+      ],
+      "docname": "normative_rules/rules/storage/zarr",
+      "file": [
+        "entry:NXentry",
+        "  data",
+        "    @NX_class = {\"name\": \"NXdata\"}"
+      ],
+      "format": "zarr",
+      "line": 43
+    },
+    {
+      "breaks": [],
+      "docname": "normative_rules/rules/vocab",
+      "file": [
+        "entry:NXentry",
+        "  @default = \"stuff\"",
+        "  stuff:NXcollection",
+        "    @default = \"raw\"",
+        "    raw",
+        "      @default = \"scan\"",
+        "      scan:NXdata"
+      ],
+      "format": null,
+      "line": 20
+    },
+    {
+      "breaks": [
+        "vocab.default.last-group"
+      ],
+      "docname": "normative_rules/rules/vocab",
+      "file": [
+        "entry:NXentry",
+        "  @default = \"sample\"",
+        "  sample:NXsample"
+      ],
+      "format": null,
+      "line": 30
+    }
+  ],
+  "statements": {
+    "content.file.content": {
+      "docname": "normative_rules/rules/content",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "The content of a data file is everything that stays the same when the file is converted to another file format.",
+      "status": "proposed",
+      "uses": [],
+      "words": "content"
+    },
+    "content.group.class": {
+      "docname": "normative_rules/rules/content",
+      "kind": "rule",
+      "source": "#1687 (question 1)",
+      "statement": "A group below the root group SHOULD have a class.",
+      "status": "proposed",
+      "uses": [
+        "content.item.below",
+        "content.root.group"
+      ]
+    },
+    "content.group.name": {
+      "docname": "normative_rules/rules/content",
+      "kind": "rule",
+      "source": "#1687 (question 4)",
+      "statement": "A group below the root group SHOULD have a name.",
+      "status": "proposed",
+      "uses": [
+        "content.item.below",
+        "content.root.group"
+      ]
+    },
+    "content.group.name-pattern": {
+      "docname": "normative_rules/rules/content",
+      "encoded-by": "``validItemName`` in ``nxdl.xsd``, for the names in a class",
+      "kind": "rule",
+      "source": "#1687 (question 5), :ref:`Data Rules <validItemName>`",
+      "statement": "A group below the root group that has a name MUST have a name of at most 63 characters that fits the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
+      "status": "proposed",
+      "uses": [
+        "content.item.below",
+        "content.root.group"
+      ]
+    },
+    "content.item.below": {
+      "docname": "normative_rules/rules/content",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "An item is below a group if the group directly contains it, if it is an attribute of a field that the group directly contains, or if it is below another group that the group directly contains. What is in the target of a link is not below the group of the link.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds"
+      ],
+      "words": "below"
+    },
+    "content.item.kinds": {
+      "docname": "normative_rules/rules/content",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "An item is a group, a field, an attribute or a link in the content of a data file.",
+      "status": "proposed",
+      "uses": [
+        "content.file.content"
+      ],
+      "words": "item, items"
+    },
+    "content.item.path": {
+      "docname": "normative_rules/rules/content",
+      "kind": "definition",
+      "source": "#1687 (question 11)",
+      "statement": "The content path of the root group is ``/``. The content path of another group, a field or a link is ``/``, the names of the groups between the root group and the item, and the name of the item, with ``/`` between the names. The content path of an attribute is the content path of its group or field, ``@`` and the name of the attribute. Another item than the root group has no content path if it has no name, or if it is below a group without a name that is not the root group.",
+      "status": "proposed",
+      "uses": [
+        "content.item.below",
+        "content.item.kinds",
+        "content.root.group"
+      ],
+      "words": "content path, content paths"
+    },
+    "content.item.properties": {
+      "docname": "normative_rules/rules/content",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "The properties of an item are: the name and the class of a group; the name, data type, shape, value and units of a field; the name, data type, shape and value of an attribute; the name and the target of a link.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds"
+      ],
+      "words": "property, properties"
+    },
+    "content.root.class": {
+      "docname": "normative_rules/rules/content",
+      "kind": "rule",
+      "source": "#1687 (questions 8 and 9)",
+      "statement": "The root group MUST have the class :ref:`NXroot`.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group"
+      ]
+    },
+    "content.root.group": {
+      "docname": "normative_rules/rules/content",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "The root group is the one group that is not in another group.",
+      "status": "proposed",
+      "uses": [],
+      "words": "root group"
+    },
+    "content.root.name": {
+      "docname": "normative_rules/rules/content",
+      "kind": "rule",
+      "source": "#1687 (questions 10 and 11)",
+      "statement": "The root group MAY have a name.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group"
+      ]
+    },
+    "matching.coverage.described": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687 (question 17)",
+      "statement": "An item is described if it is not ignored and a candidate matches it. The root group is always described.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "content.root.group",
+        "matching.coverage.ignored",
+        "matching.item.match",
+        "matching.position.candidate"
+      ],
+      "words": "described"
+    },
+    "matching.coverage.ignored": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687 (questions 1, 2, 4 and 6)",
+      "statement": "An item is ignored in these cases only:  - it is below an ignored group, or it is an attribute of an ignored field; - it is below a group with the class :ref:`NXcollection`; - it is below a group, not the root group, that has no name, no class, or a class that is not a base class; - it is a group in a group whose comparison class ignores extra groups, and no candidate matches it; - it is a field in a group whose comparison class ignores extra fields, and no candidate matches it; - it is an attribute of a group whose comparison class ignores extra attributes, or of a field in such a group, and no candidate matches it.",
+      "status": "proposed",
+      "uses": [
+        "content.item.below",
+        "content.item.kinds",
+        "content.root.group",
+        "matching.item.match",
+        "matching.position.candidate",
+        "matching.root.class",
+        "nxdl.class.base",
+        "nxdl.ignore-extra.values"
+      ],
+      "words": "ignored"
+    },
+    "matching.coverage.undescribed": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "An item is undescribed if it is not ignored and not described.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "matching.coverage.described",
+        "matching.coverage.ignored"
+      ],
+      "words": "undescribed"
+    },
+    "matching.group.base-class": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "rule",
+      "source": "#1687 (question 2)",
+      "statement": "A group below the root group that has a class MUST have a class that is a base class.",
+      "status": "proposed",
+      "uses": [
+        "content.item.below",
+        "content.root.group",
+        "nxdl.class.base"
+      ]
+    },
+    "matching.group.described": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "rule",
+      "source": "#1687 (question 3)",
+      "statement": "A group below the root group that has a name and a base class as its class MUST be described.",
+      "status": "proposed",
+      "uses": [
+        "content.item.below",
+        "content.root.group",
+        "matching.coverage.described",
+        "nxdl.class.base"
+      ]
+    },
+    "matching.item.described": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "rule",
+      "source": "not a question of #1687; see #1668",
+      "statement": "A field or attribute SHOULD be described.",
+      "status": "proposed",
+      "uses": [
+        "matching.coverage.described"
+      ]
+    },
+    "matching.item.kind": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687 (question 15)",
+      "statement": "The kind of an item or a NeXus item is group, field or attribute. A link counts as an item with its own name, and with the kind and the other properties of its target. A link without an existing target has no kind. In the same way, a NeXus link has the kind and type of its target.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "content.item.properties",
+        "nxdl.item.kinds"
+      ],
+      "words": "kind"
+    },
+    "matching.item.match": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687 (questions 5, 13 and 17)",
+      "statement": "A NeXus item matches an item if it has the same kind, if it allows the name of the item and, for a group, if its type is equal to the class of the group. A NeXus item does not match a group without a name or without a class. The regular expression in :ref:`content.group.name-pattern` has no effect on this.",
+      "status": "proposed",
+      "uses": [
+        "content.group.name-pattern",
+        "content.item.kinds",
+        "matching.item.kind",
+        "nxdl.item.kinds",
+        "nxdl.item.name-type"
+      ],
+      "words": "match, matches"
+    },
+    "matching.position.application": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687 (question 7); ``NXsubentry`` is not a question of #1687",
+      "statement": "The entry group of an item is the nearest group that the item is below, other than the root group, with the class :ref:`NXentry` or :ref:`NXsubentry`. The application definition of the entry is the one that the field ``definition`` of the entry group names. If this field is missing or does not name one application definition, there is none.",
+      "status": "proposed",
+      "uses": [
+        "content.item.below",
+        "content.item.kinds",
+        "content.root.group",
+        "nxdl.class.application"
+      ],
+      "words": "application definition of the entry, entry group"
+    },
+    "matching.position.candidate": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687 (questions 7 and 9)",
+      "statement": "The candidates for an item in a group are the NeXus items that belong to the comparison class of that group, and the NeXus items that belong to each NeXus group that the group corresponds to. The candidates for an attribute of a field are the attributes that belong to each candidate that matches the field.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "matching.item.match",
+        "matching.position.corresponds",
+        "matching.root.class",
+        "nxdl.class.inheritance",
+        "nxdl.item.kinds"
+      ],
+      "words": "candidate, candidates"
+    },
+    "matching.position.corresponds": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687 (question 7)",
+      "statement": "The entry group corresponds to the NeXus group ``NXentry`` of the application definition of the entry. A group corresponds to a NeXus group if this NeXus group matches it, and if the group that contains it has the same entry group, or is the entry group, and corresponds to a NeXus group to which this NeXus group belongs.",
+      "status": "proposed",
+      "uses": [
+        "matching.item.match",
+        "matching.position.application",
+        "nxdl.item.kinds"
+      ],
+      "words": "corresponds to, correspond to"
+    },
+    "matching.root.class": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687 (question 9)",
+      "statement": "The comparison class of a group is its class. The comparison class of the root group is always :ref:`NXroot`, also if the root group has another class.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group"
+      ],
+      "words": "comparison class"
+    },
+    "matching.validity.breaks": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "A judged item breaks a rule if the rule is about this item and is not true for it. A rule is about the subject of its sentence.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "matching.validity.judged"
+      ],
+      "words": "breaks, break"
+    },
+    "matching.validity.file": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "not a question of #1687",
+      "statement": "A data file is an invalid file if at least one of its items is invalid. Otherwise, it is a valid file.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "matching.validity.invalid"
+      ],
+      "words": "valid file, invalid file"
+    },
+    "matching.validity.invalid": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "A judged item is invalid if it breaks a rule with ``MUST`` or ``MUST NOT``.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "matching.validity.breaks",
+        "matching.validity.judged"
+      ],
+      "words": "invalid"
+    },
+    "matching.validity.judged": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "An item is judged if it is not ignored. Only a judged item has a validity.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "matching.coverage.ignored"
+      ],
+      "words": "judged"
+    },
+    "matching.validity.not-recommended": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "A judged item is valid but not recommended if it is not invalid and breaks a rule with ``SHOULD`` or ``SHOULD NOT``.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "matching.validity.breaks",
+        "matching.validity.invalid",
+        "matching.validity.judged"
+      ],
+      "words": "valid but not recommended"
+    },
+    "matching.validity.valid": {
+      "docname": "normative_rules/rules/matching",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "A judged item is valid if it breaks no rule.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "matching.validity.breaks",
+        "matching.validity.judged"
+      ],
+      "words": "valid"
+    },
+    "nxdl.class.application": {
+      "docname": "normative_rules/rules/nxdl",
+      "encoded-by": "``category`` in ``nxdl.xsd``",
+      "kind": "definition",
+      "source": "#1687 (question 18)",
+      "statement": "An application definition is a NeXus definition with ``category=\"application\"``, in any folder.",
+      "status": "proposed",
+      "uses": [
+        "nxdl.class.definition"
+      ],
+      "words": "application definition, application definitions"
+    },
+    "nxdl.class.base": {
+      "docname": "normative_rules/rules/nxdl",
+      "encoded-by": "``category`` in ``nxdl.xsd``",
+      "kind": "definition",
+      "source": "#1687 (question 18)",
+      "statement": "A base class is a NeXus definition with ``category=\"base\"``, in any folder. The class of a group is a base class if it is equal to the name of a base class.",
+      "status": "proposed",
+      "uses": [
+        "nxdl.class.definition"
+      ],
+      "words": "base class, base classes"
+    },
+    "nxdl.class.definition": {
+      "docname": "normative_rules/rules/nxdl",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "A NeXus definition is what one NXDL file defines, in one release of the NeXus definitions. A comparison of a data file with NeXus definitions is always for one release.",
+      "status": "proposed",
+      "uses": [],
+      "words": "NeXus definition, NeXus definitions"
+    },
+    "nxdl.class.inheritance": {
+      "docname": "normative_rules/rules/nxdl",
+      "encoded-by": "``extends`` in ``nxdl.xsd``",
+      "kind": "definition",
+      "source": "not a question of #1687",
+      "statement": "A NeXus item belongs to the NeXus definition, or to the other NeXus item, that directly contains it. A NeXus group in a ``choice`` belongs to what contains the ``choice``. If a NeXus definition extends another one, what belongs to the extended one also belongs to it. If both contain a NeXus item of the same kind with the same name (or both without a name) and, for a NeXus group, the same type, these are one NeXus item: what belongs to one of them belongs to it.",
+      "status": "proposed",
+      "uses": [
+        "matching.item.kind",
+        "nxdl.class.definition",
+        "nxdl.item.kinds"
+      ],
+      "words": "belongs to, belong to"
+    },
+    "nxdl.ignore-extra.values": {
+      "docname": "normative_rules/rules/nxdl",
+      "encoded-by": "``ignoreExtraGroups``, ``ignoreExtraFields`` and\n``ignoreExtraAttributes`` in ``nxdl.xsd``",
+      "kind": "definition",
+      "source": "#1687 (questions 6 and 16); inheritance is not a question of #1687",
+      "statement": "A base class ignores extra groups if ``ignoreExtraGroups`` is true in its own NXDL file. It ignores extra fields if ``ignoreExtraFields`` is true there, and it ignores extra attributes if ``ignoreExtraAttributes`` is true there. The value in the NXDL file of a class that it extends has no effect.",
+      "status": "proposed",
+      "uses": [
+        "nxdl.class.base"
+      ],
+      "words": "ignores extra groups, ignores extra fields, ignores extra attributes"
+    },
+    "nxdl.item.kinds": {
+      "docname": "normative_rules/rules/nxdl",
+      "kind": "definition",
+      "source": "#1687",
+      "statement": "A NeXus item is a group, field, attribute or link that an NXDL file declares, also inside a ``choice``. A NeXus group is a NeXus item that is a group. A NeXus link is a NeXus item that is a link.",
+      "status": "proposed",
+      "uses": [],
+      "words": "NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links"
+    },
+    "nxdl.item.name-type": {
+      "docname": "normative_rules/rules/nxdl",
+      "encoded-by": "``nameType`` in ``nxdl.xsd``",
+      "kind": "definition",
+      "source": "#1687 (question 17), ``nameType`` in ``nxdl.xsd``",
+      "statement": "A NeXus item with ``nameType=\"specified\"`` allows the name that is equal to its own name. With ``nameType=\"any\"``, it allows the name of each item. With ``nameType=\"partial\"``, it allows the name that results if each sequence of capital letters is replaced by other characters or by nothing. Without ``nameType``, a NeXus group without ``name`` has ``nameType=\"any\"``, and each other NeXus item has ``nameType=\"specified\"``. A NeXus group in a ``choice`` has the name of the ``choice``.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "nxdl.item.kinds"
+      ],
+      "words": "allows the name"
+    },
+    "storage.hdf4.group.class": {
+      "docname": "normative_rules/rules/storage/hdf4",
+      "kind": "definition",
+      "source": ":ref:`Fileformat-Mapping-HDF`; not a question of #1687",
+      "statement": "In an HDF4 file, the class of a group is the class of its vgroup. A vgroup with an empty class is a group without a class. The class of the root group is the value of the global attribute ``NX_class``, without null characters at the end. Without this attribute, it is :ref:`NXroot`.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group"
+      ]
+    },
+    "storage.hdf4.group.name": {
+      "docname": "normative_rules/rules/storage/hdf4",
+      "kind": "definition",
+      "source": ":ref:`Fileformat-Mapping-HDF`; not a question of #1687",
+      "statement": "In an HDF4 file, the name of a group is the name of its vgroup. A vgroup with an empty name is a group without a name. The root group has no name. The name of a field is the name of its SDS.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group"
+      ]
+    },
+    "storage.hdf4.item.kinds": {
+      "docname": "normative_rules/rules/storage/hdf4",
+      "kind": "definition",
+      "source": ":ref:`Fileformat-Mapping-HDF`; files of the NeXus API 4.4.3; not a question\nof #1687",
+      "statement": "In an HDF4 file, a group is a vgroup, a field is a scientific data set (SDS), and an attribute is an attribute of a vgroup or an SDS. The objects of :ref:`storage.hdf4.item.link` are links. The root group contains the vgroups and the SDSs that are in no other group, and its attributes are the global attributes of the file. A vgroup with the class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``, ``RIG0.0`` or ``RI0.0``, and a coordinate variable of the HDF4 library, are not items.",
+      "status": "proposed",
+      "uses": [
+        "content.item.kinds",
+        "content.root.group",
+        "storage.hdf4.item.link"
+      ]
+    },
+    "storage.hdf4.item.link": {
+      "docname": "normative_rules/rules/storage/hdf4",
+      "kind": "definition",
+      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "statement": "In an HDF4 file, a vgroup with the class ``NAPIlink`` and an SDS with the attribute ``NAPIlink`` are links. Their own name is the name of the link. The two numbers in their attribute ``NAPIlink`` are the tag and the reference number of the target. A vgroup or an SDS that is in more than one group is a link in each of these groups, except in the group in the path that its attribute ``target`` gives.",
+      "status": "proposed",
+      "uses": []
+    },
+    "storage.hdf4.item.properties": {
+      "docname": "normative_rules/rules/storage/hdf4",
+      "kind": "definition",
+      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "statement": "The global attribute ``NX_class`` and the HDF4 attributes ``units``, ``target`` and ``NAPIlink`` are not attributes of the content. They hold the class of the root group, the units of a field and the target of a link.",
+      "status": "proposed",
+      "uses": [
+        "content.file.content",
+        "content.root.group"
+      ]
+    },
+    "storage.hdf5.group.class": {
+      "docname": "normative_rules/rules/storage/hdf5",
+      "kind": "definition",
+      "source": ":ref:`Fileformat-Mapping-HDF`; #1687 (questions 8, 12 and 19)",
+      "statement": "In an HDF5 file, the class of a group is the value of its HDF5 attribute ``NX_class``. A group without this attribute has no class, but a root group without it has the class :ref:`NXroot`. A group with a value that :ref:`storage.hdf5.group.class-value` does not allow has a class that is not a base class.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group",
+        "nxdl.class.base",
+        "storage.hdf5.group.class-value"
+      ]
+    },
+    "storage.hdf5.group.class-value": {
+      "docname": "normative_rules/rules/storage/hdf5",
+      "kind": "rule",
+      "source": "#1687 (question 19)",
+      "statement": "A group in an HDF5 file that has the HDF5 attribute ``NX_class`` MUST have one string that is not empty as the value of this attribute, as a scalar or as an array with one element.",
+      "status": "proposed",
+      "uses": []
+    },
+    "storage.hdf5.item.kinds": {
+      "docname": "normative_rules/rules/storage/hdf5",
+      "kind": "definition",
+      "source": ":ref:`Fileformat-Mapping-HDF`; not a question of #1687",
+      "statement": "In an HDF5 file, a group is an HDF5 group, a field is an HDF5 dataset, and an attribute is an HDF5 attribute. The root group is the HDF5 root group.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group"
+      ]
+    },
+    "storage.hdf5.item.properties": {
+      "docname": "normative_rules/rules/storage/hdf5",
+      "kind": "definition",
+      "source": ":ref:`Fileformat-Mapping-HDF`; not a question of #1687",
+      "statement": "The HDF5 attributes ``NX_class``, ``units`` and ``target`` are not attributes of the content. They hold the class of a group, the units of a field and the target of a link.",
+      "status": "proposed",
+      "uses": [
+        "content.file.content"
+      ]
+    },
+    "storage.xml.group.class": {
+      "docname": "normative_rules/rules/storage/xml",
+      "kind": "definition",
+      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "statement": "In an XML file, the class of a group is the name of its element.",
+      "status": "proposed",
+      "uses": []
+    },
+    "storage.xml.group.name": {
+      "docname": "normative_rules/rules/storage/xml",
+      "kind": "definition",
+      "source": "files of the NeXus API 4.4.3; #1687 (question 11)",
+      "statement": "In an XML file, the name of a group is the value of its XML attribute ``name``. A group with an empty value is a group without a name. Without this XML attribute, the root group has no name. The name of a field is the name of its element.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group"
+      ]
+    },
+    "storage.xml.item.kinds": {
+      "docname": "normative_rules/rules/storage/xml",
+      "kind": "definition",
+      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "statement": "In an XML file, the root group is the element ``NXroot``. An element in a group is a link if its name is ``NAPIlink``. Otherwise, it is a group if it has the XML attribute ``name``, and a field if it does not. An attribute is an XML attribute of a group or a field.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group"
+      ]
+    },
+    "storage.xml.item.link": {
+      "docname": "normative_rules/rules/storage/xml",
+      "kind": "definition",
+      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "statement": "In an XML file, the target of a link is the value of the XML attribute ``target`` of its element. The name of a link is the value of its XML attribute ``name``. Without this XML attribute, it is the name of the target.",
+      "status": "proposed",
+      "uses": []
+    },
+    "storage.xml.item.properties": {
+      "docname": "normative_rules/rules/storage/xml",
+      "kind": "definition",
+      "source": "files of the NeXus API 4.4.3; not a question of #1687",
+      "statement": "The XML attributes ``name``, ``NX_class``, ``NAPItype``, ``units`` and ``target``, and those that declare or use an XML namespace, are not attributes of the content. ``NAPItype`` holds the data type and the shape of a field. ``NX_class`` has no effect.",
+      "status": "proposed",
+      "uses": [
+        "content.file.content"
+      ]
+    },
+    "storage.zarr.group.class": {
+      "docname": "normative_rules/rules/storage/zarr",
+      "kind": "definition",
+      "source": "#1687 (questions 8 and 19), as for HDF5",
+      "statement": "In a Zarr hierarchy, the class of a group is the value of its user attribute ``NX_class``. A group without this attribute has no class, but a root group without it has the class :ref:`NXroot`. A group with a value that :ref:`storage.zarr.group.class-value` does not allow has a class that is not a base class.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group",
+        "nxdl.class.base",
+        "storage.zarr.group.class-value"
+      ]
+    },
+    "storage.zarr.group.class-value": {
+      "docname": "normative_rules/rules/storage/zarr",
+      "kind": "rule",
+      "source": "#1687 (question 19), as for HDF5",
+      "statement": "A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have one string that is not empty as the value of this attribute, as a string or as a list with one element.",
+      "status": "proposed",
+      "uses": []
+    },
+    "storage.zarr.item.kinds": {
+      "docname": "normative_rules/rules/storage/zarr",
+      "kind": "definition",
+      "source": "not a question of #1687; see #1670",
+      "statement": "In a Zarr hierarchy, a group is a Zarr group, a field is a Zarr array, and an attribute is a user attribute of a Zarr group or a Zarr array. The root group is the root of the hierarchy.",
+      "status": "proposed",
+      "uses": [
+        "content.root.group"
+      ]
+    },
+    "storage.zarr.item.properties": {
+      "docname": "normative_rules/rules/storage/zarr",
+      "kind": "definition",
+      "source": "not a question of #1687",
+      "statement": "The user attributes ``NX_class``, ``units`` and ``target`` are not attributes of the content. They hold the class of a group, the units of a field and the target of a link.",
+      "status": "proposed",
+      "uses": [
+        "content.file.content"
+      ]
+    },
+    "vocab.default.last-group": {
+      "docname": "normative_rules/rules/vocab",
+      "kind": "rule",
+      "source": "#1687 (question 14); ``NXentry`` as the last group is in :doc:`/datarules`",
+      "statement": "The attribute ``default`` MUST be the name of a group in the same group, and this group has the class :ref:`NXdata`, the class :ref:`NXentry`, or an attribute ``default`` for which this rule is true.",
+      "status": "proposed",
+      "uses": []
+    }
+  }
+}

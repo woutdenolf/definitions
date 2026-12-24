@@ -1,0 +1,40 @@
+=======
+Storage
+=======
+
+How a file format holds the content. Each file format has its own page:
+
+.. toctree::
+   :maxdepth: 1
+
+   hdf5
+   hdf4
+   xml
+   zarr
+
+This table summarizes the statements on these pages:
+
+====== =================== =================== ==================== ====================
+Format A group is          Its class is        Its name is          A field is
+====== =================== =================== ==================== ====================
+HDF5   an HDF5 group       the attribute       the name of the      a dataset
+                           ``NX_class``        group
+HDF4   a vgroup            the class of the    the name of the      a scientific data
+                           vgroup              vgroup               set (SDS)
+XML    an element with the the name of the     the XML attribute    an element without
+       XML attribute       element             ``name``             the XML attribute
+       ``name``                                                     ``name``
+Zarr   a Zarr group        the attribute       the name of the      a Zarr array
+                           ``NX_class``        group
+====== =================== =================== ==================== ====================
+
+The root group, and the elements and objects that hold a link, are exceptions: see the
+statements.
+
+What a format cannot hold is not a rule: a file cannot break it. Examples:
+
+- In HDF5 and Zarr, each group below the root group has a name.
+- In XML, each group has a class. The NeXus API writes a group without a class as an
+  ``NXcollection``.
+- In HDF5 and Zarr, two groups, fields or links in one group cannot have the same name.
+  In HDF4 and XML, they can.

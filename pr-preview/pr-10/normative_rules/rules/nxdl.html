@@ -1,0 +1,303 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4.2. NXDL &#8212; nexus v2026.01 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bolditalic.css?v=504f8cd9" />
+    <link rel="stylesheet" href="../../_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/rubric.css" type="text/css" />
+    <script src="../../_static/documentation_options.js?v=167d9c14"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="3.4.3. Classes and shared conventions" href="vocab.html" />
+    <link rel="prev" title="3.4.1. Content" href="content.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="vocab.html" title="3.4.3. Classes and shared conventions"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="content.html" title="3.4.1. Content"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.2. </span>NXDL</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="nxdl">
+<h1><span class="section-number">3.4.2. </span>NXDL<a class="headerlink" href="#nxdl" title="Link to this heading">¶</a></h1>
+<p>What the terms of an NXDL file mean.</p>
+<section id="nxdl.class.definition">
+<h2><span class="section-number">3.4.2.1. </span>nxdl.class.definition (definition, proposed)<a class="headerlink" href="#nxdl.class.definition" title="Link to this heading">¶</a></h2>
+<div class="nx-definition docutils container">
+<p>A <strong>NeXus definition</strong> is what one NXDL file defines, in one release of the <strong>NeXus definitions</strong>. A comparison of a data file with <strong>NeXus definitions</strong> is always for one release.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#nxdl.class.application"><span>nxdl.class.application</span></a>, <a class="reference internal" href="#nxdl.class.base"><span>nxdl.class.base</span></a>, <a class="reference internal" href="#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a></p>
+</dd>
+</dl>
+</section>
+<section id="nxdl.class.base">
+<h2><span class="section-number">3.4.2.2. </span>nxdl.class.base (definition, proposed)<a class="headerlink" href="#nxdl.class.base" title="Link to this heading">¶</a></h2>
+<div class="nx-definition docutils container">
+<p>A <strong>base class</strong> is a <a class="reference internal" href="#nxdl.class.definition"><span>NeXus definition</span></a> with <code class="docutils literal notranslate"><span class="pre">category=&quot;base&quot;</span></code>, in any folder. The class of a group is a <strong>base class</strong> if it is equal to the name of a <strong>base class</strong>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 18)</p>
+</dd>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">category</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="matching.html#matching.coverage.ignored"><span>matching.coverage.ignored</span></a>, <a class="reference internal" href="matching.html#matching.group.base-class"><span>matching.group.base-class</span></a>, <a class="reference internal" href="matching.html#matching.group.described"><span>matching.group.described</span></a>, <a class="reference internal" href="#nxdl.ignore-extra.values"><span>nxdl.ignore-extra.values</span></a>, <a class="reference internal" href="storage/hdf5.html#storage.hdf5.group.class"><span>storage.hdf5.group.class</span></a>, <a class="reference internal" href="storage/zarr.html#storage.zarr.group.class"><span>storage.zarr.group.class</span></a></p>
+</dd>
+</dl>
+</section>
+<p>A class name without an NXDL file, such as a typing error, is thus not a base class.</p>
+<section id="nxdl.class.application">
+<h2><span class="section-number">3.4.2.3. </span>nxdl.class.application (definition, proposed)<a class="headerlink" href="#nxdl.class.application" title="Link to this heading">¶</a></h2>
+<div class="nx-definition docutils container">
+<p>An <strong>application definition</strong> is a <a class="reference internal" href="#nxdl.class.definition"><span>NeXus definition</span></a> with <code class="docutils literal notranslate"><span class="pre">category=&quot;application&quot;</span></code>, in any folder.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 18)</p>
+</dd>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">category</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="matching.html#matching.position.application"><span>matching.position.application</span></a></p>
+</dd>
+</dl>
+</section>
+<section id="nxdl.item.kinds">
+<h2><span class="section-number">3.4.2.4. </span>nxdl.item.kinds (definition, proposed)<a class="headerlink" href="#nxdl.item.kinds" title="Link to this heading">¶</a></h2>
+<div class="nx-definition docutils container">
+<p>A <strong>NeXus item</strong> is a group, field, attribute or link that an NXDL file declares, also inside a <code class="docutils literal notranslate"><span class="pre">choice</span></code>. A <strong>NeXus group</strong> is a <strong>NeXus item</strong> that is a group. A <strong>NeXus link</strong> is a <strong>NeXus item</strong> that is a link.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="matching.html#matching.item.kind"><span>matching.item.kind</span></a>, <a class="reference internal" href="matching.html#matching.item.match"><span>matching.item.match</span></a>, <a class="reference internal" href="matching.html#matching.position.candidate"><span>matching.position.candidate</span></a>, <a class="reference internal" href="matching.html#matching.position.corresponds"><span>matching.position.corresponds</span></a>, <a class="reference internal" href="#nxdl.class.inheritance"><span>nxdl.class.inheritance</span></a>, <a class="reference internal" href="#nxdl.item.name-type"><span>nxdl.item.name-type</span></a></p>
+</dd>
+</dl>
+</section>
+<section id="nxdl.class.inheritance">
+<h2><span class="section-number">3.4.2.5. </span>nxdl.class.inheritance (definition, proposed)<a class="headerlink" href="#nxdl.class.inheritance" title="Link to this heading">¶</a></h2>
+<div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a> <strong>belongs to</strong> the <a class="reference internal" href="#nxdl.class.definition"><span>NeXus definition</span></a>, or to the other <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a>, that directly contains it. A <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus group</span></a> in a <code class="docutils literal notranslate"><span class="pre">choice</span></code> <strong>belongs to</strong> what contains the <code class="docutils literal notranslate"><span class="pre">choice</span></code>. If a <a class="reference internal" href="#nxdl.class.definition"><span>NeXus definition</span></a> extends another one, what <strong>belongs to</strong> the extended one also <strong>belongs to</strong> it. If both contain a <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a> of the same <a class="reference internal" href="matching.html#matching.item.kind"><span>kind</span></a> with the same name (or both without a name) and, for a <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus group</span></a>, the same type, these are one <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a>: what <strong>belongs to</strong> one of them <strong>belongs to</strong> it.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p>not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">extends</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="matching.html#matching.position.candidate"><span>matching.position.candidate</span></a></p>
+</dd>
+</dl>
+</section>
+<p>Example: <a class="reference internal" href="../../classes/base_classes/NXcollection.html#nxcollection"><span class="std std-ref">NXcollection</span></a> extends <a class="reference internal" href="../../classes/base_classes/NXobject.html#nxobject"><span class="std std-ref">NXobject</span></a>, which contains a group of type
+<code class="docutils literal notranslate"><span class="pre">NXdata</span></code>. This NeXus group thus belongs to <code class="docutils literal notranslate"><span class="pre">NXcollection</span></code>.</p>
+<section id="nxdl.item.name-type">
+<h2><span class="section-number">3.4.2.6. </span>nxdl.item.name-type (definition, proposed)<a class="headerlink" href="#nxdl.item.name-type" title="Link to this heading">¶</a></h2>
+<div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a> with <code class="docutils literal notranslate"><span class="pre">nameType=&quot;specified&quot;</span></code> <strong>allows the name</strong> that is equal to its own name. With <code class="docutils literal notranslate"><span class="pre">nameType=&quot;any&quot;</span></code>, it <strong>allows the name</strong> of each <a class="reference internal" href="content.html#content.item.kinds"><span>item</span></a>. With <code class="docutils literal notranslate"><span class="pre">nameType=&quot;partial&quot;</span></code>, it <strong>allows the name</strong> that results if each sequence of capital letters is replaced by other characters or by nothing. Without <code class="docutils literal notranslate"><span class="pre">nameType</span></code>, a <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus group</span></a> without <code class="docutils literal notranslate"><span class="pre">name</span></code> has <code class="docutils literal notranslate"><span class="pre">nameType=&quot;any&quot;</span></code>, and each other <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus item</span></a> has <code class="docutils literal notranslate"><span class="pre">nameType=&quot;specified&quot;</span></code>. A <a class="reference internal" href="#nxdl.item.kinds"><span>NeXus group</span></a> in a <code class="docutils literal notranslate"><span class="pre">choice</span></code> has the name of the <code class="docutils literal notranslate"><span class="pre">choice</span></code>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (question 17), <code class="docutils literal notranslate"><span class="pre">nameType</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
+</dd>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">nameType</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="matching.html#matching.item.match"><span>matching.item.match</span></a></p>
+</dd>
+</dl>
+</section>
+<p>The text in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> says “any name not already used in group”. Here, this does not
+reserve the names of the other NeXus items: see the example at
+<a class="reference internal" href="matching.html#matching.item.match"><span class="std std-ref">matching.item.match</span></a>.</p>
+<section id="nxdl.ignore-extra.values">
+<h2><span class="section-number">3.4.2.7. </span>nxdl.ignore-extra.values (definition, proposed)<a class="headerlink" href="#nxdl.ignore-extra.values" title="Link to this heading">¶</a></h2>
+<div class="nx-definition docutils container">
+<p>A <a class="reference internal" href="#nxdl.class.base"><span>base class</span></a> <strong>ignores extra groups</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code> is true in its own NXDL file. It <strong>ignores extra fields</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code> is true there, and it <strong>ignores extra attributes</strong> if <code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code> is true there. The value in the NXDL file of a class that it extends has no effect.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Source<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a> (questions 6 and 16); inheritance is not a question of <a class="reference external" href="https://github.com/nexusformat/definitions/issues/1687">#1687</a></p>
+</dd>
+<dt class="field-even">Encoded by<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code>, <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code> in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="matching.html#matching.coverage.ignored"><span>matching.coverage.ignored</span></a></p>
+</dd>
+</dl>
+</section>
+<p>These values say which items NeXus ignores: see <a class="reference internal" href="matching.html#matching.coverage.ignored"><span class="std std-ref">matching.coverage.ignored</span></a>. They
+do not say which warnings a validator gives.</p>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">3.4.2. NXDL</a><ul>
+<li><a class="reference internal" href="#nxdl.class.definition">3.4.2.1. nxdl.class.definition (definition, proposed)</a></li>
+<li><a class="reference internal" href="#nxdl.class.base">3.4.2.2. nxdl.class.base (definition, proposed)</a></li>
+<li><a class="reference internal" href="#nxdl.class.application">3.4.2.3. nxdl.class.application (definition, proposed)</a></li>
+<li><a class="reference internal" href="#nxdl.item.kinds">3.4.2.4. nxdl.item.kinds (definition, proposed)</a></li>
+<li><a class="reference internal" href="#nxdl.class.inheritance">3.4.2.5. nxdl.class.inheritance (definition, proposed)</a></li>
+<li><a class="reference internal" href="#nxdl.item.name-type">3.4.2.6. nxdl.item.name-type (definition, proposed)</a></li>
+<li><a class="reference internal" href="#nxdl.ignore-extra.values">3.4.2.7. nxdl.ignore-extra.values (definition, proposed)</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="content.html"
+                          title="previous chapter"><span class="section-number">3.4.1. </span>Content</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="vocab.html"
+                          title="next chapter"><span class="section-number">3.4.3. </span>Classes and shared conventions</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/definitions/issues/new">Get help</a></p>
+    <ul class="this-page-menu">
+    <style>
+		  .avatar-container {
+		    display: flex;
+		    align-items: center;
+		  }
+		
+		  .avatar {
+		    width: 32px;
+		    height: 32px;
+		    border-radius: 50%;
+		    margin-right: 5px;
+		  }
+		</style>
+		
+    
+    
+		<div class="avatar-container">
+      
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<div id="google_search" style="display: none">
+	<hr />
+	<h3>Google search</h3>
+	<form method="get" action="https://www.google.com/search">
+		<table border="0" align="center" cellpadding="0">
+			<tr>
+				<td>
+					<input type="text"   name="q" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td align="center" style="font-size:75%">
+					<input type="radio"  name="sitesearch" value="" />global
+					<input type="radio"  name="sitesearch"
+						value="manual.nexusformat.org" 
+						checked />NeXus manual
+					<input type="submit" value="Go" />
+					<br />
+				</td>
+			</tr>
+		</table>
+	</form>                                
+</div>
+<script type="text/javascript">$('#google_search').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="vocab.html" title="3.4.3. Classes and shared conventions"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="content.html" title="3.4.1. Content"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>Normative Rules</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.2. </span>NXDL</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; <a href="../../copyright.html">Copyright</a> 1996-2026, NIAC, https://www.nexusformat.org.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

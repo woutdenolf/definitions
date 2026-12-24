@@ -1,0 +1,97 @@
+.. _NormativeRules-Using:
+
+=============================
+Using and changing the rules
+=============================
+
+Is a statement about NeXus true?
+################################
+
+1. Say which :ref:`layer <NormativeRules-Layers>` the statement is about. Split it if it
+   is about more than one.
+2. Find the :ref:`place <NormativeRules-Places>`, and search its page. The answer can
+   need more than one statement: follow "Used by". If a word is not clear, follow the
+   link to its definition.
+3. Read the status of what you find:
+
+==================== ===================================================================
+You find             Then
+==================== ===================================================================
+a decided statement  It is the answer, unless another text of NeXus disagrees (see
+                     below). Cite its ID.
+a proposed statement It is not decided. The other chapters and the NXDL files apply. Say
+                     what is proposed, and cite its ID.
+nothing              NeXus has no rule for it here. The other chapters and the NXDL
+                     files apply. Do not conclude that it is allowed or forbidden. If
+                     they are not clear, open an issue.
+==================== ===================================================================
+
+If a decided statement and another text of NeXus disagree, open an issue. The other text
+applies until the NIAC gives the statements on that topic precedence.
+
+To cite a statement in this manual, use its ID as the target:
+``:ref:`content.group.class``` gives :ref:`content.group.class`. Elsewhere, use its
+address in :ref:`NormativeRules-List`.
+
+Add or change a statement
+#########################
+
+1. Open an issue with an example file and the possible answers.
+2. Check that it :ref:`needs a statement <NormativeRules-NoStatement>`. Find the place,
+   and look for statements on the same subject. Change one of them if you can, instead
+   of adding an exception somewhere else.
+3. Decide the kind. If a file can break it, it is a rule. If it says what a word means,
+   it is a definition.
+4. Write one sentence with one key word for a rule. Start with the item that the rule is
+   about. Write an exception in the rule itself.
+5. Use a defined word in its defined meaning only, and do not use another word for the
+   same thing. If you need a new word, add a definition.
+6. If you change a definition, read each statement in its list "Used by".
+7. Give the issue as the source. Add an example that breaks the rule.
+8. If the change is about the name or the class of a group, update
+   ``rules/matching_groups.csv``. If it is the first statement of a topic, update the
+   table in :ref:`NormativeRules-Scope`.
+9. Search the ID and the question number (for example "question 1") in this chapter, and
+   update what depends on it.
+10. Run ``make test`` and ``make prepare html``.
+
+The syntax is in ``dev_tools/ext/nxrules.py``. Example:
+
+.. code-block:: rst
+
+   .. rule:: content.group.class
+      :source: #1687 (question 1)
+
+      <the statement>
+
+   .. case::
+      :breaks: content.group.class
+
+      <a small file>
+
+If a page becomes too long, split it. The IDs do not change.
+
+The ID and the status:
+
+- A proposed statement can change freely.
+- The meaning of a decided statement does not change. For another meaning, set its
+  status to ``withdrawn``, and add a statement with a new ID.
+- An ID is never used again.
+- Only a decision of the NIAC sets the status to ``decided``.
+
+Do two statements contradict each other?
+########################################
+
+The build of the manual fails if:
+
+- two definitions define the same word, or two statements have the same ID;
+- definitions use each other in a circle;
+- a decided statement uses a statement that is not decided, or any statement uses a
+  withdrawn one;
+- a file can break a rule, but no example does.
+
+The tests fail if the table in :ref:`NormativeRules-Overview` has a gap, has two results
+for the same group, or disagrees with a key word.
+
+These checks cannot find each contradiction. A reviewer thus also reads the other
+statements on the same page, those that use the same words, and the examples.
