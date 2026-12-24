@@ -1,9 +1,9 @@
-=================================
-Model: what a NeXus class can say
-=================================
+==========================================
+Model: how a NeXus class describes a group
+==========================================
 
-What a NeXus definition can say about a NeXus class, in any language.
-:doc:`nxdl` says how an NXDL file writes it.
+How a NeXus class describes a group, for example with NeXus items. This does not depend
+on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file writes it.
 
 .. term:: model.item.name
    :words: NeXus name, NeXus names

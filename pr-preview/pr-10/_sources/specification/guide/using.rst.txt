@@ -11,7 +11,7 @@ Is a statement about NeXus true?
    about the meaning or about how it is written. Split it if it is about more than one.
 2. Find the :ref:`place <Specification-Places>`, and search its page. The answer can
    need more than one statement: follow "Uses" and "Used by". If a word is not clear,
-   follow the link to its meaning.
+   follow the hyperlink to its meaning.
 3. Read the status of what you find:
 
 ==================== ===================================================================
@@ -52,7 +52,7 @@ Add or change a statement
 5. Write short sentences with plain words. Write cases, conditions and parts as a bullet
    list, if the list cannot become longer. Put one of them in each bullet, without
    overlap, and do not combine them with "and" or "or". Use a defined word in its
-   defined meaning only, also outside the statements: each one becomes a link. Do not
+   defined meaning only, also outside the statements: it can become a hyperlink. Do not
    use another word for the same thing. If you need a new
    word, add a term, or add it to the :ref:`basic words <Specification-BasicWords>`.
 6. If you change a term, read each statement in its list "Used by".
@@ -62,7 +62,7 @@ Add or change a statement
    statement is not ready. Write this code in ``dev_tools/tests/test_rule_examples.py``,
    which checks the expected result of each example.
 8. Do not repeat or summarize a statement in other text: the text would not change with
-   the statement. Link to its ID, or show it with ``.. quote-statements:: <IDs>``.
+   the statement. Refer to its ID, or show it with ``.. quote-statements:: <IDs>``.
 9. Search the ID in this chapter and in the XSD files, and update what depends on it. If
    a part of an XSD file encodes the statement, cite the ID there:
    ``<statement>ID</statement>`` in ``<xs:appinfo>``.
@@ -109,7 +109,7 @@ The ID and the status:
   its status to ``withdrawn``, and add a statement with a new ID.
 - The ID of a withdrawn statement is never used again.
 - Only a decision of the NIAC sets the status to ``decided``. Then add the option
-  ``:decision:`` with a link to that decision. The `constitution of the NIAC
+  ``:decision:`` with a hyperlink to that decision. The `constitution of the NIAC
   <https://www.nexusformat.org/NIAC.html#constitution>`__ says how it decides.
 
 Write for the whole of NeXus

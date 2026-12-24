@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.4. NXDL: how an NXDL file writes what a NeXus class can say &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.4. NXDL: how an NXDL file writes a NeXus class &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
@@ -30,7 +30,7 @@
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
     <link rel="next" title="3.4.5. NeXus classes and shared conventions" href="vocab.html" />
-    <link rel="prev" title="3.4.3. Model: what a NeXus class can say" href="model.html" /> 
+    <link rel="prev" title="3.4.3. Model: how a NeXus class describes a group" href="model.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -42,12 +42,12 @@
           <a href="vocab.html" title="3.4.5. NeXus classes and shared conventions"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="model.html" title="3.4.3. Model: what a NeXus class can say"
+          <a href="model.html" title="3.4.3. Model: how a NeXus class describes a group"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.4. </span>NXDL: how an NXDL file writes what a NeXus class can say</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.4. </span>NXDL: how an NXDL file writes a NeXus class</a></li> 
       </ul>
     </div>  
 
@@ -56,11 +56,11 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <section id="nxdl-how-an-nxdl-file-writes-what-a-nexus-class-can-say">
-<h1><span class="section-number">3.4.4. </span>NXDL: how an NXDL file writes what a NeXus class can say<a class="headerlink" href="#nxdl-how-an-nxdl-file-writes-what-a-nexus-class-can-say" title="Link to this heading">¶</a></h1>
-<p>See <a class="reference internal" href="model.html"><span class="doc">Model: what a NeXus class can say</span></a> for what each part means.</p>
+  <section id="nxdl-how-an-nxdl-file-writes-a-nexus-class">
+<h1><span class="section-number">3.4.4. </span>NXDL: how an NXDL file writes a NeXus class<a class="headerlink" href="#nxdl-how-an-nxdl-file-writes-a-nexus-class" title="Link to this heading">¶</a></h1>
+<p>See <a class="reference internal" href="model.html"><span class="doc">Model: how a NeXus class describes a group</span></a> for what each part means.</p>
 <section class="nx-statement nx-term" id="nxdl.class.file">
-<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write what a NeXus class says?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-class" title="The statement is about: a whole NeXus class"><span>class</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-name-file" title="The statement is about: a file as a whole"><span>file</span></a><a class="headerlink" href="#nxdl.class.file" title="Link to this heading">¶</a></h2>
+<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write a NeXus class?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-class" title="The statement is about: a whole NeXus class"><span>class</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-name-file" title="The statement is about: a file as a whole"><span>file</span></a><a class="headerlink" href="#nxdl.class.file" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../guide/reading.html#label-term" title="A term says what a word means, or what a part of a file is. A file cannot break it. If it defines a word, the word is after “Defines” at the top."><span>Term</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../guide/reading.html#label-proposed" title="proposed: the NIAC has not approved it. It does not apply. Its text and its ID can change, and it can disappear. If you cite it, also give the release of NeXus."><span>proposed</span></a></span></p>
 <div class="docutils container">
 <p>An NXDL file holds one <a class="nx-term reference internal" href="model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus definition</span></a>. These XML attributes of its root element say:</p>
@@ -87,7 +87,7 @@
 </details>
 </section>
 <section class="nx-statement nx-term" id="nxdl.item.kinds">
-<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write what a NeXus class says?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-item" title="The statement is about: more than one kind of item"><span>item</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-name-kinds" title="The statement is about: the different kinds, such as group, field, attribute and link"><span>kinds</span></a><a class="headerlink" href="#nxdl.item.kinds" title="Link to this heading">¶</a></h2>
+<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write a NeXus class?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-item" title="The statement is about: more than one kind of item"><span>item</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-name-kinds" title="The statement is about: the different kinds, such as group, field, attribute and link"><span>kinds</span></a><a class="headerlink" href="#nxdl.item.kinds" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../guide/reading.html#label-term" title="A term says what a word means, or what a part of a file is. A file cannot break it. If it defines a word, the word is after “Defines” at the top."><span>Term</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../guide/reading.html#label-proposed" title="proposed: the NIAC has not approved it. It does not apply. Its text and its ID can change, and it can disappear. If you cite it, also give the release of NeXus."><span>proposed</span></a></span></p>
 <div class="docutils container">
 <p>In an NXDL file, each XML element <code class="docutils literal notranslate"><span class="pre">group</span></code>, <code class="docutils literal notranslate"><span class="pre">field</span></code>, <code class="docutils literal notranslate"><span class="pre">attribute</span></code> or <code class="docutils literal notranslate"><span class="pre">link</span></code> is a <a class="nx-term reference internal" href="model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus item</span></a>. It contains the <a class="nx-term reference internal" href="model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus items</span></a> in its XML element. These XML attributes say:</p>
@@ -109,7 +109,7 @@
 </details>
 </section>
 <section class="nx-statement nx-term" id="nxdl.group.choice">
-<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write what a NeXus class says?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-group" title="The statement is about: groups"><span>group</span></a>.choice<a class="headerlink" href="#nxdl.group.choice" title="Link to this heading">¶</a></h2>
+<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write a NeXus class?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-group" title="The statement is about: groups"><span>group</span></a>.choice<a class="headerlink" href="#nxdl.group.choice" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../guide/reading.html#label-term" title="A term says what a word means, or what a part of a file is. A file cannot break it. If it defines a word, the word is after “Defines” at the top."><span>Term</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../guide/reading.html#label-proposed" title="proposed: the NIAC has not approved it. It does not apply. Its text and its ID can change, and it can disappear. If you cite it, also give the release of NeXus."><span>proposed</span></a></span></p>
 <div class="docutils container">
 <p>Each <code class="docutils literal notranslate"><span class="pre">group</span></code> in the XML element <code class="docutils literal notranslate"><span class="pre">choice</span></code> is a <a class="nx-term reference internal" href="model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus group</span></a>. Its <a class="nx-term reference internal" href="model.html#model.item.name" title="A NeXus name is a text that is meant to tell a part of NeXus apart from other parts."><span>NeXus name</span></a> is the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code> of the <code class="docutils literal notranslate"><span class="pre">choice</span></code>. The <a class="nx-term reference internal" href="model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus definition</span></a> or the <a class="nx-term reference internal" href="model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus item</span></a> that has the <code class="docutils literal notranslate"><span class="pre">choice</span></code> in its XML element directly contains this <a class="nx-term reference internal" href="model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus group</span></a>.</p>
@@ -132,7 +132,7 @@
 </details>
 </section>
 <section class="nx-statement nx-term" id="nxdl.item.name-type">
-<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write what a NeXus class says?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-item" title="The statement is about: more than one kind of item"><span>item</span></a>.name-type<a class="headerlink" href="#nxdl.item.name-type" title="Link to this heading">¶</a></h2>
+<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write a NeXus class?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-item" title="The statement is about: more than one kind of item"><span>item</span></a>.name-type<a class="headerlink" href="#nxdl.item.name-type" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../guide/reading.html#label-term" title="A term says what a word means, or what a part of a file is. A file cannot break it. If it defines a word, the word is after “Defines” at the top."><span>Term</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../guide/reading.html#label-proposed" title="proposed: the NIAC has not approved it. It does not apply. Its text and its ID can change, and it can disappear. If you cite it, also give the release of NeXus."><span>proposed</span></a></span></p>
 <div class="docutils container">
 <p>The XML attribute <code class="docutils literal notranslate"><span class="pre">nameType</span></code> says which <a class="nx-term reference internal" href="content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts."><span>names</span></a> a <a class="nx-term reference internal" href="model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus item</span></a> allows:</p>
@@ -166,7 +166,7 @@
 </details>
 </section>
 <section class="nx-statement nx-term" id="nxdl.class.ignore">
-<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write what a NeXus class says?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-class" title="The statement is about: a whole NeXus class"><span>class</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-name-ignore" title="The statement is about: what a base class can ignore"><span>ignore</span></a><a class="headerlink" href="#nxdl.class.ignore" title="Link to this heading">¶</a></h2>
+<h2><a class="nx-term reference internal" href="../guide/levels.html#label-nxdl" title="Question: How does an NXDL file write a NeXus class?"><span>nxdl</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-class" title="The statement is about: a whole NeXus class"><span>class</span></a>.<a class="nx-term reference internal" href="../guide/levels.html#label-name-ignore" title="The statement is about: what a base class can ignore"><span>ignore</span></a><a class="headerlink" href="#nxdl.class.ignore" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../guide/reading.html#label-term" title="A term says what a word means, or what a part of a file is. A file cannot break it. If it defines a word, the word is after “Defines” at the top."><span>Term</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../guide/reading.html#label-proposed" title="proposed: the NIAC has not approved it. It does not apply. Its text and its ID can change, and it can disappear. If you cite it, also give the release of NeXus."><span>proposed</span></a></span></p>
 <div class="docutils container">
 <p>What a <a class="nx-term reference internal" href="model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the NeXus name of a base class."><span>base class</span></a> ignores is in the XML attributes of the root element of its own NXDL file:</p>
@@ -209,7 +209,7 @@
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.4. NXDL: how an NXDL file writes what a NeXus class can say</a><ul>
+<li><a class="reference internal" href="#">3.4.4. NXDL: how an NXDL file writes a NeXus class</a><ul>
 <li><a class="reference internal" href="#nxdl.class.file">nxdl.class.file</a></li>
 <li><a class="reference internal" href="#nxdl.item.kinds">nxdl.item.kinds</a></li>
 <li><a class="reference internal" href="#nxdl.group.choice">nxdl.group.choice</a></li>
@@ -224,7 +224,7 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="model.html"
-                          title="previous chapter"><span class="section-number">3.4.3. </span>Model: what a NeXus class can say</a></p>
+                          title="previous chapter"><span class="section-number">3.4.3. </span>Model: how a NeXus class describes a group</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
@@ -303,12 +303,12 @@
           <a href="vocab.html" title="3.4.5. NeXus classes and shared conventions"
              >next</a> |</li>
         <li class="right" >
-          <a href="model.html" title="3.4.3. Model: what a NeXus class can say"
+          <a href="model.html" title="3.4.3. Model: how a NeXus class describes a group"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.4. </span>NXDL: how an NXDL file writes what a NeXus class can say</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.4. </span>NXDL: how an NXDL file writes a NeXus class</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

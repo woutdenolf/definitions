@@ -1,6 +1,6 @@
-========================================================
-NXDL: how an NXDL file writes what a NeXus class can say
-========================================================
+===========================================
+NXDL: how an NXDL file writes a NeXus class
+===========================================
 
 See :doc:`model` for what each part means.
 

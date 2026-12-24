@@ -78,11 +78,11 @@ The place gives the level and the page of the statement:
      - Data, written as
      - :doc:`../statements/storage/index`
    * - :label:`model`
-     - What can a NeXus class say?
+     - How does a NeXus class describe a group?
      - Language, meaning
      - :doc:`../statements/model`
    * - :label:`nxdl`
-     - How does an NXDL file write what a NeXus class says?
+     - How does an NXDL file write a NeXus class?
      - Language, written as
      - :doc:`../statements/nxdl`
    * - :label:`vocab`

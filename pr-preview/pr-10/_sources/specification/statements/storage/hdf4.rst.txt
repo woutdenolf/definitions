@@ -78,6 +78,6 @@ files that have them.
 Not decided here
 ################
 
-- the attribute ``napimount``, which makes a link to another file;
+- the HDF4 attribute ``napimount``, which makes a link to another file;
 - the name and the target of a link, if the link is a vgroup or an SDS that is in more
   than one group.

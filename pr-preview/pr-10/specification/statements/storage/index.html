@@ -67,7 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="zarr.html">3.4.7.4. Zarr</a></li>
 </ul>
 </div>
-<p>What is a group, a field and an attribute?</p>
+<p>What is a <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, a <a class="nx-term reference internal" href="../content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> and an <a class="nx-term reference internal" href="../content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a>?</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 32.0%" />
@@ -193,9 +193,9 @@
 </table>
 <p>Some things are impossible in a format, so a file in that format cannot do them wrong. Examples:</p>
 <ul class="simple">
-<li><p>In HDF5 and Zarr, each group <a class="nx-term reference internal" href="../content.html#content.item.below" title="An item is below a group in these cases only:  - the group directly contains the item; - the item is an attribute of the group; - the item is an attribute of a field that the group directly contains; - the item is below another group that the group directly contains.  A link does not put the items in its target below the group that contains the link."><span>below</span></a> the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> has a name.</p></li>
+<li><p>In HDF5 and Zarr, each group <a class="nx-term reference internal" href="../content.html#content.item.below" title="An item is below a group in these cases only:  - the group directly contains the item; - the item is an attribute of the group; - the item is an attribute of a field that the group directly contains; - the item is below another group that the group directly contains.  A link does not put the items in its target below the group that contains the link."><span>below</span></a> the <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> has a <a class="nx-term reference internal" href="../content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts."><span>name</span></a>.</p></li>
 <li><p>In XML, each group has a <a class="nx-term reference internal" href="../content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a>.</p></li>
-<li><p>In HDF5 and Zarr, two groups, fields or links in one group cannot have the same name. In HDF4 and XML, they can.</p></li>
+<li><p>In HDF5 and Zarr, two groups, fields or <a class="nx-term reference internal" href="../content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>links</span></a> in one group cannot have the same name. In HDF4 and XML, they can.</p></li>
 </ul>
 </section>
 

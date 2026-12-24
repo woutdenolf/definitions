@@ -25,16 +25,16 @@ There are two kinds of statements:
 - A :label:`term` says what a word means, or what a part of a file is. A file cannot
   break it. If it defines a word, the word is after "Defines" at the top.
 
-In the whole chapter, a dotted line marks a link to the meaning of a word, to a
+In the whole chapter, a dotted line marks a hyperlink to the meaning of a word, to a
 statement or to a NeXus class. In the heading and the labels of a statement, it marks a
-link to this guide. Move the mouse over it to see the text, or click on it.
+hyperlink to this guide. Move the mouse over it to see the text, or click on it.
 
 A word in a statement is one of these:
 
 - A *key word* says how strict a rule is, such as MUST. Its meaning comes from BCP 14.
 - A *defined word* has the exact meaning that a term gives it, such as "item". Some of
-  these words occur often, such as "group" and "name". They are links only at their
-  first use in a statement.
+  these words occur often, such as "group" and "name". They are hyperlinks only at their
+  first use in a statement, or in a section of other text.
 - A *basic word* has its normal meaning in English.
 - A *word of a file format*, such as "HDF5 attribute", has the meaning that this format
   gives it.
@@ -59,9 +59,9 @@ Each statement is in a box. The label at the top says if it is a rule or a term,
 and its status. The text under the label is the statement. Only this text is
 :ref:`normative <Specification-Normative>`. Open "Details" in the box to see:
 
-- *ID*: the heading of the statement. It is a link to the address to use when you cite
-  the statement.
-- *Decision*: the link to the decision of the NIAC. A proposed statement has none.
+- *ID*: the heading of the statement. It is a hyperlink to the address to use when you
+  cite the statement.
+- *Decision*: the hyperlink to the decision of the NIAC. A proposed statement has none.
 - *Encoded by*: the parts of ``nxdl.xsd`` or ``nxdlTypes.xsd`` that cite the statement.
 - *Uses*: the statements with the defined words in this one, and those that it cites.
 - *Used by*: the opposite, the statements that use this one.
@@ -107,8 +107,8 @@ The key words of these rules give the validity of the item:
 .. quote-statements::
    check.validity.invalid check.validity.not-recommended check.validity.valid
 
-On the web page, the name of an item is a link to its validity, or to the term
-"ignored". Its class is a link to the NeXus class. The lines to which the statement
+On the web page, the name of an item is a hyperlink to its validity, or to the term
+"ignored". Its class is a hyperlink to the NeXus class. The lines to which the statement
 applies have a colored background. Only these lines have a mark at the start, which
 shows the validity:
 
