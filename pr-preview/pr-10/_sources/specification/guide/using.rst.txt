@@ -56,6 +56,8 @@ Add or change a statement
 7. Add a correct and a wrong example, with the expected result for each item: see
    :ref:`Specification-Cases`. Check that the statement is so exact that a few lines of
    code can give this result. If there can be two answers, the statement is not ready.
+   Write this code in ``dev_tools/tests/test_rule_examples.py``, which checks the
+   expected result of each example.
 8. Do not repeat or summarize a statement in other text: the text would not change with
    the statement. Link to its ID, or show it with ``.. quote-statements:: <IDs>``.
 9. Search the ID in this chapter and in the XSD files, and update what depends on it. If
