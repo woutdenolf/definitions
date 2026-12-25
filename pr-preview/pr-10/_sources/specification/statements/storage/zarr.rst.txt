@@ -51,10 +51,7 @@ These statements are for the Zarr formats 2 and 3.
    value of it for which both of these are true:
 
    - the value is one string that is not empty;
-   - the value is stored in one of these ways:
-
-     - as a string;
-     - as a list with one element.
+   - the value is stored as a string, not as a list.
 
    .. case::
       :format: zarr
@@ -62,6 +59,14 @@ These statements are for the Zarr formats 2 and 3.
 
       entry:NXentry
         data
+          @NX_class = "NXdata"
+
+   .. case::
+      :format: zarr
+      :highlight: 2, 3
+
+      entry:NXentry
+        data  # undescribed, storage.zarr.group.class-value, check.group.base-class
           @NX_class = ["NXdata"]
 
    .. case::

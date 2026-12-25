@@ -15,15 +15,14 @@ What one NeXus class says, and the conventions that NeXus classes share.
    :ref:`NXsubentry` that is not the root group MUST have a value for which both of
    these are true:
 
-   - it has one element;
-   - this element is the NeXus name of an application definition in the compared release.
+   - it is not an array;
+   - it is the NeXus name of an application definition in the compared release.
 
    .. explanation::
 
-      The value can thus be one text, or an array with one text. The field says which
-      application definition the group follows: see :ref:`check.position.application`. It
-      can be valid for one release and invalid for an older one, which does not have this
-      application definition.
+      The field says which application definition the group follows: see
+      :ref:`check.position.application`. It can be valid for one release and invalid for
+      an older one, which does not have this application definition.
 
    .. case::
       :highlight: 2
@@ -33,11 +32,10 @@ What one NeXus class says, and the conventions that NeXus classes share.
         source:NXsource
 
    .. case::
-      :highlight: 2
 
       entry:NXentry
-        definition = ["NXmx"]
-        source:NXsource
+        definition = ["NXmx"]  # vocab.definition.application
+        source:NXsource  # undescribed, check.group.described
 
    .. case::
 

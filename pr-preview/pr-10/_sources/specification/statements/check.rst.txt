@@ -85,7 +85,7 @@ Which NeXus items can describe an item
    of these are true:
 
    - it is in the compared release;
-   - the value of the field ``definition`` of the entry group has one element, which is
+   - the value of the field ``definition`` of the entry group is not an array, and is
      equal to its NeXus name.
 
    There is no application definition of the entry in these cases:

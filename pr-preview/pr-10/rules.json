@@ -983,12 +983,41 @@
         {
           "breaks": [],
           "coverage": null,
+          "text": "    @NX_class = \"NXdata\"",
+          "validity": null
+        }
+      ],
+      "format": "hdf5",
+      "line": 71,
+      "statement": "storage.hdf5.group.class-value"
+    },
+    {
+      "docname": "specification/statements/storage/hdf5",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "storage.hdf5.group.class-value",
+            "check.group.base-class"
+          ],
+          "coverage": "undescribed",
+          "text": "  data",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": null,
           "text": "    @NX_class = [\"NXdata\"]",
           "validity": null
         }
       ],
       "format": "hdf5",
-      "line": 74,
+      "line": 79,
       "statement": "storage.hdf5.group.class-value"
     },
     {
@@ -1017,7 +1046,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 82,
+      "line": 87,
       "statement": "storage.hdf5.group.class-value"
     },
     {
@@ -1038,12 +1067,41 @@
         {
           "breaks": [],
           "coverage": null,
+          "text": "    @NX_class = \"NXdata\"",
+          "validity": null
+        }
+      ],
+      "format": "zarr",
+      "line": 59,
+      "statement": "storage.zarr.group.class-value"
+    },
+    {
+      "docname": "specification/statements/storage/zarr",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "storage.zarr.group.class-value",
+            "check.group.base-class"
+          ],
+          "coverage": "undescribed",
+          "text": "  data",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": null,
           "text": "    @NX_class = [\"NXdata\"]",
           "validity": null
         }
       ],
       "format": "zarr",
-      "line": 62,
+      "line": 67,
       "statement": "storage.zarr.group.class-value"
     },
     {
@@ -1072,7 +1130,7 @@
         }
       ],
       "format": "zarr",
-      "line": 70,
+      "line": 75,
       "statement": "storage.zarr.group.class-value"
     },
     {
@@ -1098,7 +1156,7 @@
         }
       ],
       "format": null,
-      "line": 31,
+      "line": 30,
       "statement": "vocab.definition.application"
     },
     {
@@ -1111,20 +1169,24 @@
           "validity": "valid"
         },
         {
-          "breaks": [],
+          "breaks": [
+            "vocab.definition.application"
+          ],
           "coverage": "described",
           "text": "  definition = [\"NXmx\"]",
-          "validity": "valid"
+          "validity": "invalid"
         },
         {
-          "breaks": [],
-          "coverage": "described",
+          "breaks": [
+            "check.group.described"
+          ],
+          "coverage": "undescribed",
           "text": "  source:NXsource",
-          "validity": "valid"
+          "validity": "invalid"
         }
       ],
       "format": null,
-      "line": 38,
+      "line": 37,
       "statement": "vocab.definition.application"
     },
     {
@@ -1154,7 +1216,7 @@
         }
       ],
       "format": null,
-      "line": 45,
+      "line": 43,
       "statement": "vocab.definition.application"
     },
     {
@@ -1204,7 +1266,7 @@
         }
       ],
       "format": null,
-      "line": 76,
+      "line": 74,
       "statement": "vocab.default.last-group"
     },
     {
@@ -1236,7 +1298,7 @@
         }
       ],
       "format": null,
-      "line": 87,
+      "line": 85,
       "statement": "vocab.default.last-group"
     },
     {
@@ -1264,7 +1326,7 @@
         }
       ],
       "format": null,
-      "line": 95,
+      "line": 93,
       "statement": "vocab.default.last-group"
     }
   ],
@@ -1458,7 +1520,7 @@
           "url": "https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules"
         }
       ],
-      "statement": "The entry group of an item is the nearest group for which all of these are true:  - the item is below the group; - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the compared release; - the value of the field ``definition`` of the entry group has one element, which is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
+      "statement": "The entry group of an item is the nearest group for which all of these are true:  - the item is below the group; - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the compared release; - the value of the field ``definition`` of the entry group is not an array, and is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
       "status": "proposed",
       "uses": [
         "check.file.release",
@@ -2383,7 +2445,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "A group in an HDF5 file that has the HDF5 attribute ``NX_class`` MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored in one of these ways:  - as a scalar; - as an array with one element.",
+      "statement": "A group in an HDF5 file that has the HDF5 attribute ``NX_class`` MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a scalar, not as an array.",
       "status": "proposed",
       "uses": [
         "content.group.meaning",
@@ -2575,7 +2637,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored in one of these ways:  - as a string; - as a list with one element.",
+      "statement": "A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a string, not as a list.",
       "status": "proposed",
       "uses": [
         "content.group.meaning",
@@ -2658,7 +2720,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The field ``definition`` of a group with the class :ref:`NXentry` or :ref:`NXsubentry` that is not the root group MUST have a value for which both of these are true:  - it has one element; - this element is the NeXus name of an application definition in the compared release.",
+      "statement": "The field ``definition`` of a group with the class :ref:`NXentry` or :ref:`NXsubentry` that is not the root group MUST have a value for which both of these are true:  - it is not an array; - it is the NeXus name of an application definition in the compared release.",
       "status": "proposed",
       "uses": [
         "check.file.release",
