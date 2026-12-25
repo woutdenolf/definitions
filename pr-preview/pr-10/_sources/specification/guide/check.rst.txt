@@ -13,8 +13,9 @@ Check a file
 ############
 
 1. Find the release of NeXus that applies to the file. If the attribute
-   ``NeXus_release`` of the root group gives a release, use that one. If not, choose a
-   release, for example the newest one: see :ref:`check.file.release`.
+   ``NeXus_release`` of the root group gives a release, use that one. If it gives a
+   commit in the repository that ``NeXus_repository`` names, use that commit. If not,
+   choose a release, for example the newest one: see :ref:`check.file.release`.
 2. Find out how the file format stores groups, fields, attributes and links: see the
    area :doc:`storage <../statements/storage/index>`.
 3. Start with the root group, and do these steps for each item:

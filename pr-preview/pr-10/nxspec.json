@@ -113,7 +113,7 @@
         }
       ],
       "format": null,
-      "line": 115,
+      "line": 124,
       "statement": "check.item.kind"
     },
     {
@@ -133,7 +133,7 @@
         }
       ],
       "format": null,
-      "line": 147,
+      "line": 156,
       "statement": "check.item.match"
     },
     {
@@ -173,7 +173,7 @@
         }
       ],
       "format": null,
-      "line": 191,
+      "line": 200,
       "statement": "check.position.candidate"
     },
     {
@@ -237,7 +237,7 @@
         }
       ],
       "format": null,
-      "line": 208,
+      "line": 217,
       "statement": "check.position.candidate"
     },
     {
@@ -309,7 +309,7 @@
         }
       ],
       "format": null,
-      "line": 262,
+      "line": 271,
       "statement": "check.coverage.ignored"
     },
     {
@@ -329,7 +329,7 @@
         }
       ],
       "format": null,
-      "line": 387,
+      "line": 396,
       "statement": "check.group.base-class"
     },
     {
@@ -351,7 +351,7 @@
         }
       ],
       "format": null,
-      "line": 393,
+      "line": 402,
       "statement": "check.group.base-class"
     },
     {
@@ -377,7 +377,7 @@
         }
       ],
       "format": null,
-      "line": 411,
+      "line": 420,
       "statement": "check.group.described"
     },
     {
@@ -405,7 +405,7 @@
         }
       ],
       "format": null,
-      "line": 418,
+      "line": 427,
       "statement": "check.group.described"
     },
     {
@@ -431,7 +431,7 @@
         }
       ],
       "format": null,
-      "line": 428,
+      "line": 437,
       "statement": "check.field.described"
     },
     {
@@ -459,7 +459,7 @@
         }
       ],
       "format": null,
-      "line": 435,
+      "line": 444,
       "statement": "check.field.described"
     },
     {
@@ -485,7 +485,7 @@
         }
       ],
       "format": null,
-      "line": 445,
+      "line": 454,
       "statement": "check.attribute.described"
     },
     {
@@ -507,7 +507,7 @@
         }
       ],
       "format": null,
-      "line": 452,
+      "line": 461,
       "statement": "check.attribute.described"
     },
     {
@@ -1632,7 +1632,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The applicable release is the one release of NeXus that applies to a data file:  - if the value of the attribute ``NeXus_release`` of the root group is not an array, and names a release: this release; - in all other cases: any release.  This means:  - only the base classes in the applicable release count as base classes; - only the rules in the applicable release apply, and their words have the meaning of that release.  A result for a data file is complete only if it says which release this is.",
+      "statement": "The applicable release is the one release of NeXus, or the one commit in a repository with NeXus definitions, that applies to a data file:  - if the value of the attribute ``NeXus_release`` of the root group is not an array, and names a release: this release; - if ``NeXus_release`` names a commit, the attribute ``NeXus_repository`` of the root group names its repository, and neither value is an array: this commit; - in all other cases: any release.  This means:  - only the base classes in the applicable release count as base classes; - only the rules in the applicable release apply, and their words have the meaning of that release.  A result for a data file is complete only if it says which release this is, or which commit in which repository.",
       "status": "proposed",
       "uses": [
         "check.validity.rule",
@@ -1641,6 +1641,7 @@
         "content.item.name",
         "content.item.value",
         "content.root",
+        "model.class",
         "model.class.base"
       ],
       "words": "applicable release"

@@ -25,10 +25,13 @@ Which NeXus items can describe an item
       <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
    :words: applicable release
 
-   The applicable release is the one release of NeXus that applies to a data file:
+   The applicable release is the one release of NeXus, or the one commit in a repository
+   with NeXus definitions, that applies to a data file:
 
    - if the value of the attribute ``NeXus_release`` of the root group is not an array,
      and names a release: this release;
+   - if ``NeXus_release`` names a commit, the attribute ``NeXus_repository`` of the root
+     group names its repository, and neither value is an array: this commit;
    - in all other cases: any release.
 
    This means:
@@ -37,7 +40,8 @@ Which NeXus items can describe an item
    - only the rules in the applicable release apply, and their words have the meaning of
      that release.
 
-   A result for a data file is complete only if it says which release this is.
+   A result for a data file is complete only if it says which release this is, or which
+   commit in which repository.
 
    .. explanation::
 
@@ -53,8 +57,13 @@ Which NeXus items can describe an item
       names an older release. If that release has no statements, only its NXDL files and
       its manual say what is valid.
 
-      The value of ``NeXus_release`` can also be a commit between two releases, or a
-      typing error. Such a value does not name a release.
+      The repository can be a copy of the NeXus definitions with changes, for example of
+      a facility. The classes and the rules in this copy then apply. "Valid" for a
+      commit in such a copy does not mean "valid" for a release of NeXus. This is why a
+      result names the repository.
+
+      If ``NeXus_release`` has another value, such as a typing error, any release
+      applies. This is also true for a commit without ``NeXus_repository``.
 
 .. term:: check.position.application
    :related-votes:
