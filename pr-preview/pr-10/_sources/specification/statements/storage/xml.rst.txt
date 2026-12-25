@@ -8,7 +8,6 @@ maintained.
 
 .. term:: storage-xml.file
    :words: XML file, XML files
-   :link-once:
 
    An XML file is a data file in the file format XML.
 

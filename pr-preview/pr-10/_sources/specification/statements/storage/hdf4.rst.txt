@@ -12,7 +12,6 @@ files that have them.
 
 .. term:: storage-hdf4.file
    :words: HDF4 file, HDF4 files
-   :link-once:
 
    An HDF4 file is a data file in the file format HDF4.
 

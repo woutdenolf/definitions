@@ -4,7 +4,6 @@ Area: ``storage-zarr`` (how Zarr holds the content)
 
 .. term:: storage-zarr.file
    :words: Zarr hierarchy, Zarr hierarchies
-   :link-once:
 
    A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3.
 

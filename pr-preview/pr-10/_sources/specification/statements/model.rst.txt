@@ -9,7 +9,7 @@ file writes it.
 .. term:: model.item.name
    :words: NeXus name, NeXus names
 
-   A NeXus name is a text that is meant to tell a part of NeXus apart from other parts.
+   A NeXus name is a text that is meant to identify a part of NeXus.
 
    .. explanation::
 

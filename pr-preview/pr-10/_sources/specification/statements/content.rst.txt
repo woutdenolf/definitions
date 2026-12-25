@@ -9,7 +9,6 @@ Terms
 
 .. term:: content.file
    :words: data file, data files
-   :link-once:
 
    A data file holds data in one file format. It can be more than one file on disk.
 
@@ -19,13 +18,11 @@ Terms
 
 .. term:: content.group
    :words: group, groups
-   :link-once:
 
    A group is a part of a data file that can contain other parts. It has no value.
 
 .. term:: content.field
    :words: field, fields
-   :link-once:
 
    A field is a part of a data file for which both of these are true:
 
@@ -34,7 +31,6 @@ Terms
 
 .. term:: content.attribute
    :words: attribute, attributes
-   :link-once:
 
    An attribute is a name with a value that is attached to one group or one field. It
    has no attributes itself.
@@ -44,7 +40,6 @@ Terms
       2020, types of links
       <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
    :words: link, links
-   :link-once:
 
    A link is a part of a data file that a group directly contains. It is meant to point
    to a group or a field.
@@ -58,14 +53,12 @@ Terms
 
 .. term:: content.item.name
    :words: name, names
-   :link-once:
 
-   A name is a text that is meant to tell a part of a data file apart from other parts.
-   An empty text is not a name.
+   A name is a text that is meant to identify a part of a data file. The text can be
+   empty.
 
 .. term:: content.item.value
    :words: value, values
-   :link-once:
 
    A value is one element of data, such as a number or a text, or an array of such
    elements.

@@ -537,7 +537,7 @@
         }
       ],
       "format": null,
-      "line": 513,
+      "line": 511,
       "statement": "check.group.base-class"
     },
     {
@@ -559,7 +559,7 @@
         }
       ],
       "format": null,
-      "line": 519,
+      "line": 517,
       "statement": "check.group.base-class"
     },
     {
@@ -585,7 +585,7 @@
         }
       ],
       "format": null,
-      "line": 537,
+      "line": 535,
       "statement": "check.group.described"
     },
     {
@@ -613,7 +613,7 @@
         }
       ],
       "format": null,
-      "line": 544,
+      "line": 542,
       "statement": "check.group.described"
     },
     {
@@ -639,7 +639,7 @@
         }
       ],
       "format": null,
-      "line": 554,
+      "line": 552,
       "statement": "check.field.described"
     },
     {
@@ -667,7 +667,7 @@
         }
       ],
       "format": null,
-      "line": 561,
+      "line": 559,
       "statement": "check.field.described"
     },
     {
@@ -693,7 +693,7 @@
         }
       ],
       "format": null,
-      "line": 571,
+      "line": 569,
       "statement": "check.attribute.described"
     },
     {
@@ -715,7 +715,7 @@
         }
       ],
       "format": null,
-      "line": 578,
+      "line": 576,
       "statement": "check.attribute.described"
     },
     {
@@ -771,7 +771,7 @@
         }
       ],
       "format": null,
-      "line": 166,
+      "line": 159,
       "statement": "content.item.below"
     },
     {
@@ -803,7 +803,7 @@
         }
       ],
       "format": null,
-      "line": 197,
+      "line": 190,
       "statement": "content.group.class-presence"
     },
     {
@@ -837,7 +837,7 @@
         }
       ],
       "format": null,
-      "line": 205,
+      "line": 198,
       "statement": "content.group.class-presence"
     },
     {
@@ -869,7 +869,7 @@
         }
       ],
       "format": null,
-      "line": 225,
+      "line": 218,
       "statement": "content.item.name-presence"
     },
     {
@@ -915,7 +915,7 @@
         }
       ],
       "format": null,
-      "line": 233,
+      "line": 226,
       "statement": "content.item.name-presence"
     },
     {
@@ -947,7 +947,7 @@
         }
       ],
       "format": null,
-      "line": 255,
+      "line": 248,
       "statement": "content.item.name-pattern"
     },
     {
@@ -985,7 +985,7 @@
         }
       ],
       "format": null,
-      "line": 263,
+      "line": 256,
       "statement": "content.item.name-pattern"
     },
     {
@@ -1024,7 +1024,7 @@
         }
       ],
       "format": null,
-      "line": 270,
+      "line": 263,
       "statement": "content.item.name-pattern"
     },
     {
@@ -1038,7 +1038,7 @@
         }
       ],
       "format": null,
-      "line": 289,
+      "line": 282,
       "statement": "content.item.name-length"
     },
     {
@@ -1054,7 +1054,7 @@
         }
       ],
       "format": null,
-      "line": 294,
+      "line": 287,
       "statement": "content.item.name-length"
     },
     {
@@ -1092,7 +1092,7 @@
         }
       ],
       "format": null,
-      "line": 314,
+      "line": 307,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -1133,7 +1133,7 @@
         }
       ],
       "format": null,
-      "line": 323,
+      "line": 316,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -1159,7 +1159,7 @@
         }
       ],
       "format": null,
-      "line": 350,
+      "line": 343,
       "statement": "content.link.existing-target"
     },
     {
@@ -1195,7 +1195,7 @@
         }
       ],
       "format": null,
-      "line": 357,
+      "line": 350,
       "statement": "content.link.existing-target"
     },
     {
@@ -1215,7 +1215,7 @@
         }
       ],
       "format": null,
-      "line": 378,
+      "line": 371,
       "statement": "content.root.class"
     },
     {
@@ -1237,7 +1237,7 @@
         }
       ],
       "format": null,
-      "line": 384,
+      "line": 377,
       "statement": "content.root.class"
     },
     {
@@ -1607,7 +1607,7 @@
         }
       ],
       "format": null,
-      "line": 60,
+      "line": 59,
       "statement": "nxdl.group.choice"
     },
     {
@@ -1633,7 +1633,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 50,
+      "line": 49,
       "statement": "storage-hdf5.group.class"
     },
     {
@@ -1661,7 +1661,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 58,
+      "line": 57,
       "statement": "storage-hdf5.group.class"
     },
     {
@@ -1689,7 +1689,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 66,
+      "line": 65,
       "statement": "storage-hdf5.group.class"
     },
     {
@@ -1715,7 +1715,7 @@
         }
       ],
       "format": "zarr",
-      "line": 43,
+      "line": 42,
       "statement": "storage-zarr.group.class"
     },
     {
@@ -1743,7 +1743,7 @@
         }
       ],
       "format": "zarr",
-      "line": 51,
+      "line": 50,
       "statement": "storage-zarr.group.class"
     },
     {
@@ -1771,7 +1771,7 @@
         }
       ],
       "format": "zarr",
-      "line": 59,
+      "line": 58,
       "statement": "storage-zarr.group.class"
     }
   ],
@@ -2397,7 +2397,7 @@
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name.",
+      "statement": "A name is a text that is meant to identify a part of a data file. The text can be empty.",
       "status": "proposed",
       "uses": [
         "content.file"
@@ -2800,7 +2800,7 @@
       "docname": "specification/statements/model",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A NeXus name is a text that is meant to tell a part of NeXus apart from other parts.",
+      "statement": "A NeXus name is a text that is meant to identify a part of NeXus.",
       "status": "proposed",
       "uses": [],
       "words": "NeXus name, NeXus names"

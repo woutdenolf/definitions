@@ -7,7 +7,6 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
 
 .. term:: storage-hdf5.file
    :words: HDF5 file, HDF5 files
-   :link-once:
 
    An HDF5 file is a data file in the file format HDF5.
 

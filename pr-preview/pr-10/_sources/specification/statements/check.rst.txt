@@ -437,7 +437,6 @@ Validity
 
 .. term:: check.validity.key-word
    :words: key word, key words
-   :link-once:
 
    A key word is one of these, in capitals:
 
@@ -456,7 +455,6 @@ Validity
 
 .. term:: check.validity.rule
    :words: rule, rules
-   :link-once:
 
    A rule says what is correct in a data file or in NeXus. It has exactly one key word.
 

@@ -76,9 +76,10 @@ approved it. Open "Details" in the box to see:
 - *Used by*: the opposite, the statements that use this one.
 
 In the whole NeXus Specification, a dotted line marks a hyperlink to the meaning of a
-word, to a statement or to a NeXus class. In the heading of a statement, it marks a
-hyperlink to this guide. Move the mouse over it to see the text, or click on it. See
-:doc:`words`.
+word, to a statement or to a NeXus class. In the text, a word is a hyperlink at its
+first use in each statement and in each section. In the heading of a statement, a dotted
+line marks a hyperlink to this guide. Move the mouse over it to see the text, or click
+on it. See :doc:`words`.
 
 Status
 ######
