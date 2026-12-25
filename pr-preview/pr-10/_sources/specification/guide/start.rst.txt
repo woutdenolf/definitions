@@ -34,7 +34,7 @@ another format. Each line is one item:
 
 The items in a group are on the next lines, with more spaces at the start.
 
-.. case::
+.. example::
 
    entry:NXentry
      @default = "data"
@@ -53,7 +53,7 @@ The result
 
 The text after ``#`` is not in the file. It is the result for the item on that line: if
 NeXus describes the item, and the IDs of the rules that it breaks. On the web page, a
-mark and a color show the lines that break a rule: see :ref:`Specification-Cases`.
+mark and a color show the lines that break a rule: see :ref:`Specification-Examples`.
 
 These items break a rule:
 

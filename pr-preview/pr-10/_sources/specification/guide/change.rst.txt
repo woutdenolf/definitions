@@ -62,12 +62,12 @@ statement a new meaning. The `constitution of the NIAC
 <https://www.nexusformat.org/NIAC.html#constitution>`__ says how it decides. Also a new
 rule can make data files invalid. So for each vote:
 
-1. Compare the file ``rules.json`` of the last release, in ``legacy_docs``, with the one
+1. Compare the file ``nxspec.json`` of the last release, in ``legacy_docs``, with the one
    of your copy. The CI also does this, if there is such a file:
 
    .. code-block:: bash
 
-      python3 -m dev_tools statements <old rules.json> <new rules.json>
+      python3 -m dev_tools statements <old nxspec.json> <new nxspec.json>
 
    This lists the new, restored, changed and removed statements, the statements that use
    them, and the examples with another result. These examples show which data files

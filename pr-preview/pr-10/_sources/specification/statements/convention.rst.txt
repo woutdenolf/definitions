@@ -24,20 +24,20 @@ What one NeXus class says, and the conventions that NeXus classes share.
       :ref:`check.position.application`. It can be valid for one release and invalid for
       an older one, which does not have this application definition.
 
-   .. case::
+   .. example::
       :highlight: 2
 
       entry:NXentry
         definition = "NXmx"
         source:NXsource
 
-   .. case::
+   .. example::
 
       entry:NXentry
         definition = ["NXmx"]  # convention.definition.application
         source:NXsource  # undescribed, check.group.described
 
-   .. case::
+   .. example::
 
       entry:NXentry
         definition = "NXmxx"  # convention.definition.application
@@ -70,7 +70,7 @@ What one NeXus class says, and the conventions that NeXus classes share.
       This rule does not say if the ``NXdata`` can be plotted, for example if it has the
       attribute ``signal``.
 
-   .. case::
+   .. example::
       :highlight: 2
 
       entry:NXentry
@@ -81,7 +81,7 @@ What one NeXus class says, and the conventions that NeXus classes share.
             @default = "scan"  # ignored
             scan:NXdata  # ignored
 
-   .. case::
+   .. example::
       :highlight: 2
 
       /:NXroot
@@ -89,13 +89,13 @@ What one NeXus class says, and the conventions that NeXus classes share.
         entry:NXentry
           data:NXdata
 
-   .. case::
+   .. example::
 
       entry:NXentry
         @default = "sample"  # convention.default.last-group
         sample:NXsample
 
-   .. case::
+   .. example::
 
       entry:NXentry
         @default = ["data"]  # convention.default.last-group

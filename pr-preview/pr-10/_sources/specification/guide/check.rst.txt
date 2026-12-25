@@ -34,7 +34,7 @@ Check a file
 
 :doc:`start` has an example of a file with its result. :ref:`Verification` lists
 programs that check files. They can use other rules than this chapter. To write such a
-program, you can use ``rules.json``: see :doc:`../statements`.
+program, you can use ``nxspec.json``: see :doc:`../statements`.
 
 .. _Specification-FileRules:
 

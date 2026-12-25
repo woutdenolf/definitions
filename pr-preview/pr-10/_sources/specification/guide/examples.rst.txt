@@ -1,4 +1,4 @@
-.. _Specification-Cases:
+.. _Specification-Examples:
 
 ======================================
 How to read the example of a statement
@@ -50,4 +50,4 @@ green, a check mark         valid
 =========================== =========================
 
 If the title names a file format, the example is only for that format. All examples are
-in ``rules.json`` (see :doc:`../statements`), so that a validator can use them as tests.
+in ``nxspec.json`` (see :doc:`../statements`), so that a validator can use them as tests.

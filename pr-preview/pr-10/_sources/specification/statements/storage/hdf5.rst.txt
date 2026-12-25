@@ -76,7 +76,7 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
    - the value is one string that is not empty;
    - the value is stored as a scalar, not as an array.
 
-   .. case::
+   .. example::
       :format: hdf5
       :highlight: 2, 3
 
@@ -84,7 +84,7 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
         data
           @NX_class = "NXdata"
 
-   .. case::
+   .. example::
       :format: hdf5
       :highlight: 2, 3
 
@@ -92,7 +92,7 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
         data  # undescribed, storage-hdf5.group.class-value, check.group.base-class
           @NX_class = ["NXdata"]
 
-   .. case::
+   .. example::
       :format: hdf5
       :highlight: 2, 3
 

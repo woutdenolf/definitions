@@ -28,7 +28,7 @@ Steps
 6. If you change a statement, also read the statements that use it, directly or through
    other statements: see "Used by".
 7. For a rule about data files, add an example that follows it and one that breaks it,
-   with the expected result for each item: see :ref:`Specification-Cases`. Check that
+   with the expected result for each item: see :ref:`Specification-Examples`. Check that
    the statement is so exact that a few lines of code can give this result. If there can
    be two answers, the statement is not ready. Write this code in
    ``dev_tools/tests/test_rule_examples.py``, which checks the expected result of each
@@ -127,7 +127,7 @@ Syntax
 ######
 
 The pages are in ``manual/source/specification`` in this repository, and the syntax is
-in ``dev_tools/ext/nxrules.py``. Example:
+in ``dev_tools/ext/nxspec/__init__.py``. Example:
 
 .. code-block:: rst
 
@@ -139,13 +139,13 @@ in ``dev_tools/ext/nxrules.py``. Example:
 
          <why, or what follows from it>
 
-      .. case::
+      .. example::
          :highlight: 2
 
          entry:NXentry
            other:NXcollection
 
-      .. case::
+      .. example::
 
          entry:NXentry
            other  # undescribed, content.group.class

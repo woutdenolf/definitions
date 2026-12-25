@@ -109,7 +109,7 @@ Which NeXus items can describe an item
       link to a group. The place of the target has no effect. In the example, an
       ``NXsample`` can be in an ``NXentry``, but not in an ``NXdata``.
 
-   .. case::
+   .. example::
 
       entry:NXentry
         sample:NXsample
@@ -141,7 +141,7 @@ Which NeXus items can describe an item
       ``notes`` of ``NXentry`` has the type ``NXnote``, so it does not match. The NeXus
       group of type ``NXdata``, which allows each name, matches.
 
-   .. case::
+   .. example::
       :highlight: 2
 
       entry:NXentry
@@ -185,7 +185,7 @@ Which NeXus items can describe an item
       and without it. In the example, :ref:`NXentry` does not contain a NeXus group
       of type ``NXsource``, but the application definition :ref:`NXmx` adds one.
 
-   .. case::
+   .. example::
       :highlight: 3, 5
 
       entry:NXentry
@@ -235,7 +235,7 @@ Coverage
       it. An attribute of a field is not below the field, so it has its own case.
       An item without a kind is a link without an existing target.
 
-   .. case::
+   .. example::
       :highlight: 3, 7, 8, 10
 
       entry:NXentry
@@ -360,13 +360,13 @@ Rules
 
    A group below the root group that has a class MUST have a class that is a base class.
 
-   .. case::
+   .. example::
       :highlight: 2
 
       entry:NXentry
         sample:NXsample
 
-   .. case::
+   .. example::
 
       entry:NXentry
         sample:NXsampel  # undescribed, check.group.base-class
@@ -384,14 +384,14 @@ Rules
       The documentation of :ref:`NXroot` says that NeXus tools do not validate extra
       groups in the root group. This rule makes them invalid.
 
-   .. case::
+   .. example::
       :highlight: 3
 
       entry:NXentry
         data:NXdata
         sample:NXsample
 
-   .. case::
+   .. example::
 
       entry:NXentry
         data:NXdata
@@ -401,14 +401,14 @@ Rules
 
    A field SHOULD be described.
 
-   .. case::
+   .. example::
       :highlight: 3
 
       entry:NXentry
         sample:NXsample
           temperature = 300
 
-   .. case::
+   .. example::
 
       entry:NXentry
         sample:NXsample
@@ -418,14 +418,14 @@ Rules
 
    An attribute SHOULD be described.
 
-   .. case::
+   .. example::
       :highlight: 2
 
       entry:NXentry
         @default = "data"
         data:NXdata
 
-   .. case::
+   .. example::
 
       entry:NXentry
         @my_note = "test"  # undescribed, check.attribute.described

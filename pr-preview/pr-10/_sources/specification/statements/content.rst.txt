@@ -160,7 +160,7 @@ Terms
       In the example, the highlighted items are below the group ``instrument``. The link
       ``my_link`` is below it, but the field ``x`` in its target is not.
 
-   .. case::
+   .. example::
       :highlight: 3, 4, 5, 6
 
       entry:NXentry
@@ -191,7 +191,7 @@ Groups
 
    A group below the root group SHOULD have a class.
 
-   .. case::
+   .. example::
       :highlight: 2
 
       entry:NXentry
@@ -199,7 +199,7 @@ Groups
           temperature = 20  # ignored
           scan:NXdata  # ignored
 
-   .. case::
+   .. example::
 
       entry:NXentry
         my_notes  # undescribed, content.group.class
@@ -218,7 +218,7 @@ Names of items
       Not each file format makes sure that an item has a name: see
       :doc:`storage <storage/index>`.
 
-   .. case::
+   .. example::
       :highlight: 2, 3, 4
 
       entry:NXentry
@@ -226,7 +226,7 @@ Names of items
           x = [1, 2]
           @signal = "x"
 
-   .. case::
+   .. example::
 
       entry:NXentry
         :NXdata  # undescribed, content.item.name-presence
@@ -246,7 +246,7 @@ Names of items
 
       This is the regular expression of :ref:`Data Rules <validItemName>`.
 
-   .. case::
+   .. example::
       :highlight: 2, 3, 4
 
       entry:NXentry
@@ -254,7 +254,7 @@ Names of items
           my_signal = [1, 2]
           @my_axis_indices = 0
 
-   .. case::
+   .. example::
 
       entry:NXentry
         my-group:NXdata  # content.item.name-pattern
@@ -273,12 +273,12 @@ Names of items
       valid but not recommended. In a NeXus class, it is not possible:
       see :ref:`model.item.name-length`.
 
-   .. case::
+   .. example::
       :highlight: 1
 
       tomography_of_sample_12:NXentry
 
-   .. case::
+   .. example::
 
       tomography_of_the_first_sample_with_very_high_resolution_part_12:NXentry  # content.item.name-length
 
@@ -298,7 +298,7 @@ Names of items
       holds the class of a group. There it is not an attribute of the content, so it
       does not break this rule. On a field it does, because a field has no class.
 
-   .. case::
+   .. example::
       :highlight: 5
 
       entry:NXentry
@@ -307,7 +307,7 @@ Names of items
             data = [1, 2]
               @long_name = "Detector counts"
 
-   .. case::
+   .. example::
 
       entry:NXentry
         instrument:NXinstrument
@@ -334,14 +334,14 @@ Links
       thus not an extra group or an extra field, and it is also invalid in a group that
       ignores these, such as an :ref:`NXdata`.
 
-   .. case::
+   .. example::
       :highlight: 3
 
       entry:NXentry
         sample:NXsample
         my_sample -> /entry/sample
 
-   .. case::
+   .. example::
 
       entry:NXentry
         my_sample -> /entry/sample  # undescribed, content.link.existing-target
@@ -362,13 +362,13 @@ The root group
 
       A file format can let a file omit this class: see :ref:`storage-hdf5.group.class`.
 
-   .. case::
+   .. example::
       :highlight: 1
 
       /:NXroot
         entry:NXentry
 
-   .. case::
+   .. example::
 
       /:NXentry  # content.root.class
         entry:NXentry
