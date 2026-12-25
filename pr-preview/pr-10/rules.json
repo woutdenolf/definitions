@@ -67,7 +67,7 @@
         }
       ],
       "format": null,
-      "line": 107,
+      "line": 111,
       "statement": "check.item.kind"
     },
     {
@@ -87,7 +87,7 @@
         }
       ],
       "format": null,
-      "line": 138,
+      "line": 142,
       "statement": "check.item.match"
     },
     {
@@ -127,7 +127,7 @@
         }
       ],
       "format": null,
-      "line": 179,
+      "line": 183,
       "statement": "check.position.candidate"
     },
     {
@@ -199,7 +199,7 @@
         }
       ],
       "format": null,
-      "line": 225,
+      "line": 229,
       "statement": "check.coverage.ignored"
     },
     {
@@ -219,7 +219,7 @@
         }
       ],
       "format": null,
-      "line": 325,
+      "line": 329,
       "statement": "check.group.base-class"
     },
     {
@@ -241,7 +241,7 @@
         }
       ],
       "format": null,
-      "line": 331,
+      "line": 335,
       "statement": "check.group.base-class"
     },
     {
@@ -267,7 +267,7 @@
         }
       ],
       "format": null,
-      "line": 349,
+      "line": 353,
       "statement": "check.group.described"
     },
     {
@@ -295,7 +295,7 @@
         }
       ],
       "format": null,
-      "line": 356,
+      "line": 360,
       "statement": "check.group.described"
     },
     {
@@ -321,7 +321,7 @@
         }
       ],
       "format": null,
-      "line": 366,
+      "line": 370,
       "statement": "check.field.described"
     },
     {
@@ -349,7 +349,7 @@
         }
       ],
       "format": null,
-      "line": 373,
+      "line": 377,
       "statement": "check.field.described"
     },
     {
@@ -375,7 +375,7 @@
         }
       ],
       "format": null,
-      "line": 383,
+      "line": 387,
       "statement": "check.attribute.described"
     },
     {
@@ -397,7 +397,7 @@
         }
       ],
       "format": null,
-      "line": 390,
+      "line": 394,
       "statement": "check.attribute.described"
     },
     {
@@ -1325,10 +1325,13 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The compared release is the one release of NeXus with which a data file is compared. It can be any release. In this comparison, only the base classes in the compared release count as base classes. A result of the comparison is complete only if it says which release this is.",
+      "statement": "The compared release is the one release of NeXus with which a data file is compared:  - if the attribute ``NeXus_release`` of the root group names a release: this release; - if the root group does not have this attribute: any release.  In this comparison, only the base classes in the compared release count as base classes. A result of the comparison is complete only if it says which release this is.",
       "status": "proposed",
       "uses": [
+        "content.attribute.meaning",
         "content.file.meaning",
+        "content.item.name",
+        "content.root.group",
         "model.class.base"
       ],
       "words": "compared release"
