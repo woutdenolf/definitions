@@ -49,8 +49,9 @@ Terms
 .. term:: content.link.target
    :words: target, targets
 
-   The target of a link is the group or the field to which the link points. The target
-   can be missing.
+   The target of a link is the group or the field to which the link points. If the link
+   points to another link, its target is the target of that other link. The target can
+   be missing.
 
 .. term:: content.item.name
    :words: name, names
@@ -293,6 +294,39 @@ Names of items
           detector:NXdetector
             data = [1, 2]
               @NX_class = "SDS"  # undescribed, content.attribute.reserved-prefix, check.attribute.described
+
+Links
+#####
+
+.. rule:: content.link.existing-target
+
+   A link MUST have a target that exists.
+
+   .. explanation::
+
+      The target can be in another file. If that file is missing, the link is invalid.
+      The result is for the data file as it is now, so it can change if somebody copies
+      the data file without the other file.
+
+      Links that only point to each other have no target.
+
+      A link without an existing target has no kind: see :ref:`check.item.kind`. It is
+      thus not an extra group or an extra field, and it is also invalid in a group that
+      ignores these, such as an :ref:`NXdata`.
+
+   .. case::
+      :highlight: 3
+
+      entry:NXentry
+        sample:NXsample
+        my_sample -> /entry/sample
+
+   .. case::
+
+      entry:NXentry
+        my_sample -> /entry/sample  # undescribed, content.link.existing-target
+        data:NXdata
+          x -> /entry/x  # undescribed, content.link.existing-target
 
 The root group
 ##############

@@ -67,7 +67,7 @@
         }
       ],
       "format": null,
-      "line": 101,
+      "line": 107,
       "statement": "check.item.kind"
     },
     {
@@ -87,7 +87,7 @@
         }
       ],
       "format": null,
-      "line": 132,
+      "line": 138,
       "statement": "check.item.match"
     },
     {
@@ -127,7 +127,7 @@
         }
       ],
       "format": null,
-      "line": 173,
+      "line": 179,
       "statement": "check.position.candidate"
     },
     {
@@ -199,7 +199,7 @@
         }
       ],
       "format": null,
-      "line": 219,
+      "line": 225,
       "statement": "check.coverage.ignored"
     },
     {
@@ -219,7 +219,7 @@
         }
       ],
       "format": null,
-      "line": 319,
+      "line": 325,
       "statement": "check.group.base-class"
     },
     {
@@ -241,7 +241,7 @@
         }
       ],
       "format": null,
-      "line": 325,
+      "line": 331,
       "statement": "check.group.base-class"
     },
     {
@@ -267,7 +267,7 @@
         }
       ],
       "format": null,
-      "line": 343,
+      "line": 349,
       "statement": "check.group.described"
     },
     {
@@ -295,7 +295,7 @@
         }
       ],
       "format": null,
-      "line": 350,
+      "line": 356,
       "statement": "check.group.described"
     },
     {
@@ -321,7 +321,7 @@
         }
       ],
       "format": null,
-      "line": 360,
+      "line": 366,
       "statement": "check.field.described"
     },
     {
@@ -349,7 +349,7 @@
         }
       ],
       "format": null,
-      "line": 367,
+      "line": 373,
       "statement": "check.field.described"
     },
     {
@@ -375,7 +375,7 @@
         }
       ],
       "format": null,
-      "line": 377,
+      "line": 383,
       "statement": "check.attribute.described"
     },
     {
@@ -397,7 +397,7 @@
         }
       ],
       "format": null,
-      "line": 384,
+      "line": 390,
       "statement": "check.attribute.described"
     },
     {
@@ -453,7 +453,7 @@
         }
       ],
       "format": null,
-      "line": 158,
+      "line": 159,
       "statement": "content.item.below"
     },
     {
@@ -485,7 +485,7 @@
         }
       ],
       "format": null,
-      "line": 189,
+      "line": 190,
       "statement": "content.group.class"
     },
     {
@@ -519,7 +519,7 @@
         }
       ],
       "format": null,
-      "line": 197,
+      "line": 198,
       "statement": "content.group.class"
     },
     {
@@ -539,7 +539,7 @@
         }
       ],
       "format": null,
-      "line": 213,
+      "line": 214,
       "statement": "content.group.name"
     },
     {
@@ -561,7 +561,7 @@
         }
       ],
       "format": null,
-      "line": 219,
+      "line": 220,
       "statement": "content.group.name"
     },
     {
@@ -593,7 +593,7 @@
         }
       ],
       "format": null,
-      "line": 236,
+      "line": 237,
       "statement": "content.item.name-pattern"
     },
     {
@@ -631,7 +631,7 @@
         }
       ],
       "format": null,
-      "line": 244,
+      "line": 245,
       "statement": "content.item.name-pattern"
     },
     {
@@ -645,7 +645,7 @@
         }
       ],
       "format": null,
-      "line": 263,
+      "line": 264,
       "statement": "content.item.name-length"
     },
     {
@@ -661,7 +661,7 @@
         }
       ],
       "format": null,
-      "line": 268,
+      "line": 269,
       "statement": "content.item.name-length"
     },
     {
@@ -699,7 +699,7 @@
         }
       ],
       "format": null,
-      "line": 283,
+      "line": 284,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -740,8 +740,70 @@
         }
       ],
       "format": null,
-      "line": 292,
+      "line": 293,
       "statement": "content.attribute.reserved-prefix"
+    },
+    {
+      "docname": "specification/statements/content",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  my_sample -> /entry/sample",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 320,
+      "statement": "content.link.existing-target"
+    },
+    {
+      "docname": "specification/statements/content",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "content.link.existing-target"
+          ],
+          "coverage": "undescribed",
+          "text": "  my_sample -> /entry/sample",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "content.link.existing-target"
+          ],
+          "coverage": "undescribed",
+          "text": "    x -> /entry/x",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 327,
+      "statement": "content.link.existing-target"
     },
     {
       "docname": "specification/statements/content",
@@ -760,7 +822,7 @@
         }
       ],
       "format": null,
-      "line": 311,
+      "line": 345,
       "statement": "content.root.class"
     },
     {
@@ -782,7 +844,7 @@
         }
       ],
       "format": null,
-      "line": 317,
+      "line": 351,
       "statement": "content.root.class"
     },
     {
@@ -989,6 +1051,88 @@
         {
           "breaks": [],
           "coverage": "described",
+          "text": "  definition = \"NXmx\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  source:NXsource",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 26,
+      "statement": "vocab.definition.application"
+    },
+    {
+      "docname": "specification/statements/vocab",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  definition = [\"NXmx\"]",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  source:NXsource",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 33,
+      "statement": "vocab.definition.application"
+    },
+    {
+      "docname": "specification/statements/vocab",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "vocab.definition.application"
+          ],
+          "coverage": "described",
+          "text": "  definition = \"NXmxx\"",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "check.group.described"
+          ],
+          "coverage": "undescribed",
+          "text": "  source:NXsource",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 40,
+      "statement": "vocab.definition.application"
+    },
+    {
+      "docname": "specification/statements/vocab",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
           "text": "  @default = \"stuff\"",
           "validity": "valid"
         },
@@ -1024,7 +1168,7 @@
         }
       ],
       "format": null,
-      "line": 30,
+      "line": 66,
       "statement": "vocab.default.last-group"
     },
     {
@@ -1056,7 +1200,7 @@
         }
       ],
       "format": null,
-      "line": 41,
+      "line": 77,
       "statement": "vocab.default.last-group"
     },
     {
@@ -1084,7 +1228,7 @@
         }
       ],
       "format": null,
-      "line": 49,
+      "line": 85,
       "statement": "vocab.default.last-group"
     }
   ],
@@ -1181,7 +1325,7 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The compared release is the one release of NeXus with which a data file is compared. In this comparison, only the base classes in the compared release count as base classes.",
+      "statement": "The compared release is the one release of NeXus with which a data file is compared. It can be any release. In this comparison, only the base classes in the compared release count as base classes. A result of the comparison is complete only if it says which release this is.",
       "status": "proposed",
       "uses": [
         "content.file.meaning",
@@ -1263,7 +1407,7 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The entry group of an item is the nearest group for which all of these are true:  - the item is below the group; - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the compared release; - its NeXus name is equal to the value of the field ``definition`` of the entry group.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - no application definition in the compared release has this NeXus name.",
+      "statement": "The entry group of an item is the nearest group for which all of these are true:  - the item is below the group; - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the compared release; - the value of the field ``definition`` of the entry group has one element, which is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
       "status": "proposed",
       "uses": [
         "check.file.release",
@@ -1667,6 +1811,17 @@
       "uses": [],
       "words": "value, values"
     },
+    "content.link.existing-target": {
+      "docname": "specification/statements/content",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "A link MUST have a target that exists.",
+      "status": "proposed",
+      "uses": [
+        "content.link.meaning",
+        "content.link.target"
+      ]
+    },
     "content.link.meaning": {
       "docname": "specification/statements/content",
       "encoded-by": [],
@@ -1684,7 +1839,7 @@
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The target of a link is the group or the field to which the link points. The target can be missing.",
+      "statement": "The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing.",
       "status": "proposed",
       "uses": [
         "content.field.meaning",
@@ -2284,6 +2439,23 @@
         "content.group.meaning",
         "content.item.name",
         "content.item.value"
+      ]
+    },
+    "vocab.definition.application": {
+      "docname": "specification/statements/vocab",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "The field ``definition`` of a group with the class :ref:`NXentry` or :ref:`NXsubentry` that is not the root group MUST have a value for which both of these are true:  - it has one element; - this element is the NeXus name of an application definition in the compared release.",
+      "status": "proposed",
+      "uses": [
+        "check.file.release",
+        "content.field.meaning",
+        "content.group.class-text",
+        "content.group.meaning",
+        "content.item.value",
+        "content.root.group",
+        "model.class.application",
+        "model.item.name"
       ]
     }
   }

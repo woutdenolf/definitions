@@ -3,7 +3,7 @@ Checking a data file against NeXus
 ==================================
 
 How to decide if a data file is correct. :doc:`../guide/start` has a simple example. The
-check finds the *coverage* of each group, field and attribute, which says if NeXus
+check finds the *coverage* of each group, field, attribute and link, which says if NeXus
 describes it. If the item is judged, the check also finds its *validity*, which says if
 it is correct.
 
@@ -22,7 +22,8 @@ Start with the root group, and do these steps for each item:
 2. If the item is judged, find the rules that it breaks. Their key words give its
    validity: see :ref:`Specification-Validity`.
 3. If the item is a group, do these steps for each item in it. If it is a field, do them
-   for each of its attributes. Do not do them for the items in the target of a link.
+   for each of its attributes. If it is a link, stop here: the items and the attributes
+   of its target are only checked at the place of the target.
 
 These are all rules that an item can break:
 
@@ -37,13 +38,18 @@ Which NeXus items can describe an item
    :words: compared release
 
    The compared release is the one release of NeXus with which a data file is compared.
-   In this comparison, only the base classes in the compared release count as base
-   classes.
+   It can be any release. In this comparison, only the base classes in the compared
+   release count as base classes. A result of the comparison is complete only if it says
+   which release this is.
 
    .. explanation::
 
       The NeXus definitions can differ between releases. Example: a class can be a base
-      class in one release only.
+      class in one release only. So a data file is never just "valid", but for example
+      "valid for release v2024.02".
+
+      The attribute ``NeXus_release`` of :ref:`NXroot` can say which release the writer
+      of the data file used. It does not decide which release is the compared release.
 
 .. term:: check.position.application
    :words: application definition of the entry, entry group
@@ -58,14 +64,14 @@ Which NeXus items can describe an item
    of these are true:
 
    - it is in the compared release;
-   - its NeXus name is equal to the value of the field ``definition`` of the entry
-     group.
+   - the value of the field ``definition`` of the entry group has one element, which is
+     equal to its NeXus name.
 
    There is no application definition of the entry in these cases:
 
    - there is no entry group;
    - the field ``definition`` is missing;
-   - no application definition in the compared release has this NeXus name.
+   - there is no application definition for which both conditions above are true.
 
 .. term:: check.root.class
    :words: comparison class
@@ -386,8 +392,5 @@ Rules
 Not decided here
 ################
 
-- which release is the compared release. The attribute ``NeXus_release`` of
-  :ref:`NXroot` can say which one, but it is optional.
-- if the field ``definition`` can be an array with one element.
 - what follows if the attribute ``version`` of the field ``definition`` is not the
   version of the application definition in the compared release.

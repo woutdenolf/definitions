@@ -93,7 +93,7 @@ Line                   Meaning
 ``:NXdata``            a group without a name
 ``x = [1, 2]``         a field
 ``@default = "data"``  an attribute of the group or field that contains it
-``x -> /entry/y``      a link to another item
+``x -> /entry/y``      a link to a group or a field
 ``/:NXroot``           the root group. This line is optional
 ``@NX_class = 5``      the class as the file stores it, to show a wrong value
 ====================== =====================================================
