@@ -20,6 +20,9 @@ Line                   Meaning
 ``:NXdata``            a group without a name
 ``= 5``                a field without a name
 ``@ = 5``              an attribute without a name
+``"":NXdata``          a group with an empty name
+``"" = 5``             a field with an empty name
+``@"" = 5``            an attribute with an empty name
 ``x = [1, 2]``         a field
 ``@default = "data"``  an attribute of the group or field that contains it
 ``x -> /entry/y``      a link to a group or a field

@@ -31,7 +31,7 @@ Steps
    with the expected result for each item: see :ref:`Specification-Examples`. Check that
    the statement is so exact that a few lines of code can give this result. If there can
    be two answers, the statement is not ready. Write this code in
-   ``dev_tools/tests/test_nxspec_examples.py``, which checks the expected result of each
+   ``dev_tools/tests/nxspec/test_examples.py``, which checks the expected result of each
    example.
 8. Do not repeat or summarize a statement in other text: the text would not change with
    the statement. Refer to its ID, or show it with ``.. quote-statements:: <IDs>``.

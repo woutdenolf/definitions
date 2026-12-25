@@ -215,8 +215,9 @@ Names of items
 
    .. explanation::
 
-      Not each file format makes sure that an item has a name: see
-      :doc:`storage <storage/index>`.
+      The :doc:`storage <storage/index>` statements give a name to each item below the
+      root group. This rule is thus for a file format that they do not describe. An
+      empty name is a name: it breaks :ref:`content.item.name-pattern`, not this rule.
 
    .. example::
       :highlight: 2, 3, 4
@@ -244,7 +245,9 @@ Names of items
 
    .. explanation::
 
-      This is the regular expression of :ref:`Data Rules <validItemName>`.
+      This is the regular expression of :ref:`Data Rules <validItemName>`. An empty name
+      does not fit it. Some file formats can store an empty name: see
+      :doc:`storage <storage/index>`.
 
    .. example::
       :highlight: 2, 3, 4
@@ -260,6 +263,13 @@ Names of items
         my-group:NXdata  # content.item.name-pattern
           my-signal = [1, 2]  # content.item.name-pattern
           @my-axis_indices = 0  # content.item.name-pattern
+
+   .. example::
+
+      entry:NXentry
+        "":NXdata  # content.item.name-pattern
+          "" = [1, 2]  # content.item.name-pattern
+        @"" = 5  # undescribed, content.item.name-pattern, check.attribute.described
 
 .. rule:: content.item.name-length
 

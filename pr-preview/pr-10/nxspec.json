@@ -661,7 +661,7 @@
         }
       ],
       "format": null,
-      "line": 224,
+      "line": 225,
       "statement": "content.item.name-presence"
     },
     {
@@ -707,7 +707,7 @@
         }
       ],
       "format": null,
-      "line": 232,
+      "line": 233,
       "statement": "content.item.name-presence"
     },
     {
@@ -739,7 +739,7 @@
         }
       ],
       "format": null,
-      "line": 252,
+      "line": 255,
       "statement": "content.item.name-pattern"
     },
     {
@@ -777,7 +777,46 @@
         }
       ],
       "format": null,
-      "line": 260,
+      "line": 263,
+      "statement": "content.item.name-pattern"
+    },
+    {
+      "docname": "specification/statements/content",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "content.item.name-pattern"
+          ],
+          "coverage": "described",
+          "text": "  \"\":NXdata",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "content.item.name-pattern"
+          ],
+          "coverage": "described",
+          "text": "    \"\" = [1, 2]",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "content.item.name-pattern",
+            "check.attribute.described"
+          ],
+          "coverage": "undescribed",
+          "text": "  @\"\" = 5",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 270,
       "statement": "content.item.name-pattern"
     },
     {
@@ -791,7 +830,7 @@
         }
       ],
       "format": null,
-      "line": 279,
+      "line": 289,
       "statement": "content.item.name-length"
     },
     {
@@ -807,7 +846,7 @@
         }
       ],
       "format": null,
-      "line": 284,
+      "line": 294,
       "statement": "content.item.name-length"
     },
     {
@@ -845,7 +884,7 @@
         }
       ],
       "format": null,
-      "line": 304,
+      "line": 314,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -886,7 +925,7 @@
         }
       ],
       "format": null,
-      "line": 313,
+      "line": 323,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -912,7 +951,7 @@
         }
       ],
       "format": null,
-      "line": 340,
+      "line": 350,
       "statement": "content.link.existing-target"
     },
     {
@@ -948,7 +987,7 @@
         }
       ],
       "format": null,
-      "line": 347,
+      "line": 357,
       "statement": "content.link.existing-target"
     },
     {
@@ -968,7 +1007,7 @@
         }
       ],
       "format": null,
-      "line": 368,
+      "line": 378,
       "statement": "content.root.class"
     },
     {
@@ -990,7 +1029,7 @@
         }
       ],
       "format": null,
-      "line": 374,
+      "line": 384,
       "statement": "content.root.class"
     },
     {
@@ -2685,7 +2724,7 @@
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an HDF4 file:  - The root group has no name. - The name of another group is the name of its vgroup. - The name of a field is the name of its SDS.",
+      "statement": "In an HDF4 file:  - The root group has no name. - The name of another group is the name of its vgroup. A vgroup without a name has an empty name. - The name of a field is the name of its SDS.",
       "status": "proposed",
       "uses": [
         "content.field",
