@@ -12,16 +12,62 @@
         {
           "breaks": [],
           "coverage": "described",
+          "text": "  @default = \"data\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.attribute.described"
+          ],
+          "coverage": "undescribed",
+          "text": "  @my_note = \"test\"",
+          "validity": "not-recommended"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  title = \"Water at room temperature\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
           "text": "  sample:NXsample",
           "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    name = \"water\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.field.described"
+          ],
+          "coverage": "undescribed",
+          "text": "    my_value = 5",
+          "validity": "not-recommended"
         },
         {
           "breaks": [
             "check.group.base-class"
           ],
           "coverage": "undescribed",
-          "text": "  det:NXdetecor",
+          "text": "  monitor:NXmonitr",
           "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    mode = \"timer\"",
+          "validity": null
         },
         {
           "breaks": [
@@ -33,7 +79,7 @@
         }
       ],
       "format": null,
-      "line": 37,
+      "line": 39,
       "statement": null
     },
     {
@@ -67,7 +113,7 @@
         }
       ],
       "format": null,
-      "line": 114,
+      "line": 115,
       "statement": "check.item.kind"
     },
     {
@@ -87,7 +133,7 @@
         }
       ],
       "format": null,
-      "line": 146,
+      "line": 147,
       "statement": "check.item.match"
     },
     {
@@ -127,7 +173,7 @@
         }
       ],
       "format": null,
-      "line": 190,
+      "line": 191,
       "statement": "check.position.candidate"
     },
     {
@@ -199,7 +245,7 @@
         }
       ],
       "format": null,
-      "line": 240,
+      "line": 241,
       "statement": "check.coverage.ignored"
     },
     {
@@ -219,7 +265,7 @@
         }
       ],
       "format": null,
-      "line": 365,
+      "line": 366,
       "statement": "check.group.base-class"
     },
     {
@@ -241,7 +287,7 @@
         }
       ],
       "format": null,
-      "line": 371,
+      "line": 372,
       "statement": "check.group.base-class"
     },
     {
@@ -267,7 +313,7 @@
         }
       ],
       "format": null,
-      "line": 389,
+      "line": 390,
       "statement": "check.group.described"
     },
     {
@@ -295,7 +341,7 @@
         }
       ],
       "format": null,
-      "line": 396,
+      "line": 397,
       "statement": "check.group.described"
     },
     {
@@ -321,7 +367,7 @@
         }
       ],
       "format": null,
-      "line": 406,
+      "line": 407,
       "statement": "check.field.described"
     },
     {
@@ -349,7 +395,7 @@
         }
       ],
       "format": null,
-      "line": 413,
+      "line": 414,
       "statement": "check.field.described"
     },
     {
@@ -375,7 +421,7 @@
         }
       ],
       "format": null,
-      "line": 423,
+      "line": 424,
       "statement": "check.attribute.described"
     },
     {
@@ -397,7 +443,7 @@
         }
       ],
       "format": null,
-      "line": 430,
+      "line": 431,
       "statement": "check.attribute.described"
     },
     {

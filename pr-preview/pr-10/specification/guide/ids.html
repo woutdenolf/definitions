@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=256214ea" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=d8488d13" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -88,7 +88,7 @@
 <p>An ID has exactly three parts. Only the dots separate them: a part has only lower-case letters, digits and hyphens.</p>
 <section id="areas">
 <h2><span class="section-number">3.4.6.1. </span>Areas<a class="headerlink" href="#areas" title="Link to this heading">¶</a></h2>
-<p>The <a class="nx-term reference internal" href="#label-area" title="It says: which question the statement answers"><span>area</span></a> gives the <a class="nx-term reference internal" href="levels.html#specification-levels"><span class="std std-ref">level</span></a> and the page of the <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a>:</p>
+<p>The <a class="nx-term reference internal" href="#label-area" title="It says: which question the statement answers"><span>area</span></a> gives the <a class="nx-term reference internal" href="levels.html#label-level" title="The level of a statement says what it is about: one data file, the NeXus classes, or the language in which NeXus classes are written."><span>level</span></a> and the page of the <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a>:</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 20.0%" />
@@ -107,39 +107,39 @@
 <tr class="row-even"><td><p><em class="nx-label" id="label-content">content</em></p></td>
 <td><p>What can a <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> hold?</p></td>
 <td><p>Data, meaning</p></td>
-<td><p><a class="reference internal" href="../statements/content.html"><span class="doc">content</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/content.html" title="Area: content (what a data file can hold)"><span class="doc">content</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><em class="nx-label" id="label-storage">storage-&lt;format&gt;</em></p></td>
 <td><p>How does a file format, such as HDF5, store the <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a>?</p></td>
 <td><p>Data, written as</p></td>
-<td><p><a class="reference internal" href="../statements/storage/index.html"><span class="doc">storage</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/storage/index.html" title="Area: storage-&lt;format&gt; (how a file format holds the content)"><span class="doc">storage</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><em class="nx-label" id="label-model">model</em></p></td>
 <td><p>How does a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> describe a <a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>?</p></td>
 <td><p>Language, meaning</p></td>
-<td><p><a class="reference internal" href="../statements/model.html"><span class="doc">model</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/model.html" title="Area: model (how a NeXus class describes a group)"><span class="doc">model</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><em class="nx-label" id="label-nxdl">nxdl</em></p></td>
 <td><p>How does an NXDL file write a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>?</p></td>
 <td><p>Language, written as</p></td>
-<td><p><a class="reference internal" href="../statements/nxdl.html"><span class="doc">nxdl</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/nxdl.html" title="Area: nxdl (how an NXDL file writes a NeXus class)"><span class="doc">nxdl</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><em class="nx-label" id="label-convention">convention</em></p></td>
 <td><p>What does one <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> say, or a convention that <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a> share?</p></td>
 <td><p><a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a>, meaning</p></td>
-<td><p><a class="reference internal" href="../statements/convention.html"><span class="doc">convention</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/convention.html" title="Area: convention (what NeXus classes say or share)"><span class="doc">convention</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><em class="nx-label" id="label-check">check</em></p></td>
 <td><p>Is a data file correct?</p></td>
 <td><p>Data, compared with <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a></p></td>
-<td><p><a class="reference internal" href="../statements/check.html"><span class="doc">check</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/check.html" title="Area: check (if a data file is correct)"><span class="doc">check</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="subjects">
 <h2><span class="section-number">3.4.6.2. </span>Subjects<a class="headerlink" href="#subjects" title="Link to this heading">¶</a></h2>
-<p>The last three <a class="nx-term reference internal" href="#label-subject" title="It says: what the statement is about"><span>subjects</span></a> are the steps of the check in the <a class="nx-term reference internal" href="#label-area" title="It says: which question the statement answers"><span>area</span></a> <a class="reference internal" href="../statements/check.html"><span class="doc">check</span></a>:</p>
+<p>The last three <a class="nx-term reference internal" href="#label-subject" title="It says: what the statement is about"><span>subjects</span></a> are the steps of the check in the <a class="nx-term reference internal" href="#label-area" title="It says: which question the statement answers"><span>area</span></a> <a class="reference internal" href="../statements/check.html" title="Area: check (if a data file is correct)"><span class="doc">check</span></a>:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Subject</p></th>

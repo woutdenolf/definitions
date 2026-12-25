@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=256214ea" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=d8488d13" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -87,7 +87,7 @@
 </tbody>
 </table>
 <p>Here is one of each. They are all about the <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> of a <a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>:</p>
-<table class="docutils align-default">
+<table class="nx-table docutils align-default">
 <colgroup>
 <col style="width: 32.0%" />
 <col style="width: 68.0%" />
@@ -141,7 +141,7 @@
 <li><p><em><a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>Data files</span></a></em>: the files with data that you check against NeXus, in any file format, such as HDF5 or Zarr.</p></li>
 <li><p><em>NeXus itself</em>, such as the <a class="nx-term reference internal" href="../statements/model.html#model.item.name" title="A NeXus name is a text that is meant to tell a part of NeXus apart from other parts."><span>NeXus names</span></a> of <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a>: these are the <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rules</span></a> in the <a class="nx-term reference internal" href="ids.html#label-area" title="It says: which question the statement answers"><span>area</span></a> <code class="docutils literal notranslate"><span class="pre">model</span></code>. A data file cannot <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>break</span></a> them.</p></li>
 </ul>
-<p>The rules say what is correct. They do not say what the user of a validator or another program sees, such as messages or errors.</p>
+<p>The rules say what is correct. They do not say what the user of a <a class="nx-term reference internal" href="../statements/check.html#label-validator" title="A validator is a program that does this check. These statements define the coverage and the validity. They do not say how a validator shows them to its user: for example, if it gives a warning for an undescribed field, or lists what it ignored."><span>validator</span></a> or another program sees, such as messages or errors.</p>
 </section>
 <section id="the-box-of-a-statement">
 <h2><span class="section-number">3.4.4.3. </span>The box of a statement<a class="headerlink" href="#the-box-of-a-statement" title="Link to this heading">¶</a></h2>
@@ -149,7 +149,7 @@
 <ul class="simple">
 <li><p><em>ID</em>: the heading of the statement. It is a hyperlink to the address to use when you cite the statement. Also give the release of NeXus.</p></li>
 <li><p><em>Decision</em>: the hyperlink to the vote of the NIAC on this statement. A <a class="nx-term reference internal" href="#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a> statement has none.</p></li>
-<li><p><em>Related votes</em>: hyperlinks to votes and other decisions of the NIAC on the same topic. The statement can differ from them.</p></li>
+<li><p><em>Related votes</em>: hyperlinks to votes and other decisions of the NIAC on the same <a class="nx-term reference internal" href="change.html#label-topic" title="An ID names the topic of a statement with an area, a subject and an aspect. The meaning of the statement can change while the topic stays the same. What you can do depends on the status. If one of the statements is decided, use the last column:"><span>topic</span></a>. The statement can differ from them.</p></li>
 <li><p><em>Encoded by</em>: the parts of <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> or <code class="docutils literal notranslate"><span class="pre">nxdlTypes.xsd</span></code> that cite the statement.</p></li>
 <li><p><em>Uses</em>: the statements with the <a class="nx-term reference internal" href="words.html#label-defined-word" title="Who decides the meaning: NeXus: the NIAC votes on a statement that defines the word. Such a statement is a term"><span>defined words</span></a> in this one, and those that it cites.</p></li>
 <li><p><em>Used by</em>: the opposite, the statements that use this one.</p></li>
@@ -160,10 +160,10 @@
 <h2><span class="section-number">3.4.4.4. </span>Status<a class="headerlink" href="#status" title="Link to this heading">¶</a></h2>
 <p>The <em class="nx-label" id="label-status">status</em> of a <a class="nx-term reference internal" href="#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a> says if the NIAC approved it:</p>
 <ul class="simple">
-<li><p><em class="nx-label" id="label-proposed">proposed</em>: it has no <em>Decision</em>, because the <a class="nx-term reference internal" href="../../niac.html#niac"><span class="std std-ref">NIAC</span></a> has not approved it. It does not apply.</p></li>
-<li><p><em class="nx-label" id="label-decided">decided</em>: it has a <em>Decision</em>, the vote with which the NIAC approved it. It applies. If an NXDL file or another chapter of this manual disagrees with it, see <a class="nx-term reference internal" href="find.html#specification-using"><span class="std std-ref">Find out if a statement about NeXus is true</span></a>.</p></li>
+<li><p><em class="nx-label" id="label-proposed">proposed</em>: it has no <em>Decision</em>, because the <a class="reference internal" href="../../niac.html#niac" title="NIAC: The NeXus International Advisory Committee"><span class="std std-ref">NIAC</span></a> has not approved it. It does not apply.</p></li>
+<li><p><em class="nx-label" id="label-decided">decided</em>: it has a <em>Decision</em>, the vote with which the NIAC approved it. It applies. If an NXDL file or another chapter of this manual disagrees with it, see <a class="reference internal" href="find.html#specification-using"><span class="std std-ref">Find out if a statement about NeXus is true</span></a>.</p></li>
 </ul>
-<p>This is the <a class="nx-term reference internal" href="#label-status" title="The status of a statement says if the NIAC approved it:"><span>status</span></a> in the release that you read. The status and the text can be different in another release: see <a class="nx-term reference internal" href="change.html#specification-lifecycle"><span class="std std-ref">Change a statement, and the vote of the NIAC</span></a>.</p>
+<p>This is the <a class="nx-term reference internal" href="#label-status" title="The status of a statement says if the NIAC approved it:"><span>status</span></a> in the release that you read. The status and the text can be different in another release: see <a class="reference internal" href="change.html#specification-lifecycle"><span class="std std-ref">Change a statement, and the vote of the NIAC</span></a>.</p>
 </section>
 </section>
 

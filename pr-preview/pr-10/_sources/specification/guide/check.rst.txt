@@ -32,8 +32,9 @@ Check a file
 4. If no item is invalid, the file is a valid file. Say with which release you compared
    it.
 
-:doc:`start` has an example of a small file with its result. :ref:`Verification` lists
-programs that check files. They can use other rules than this chapter.
+:doc:`start` has an example of a file with its result. :ref:`Verification` lists
+programs that check files. They can use other rules than this chapter. To write such a
+program, you can use ``rules.json``: see :doc:`../statements`.
 
 .. _Specification-FileRules:
 

@@ -25,9 +25,8 @@ statement, see :ref:`Specification-Using`.
    correct. All other text in this chapter only helps to understand the statements. If
    it disagrees with a statement, the statement is correct.
 
-If you are new here, read :doc:`guide/start` first.
-
 .. toctree::
+   :caption: If you are new here
    :maxdepth: 1
 
    guide/start

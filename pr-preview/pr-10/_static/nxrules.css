@@ -119,3 +119,8 @@ pre.nx-example {
 .nx-highlight.nx-valid {
     background-color: #c8e8cd;
 }
+
+/* The same width for all tables of statements or words, also if their text is short */
+table.nx-table {
+    width: 100%;
+}

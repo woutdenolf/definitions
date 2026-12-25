@@ -21,7 +21,7 @@ letters, digits and hyphens.
 Areas
 #####
 
-The area gives the :ref:`level <Specification-Levels>` and the page of the statement:
+The area gives the level and the page of the statement:
 
 .. list-table::
    :header-rows: 1

@@ -1,63 +1,87 @@
-==========
-Start here
-==========
+========================================
+Introduction: how a data file is checked
+========================================
 
-This chapter says when a data file is correct. It is about two kinds of files:
+This page compares an example of a data file with the rules of this chapter. After it,
+you know:
+
+- what a rule is, and what the result is if a part of a file breaks it;
+- how NeXus describes what can be in a data file;
+- which page you need next.
+
+If a word has a dotted line, move the mouse over it to see its meaning, or click on it.
+
+Two kinds of files
+##################
 
 - A *data file* holds the data of an experiment, for example an HDF5 file or a Zarr
   store. This is the file that you check against NeXus.
 - An *NXDL file* is a part of NeXus. It defines one NeXus class, such as :ref:`NXentry`:
   which groups, fields and attributes it describes.
 
-This chapter has three kinds of *statements*:
+The file
+########
 
-- A *rule* says what is correct.
-- A *term* says what a word means.
-- A *mapping* says how a file writes something that a term defines.
+This is the content of a data file, written as text. It can be an HDF5 file or a file in
+another format. Each line is one item:
 
-Here is a rule, and a term that it uses:
+- a *group*, such as ``sample:NXsample``: its name, a colon and its class. The class
+  says what the group holds;
+- a *field*, such as ``name = "water"``: its name and its value;
+- an *attribute*, such as ``@default = "data"``: the character ``@``, its name and its
+  value.
 
-.. quote-statements:: content.group.class content.root.group
-
-This page explains the idea with one example, and then says which page to read next.
-
-An example
-##########
-
-This is the content of a small data file, written as text. It can be an HDF5 file or a
-file in another format. Each line is a group, with its name and its class. The class
-says what the group holds. For how an HDF5 file stores it, see
-:ref:`storage-hdf5.group.class`. The groups ``sample``, ``det`` and ``other`` are in the
-group ``entry``. The group ``entry`` is in the root group, ``/``, which has the class
-``NXroot``.
+The items in a group are on the next lines, with more spaces at the start.
 
 .. case::
 
    entry:NXentry
+     @default = "data"
+     @my_note = "test"  # undescribed, check.attribute.described
+     title = "Water at room temperature"
+     data:NXdata
      sample:NXsample
-     det:NXdetecor  # undescribed, check.group.base-class
+       name = "water"
+       my_value = 5  # undescribed, check.field.described
+     monitor:NXmonitr  # undescribed, check.group.base-class
+       mode = "timer"  # ignored
      other  # undescribed, content.group.class
 
-The text after ``#`` is not in the file. It is the expected result of the check. On the
-web page, a mark and a color show the lines that break a rule: see
-:ref:`Specification-Cases`.
+The result
+##########
 
-The group ``det`` has a typing error in its class: ``NXdetecor`` does not exist. The
-group ``other`` has no class. They break these rules:
+The text after ``#`` is not in the file. It is the result for the item on that line: if
+NeXus describes the item, and the IDs of the rules that it breaks. On the web page, a
+mark and a color show the lines that break a rule: see :ref:`Specification-Cases`.
 
-.. quote-statements:: check.group.base-class content.group.class
+These items break a rule:
 
-The key word of the rule gives the result:
+- the attribute ``my_note`` and the field ``my_value`` are undescribed;
+- the group ``monitor`` has a typing error in its class: ``NXmonitr`` does not exist;
+- the group ``other`` has no class.
+
+These are the rules:
+
+.. quote-statements::
+   check.attribute.described check.field.described check.group.base-class
+   content.group.class
+
+The key word of the rule, such as MUST or SHOULD, says if the item is invalid or only
+not recommended:
 
 .. quote-statements:: check.validity.invalid check.validity.not-recommended
 
-The groups ``entry`` and ``sample`` break no rule, so they are valid. This does not mean
-that they are complete: the check uses only :ref:`these rules <Specification-FileRules>`.
+The field ``mode`` is *ignored*: NeXus does not say what can be in a group with the
+unknown class ``NXmonitr``. An ignored item is not judged, so it breaks no rule.
 
-Follow one of the hyperlinks to a rule. You see the rule, its ID, its status, and an
-example that breaks it.
+All items without an ID after ``#`` break no rule. If they are not ignored, they are
+valid. This does not mean that the file is complete: see :doc:`check`.
 
-How NeXus describes a group
+Follow one of the hyperlinks to a rule. You see the rule, its ID and an example that
+breaks it. You also see its status. If a rule is *proposed*, the NIAC has not approved
+it, and it does not apply yet.
+
+How NeXus describes an item
 ###########################
 
 A base class has an NXDL file, which describes the content of a group with that class.
@@ -65,39 +89,28 @@ This is how to find if NeXus describes the group ``sample``:
 
 1. ``sample`` is in ``entry``, and ``entry`` has the class ``NXentry``. So look in the
    NXDL file of ``NXentry``.
-2. That file contains a NeXus group of type ``NXsample``, which allows all names.
+2. That file contains ``<group type="NXsample" />``. This is a NeXus group of type
+   ``NXsample``. It gives no name, so it allows all names.
 3. The class is the same and the name is allowed. So this NeXus group *matches*
    ``sample``, and ``sample`` is *described*: see :ref:`check.item.match` and
    :ref:`check.coverage.described`.
 
-If the field ``definition`` leads to an application definition, such as :ref:`NXmx`, the
-groups are also compared with the NXDL file of that application definition: see
-:ref:`check.position.candidate`.
+A field or an attribute has no class, so only the name must be allowed. The field
+``name`` is in ``sample``, so look in the NXDL file of ``NXsample``. That file contains
+``<field name="name">``, so ``name`` is described.
 
-Where to go next
-################
+A NeXus class can extend another one. Then look also in the NXDL file of that class:
+``NXsample`` extends ``NXcomponent``, which extends ``NXobject``. None of these files
+has a field that allows the name ``my_value``, so ``my_value`` is undescribed.
 
-First read :doc:`statements`. It is short, and it explains the kinds of statements, the
-words MUST and SHOULD, and the status of a statement. Then choose:
+The example has no field ``definition``. If ``entry`` contains this field, and its value
+is the name of an application definition such as :ref:`NXmx`, look also in the NXDL file
+of that application definition: see :ref:`check.position.candidate`.
 
-============================================= ==========================================
-You want to                                   Read
-============================================= ==========================================
-know if your data file is NeXus compliant     :doc:`check`
-know how a NeXus class describes a group       :doc:`../statements/model`
-know what a word in an NXDL file means        :doc:`../statements/nxdl`
-know the rules of a NeXus class or convention :doc:`../statements/convention`
-know how a file format stores a group         :doc:`../statements/storage/index`
-find the statement with a certain ID          :doc:`../statements`
-write a validator                             all statements, and ``rules.json`` in
-                                              :doc:`../statements`
-find the meaning of a word                    :doc:`../words`
-understand vocabulary, grammar and semantics  :doc:`levels`
-know if NeXus says something                  :doc:`find`
-add or change a statement                     :doc:`add`, :doc:`change`
-============================================= ==========================================
+What to read next
+#################
 
-You do not have to learn the terms first. A defined word has a dotted line: move the
-mouse over it to see its meaning, or click on it.
-
-The label of each statement says if it is approved. A *proposed* statement is not.
+- You have a data file: read :doc:`check`.
+- You have a question about NeXus: read :doc:`find`.
+- You want to understand the statements: read :doc:`statements`, and then the pages
+  after it.

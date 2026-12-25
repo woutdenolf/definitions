@@ -1,12 +1,16 @@
 .. _Specification-Cases:
 
-======================
-How to read an example
-======================
+======================================
+How to read the example of a statement
+======================================
 
-An example is a small data file. In the box of a rule, the title says if the example
-follows this rule or breaks it. A line contains the next lines that have more spaces at
-the start. The syntax is:
+A statement can have examples. They are in the box of the statement: see
+:ref:`content.group.class`, for example. Each example shows the content of a data file
+as text. In the box of a rule, the title says if the example follows this rule or breaks
+it.
+
+Each line is one item. The items in a group, and the attributes of a group or field, are
+on the next lines, with more spaces at the start. The syntax is:
 
 ====================== =====================================================
 Line                   Meaning
@@ -33,18 +37,17 @@ The key words of these rules give the validity of the item:
    check.validity.invalid check.validity.not-recommended check.validity.valid
 
 On the web page, the name of an item is a hyperlink to its validity, or to the term
-"ignored". Its class is a hyperlink to the NeXus class. The lines to which the statement
-applies have a colored background. Only these lines have a mark at the start, which
-shows the validity:
+"ignored". Its class is a hyperlink to the NeXus class. Look first at the lines with a
+colored background: the example is about these lines. Their mark at the start shows the
+validity. An ignored item has no mark.
 
-=========================== ======================================================
+=========================== =========================
 Mark                        Validity
-=========================== ======================================================
+=========================== =========================
 red, a cross                invalid
 orange, an exclamation mark valid but not recommended
 green, a check mark         valid
-no mark                     none: the item is ignored, or the line is not an item
-=========================== ======================================================
+=========================== =========================
 
-An example is for all file formats, or for the one in its title. All examples are in
-``rules.json`` (see :doc:`../statements`), so that a validator can use them as tests.
+If the title names a file format, the example is only for that format. All examples are
+in ``rules.json`` (see :doc:`../statements`), so that a validator can use them as tests.

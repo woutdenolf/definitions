@@ -7,9 +7,10 @@ finds the *coverage* of each group, field, attribute and link, which says if NeX
 describes it. If the item is judged, the check also finds its *validity*, which says if
 it is correct.
 
-A program that does this check is called a *validator*. These statements define the
-coverage and the validity. They do not say how a validator shows them to its user: for
-example, if it gives a warning for an undescribed field, or lists what it ignored.
+A :word:`validator, validators` is a program that does this check. These statements
+define the coverage and the validity. They do not say how a validator shows them to its
+user: for example, if it gives a warning for an undescribed field, or lists what it
+ignored.
 
 .. _Specification-Position:
 
@@ -48,9 +49,9 @@ Which NeXus items can describe an item
       file is compared. The same file can also be compared with another release. This
       answers another question, for example: is the file also valid for a newer release?
 
-      A new or changed statement thus never changes the result for a data file that names
-      an older release. If that release has no statements, only its NXDL files and its manual say
-      what is valid.
+      A new or changed statement thus never changes the result for a data file that
+      names an older release. If that release has no statements, only its NXDL files and
+      its manual say what is valid.
 
       The value of ``NeXus_release`` can also be a commit between two releases, or a
       typing error. Such a value does not name a release.

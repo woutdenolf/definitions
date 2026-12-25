@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=256214ea" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=d8488d13" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -29,7 +29,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.8. How to read an example" href="examples.html" />
+    <link rel="next" title="3.4.8. How to read the example of a statement" href="examples.html" />
     <link rel="prev" title="3.4.6. How to read a statement ID" href="ids.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
@@ -39,7 +39,7 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="examples.html" title="3.4.8. How to read an example"
+          <a href="examples.html" title="3.4.8. How to read the example of a statement"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="ids.html" title="3.4.6. How to read a statement ID"
@@ -80,7 +80,7 @@
 <td><p>In HDF5: an HDF5 group with the HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><em><a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a></em>: all data files</p></td>
-<td><p><a class="nx-term reference internal" href="../../classes/base_classes/NXentry.html#nxentry" title="(required) NXentry describes the measurement."><span class="std std-ref">NXentry</span></a> describes a group <a class="nx-term reference internal" href="../../classes/base_classes/NXentry.html#nxentry-notes-group"><span class="std std-ref">notes</span></a> of <a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>type</span></a> <a class="nx-term reference internal" href="../../classes/base_classes/NXnote.html#nxnote" title="Any additional freeform information not covered by the other base classes."><span class="std std-ref">NXnote</span></a>.</p></td>
+<td><p><a class="nx-term reference internal" href="../../classes/base_classes/NXentry.html#nxentry" title="(required) NXentry describes the measurement."><span class="std std-ref">NXentry</span></a> describes a group <a class="reference internal" href="../../classes/base_classes/NXentry.html#nxentry-notes-group"><span class="std std-ref">notes</span></a> of <a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>type</span></a> <a class="nx-term reference internal" href="../../classes/base_classes/NXnote.html#nxnote" title="Any additional freeform information not covered by the other base classes."><span class="std std-ref">NXnote</span></a>.</p></td>
 <td><p>In <code class="docutils literal notranslate"><span class="pre">NXentry.nxdl.xml</span></code>: <code class="docutils literal notranslate"><span class="pre">&lt;group</span> <span class="pre">name=&quot;notes&quot;</span> <span class="pre">type=&quot;NXnote&quot;&gt;</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><em>Language</em>: all <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a></p></td>
@@ -170,7 +170,7 @@
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="examples.html"
-                          title="next chapter"><span class="section-number">3.4.8. </span>How to read an example</a></p>
+                          title="next chapter"><span class="section-number">3.4.8. </span>How to read the example of a statement</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -241,7 +241,7 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="examples.html" title="3.4.8. How to read an example"
+          <a href="examples.html" title="3.4.8. How to read the example of a statement"
              >next</a> |</li>
         <li class="right" >
           <a href="ids.html" title="3.4.6. How to read a statement ID"

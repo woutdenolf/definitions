@@ -4,11 +4,11 @@
 Find out if a statement about NeXus is true
 ===========================================
 
-1. Say which :ref:`level <Specification-Levels>` the statement is about, and if it is
-   about the meaning or about how it is written. Split it if it is about more than one.
-2. Find the :ref:`area <Specification-Areas>`, and search its page. The answer can
-   need more than one statement: follow "Uses" and "Used by". If a word is not clear,
-   follow the hyperlink to its meaning.
+1. Say which level the statement is about, and if it is about the meaning or about how
+   it is written. Split it if it is about more than one.
+2. Find the area, and search its page. The answer can need more than one statement:
+   follow "Uses" and "Used by". If a word is not clear, follow the hyperlink to its
+   meaning.
 3. Read the status of what you find:
 
 ==================== ===================================================================

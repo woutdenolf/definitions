@@ -11,9 +11,9 @@ file that names an older release is compared with the statements of that release
 :ref:`check.file.release`. The PDF manuals of older releases are in the directory
 `legacy_docs <https://github.com/nexusformat/definitions/tree/main/legacy_docs>`__.
 
-An ID names the topic of a statement with an area, a subject and an aspect. The meaning
-of the statement can change while the topic stays the same. What you can do depends on
-the status. If one of the statements is decided, use the last column:
+An ID names the :word:`topic, topics` of a statement with an area, a subject and an
+aspect. The meaning of the statement can change while the topic stays the same. What you
+can do depends on the status. If one of the statements is decided, use the last column:
 
 =========== ==================== =====================================================
 You want to A proposed statement A decided statement
@@ -35,9 +35,9 @@ restore it  You can.             If the topic is the same, use the old ID again,
                                  take it off the list. The NIAC must approve it.
 =========== ==================== =====================================================
 
-A *correction* of a decided statement keeps its meaning, for example a typing error. It
-needs no vote if no example gets another result, and if no member of the NIAC asks for a
-vote.
+A :word:`correction, corrections` of a decided statement keeps its meaning, for example
+a typing error. It needs no vote if no example gets another result, and if no member of
+the NIAC asks for a vote.
 
 A new meaning also changes the meaning of the statements that use this one. Their text
 and their ID can stay the same. Example: almost all statements use
