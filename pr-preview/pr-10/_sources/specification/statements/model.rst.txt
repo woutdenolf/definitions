@@ -155,7 +155,9 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
      - two NeXus items for attributes, with the same NeXus name;
      - two NeXus items for links, with the same NeXus name.
 
-   What belongs to each of the two belongs to this one NeXus item.
+   What belongs to each of the two belongs to this one NeXus item. If the two say
+   different things about it, only what the NeXus definition that extends the other one
+   says counts.
 
    .. explanation::
 
@@ -166,6 +168,10 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
       both contain the NeXus group ``instrument`` of type ``NXinstrument``. These are
       one NeXus group. If both NeXus groups contain a NeXus item ``name`` for fields,
       these are also one NeXus item.
+
+      Example of different things: a NeXus definition contains a NeXus link with the
+      NeXus name ``data``. A NeXus definition that extends it contains the same NeXus
+      link with another NeXus target. Only this other NeXus target counts.
 
 .. term:: model.class.ignore
    :related-votes:
