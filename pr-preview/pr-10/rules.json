@@ -79,7 +79,7 @@
         }
       ],
       "format": null,
-      "line": 39,
+      "line": 40,
       "statement": null
     },
     {
@@ -1264,7 +1264,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 71,
+      "line": 82,
       "statement": "storage-hdf5.group.class-value"
     },
     {
@@ -1293,7 +1293,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 79,
+      "line": 90,
       "statement": "storage-hdf5.group.class-value"
     },
     {
@@ -1322,7 +1322,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 87,
+      "line": 98,
       "statement": "storage-hdf5.group.class-value"
     },
     {
@@ -1348,7 +1348,7 @@
         }
       ],
       "format": "zarr",
-      "line": 59,
+      "line": 69,
       "statement": "storage-zarr.group.class-value"
     },
     {
@@ -1377,7 +1377,7 @@
         }
       ],
       "format": "zarr",
-      "line": 67,
+      "line": 77,
       "statement": "storage-zarr.group.class-value"
     },
     {
@@ -1406,7 +1406,7 @@
         }
       ],
       "format": "zarr",
-      "line": 75,
+      "line": 85,
       "statement": "storage-zarr.group.class-value"
     }
   ],
@@ -2422,11 +2422,12 @@
       "docname": "specification/statements/nxdl",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "An NXDL file holds one NeXus definition. These XML attributes of its root element say:  - ``name``: the NeXus name of the NeXus definition; - ``category``: the category of the NeXus definition; - ``extends``: the NeXus name of the NeXus definition that it extends.  The folder of the file has no effect.",
+      "statement": "These XML attributes of the root element of an NXDL file say:  - ``name``: the NeXus name of the NeXus definition; - ``category``: the category of the NeXus definition; - ``extends``: the NeXus name of the NeXus definition that it extends.  The folder of the file has no effect.",
       "status": "proposed",
       "uses": [
         "model.class.definition",
-        "model.item.name"
+        "model.item.name",
+        "nxdl.file.meaning"
       ]
     },
     "nxdl.class.ignore": {
@@ -2442,8 +2443,20 @@
       "status": "proposed",
       "uses": [
         "model.class.base",
-        "model.class.ignore"
+        "model.class.ignore",
+        "nxdl.file.meaning"
       ]
+    },
+    "nxdl.file.meaning": {
+      "docname": "specification/statements/nxdl",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "NXDL is the NeXus Definition Language, in which NeXus writes its NeXus definitions. It is based on XML. An NXDL file is a file in this language. It holds one NeXus definition.",
+      "status": "proposed",
+      "uses": [
+        "model.class.definition"
+      ],
+      "words": "NXDL, NXDL file, NXDL files"
     },
     "nxdl.group.choice": {
       "docname": "specification/statements/nxdl",
@@ -2468,6 +2481,7 @@
       "uses": [
         "model.item.kinds",
         "model.item.name",
+        "nxdl.file.meaning",
         "nxdl.group.choice"
       ]
     },
@@ -2501,8 +2515,20 @@
       "status": "proposed",
       "uses": [
         "content.field.meaning",
-        "content.field.units"
+        "content.field.units",
+        "storage-hdf4.file.meaning"
       ]
+    },
+    "storage-hdf4.file.meaning": {
+      "docname": "specification/statements/storage/hdf4",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "An HDF4 file is a data file in the file format HDF4.",
+      "status": "proposed",
+      "uses": [
+        "content.file.meaning"
+      ],
+      "words": "HDF4 file, HDF4 files"
     },
     "storage-hdf4.group.class": {
       "docname": "specification/statements/storage/hdf4",
@@ -2514,7 +2540,8 @@
         "content.group.class-text",
         "content.group.meaning",
         "content.item.value",
-        "content.root.group"
+        "content.root.group",
+        "storage-hdf4.file.meaning"
       ]
     },
     "storage-hdf4.item.kinds": {
@@ -2536,6 +2563,7 @@
         "content.item.kinds",
         "content.link.meaning",
         "content.root.group",
+        "storage-hdf4.file.meaning",
         "storage-hdf4.item.properties",
         "storage-hdf4.link.target"
       ]
@@ -2550,7 +2578,8 @@
         "content.field.meaning",
         "content.group.meaning",
         "content.item.name",
-        "content.root.group"
+        "content.root.group",
+        "storage-hdf4.file.meaning"
       ]
     },
     "storage-hdf4.item.properties": {
@@ -2576,7 +2605,8 @@
         "content.group.meaning",
         "content.item.name",
         "content.link.meaning",
-        "content.link.target"
+        "content.link.target",
+        "storage-hdf4.file.meaning"
       ]
     },
     "storage-hdf5.field.units": {
@@ -2587,8 +2617,20 @@
       "status": "proposed",
       "uses": [
         "content.field.meaning",
-        "content.field.units"
+        "content.field.units",
+        "storage-hdf5.file.meaning"
       ]
+    },
+    "storage-hdf5.file.meaning": {
+      "docname": "specification/statements/storage/hdf5",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "An HDF5 file is a data file in the file format HDF5.",
+      "status": "proposed",
+      "uses": [
+        "content.file.meaning"
+      ],
+      "words": "HDF5 file, HDF5 files"
     },
     "storage-hdf5.group.class": {
       "docname": "specification/statements/storage/hdf5",
@@ -2602,6 +2644,7 @@
         "content.item.value",
         "content.root.group",
         "model.class.base",
+        "storage-hdf5.file.meaning",
         "storage-hdf5.group.class-value"
       ]
     },
@@ -2623,7 +2666,8 @@
       "status": "proposed",
       "uses": [
         "content.group.meaning",
-        "content.item.value"
+        "content.item.value",
+        "storage-hdf5.file.meaning"
       ]
     },
     "storage-hdf5.item.kinds": {
@@ -2643,6 +2687,7 @@
         "content.field.meaning",
         "content.group.meaning",
         "content.root.group",
+        "storage-hdf5.file.meaning",
         "storage-hdf5.item.properties"
       ]
     },
@@ -2677,7 +2722,8 @@
       "status": "proposed",
       "uses": [
         "content.link.meaning",
-        "content.link.target"
+        "content.link.target",
+        "storage-hdf5.file.meaning"
       ]
     },
     "storage-xml.field.type": {
@@ -2689,7 +2735,8 @@
       "uses": [
         "content.field.meaning",
         "content.item.data-type",
-        "content.item.shape"
+        "content.item.shape",
+        "storage-xml.file.meaning"
       ]
     },
     "storage-xml.field.units": {
@@ -2700,8 +2747,20 @@
       "status": "proposed",
       "uses": [
         "content.field.meaning",
-        "content.field.units"
+        "content.field.units",
+        "storage-xml.file.meaning"
       ]
+    },
+    "storage-xml.file.meaning": {
+      "docname": "specification/statements/storage/xml",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "An XML file is a data file in the file format XML.",
+      "status": "proposed",
+      "uses": [
+        "content.file.meaning"
+      ],
+      "words": "XML file, XML files"
     },
     "storage-xml.group.class": {
       "docname": "specification/statements/storage/xml",
@@ -2711,7 +2770,8 @@
       "status": "proposed",
       "uses": [
         "content.group.class-text",
-        "content.group.meaning"
+        "content.group.meaning",
+        "storage-xml.file.meaning"
       ]
     },
     "storage-xml.item.kinds": {
@@ -2732,6 +2792,7 @@
         "content.group.meaning",
         "content.link.meaning",
         "content.root.group",
+        "storage-xml.file.meaning",
         "storage-xml.item.properties"
       ]
     },
@@ -2746,7 +2807,8 @@
         "content.group.meaning",
         "content.item.name",
         "content.item.value",
-        "content.root.group"
+        "content.root.group",
+        "storage-xml.file.meaning"
       ]
     },
     "storage-xml.item.properties": {
@@ -2772,7 +2834,8 @@
         "content.item.name",
         "content.item.value",
         "content.link.meaning",
-        "content.link.target"
+        "content.link.target",
+        "storage-xml.file.meaning"
       ]
     },
     "storage-zarr.field.units": {
@@ -2783,8 +2846,20 @@
       "status": "proposed",
       "uses": [
         "content.field.meaning",
-        "content.field.units"
+        "content.field.units",
+        "storage-zarr.file.meaning"
       ]
+    },
+    "storage-zarr.file.meaning": {
+      "docname": "specification/statements/storage/zarr",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3.",
+      "status": "proposed",
+      "uses": [
+        "content.file.meaning"
+      ],
+      "words": "Zarr hierarchy, Zarr hierarchies"
     },
     "storage-zarr.group.class": {
       "docname": "specification/statements/storage/zarr",
@@ -2798,6 +2873,7 @@
         "content.item.value",
         "content.root.group",
         "model.class.base",
+        "storage-zarr.file.meaning",
         "storage-zarr.group.class-value"
       ]
     },
@@ -2815,7 +2891,8 @@
       "status": "proposed",
       "uses": [
         "content.group.meaning",
-        "content.item.value"
+        "content.item.value",
+        "storage-zarr.file.meaning"
       ]
     },
     "storage-zarr.item.kinds": {
@@ -2829,6 +2906,7 @@
         "content.field.meaning",
         "content.group.meaning",
         "content.root.group",
+        "storage-zarr.file.meaning",
         "storage-zarr.item.properties"
       ]
     },
@@ -2853,7 +2931,8 @@
       "status": "proposed",
       "uses": [
         "content.link.meaning",
-        "content.link.target"
+        "content.link.target",
+        "storage-zarr.file.meaning"
       ]
     }
   }

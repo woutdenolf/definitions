@@ -5,6 +5,17 @@ Area: ``storage-hdf5`` (how HDF5 holds the content)
 These statements restate and complete the chapter :ref:`Fileformat`. That chapter calls
 itself a guide. The proposal is that it becomes a part of the NeXus standard.
 
+.. term:: storage-hdf5.file.meaning
+   :words: HDF5 file, HDF5 files
+   :link-once:
+
+   An HDF5 file is a data file in the file format HDF5.
+
+   .. explanation::
+
+      The `HDF5 documentation <https://support.hdfgroup.org/documentation/hdf5/latest/>`__
+      describes this format.
+
 .. mapping:: storage-hdf5.item.kinds
    :related-votes:
       2012, file formats

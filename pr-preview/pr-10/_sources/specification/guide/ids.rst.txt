@@ -39,6 +39,10 @@ The area gives the level and the page of the statement:
      - How does a file format, such as HDF5, store the content?
      - Data, written as
      - :doc:`storage <../statements/storage/index>`
+   * - :label:`convention`
+     - What does one NeXus class say, or a convention that NeXus classes share?
+     - NeXus classes, meaning
+     - :doc:`convention <../statements/convention>`
    * - :label:`model`
      - How does a NeXus class describe a group?
      - Language, meaning
@@ -47,13 +51,9 @@ The area gives the level and the page of the statement:
      - How does an NXDL file write a NeXus class?
      - Language, written as
      - :doc:`nxdl <../statements/nxdl>`
-   * - :label:`convention`
-     - What does one NeXus class say, or a convention that NeXus classes share?
-     - NeXus classes, meaning
-     - :doc:`convention <../statements/convention>`
    * - :label:`check`
      - Is a data file correct?
-     - Data, compared with NeXus classes
+     - Data and NeXus classes, meaning
      - :doc:`check <../statements/check>`
 
 Subjects
@@ -65,7 +65,8 @@ The last three subjects are the steps of the check in the area :doc:`check
 =================== =========================================== ===================================
 Subject             The statement is about                      In the areas
 =================== =========================================== ===================================
-:label:`file`       the whole file                              ``content``, ``storage``, ``check``
+:label:`file`       the whole file                              all, except ``model`` and
+                                                                ``convention``
 :label:`root`       the root group                              ``content``, ``storage``, ``check``
 :label:`class`      a whole NeXus class                         ``model``, ``nxdl``
 :label:`item`       more than one kind of item                  all, except ``convention``
@@ -81,10 +82,10 @@ Subject             The statement is about                      In the areas
                     validity
 =================== =========================================== ===================================
 
-In ``model`` and ``nxdl``, the subject is in a NeXus class: ``group`` is a NeXus group.
-In ``content``, ``check`` and the areas of the file formats, it is in a data file. In
-``convention``, the subject is a NeXus class in lower case, such as ``nxdata``, or a
-shared convention, such as ``default``.
+In ``content``, ``check`` and the areas of the file formats, the subject is in a data
+file. In ``convention``, it is a NeXus class in lower case, such as ``nxdata``, or a
+shared convention, such as ``default``. In ``model`` and ``nxdl``, it is in a NeXus
+class: ``group`` is a NeXus group.
 
 Aspects
 #######

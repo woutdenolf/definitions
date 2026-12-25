@@ -4,10 +4,22 @@ Area: ``nxdl`` (how an NXDL file writes a NeXus class)
 
 See the area :doc:`model <model>` for what each part means.
 
+.. term:: nxdl.file.meaning
+   :words: NXDL, NXDL file, NXDL files
+   :link-once:
+
+   NXDL is the NeXus Definition Language, in which NeXus writes its NeXus definitions.
+   It is based on XML. An NXDL file is a file in this language. It holds one NeXus
+   definition.
+
+   .. explanation::
+
+      Example: ``NXentry.nxdl.xml`` holds the NeXus definition of :ref:`NXentry`.
+      ``nxdl.xsd`` has the grammar of NXDL.
+
 .. mapping:: nxdl.class.file
 
-   An NXDL file holds one NeXus definition. These XML attributes of its root element
-   say:
+   These XML attributes of the root element of an NXDL file say:
 
    - ``name``: the NeXus name of the NeXus definition;
    - ``category``: the category of the NeXus definition;

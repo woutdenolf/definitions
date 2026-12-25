@@ -15,9 +15,10 @@ Two kinds of files
 ##################
 
 - A *data file* holds the data of an experiment, for example an HDF5 file or a Zarr
-  store. This is the file that you check against NeXus.
-- An *NXDL file* is a part of NeXus. It defines one NeXus class, such as :ref:`NXentry`:
-  which groups, fields and attributes it describes.
+  hierarchy. This is the file that you check against NeXus.
+- An *NXDL file* defines one NeXus class, such as :ref:`NXentry`. A NeXus class
+  describes what can be in a group: which groups, fields and attributes, and what they
+  mean.
 
 The file
 ########

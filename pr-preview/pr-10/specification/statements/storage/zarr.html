@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.14.4. Area: storage-zarr (how Zarr holds the content) &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.10.4. Area: storage-zarr (how Zarr holds the content) &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="copyright" title="Copyright" href="../../../copyright.html" />
-    <link rel="next" title="3.4.15. All statements" href="../../statements.html" />
-    <link rel="prev" title="3.4.14.3. Area: storage-xml (how XML holds the content)" href="xml.html" /> 
+    <link rel="next" title="3.4.11. Area: convention (what NeXus classes say or share)" href="../convention.html" />
+    <link rel="prev" title="3.4.10.3. Area: storage-xml (how XML holds the content)" href="xml.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,16 +39,16 @@
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="../../statements.html" title="3.4.15. All statements"
+          <a href="../convention.html" title="3.4.11. Area: convention (what NeXus classes say or share)"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="xml.html" title="3.4.14.3. Area: storage-xml (how XML holds the content)"
+          <a href="xml.html" title="3.4.10.3. Area: storage-xml (how XML holds the content)"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.14. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.14.4. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-zarr</span></code> (how Zarr holds the content)</a></li> 
+          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.10. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.10.4. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-zarr</span></code> (how Zarr holds the content)</a></li> 
       </ul>
     </div>  
 
@@ -58,13 +58,36 @@
           <div class="body" role="main">
             
   <section id="area-storage-zarr-how-zarr-holds-the-content">
-<h1><span class="section-number">3.4.14.4. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-zarr</span></code> (how Zarr holds the content)<a class="headerlink" href="#area-storage-zarr-how-zarr-holds-the-content" title="Link to this heading">¶</a></h1>
-<p>These <a class="nx-term reference internal" href="../../guide/statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> are for the Zarr formats 2 and 3.</p>
+<h1><span class="section-number">3.4.10.4. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-zarr</span></code> (how Zarr holds the content)<a class="headerlink" href="#area-storage-zarr-how-zarr-holds-the-content" title="Link to this heading">¶</a></h1>
+<section class="nx-statement nx-term" id="storage-zarr.file.meaning">
+<h2><a class="nx-term reference internal" href="../../guide/ids.html#label-storage" title="Question: How does a file format, such as HDF5, store the content?"><span>storage-zarr</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-file" title="The statement is about: the whole file"><span>file</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-name-meaning" title="The statement is about: the meaning of the word"><span>meaning</span></a><a class="headerlink" href="#storage-zarr.file.meaning" title="Link to this heading">¶</a></h2>
+<p><strong class="nx-kind"><a class="nx-term reference internal" href="../../guide/statements.html#label-term" title="What it says: what a word means"><span>Term</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span> Defines: <strong><a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>Zarr hierarchy</span></a></strong></p>
+<div class="docutils container">
+<p>A Zarr hierarchy is a <a class="nx-term reference internal" href="../content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> in the file format Zarr, version 2 or 3.</p>
+</div>
+<div class="nx-explanation docutils container">
+<p><strong>Explanation</strong></p>
+<p>The <a class="reference external" href="https://zarr-specs.readthedocs.io/en/latest/specs.html">Zarr specifications</a> describe these formats. In Zarr, a “store” is the place that holds a hierarchy, such as a directory.</p>
+</div>
+<details><summary>Details</summary>
+<dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><code class="docutils literal notranslate"><span class="pre">storage-zarr.file.meaning</span></code></a></p>
+</dd>
+<dt class="field-even">Uses<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>content.file.meaning</span></a></p>
+</dd>
+<dt class="field-odd">Used by<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="#storage-zarr.field.units" title="In a Zarr hierarchy, the user attribute units of a field holds its units."><span>storage-zarr.field.units</span></a>, <a class="nx-term reference internal" href="#storage-zarr.group.class" title="In a Zarr hierarchy, the class of a group is the value of its user attribute NX_class, except in these cases:  - A root group without this user attribute has the class NXroot. - Another group without this user attribute has no class. - A group with a value that storage-zarr.group.class-value does not allow has a class that is not a base class."><span>storage-zarr.group.class</span></a>, <a class="nx-term reference internal" href="#storage-zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a string, not as a list."><span>storage-zarr.group.class-value</span></a>, <a class="nx-term reference internal" href="#storage-zarr.item.kinds" title="In a Zarr hierarchy:  - The root group is the root of the hierarchy. - A group is a Zarr group. - A field is a Zarr array. - An attribute is a user attribute of a Zarr group or a Zarr array, except as storage-zarr.item.properties says."><span>storage-zarr.item.kinds</span></a>, <a class="nx-term reference internal" href="#storage-zarr.link.target" title="In a Zarr hierarchy, the user attribute target holds the path of the target of a link."><span>storage-zarr.link.target</span></a></p>
+</dd>
+</dl>
+</details>
+</section>
 <section class="nx-statement nx-mapping" id="storage-zarr.item.kinds">
 <h2><a class="nx-term reference internal" href="../../guide/ids.html#label-storage" title="Question: How does a file format, such as HDF5, store the content?"><span>storage-zarr</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-item" title="The statement is about: more than one kind of item"><span>item</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-name-kinds" title="The statement is about: the different kinds, such as group, field, attribute and link"><span>kinds</span></a><a class="headerlink" href="#storage-zarr.item.kinds" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../../guide/statements.html#label-mapping" title="What it says: how a file writes something that a term defines"><span>Mapping</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span></p>
 <div class="docutils container">
-<p>In a Zarr hierarchy:</p>
+<p>In a <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>Zarr hierarchy</span></a>:</p>
 <ul class="simple">
 <li><p>The <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> is the root of the hierarchy.</p></li>
 <li><p>A <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is a Zarr group.</p></li>
@@ -78,7 +101,7 @@
 <dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage-zarr.item.kinds" title="In a Zarr hierarchy:  - The root group is the root of the hierarchy. - A group is a Zarr group. - A field is a Zarr array. - An attribute is a user attribute of a Zarr group or a Zarr array, except as storage-zarr.item.properties says."><code class="docutils literal notranslate"><span class="pre">storage-zarr.item.kinds</span></code></a></p>
 </dd>
 <dt class="field-even">Uses<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>content.attribute.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>content.field.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>content.root.group</span></a>, <a class="nx-term reference internal" href="#storage-zarr.item.properties" title="A user attribute that holds a property of an item is not an attribute of the content."><span>storage-zarr.item.properties</span></a></p>
+<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>content.attribute.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>content.field.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>content.root.group</span></a>, <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>storage-zarr.file.meaning</span></a>, <a class="nx-term reference internal" href="#storage-zarr.item.properties" title="A user attribute that holds a property of an item is not an attribute of the content."><span>storage-zarr.item.properties</span></a></p>
 </dd>
 </dl>
 </details>
@@ -87,7 +110,7 @@
 <h2><a class="nx-term reference internal" href="../../guide/ids.html#label-storage" title="Question: How does a file format, such as HDF5, store the content?"><span>storage-zarr</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-group" title="The statement is about: groups"><span>group</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-name-class" title="The statement is about: the class"><span>class</span></a><a class="headerlink" href="#storage-zarr.group.class" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../../guide/statements.html#label-mapping" title="What it says: how a file writes something that a term defines"><span>Mapping</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span></p>
 <div class="docutils container">
-<p>In a Zarr hierarchy, the <a class="nx-term reference internal" href="../content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> of a <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is the <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, except in these cases:</p>
+<p>In a <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>Zarr hierarchy</span></a>, the <a class="nx-term reference internal" href="../content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> of a <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is the <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, except in these cases:</p>
 <ul class="simple">
 <li><p>A <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> without this user attribute has the <a class="nx-term reference internal" href="../content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>.</p></li>
 <li><p>Another group without this user attribute has no <a class="nx-term reference internal" href="../content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a>.</p></li>
@@ -100,7 +123,7 @@
 <dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage-zarr.group.class" title="In a Zarr hierarchy, the class of a group is the value of its user attribute NX_class, except in these cases:  - A root group without this user attribute has the class NXroot. - Another group without this user attribute has no class. - A group with a value that storage-zarr.group.class-value does not allow has a class that is not a base class."><code class="docutils literal notranslate"><span class="pre">storage-zarr.group.class</span></code></a></p>
 </dd>
 <dt class="field-even">Uses<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>content.group.class-text</span></a>, <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>content.item.value</span></a>, <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>content.root.group</span></a>, <a class="nx-term reference internal" href="../model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the NeXus name of a base class."><span>model.class.base</span></a>, <a class="nx-term reference internal" href="#storage-zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a string, not as a list."><span>storage-zarr.group.class-value</span></a></p>
+<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>content.group.class-text</span></a>, <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>content.item.value</span></a>, <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>content.root.group</span></a>, <a class="nx-term reference internal" href="../model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the NeXus name of a base class."><span>model.class.base</span></a>, <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>storage-zarr.file.meaning</span></a>, <a class="nx-term reference internal" href="#storage-zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a string, not as a list."><span>storage-zarr.group.class-value</span></a></p>
 </dd>
 </dl>
 </details>
@@ -129,7 +152,7 @@
 <h2><a class="nx-term reference internal" href="../../guide/ids.html#label-storage" title="Question: How does a file format, such as HDF5, store the content?"><span>storage-zarr</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-field" title="The statement is about: fields"><span>field</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-name-units" title="The statement is about: the units of a field"><span>units</span></a><a class="headerlink" href="#storage-zarr.field.units" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../../guide/statements.html#label-mapping" title="What it says: how a file writes something that a term defines"><span>Mapping</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span></p>
 <div class="docutils container">
-<p>In a Zarr hierarchy, the user attribute <code class="docutils literal notranslate"><span class="pre">units</span></code> of a <a class="nx-term reference internal" href="../content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> holds its <a class="nx-term reference internal" href="../content.html#content.field.units" title="The units of a field are the units of measurement of its value."><span>units</span></a>.</p>
+<p>In a <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>Zarr hierarchy</span></a>, the user attribute <code class="docutils literal notranslate"><span class="pre">units</span></code> of a <a class="nx-term reference internal" href="../content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> holds its <a class="nx-term reference internal" href="../content.html#content.field.units" title="The units of a field are the units of measurement of its value."><span>units</span></a>.</p>
 </div>
 <details><summary>Details</summary>
 <dl class="field-list simple">
@@ -137,7 +160,7 @@
 <dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage-zarr.field.units" title="In a Zarr hierarchy, the user attribute units of a field holds its units."><code class="docutils literal notranslate"><span class="pre">storage-zarr.field.units</span></code></a></p>
 </dd>
 <dt class="field-even">Uses<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>content.field.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.field.units" title="The units of a field are the units of measurement of its value."><span>content.field.units</span></a></p>
+<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>content.field.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.field.units" title="The units of a field are the units of measurement of its value."><span>content.field.units</span></a>, <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>storage-zarr.file.meaning</span></a></p>
 </dd>
 </dl>
 </details>
@@ -146,7 +169,7 @@
 <h2><a class="nx-term reference internal" href="../../guide/ids.html#label-storage" title="Question: How does a file format, such as HDF5, store the content?"><span>storage-zarr</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-link" title="The statement is about: links"><span>link</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-name-target" title="The statement is about: the target of a link"><span>target</span></a><a class="headerlink" href="#storage-zarr.link.target" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../../guide/statements.html#label-mapping" title="What it says: how a file writes something that a term defines"><span>Mapping</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span></p>
 <div class="docutils container">
-<p>In a Zarr hierarchy, the user attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> holds the path of the <a class="nx-term reference internal" href="../content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>target</span></a> of a <a class="nx-term reference internal" href="../content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a>.</p>
+<p>In a <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>Zarr hierarchy</span></a>, the user attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> holds the path of the <a class="nx-term reference internal" href="../content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>target</span></a> of a <a class="nx-term reference internal" href="../content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a>.</p>
 </div>
 <div class="nx-explanation docutils container">
 <p><strong>Explanation</strong></p>
@@ -158,7 +181,7 @@
 <dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage-zarr.link.target" title="In a Zarr hierarchy, the user attribute target holds the path of the target of a link."><code class="docutils literal notranslate"><span class="pre">storage-zarr.link.target</span></code></a></p>
 </dd>
 <dt class="field-even">Uses<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>content.link.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>content.link.target</span></a></p>
+<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>content.link.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>content.link.target</span></a>, <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>storage-zarr.file.meaning</span></a></p>
 </dd>
 </dl>
 </details>
@@ -167,7 +190,7 @@
 <h2><a class="nx-term reference internal" href="../../guide/ids.html#label-storage" title="Question: How does a file format, such as HDF5, store the content?"><span>storage-zarr</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-group" title="The statement is about: groups"><span>group</span></a>.<a class="nx-term reference internal" href="../../guide/ids.html#label-name-class-value" title="The statement is about: the stored value of the class"><span>class-value</span></a><a class="headerlink" href="#storage-zarr.group.class-value" title="Link to this heading">¶</a></h2>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../check.html#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>Rule</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span></p>
 <div class="docutils container">
-<p>A <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> in a Zarr hierarchy that has the user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> <a class="nx-term reference internal" href="../../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of it for which both of these are true:</p>
+<p>A <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> in a <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>Zarr hierarchy</span></a> that has the user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> <a class="nx-term reference internal" href="../../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of it for which both of these are true:</p>
 <ul class="simple">
 <li><p>the value is one string that is not empty;</p></li>
 <li><p>the value is stored as a string, not as a list.</p></li>
@@ -196,7 +219,7 @@
 <dd class="field-even"><p><a class="reference external" href="https://www.nexusformat.org/NIAC2018Minutes.html#decision_string">2018, one string or an array of strings</a></p>
 </dd>
 <dt class="field-odd">Uses<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>content.item.value</span></a></p>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>content.item.value</span></a>, <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>storage-zarr.file.meaning</span></a></p>
 </dd>
 <dt class="field-even">Used by<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="nx-term reference internal" href="#storage-zarr.group.class" title="In a Zarr hierarchy, the class of a group is the value of its user attribute NX_class, except in these cases:  - A root group without this user attribute has the class NXroot. - Another group without this user attribute has no class. - A group with a value that storage-zarr.group.class-value does not allow has a class that is not a base class."><span>storage-zarr.group.class</span></a></p>
@@ -207,7 +230,7 @@
 <section id="not-decided-here">
 <h2>Not decided here<a class="headerlink" href="#not-decided-here" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>how a Zarr hierarchy holds a <a class="nx-term reference internal" href="../content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a>. The Zarr formats have no links. The user attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> is reserved for this.</p></li>
+<li><p>how a <a class="nx-term reference internal" href="#storage-zarr.file.meaning" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>Zarr hierarchy</span></a> holds a <a class="nx-term reference internal" href="../content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a>. The Zarr formats have no links. The user attribute <code class="docutils literal notranslate"><span class="pre">target</span></code> is reserved for this.</p></li>
 </ul>
 </section>
 </section>
@@ -222,7 +245,8 @@
   <div>
     <h3><a href="../../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.14.4. Area: <code class="docutils literal notranslate"><span class="pre">storage-zarr</span></code> (how Zarr holds the content)</a><ul>
+<li><a class="reference internal" href="#">3.4.10.4. Area: <code class="docutils literal notranslate"><span class="pre">storage-zarr</span></code> (how Zarr holds the content)</a><ul>
+<li><a class="reference internal" href="#storage-zarr.file.meaning">storage-zarr.file.meaning</a></li>
 <li><a class="reference internal" href="#storage-zarr.item.kinds">storage-zarr.item.kinds</a></li>
 <li><a class="reference internal" href="#storage-zarr.group.class">storage-zarr.group.class</a></li>
 <li><a class="reference internal" href="#storage-zarr.item.properties">storage-zarr.item.properties</a></li>
@@ -238,12 +262,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="xml.html"
-                          title="previous chapter"><span class="section-number">3.4.14.3. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-xml</span></code> (how XML holds the content)</a></p>
+                          title="previous chapter"><span class="section-number">3.4.10.3. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-xml</span></code> (how XML holds the content)</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="../../statements.html"
-                          title="next chapter"><span class="section-number">3.4.15. </span>All statements</a></p>
+    <p class="topless"><a href="../convention.html"
+                          title="next chapter"><span class="section-number">3.4.11. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -314,16 +338,16 @@
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="../../statements.html" title="3.4.15. All statements"
+          <a href="../convention.html" title="3.4.11. Area: convention (what NeXus classes say or share)"
              >next</a> |</li>
         <li class="right" >
-          <a href="xml.html" title="3.4.14.3. Area: storage-xml (how XML holds the content)"
+          <a href="xml.html" title="3.4.10.3. Area: storage-xml (how XML holds the content)"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.14. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.14.4. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-zarr</span></code> (how Zarr holds the content)</a></li> 
+          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.10. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.10.4. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-zarr</span></code> (how Zarr holds the content)</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

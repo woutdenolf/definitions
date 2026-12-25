@@ -66,17 +66,17 @@ To find the area, start with the questions in the table of the areas. If two are
 seem possible:
 
 1. Split the statement until each part is about one thing.
-2. ``model`` or ``nxdl``? If it is still true when another language replaces NXDL, it is
-   ``model``.
-3. ``model`` or ``check``? What a NeXus class can *say* is ``model``. What follows for
-   a data file is ``check``.
-4. ``convention`` or ``check``? If it is true for one NeXus class or one attribute only,
-   it is ``convention``.
-5. ``content`` or ``convention``? If it is true for each item of a kind, with any class,
-   it is ``content``.
-6. ``content`` or ``storage``? If it limits which content a data file can have, it is
+2. ``content`` or ``storage``? If it limits which content a data file can have, it is
    ``content``, also if the reason is a file format. A statement on how a file
    format holds the content is ``storage``, also if a file can break it.
+3. ``content`` or ``convention``? If it is true for each item of a kind, with any class,
+   it is ``content``.
+4. ``convention`` or ``check``? If it is true for one NeXus class or one attribute only,
+   it is ``convention``.
+5. ``model`` or ``nxdl``? If it is still true when another language replaces NXDL, it is
+   ``model``.
+6. ``model`` or ``check``? What a NeXus class can *say* is ``model``. What follows for
+   a data file is ``check``.
 
 If an aspect in the table fits, use it. Write a word from NeXus or NXDL in the same way:
 ``minOccurs`` becomes ``min-occurs``, and ``depends_on`` becomes ``depends-on``. The

@@ -53,11 +53,11 @@ statement, see :ref:`Specification-Using`.
    :maxdepth: 1
 
    statements/content
+   statements/storage/index
+   statements/convention
    statements/model
    statements/nxdl
-   statements/convention
    statements/check
-   statements/storage/index
 
 .. toctree::
    :caption: Lists

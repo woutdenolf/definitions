@@ -9,6 +9,17 @@ They also restate and complete the chapter :ref:`Fileformat`. That chapter says 
 HDF4 does not support attributes of a group. HDF4 supports them, and there are NeXus
 files that have them.
 
+.. term:: storage-hdf4.file.meaning
+   :words: HDF4 file, HDF4 files
+   :link-once:
+
+   An HDF4 file is a data file in the file format HDF4.
+
+   .. explanation::
+
+      The `HDF documentation <https://support.hdfgroup.org/documentation/>`__ describes
+      this format.
+
 .. mapping:: storage-hdf4.item.kinds
    :related-votes:
       2007, HDF4

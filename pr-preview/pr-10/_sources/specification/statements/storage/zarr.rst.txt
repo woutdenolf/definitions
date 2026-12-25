@@ -2,7 +2,17 @@
 Area: ``storage-zarr`` (how Zarr holds the content)
 ===================================================
 
-These statements are for the Zarr formats 2 and 3.
+.. term:: storage-zarr.file.meaning
+   :words: Zarr hierarchy, Zarr hierarchies
+   :link-once:
+
+   A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3.
+
+   .. explanation::
+
+      The `Zarr specifications <https://zarr-specs.readthedocs.io/en/latest/specs.html>`__
+      describe these formats. In Zarr, a "store" is the place that holds a hierarchy,
+      such as a directory.
 
 .. mapping:: storage-zarr.item.kinds
 

@@ -70,6 +70,7 @@ Words that look the same
 
 - "Attribute" is a defined word: a part of the content of a data file, in any file
   format. "HDF5 attribute" is a word of a file format: a part of an HDF5 file.
+- "HDF5 file" is a defined word, because NeXus gives it a meaning: a data file in HDF5.
 - The "class" of a group is a text in a data file, such as ``NXdetector``. The "NeXus
   class" with this name is in NeXus, and describes what such groups can contain. Both
   are defined words.

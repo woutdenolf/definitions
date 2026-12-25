@@ -5,6 +5,17 @@ Area: ``storage-xml`` (how XML holds the content)
 There are NeXus files in XML. These statements say what is in them. Most of these files
 were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
 
+.. term:: storage-xml.file.meaning
+   :words: XML file, XML files
+   :link-once:
+
+   An XML file is a data file in the file format XML.
+
+   .. explanation::
+
+      The `XML standard <https://www.w3.org/TR/xml/>`__ describes this format. An NXDL file
+      also uses XML, but it is not a data file.
+
 .. mapping:: storage-xml.item.kinds
    :related-votes:
       2012, file formats
