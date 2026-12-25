@@ -40,14 +40,17 @@ group with the name ``notes``:
      - A NeXus class can describe groups.
      - In NXDL: the XML element ``group``, which ``nxdl.xsd`` declares.
 
-To avoid confusion, the statements use different words for what is in a data file and
-what is in a NeXus definition, which defines a NeXus class:
+To avoid confusion, the statements use different words for the parts of a data file and
+for what NeXus says about them:
 
-- A "group" is in a data file. A "NeXus group" is in a NeXus definition. The same is
-  true for a "link" and a "NeXus link".
-- An "item" is in a data file. A "NeXus item" is in a NeXus definition.
+- An "item" is a part of a data file: a group, a field, an attribute or a link. A "NeXus
+  item" is a part of a NeXus class, and describes items. So a "NeXus group" describes
+  groups, and a "NeXus link" describes links.
 - A "class" is what a data file says about one group. A "NeXus class" is what NeXus says
   about all groups with that class.
+
+In the table, ``/entry/notes`` is a group. What :ref:`NXentry` says about ``notes`` is a
+NeXus group.
 
 A meaning and how a file writes it
 ##################################
