@@ -1,8 +1,8 @@
 .. _Specification-Levels:
 
-=================
-Levels and places
-=================
+================
+Levels and areas
+================
 
 Three levels
 ############
@@ -45,27 +45,31 @@ The build of the manual checks this. The result is:
   data.
 - If another language replaces NXDL, only the statements about NXDL change.
 
-.. _Specification-Places:
+.. _Specification-Areas:
 
 How to read a statement ID
 ##########################
 
-The ID of a statement has three parts, with a dot between them. Example:
-:ref:`content.group.class`.
+The ID of a statement has three parts, with a dot between them:
+``area.subject.aspect``. This table shows them for :ref:`content.group.class`:
 
-- ``content`` is the *place*: the statement is about what a data file can hold.
-- ``group`` is the *subject*: the statement is about groups.
-- ``class`` is the *aspect*: the statement is about the class of a group.
+======= ============================================= =========== ==========================
+Part    It says                                       Example     Meaning of the example
+======= ============================================= =========== ==========================
+area    which question the statement answers          ``content`` What can a data file hold?
+subject what the statement is about                   ``group``   the groups in a data file
+aspect  what the statement tells about the subject    ``class``   the class of a group
+======= ============================================= =========== ==========================
 
-Only the place for a file format has a dot itself, such as ``storage.hdf5``.
+Only the area for a file format has a dot itself, such as ``storage.hdf5``.
 
-The place gives the level and the page of the statement:
+The area gives the level and the page of the statement:
 
 .. list-table::
    :header-rows: 1
    :widths: 20 32 22 26
 
-   * - Place
+   * - Area
      - Question
      - Level
      - Page
@@ -98,7 +102,7 @@ These are the subjects. The last three are the steps of the check in
 :doc:`../statements/check`:
 
 =================== =========================================== ===================================
-Subject             The statement is about                      In the places
+Subject             The statement is about                      In the areas
 =================== =========================================== ===================================
 :label:`file`       the whole file                              ``content``, ``storage``, ``check``
 :label:`root`       the root group                              ``content``, ``storage``, ``check``
@@ -117,12 +121,11 @@ Subject             The statement is about                      In the places
 =================== =========================================== ===================================
 
 In ``model`` and ``nxdl``, the subject is in a NeXus class: ``group`` is a NeXus group.
-In the other places, it is in a data file. In ``vocab``, the subject is a NeXus class in
+In the other areas, it is in a data file. In ``vocab``, the subject is a NeXus class in
 lower case, such as ``nxdata``, or a shared convention, such as ``default``.
 
-The last part of an ID is the *aspect*. It says in short what the statement tells about
-the subject. More than one statement can have the same aspect, for different subjects or
-places. These are the aspects that more than one statement has:
+More than one statement can have the same aspect, for different subjects or areas.
+These are the aspects that more than one statement has:
 
 ====================== =================================================================
 Aspect                 The statement is about
@@ -163,7 +166,7 @@ statement that ``nxdl.xsd`` encodes says so in "Encoded by".
 Choose the ID of a new statement
 ################################
 
-To find the place, start with the questions in the table of the places. If two places
+To find the area, start with the questions in the table of the areas. If two areas
 seem possible:
 
 1. Split the statement until each part is about one thing.

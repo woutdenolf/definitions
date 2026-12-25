@@ -9,7 +9,7 @@ Is a statement about NeXus true?
 
 1. Say which :ref:`level <Specification-Levels>` the statement is about, and if it is
    about the meaning or about how it is written. Split it if it is about more than one.
-2. Find the :ref:`place <Specification-Places>`, and search its page. The answer can
+2. Find the :ref:`area <Specification-Areas>`, and search its page. The answer can
    need more than one statement: follow "Uses" and "Used by". If a word is not clear,
    follow the hyperlink to its meaning.
 3. Read the status of what you find:
@@ -39,7 +39,7 @@ Add or change a statement
 1. Look for earlier decisions of the NIAC on the subject: on the `NIAC page
    <https://www.nexusformat.org/NIAC.html>`__ and in the notes of its meetings. Then
    open an issue with an example file, these decisions and the possible answers.
-2. Check that it :ref:`needs a statement <Specification-NoStatement>`. Find the place,
+2. Check that it :ref:`needs a statement <Specification-NoStatement>`. Find the area,
    and look for statements on the same subject. Change one of them if you can, instead
    of adding an exception somewhere else. If it is decided, see
    :ref:`Specification-LifeCycle`.

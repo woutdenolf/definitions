@@ -30,7 +30,7 @@
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
     <link rel="next" title="4. NAPI: NeXus Application Programmer Interface (frozen)" href="../../napi.html" />
-    <link rel="prev" title="3.4.10. Levels and places" href="levels.html" /> 
+    <link rel="prev" title="3.4.10. Levels and areas" href="levels.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -42,7 +42,7 @@
           <a href="../../napi.html" title="4. NAPI: NeXus Application Programmer Interface (frozen)"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="levels.html" title="3.4.10. Levels and places"
+          <a href="levels.html" title="3.4.10. Levels and areas"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
@@ -62,7 +62,7 @@
 <h2><span class="section-number">3.4.11.1. </span>Is a statement about NeXus true?<a class="headerlink" href="#is-a-statement-about-nexus-true" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Say which <a class="nx-term reference internal" href="levels.html#specification-levels"><span class="std std-ref">level</span></a> the statement is about, and if it is about the meaning or about how it is written. Split it if it is about more than one.</p></li>
-<li><p>Find the <a class="nx-term reference internal" href="levels.html#specification-places"><span class="std std-ref">place</span></a>, and search its page. The answer can need more than one statement: follow “Uses” and “Used by”. If a word is not clear, follow the hyperlink to its meaning.</p></li>
+<li><p>Find the <a class="nx-term reference internal" href="levels.html#specification-areas"><span class="std std-ref">area</span></a>, and search its page. The answer can need more than one statement: follow “Uses” and “Used by”. If a word is not clear, follow the hyperlink to its meaning.</p></li>
 <li><p>Read the status of what you find:</p></li>
 </ol>
 <table class="docutils align-default">
@@ -90,7 +90,7 @@
 <h2><span class="section-number">3.4.11.2. </span>Add or change a statement<a class="headerlink" href="#add-or-change-a-statement" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Look for earlier decisions of the NIAC on the subject: on the <a class="reference external" href="https://www.nexusformat.org/NIAC.html">NIAC page</a> and in the notes of its meetings. Then open an issue with an example file, these decisions and the possible answers.</p></li>
-<li><p>Check that it <a class="nx-term reference internal" href="levels.html#specification-nostatement"><span class="std std-ref">needs a statement</span></a>. Find the place, and look for statements on the same subject. Change one of them if you can, instead of adding an exception somewhere else. If it is decided, see <a class="nx-term reference internal" href="#specification-lifecycle"><span class="std std-ref">How a statement changes over time</span></a>.</p></li>
+<li><p>Check that it <a class="nx-term reference internal" href="levels.html#specification-nostatement"><span class="std std-ref">needs a statement</span></a>. Find the area, and look for statements on the same subject. Change one of them if you can, instead of adding an exception somewhere else. If it is decided, see <a class="nx-term reference internal" href="#specification-lifecycle"><span class="std std-ref">How a statement changes over time</span></a>.</p></li>
 <li><p>Decide if it is a rule or a term. If a file can <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about the subject of its sentence."><span>break</span></a> it, it is a rule. If it says what a word means, or what a part of a file is, it is a term.</p></li>
 <li><p>Write a rule with one key word, in its first sentence. Start with the <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> that the rule is about. Write an exception in the rule itself. Say what is correct in a file, never what a validator or another program does, such as “gives a warning”.</p></li>
 <li><p>Write short sentences with plain words. Write cases, conditions and parts as a bullet list, if the list cannot become longer. Put one of them in each bullet, without overlap, and do not combine them with “and” or “or”. Use a defined word in its defined meaning only, also outside the statements: it can become a hyperlink. Do not use another word for the same thing. If you need a new word, add a term, or add it to the <a class="nx-term reference internal" href="reading.html#specification-basicwords"><span class="std std-ref">basic words</span></a>.</p></li>
@@ -218,7 +218,7 @@
 <li><p>two terms define the same word, or two statements have the same ID;</p></li>
 <li><p>terms use each other in a circle;</p></li>
 <li><p>a decided statement uses a proposed one;</p></li>
-<li><p>a statement about a meaning depends on how a file is written: see <a class="nx-term reference internal" href="levels.html#specification-levels"><span class="std std-ref">Levels and places</span></a>;</p></li>
+<li><p>a statement about a meaning depends on how a file is written: see <a class="nx-term reference internal" href="levels.html#specification-levels"><span class="std std-ref">Levels and areas</span></a>;</p></li>
 <li><p>a rule that a file can <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about the subject of its sentence."><span>break</span></a> has no example that follows it, or none that <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about the subject of its sentence."><span>breaks</span></a> it.</p></li>
 </ul>
 <p>These checks cannot find each contradiction. A reviewer thus also reads the other statements on the same page, those that use the same words, and the examples.</p>
@@ -250,7 +250,7 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="levels.html"
-                          title="previous chapter"><span class="section-number">3.4.10. </span>Levels and places</a></p>
+                          title="previous chapter"><span class="section-number">3.4.10. </span>Levels and areas</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
@@ -329,7 +329,7 @@
           <a href="../../napi.html" title="4. NAPI: NeXus Application Programmer Interface (frozen)"
              >next</a> |</li>
         <li class="right" >
-          <a href="levels.html" title="3.4.10. Levels and places"
+          <a href="levels.html" title="3.4.10. Levels and areas"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
