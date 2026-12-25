@@ -1,0 +1,303 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4.19. Why the statements have this form &#8212; nexus v2026.01 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxspec.css?v=d8488d13" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bolditalic.css?v=504f8cd9" />
+    <link rel="stylesheet" href="../../_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/rubric.css" type="text/css" />
+    <script src="../../_static/documentation_options.js?v=167d9c14"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="4. NAPI: NeXus Application Programmer Interface (frozen)" href="../../napi.html" />
+    <link rel="prev" title="3.4.18. Change a statement, and the vote of the NIAC" href="change.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../napi.html" title="4. NAPI: NeXus Application Programmer Interface (frozen)"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="change.html" title="3.4.18. Change a statement, and the vote of the NIAC"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.19. </span>Why the statements have this form</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="why-the-statements-have-this-form">
+<span id="specification-design"></span><h1><span class="section-number">3.4.19. </span>Why the statements have this form<a class="headerlink" href="#why-the-statements-have-this-form" title="Link to this heading">¶</a></h1>
+<p>This page gives the reasons for the form of the NeXus Specification, and what was considered instead. Read it before you propose another form. The other standards and programs on this page were compared in December 2026. They can be different now.</p>
+<section id="why-nexus-needs-exact-statements">
+<h2><span class="section-number">3.4.19.1. </span>Why NeXus needs exact statements<a class="headerlink" href="#why-nexus-needs-exact-statements" title="Link to this heading">¶</a></h2>
+<p>A program can check an <a class="nx-term reference internal" href="../statements/nxdl.html#nxdl.file.meaning" title="NXDL is the NeXus Definition Language, in which NeXus definitions are written. It is based on XML. An NXDL file is a file in this language. It holds one NeXus definition."><span>NXDL file</span></a> with <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code>. But <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> is only about NXDL files. It does not say when a <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> is correct, and no other text said this exactly:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>What gives the answer</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Is this NXDL file correct?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Is this data file correct?</p></td>
+<td><p>Before the NeXus Specification: nothing exact. Now: the <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a>, first of all in the <a class="nx-term reference internal" href="ids.html#label-area" title="It says: which question the statement answers"><span>area</span></a> <code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>So each project made its own model of NeXus and its own <a class="nx-term reference internal" href="../statements/check.html#label-validator" title="A validator is a program that does this check. These statements define the coverage and the validity. They do not say how a validator shows them to its user: for example, if it gives a warning for an undescribed field, or lists what it ignored."><span>validator</span></a>, and these do not always agree. The long-term goal of the NeXus Specification is that this is no longer necessary: the same data file and the same release always give the same result, and a program can use the statements directly.</p>
+</section>
+<section id="statements-for-people">
+<h2><span class="section-number">3.4.19.2. </span>Statements for people<a class="headerlink" href="#statements-for-people" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 34.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Choice</p></th>
+<th class="head"><p>Similar to</p></th>
+<th class="head"><p>Considered instead</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> are separate from the older text of the manual.</p></td>
+<td><p>The <a class="reference external" href="https://cfconventions.org/cf-conventions/conformance.html">CF Conventions</a> have a separate document with their requirements.</p></td>
+<td><p>An ID at each paragraph of the older text, as in the Rust Reference. That text mixes <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rules</span></a>, advice and examples, and parts of it disagree. So a page must first be written again before its paragraphs can have an ID.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The text of an ID has a meaning, such as <code class="docutils literal notranslate"><span class="pre">content.group.class</span></code>.</p></td>
+<td><p>The <a class="reference external" href="https://rust-lang.github.io/reference/dev-guide/rules/index.html">Rust Reference</a> has IDs such as <code class="docutils literal notranslate"><span class="pre">array.repeat.zero</span></code>.</p></td>
+<td><p>Random IDs, as in the <a class="reference external" href="https://github.com/rust-lang/fls">Ferrocene Language Specification</a>. They never have to change, but tell the reader nothing.</p></td>
+</tr>
+<tr class="row-even"><td><p>Each rule has one <a class="nx-term reference internal" href="../statements/check.html#check.validity.key-word" title="A key word is one of these, in capitals:  - MUST; - MUST NOT; - SHOULD; - SHOULD NOT; - MAY.  It has the meaning that the standard BCP 14 gives it."><span>key word</span></a> of BCP 14.</p></td>
+<td><p>The specifications of <a class="reference external" href="https://zarr-specs.readthedocs.io/en/latest/v3/core/index.html">Zarr</a>, <a class="reference external" href="https://github.com/ome/ngff-spec">OME-Zarr</a> and <a class="reference external" href="https://github.com/openPMD/openPMD-standard">openPMD</a> use these key words.</p></td>
+<td><p>Normal English. The word “should” can then mean that something is required, or only that it is recommended.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The statements on how a file format stores the <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a> are separate.</p></td>
+<td><p><a class="reference external" href="https://schema-language.readthedocs.io">NWB</a>, a standard for data of the brain, describes the storage in HDF5 in a separate document.</p></td>
+<td><p>Statements that are written for HDF5. Each must then be written again for another file format.</p></td>
+</tr>
+<tr class="row-even"><td><p>The examples have an expected result, in a file that each program can read.</p></td>
+<td><p><a class="reference external" href="https://github.com/json-schema-org/JSON-Schema-Test-Suite">JSON Schema</a> and OME-Zarr have tests that do not depend on one program.</p></td>
+<td><p>One program that decides what is correct. An error in that program is then a part of the standard.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The command <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">dev_tools</span> <span class="pre">statements</span></code> compares two releases. It also shows which statements use a changed one.</p></td>
+<td><p>The Ferrocene Language Specification exports a checksum of each paragraph, which shows what changed.</p></td>
+<td><p>A comparison by a reviewer only. A reviewer can easily miss a statement that uses a changed one.</p></td>
+</tr>
+</tbody>
+</table>
+<p>These choices also have a cost:</p>
+<ul class="simple">
+<li><p>The older text and the statements can disagree. <a class="reference internal" href="find.html#specification-using"><span class="std std-ref">Find out if a statement about NeXus is true</span></a> says what applies then.</p></li>
+<li><p>An ID that has a meaning can become wrong if the <a class="nx-term reference internal" href="change.html#label-topic" title="An ID names the topic of a statement with an area, a subject and an aspect. The meaning of the statement can change while the topic stays the same. What you can do depends on the status. If one of the statements is decided, use the last column:"><span>topic</span></a> changes. <a class="reference internal" href="change.html"><span class="doc">Change a statement, and the vote of the NIAC</span></a> says what to do then.</p></li>
+</ul>
+<p>Two choices are about the tools of this manual:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> cites the statements that it encodes. The alternative is to generate <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> from another source. NeXus must then choose a language for that source, and maintain the program that generates the file. For example, <a class="reference external" href="https://linkml.io">LinkML</a> generates files in many languages, but not in XSD.</p></li>
+<li><p>The manual has its own Sphinx extension. The alternative is <a class="reference external" href="https://sphinx-needs.readthedocs.io">sphinx-needs</a>, which has IDs, a <a class="nx-term reference internal" href="statements.html#label-status" title="The status of a statement says if the NIAC approved it:"><span>status</span></a> and an export. NeXus must then still maintain the code for the <a class="nx-term reference internal" href="words.html#label-defined-word" title="Who decides the meaning: The NIAC: it votes on a statement that defines the word. Such a statement is a term"><span>defined words</span></a> and the examples, and also follow the changes of sphinx-needs.</p></li>
+</ul>
+</section>
+<section id="languages-that-a-program-can-run">
+<h2><span class="section-number">3.4.19.3. </span>Languages that a program can run<a class="headerlink" href="#languages-that-a-program-can-run" title="Link to this heading">¶</a></h2>
+<p>The <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> are written for people. A program can read their IDs, texts and examples in <code class="docutils literal notranslate"><span class="pre">nxspec.json</span></code>, but it cannot run them. Other standards use a language that a program can run. This table shows what each language could be used for in NeXus:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 20.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Used for</p></th>
+<th class="head"><p>Language</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>to check <a class="nx-term reference internal" href="../statements/nxdl.html#nxdl.file.meaning" title="NXDL is the NeXus Definition Language, in which NeXus definitions are written. It is based on XML. An NXDL file is a file in this language. It holds one NeXus definition."><span>NXDL files</span></a></p></td>
+<td><p>XSD</p></td>
+<td><p>NeXus uses it now, in <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><a class="reference external" href="https://schematron.com">Schematron</a></p></td>
+<td><p>It can express conditions that XSD cannot, for example between two parts of an NXDL file.</p></td>
+</tr>
+<tr class="row-even"><td><p>to describe <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data files</span></a>, instead of NXDL</p></td>
+<td><p><a class="reference external" href="https://json-schema.org">JSON Schema</a></p></td>
+<td><p>Its specification says exactly when data agrees with a schema, and many programs check this. It is for JSON. Some programs use it for HDF5, such as <a class="reference external" href="https://pypi.org/project/hdf5schema/">hdf5schema</a>.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><a class="reference external" href="https://www.w3.org/TR/shacl/">SHACL</a></p></td>
+<td><p>Its specification also says exactly when data agrees with it. It is for graphs in RDF, so a data file must first be converted. Some programs do this for HDF5, such as <a class="reference external" href="https://h5rdmtoolbox.readthedocs.io">h5rdmtoolbox</a>.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><a class="reference external" href="https://schema-language.readthedocs.io">NWB</a></p></td>
+<td><p>This language is the most similar to NXDL. It describes a tree of data as NXDL does, and it has inheritance.</p></td>
+</tr>
+<tr class="row-odd"><td><p>to add an expression to a <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rule</span></a></p></td>
+<td><p><a class="reference external" href="https://hl7.org/fhirpath/N1/">FHIRPath</a></p></td>
+<td><p>FHIR, a standard for medical data, gives each condition an ID, a text and an expression in this language.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><a class="reference external" href="https://bids-specification.readthedocs.io/en/stable/appendices/schema.html">BIDS</a></p></td>
+<td><p>In this standard for data of the brain, each check has a code, a message, a severity and expressions. BIDS also generates parts of its text from the same source, so that the two agree.</p></td>
+</tr>
+</tbody>
+</table>
+<p>NeXus does not use a new language now, but the statements do not exclude any of these:</p>
+<ul class="simple">
+<li><p><em>Another language instead of NXDL.</em> A general <a class="nx-term reference internal" href="../statements/check.html#label-validator" title="A validator is a program that does this check. These statements define the coverage and the validity. They do not say how a validator shows them to its user: for example, if it gives a warning for an undescribed field, or lists what it ignored."><span>validator</span></a> could then check data files. But to convert the <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus definitions</span></a>, you must first know exactly what they mean for a data file, and this is what the statements say. If NeXus makes this choice later, only the statements about NXDL change.</p></li>
+<li><p><em>Schematron for NXDL files.</em> There are only a few rules about <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a>, and <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> already encodes them. Schematron can be added when a rule needs it.</p></li>
+<li><p><em>Expressions for rules.</em> Each rule already has an ID, a text and examples, so an expression can be added later. Before that, NeXus must choose a language that can also express the <a class="nx-term reference internal" href="../statements/check.html#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a>: this depends on all <a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus items</span></a> that can describe an <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">3.4.19. Why the statements have this form</a><ul>
+<li><a class="reference internal" href="#why-nexus-needs-exact-statements">3.4.19.1. Why NeXus needs exact statements</a></li>
+<li><a class="reference internal" href="#statements-for-people">3.4.19.2. Statements for people</a></li>
+<li><a class="reference internal" href="#languages-that-a-program-can-run">3.4.19.3. Languages that a program can run</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="change.html"
+                          title="previous chapter"><span class="section-number">3.4.18. </span>Change a statement, and the vote of the NIAC</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="../../napi.html"
+                          title="next chapter"><span class="section-number">4. </span>NAPI: NeXus Application Programmer Interface (frozen)</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/definitions/issues/new">Get help</a></p>
+    <ul class="this-page-menu">
+    <style>
+		  .avatar-container {
+		    display: flex;
+		    align-items: center;
+		  }
+		
+		  .avatar {
+		    width: 32px;
+		    height: 32px;
+		    border-radius: 50%;
+		    margin-right: 5px;
+		  }
+		</style>
+		
+    
+    
+		<div class="avatar-container">
+      
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<div id="google_search" style="display: none">
+	<hr />
+	<h3>Google search</h3>
+	<form method="get" action="https://www.google.com/search">
+		<table border="0" align="center" cellpadding="0">
+			<tr>
+				<td>
+					<input type="text"   name="q" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td align="center" style="font-size:75%">
+					<input type="radio"  name="sitesearch" value="" />global
+					<input type="radio"  name="sitesearch"
+						value="manual.nexusformat.org" 
+						checked />NeXus manual
+					<input type="submit" value="Go" />
+					<br />
+				</td>
+			</tr>
+		</table>
+	</form>                                
+</div>
+<script type="text/javascript">$('#google_search').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../napi.html" title="4. NAPI: NeXus Application Programmer Interface (frozen)"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="change.html" title="3.4.18. Change a statement, and the vote of the NIAC"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.19. </span>Why the statements have this form</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; <a href="../../copyright.html">Copyright</a> 1996-2026, NIAC, https://www.nexusformat.org.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

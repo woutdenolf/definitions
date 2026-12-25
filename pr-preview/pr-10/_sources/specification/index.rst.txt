@@ -76,3 +76,4 @@ disagree with a decided statement, see :ref:`Specification-Using`.
 
    guide/add
    guide/change
+   guide/design

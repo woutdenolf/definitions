@@ -1516,7 +1516,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The compared release is the one release of NeXus with which a data file is compared:  - if the value of the attribute ``NeXus_release`` of the root group is not an array, and names a release: this release; - in all other cases: any release.  In this comparison:  - only the base classes in the compared release count as base classes; - only the rules in the compared release apply, and their words have the meaning of that release.  A result of the comparison is complete only if it says which release this is.",
+      "statement": "The applicable release is the one release of NeXus that applies to a data file:  - if the value of the attribute ``NeXus_release`` of the root group is not an array, and names a release: this release; - in all other cases: any release.  This means:  - only the base classes in the applicable release count as base classes; - only the rules in the applicable release apply, and their words have the meaning of that release.  A result for a data file is complete only if it says which release this is.",
       "status": "proposed",
       "uses": [
         "check.validity.rule",
@@ -1527,7 +1527,7 @@
         "content.root.group",
         "model.class.base"
       ],
-      "words": "compared release"
+      "words": "applicable release"
     },
     "check.group.base-class": {
       "docname": "specification/statements/check",
@@ -1610,7 +1610,7 @@
           "url": "https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules"
         }
       ],
-      "statement": "The entry group of an item is the nearest group for which all of these are true:  - the item is below the group; - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the compared release; - the value of the field ``definition`` of the entry group is not an array, and is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
+      "statement": "The entry group of an item is the nearest group for which all of these are true:  - the item is below the group; - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the applicable release; - the value of the field ``definition`` of the entry group is not an array, and is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
       "status": "proposed",
       "uses": [
         "check.file.release",
@@ -1672,7 +1672,7 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The comparison class of a group is:  - for the root group: :ref:`NXroot`, also if the root group has another class; - for another group: the NeXus class in the compared release with a NeXus name that is equal to the class of the group.  Another group has no comparison class if there is no such NeXus class.",
+      "statement": "The comparison class of a group is:  - for the root group: :ref:`NXroot`, also if the root group has another class; - for another group: the NeXus class in the applicable release with a NeXus name that is equal to the class of the group.  Another group has no comparison class if there is no such NeXus class.",
       "status": "proposed",
       "uses": [
         "check.file.release",
@@ -2193,7 +2193,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The field ``definition`` of a group with the class :ref:`NXentry` or :ref:`NXsubentry` that is not the root group MUST have a value for which both of these are true:  - it is not an array; - it is the NeXus name of an application definition in the compared release.",
+      "statement": "The field ``definition`` of a group with the class :ref:`NXentry` or :ref:`NXsubentry` that is not the root group MUST have a value for which both of these are true:  - it is not an array; - it is the NeXus name of an application definition in the applicable release.",
       "status": "proposed",
       "uses": [
         "check.file.release",

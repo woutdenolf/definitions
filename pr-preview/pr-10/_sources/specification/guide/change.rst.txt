@@ -6,8 +6,8 @@ Change a statement, and the vote of the NIAC
 
 A statement belongs to a release of NeXus, as a NeXus class does. In one release, an ID
 has one text. In a later release, the same ID can have another text. So a citation is
-exact only with the release, for example "``content.group.class`` in v2026.01". A data
-file that names an older release is compared with the statements of that release: see
+exact only with the release, for example "``content.group.class`` in v2026.01". If a
+data file names an older release, the statements of that release apply: see
 :ref:`check.file.release`. The PDF manuals of older releases are in the directory
 `legacy_docs <https://github.com/nexusformat/definitions/tree/main/legacy_docs>`__.
 
@@ -87,6 +87,6 @@ rule can make data files invalid. So for each vote:
 4. Make the list again before you merge. Another pull request can have changed a
    statement that yours uses. If the list is different, the NIAC must vote again.
 
-A new text applies from the next release. A rule that becomes stricter makes data files
-invalid that do not name a release, if they are compared with the new one. Many files do
+A new text applies from the next release. If a data file does not name a release, it can
+be checked for the new one, and a stricter rule can then make it invalid. Many files do
 not name a release, so be careful with a stricter rule.

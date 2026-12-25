@@ -23,21 +23,21 @@ Which NeXus items can describe an item
       <https://github.com/nexusformat/definitions/pull/1418#issuecomment-2383551569>
       2018, one string or an array of strings
       <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
-   :words: compared release
+   :words: applicable release
 
-   The compared release is the one release of NeXus with which a data file is compared:
+   The applicable release is the one release of NeXus that applies to a data file:
 
    - if the value of the attribute ``NeXus_release`` of the root group is not an array,
      and names a release: this release;
    - in all other cases: any release.
 
-   In this comparison:
+   This means:
 
-   - only the base classes in the compared release count as base classes;
-   - only the rules in the compared release apply, and their words have the meaning of
+   - only the base classes in the applicable release count as base classes;
+   - only the rules in the applicable release apply, and their words have the meaning of
      that release.
 
-   A result of the comparison is complete only if it says which release this is.
+   A result for a data file is complete only if it says which release this is.
 
    .. explanation::
 
@@ -45,9 +45,9 @@ Which NeXus items can describe an item
       class in one release only. So a data file is never just "valid", but for example
       "valid for release v2024.02".
 
-      A writer that names a release in the data file thus knows with which classes the
-      file is compared. The same file can also be compared with another release. This
-      answers another question, for example: is the file also valid for a newer release?
+      A writer that names a release in the data file thus knows which NeXus classes and
+      rules apply. The same file can also be checked for another release. This answers
+      another question, for example: is the file also valid for a newer release?
 
       A new or changed statement thus never changes the result for a data file that
       names an older release. If that release has no statements, only its NXDL files and
@@ -71,7 +71,7 @@ Which NeXus items can describe an item
    The application definition of the entry is the application definition for which both
    of these are true:
 
-   - it is in the compared release;
+   - it is in the applicable release;
    - the value of the field ``definition`` of the entry group is not an array, and is
      equal to its NeXus name.
 
@@ -87,7 +87,7 @@ Which NeXus items can describe an item
    The comparison class of a group is:
 
    - for the root group: :ref:`NXroot`, also if the root group has another class;
-   - for another group: the NeXus class in the compared release with a NeXus name that
+   - for another group: the NeXus class in the applicable release with a NeXus name that
      is equal to the class of the group.
 
    Another group has no comparison class if there is no such NeXus class.
@@ -105,7 +105,7 @@ Which NeXus items can describe an item
 
    .. explanation::
 
-      A link is thus compared at its own place, and a rule for a group is also for a
+      A link is thus checked at its own place, and a rule for a group is also for a
       link to a group. The place of the target has no effect. In the example, an
       ``NXsample`` can be in an ``NXentry``, but not in an ``NXdata``.
 
@@ -435,4 +435,4 @@ Not decided here
 
 - if a value of the attribute ``NeXus_release`` that does not name a release is invalid;
 - what follows if the attribute ``version`` of the field ``definition`` is not the
-  version of the application definition in the compared release.
+  version of the application definition in the applicable release.

@@ -16,7 +16,7 @@ What one NeXus class says, and the conventions that NeXus classes share.
    these are true:
 
    - it is not an array;
-   - it is the NeXus name of an application definition in the compared release.
+   - it is the NeXus name of an application definition in the applicable release.
 
    .. explanation::
 

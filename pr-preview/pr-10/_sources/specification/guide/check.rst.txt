@@ -12,7 +12,7 @@ the question is if it is a valid file. This is exactly what that means:
 Check a file
 ############
 
-1. Find the release of NeXus with which to compare the file. If the attribute
+1. Find the release of NeXus that applies to the file. If the attribute
    ``NeXus_release`` of the root group gives a release, use that one. If not, choose a
    release, for example the newest one: see :ref:`check.file.release`.
 2. Find out how the file format stores groups, fields, attributes and links: see the
@@ -29,8 +29,7 @@ Check a file
       If it is a link, stop here: the items and the attributes of its target are only
       checked at the place of the target.
 
-4. If no item is invalid, the file is a valid file. Say with which release you compared
-   it.
+4. If no item is invalid, the file is a valid file. Say for which release this is true.
 
 :doc:`start` has an example of a file with its result. :ref:`Verification` lists
 programs that check files. They can use other rules than the NeXus Specification. To
@@ -67,8 +66,8 @@ useful file:
   group below the root group has a class: these groups are only not recommended, and
   what is in them is ignored.
 - The rules do not say what the NXDL files require, such as an item that must exist.
-  Compare each group also with the NXDL file of its class. If the field ``definition``
-  gives an application definition, compare the entry also with that NXDL file.
+  To find what is required in a group, read the NXDL file of its class. If the field
+  ``definition`` gives an application definition, also read that NXDL file.
 - NeXus does not say what an undescribed item means. The rules say if such an item is
   invalid or not recommended.
 - NeXus does not say if the data itself is correct.
