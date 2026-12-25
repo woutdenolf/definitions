@@ -47,6 +47,24 @@ See the area :doc:`model <model>` for what each part means.
    XML attribute ``name`` of the ``choice``. The NeXus definition or the NeXus item that
    has the ``choice`` in its XML element directly contains this NeXus group.
 
+   .. explanation::
+
+      The NXDL file of :ref:`NXdetector` has a ``choice`` with two NeXus groups: one of
+      type ``NXoff_geometry`` and one of type ``NXcylindrical_geometry``. Both have the
+      NeXus name ``pixel_shape``. In the example, the group ``my_shape`` has another
+      name, so neither of them matches it.
+
+   .. example::
+      :highlight: 4, 6, 7
+
+      entry:NXentry
+        instrument:NXinstrument
+          detector:NXdetector
+            pixel_shape:NXcylindrical_geometry
+          other_detector:NXdetector
+            pixel_shape:NXoff_geometry
+            my_shape:NXoff_geometry  # undescribed, check.group.described
+
 .. mapping:: nxdl.item.name-type
    :related-votes:
       2024, names that a NeXus item allows

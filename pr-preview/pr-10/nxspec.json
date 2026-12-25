@@ -188,6 +188,70 @@
         {
           "breaks": [],
           "coverage": "described",
+          "text": "  definition = \"NXmx\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  source:NXsource",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  processed:NXsubentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    definition = \"NXarpes\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.group.described"
+          ],
+          "coverage": "undescribed",
+          "text": "    source:NXsource",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  other_processed:NXsubentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    definition = \"NXmx\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    source:NXsource",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 208,
+      "statement": "check.position.candidate"
+    },
+    {
+      "docname": "specification/statements/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
           "text": "  data:NXdata",
           "validity": "valid"
         },
@@ -245,7 +309,7 @@
         }
       ],
       "format": null,
-      "line": 241,
+      "line": 262,
       "statement": "check.coverage.ignored"
     },
     {
@@ -265,7 +329,7 @@
         }
       ],
       "format": null,
-      "line": 366,
+      "line": 387,
       "statement": "check.group.base-class"
     },
     {
@@ -287,7 +351,7 @@
         }
       ],
       "format": null,
-      "line": 372,
+      "line": 393,
       "statement": "check.group.base-class"
     },
     {
@@ -313,7 +377,7 @@
         }
       ],
       "format": null,
-      "line": 390,
+      "line": 411,
       "statement": "check.group.described"
     },
     {
@@ -341,7 +405,7 @@
         }
       ],
       "format": null,
-      "line": 397,
+      "line": 418,
       "statement": "check.group.described"
     },
     {
@@ -367,7 +431,7 @@
         }
       ],
       "format": null,
-      "line": 407,
+      "line": 428,
       "statement": "check.field.described"
     },
     {
@@ -395,7 +459,7 @@
         }
       ],
       "format": null,
-      "line": 414,
+      "line": 435,
       "statement": "check.field.described"
     },
     {
@@ -421,7 +485,7 @@
         }
       ],
       "format": null,
-      "line": 424,
+      "line": 445,
       "statement": "check.attribute.described"
     },
     {
@@ -443,7 +507,7 @@
         }
       ],
       "format": null,
-      "line": 431,
+      "line": 452,
       "statement": "check.attribute.described"
     },
     {
@@ -1240,6 +1304,58 @@
       "format": null,
       "line": 233,
       "statement": "model.class.ignore"
+    },
+    {
+      "docname": "specification/statements/nxdl",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  instrument:NXinstrument",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    detector:NXdetector",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "      pixel_shape:NXcylindrical_geometry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    other_detector:NXdetector",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "      pixel_shape:NXoff_geometry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.group.described"
+          ],
+          "coverage": "undescribed",
+          "text": "      my_shape:NXoff_geometry",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 60,
+      "statement": "nxdl.group.choice"
     },
     {
       "docname": "specification/statements/storage/hdf5",

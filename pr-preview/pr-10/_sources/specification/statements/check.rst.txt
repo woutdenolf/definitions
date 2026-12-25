@@ -194,6 +194,27 @@ Which NeXus items can describe an item
       other_entry:NXentry
         source:NXsource  # undescribed, check.group.described
 
+   .. explanation::
+
+      In a group of class :ref:`NXsubentry`, its own application definition adds
+      candidates. The application definition of the :ref:`NXentry` around it only does
+      this if it also has a NeXus group that matches the :ref:`NXsubentry`. In the
+      example, :ref:`NXmx` has no such NeXus group: it has a NeXus group of type
+      ``NXsource`` directly in its entry. :ref:`NXarpes` has one only in its instrument.
+
+   .. example::
+      :highlight: 6, 9
+
+      entry:NXentry
+        definition = "NXmx"
+        source:NXsource
+        processed:NXsubentry
+          definition = "NXarpes"
+          source:NXsource  # undescribed, check.group.described
+        other_processed:NXsubentry
+          definition = "NXmx"
+          source:NXsource
+
 .. _Specification-Coverage:
 
 Coverage
