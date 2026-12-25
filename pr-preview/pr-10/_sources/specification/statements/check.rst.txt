@@ -38,11 +38,14 @@ Which NeXus items can describe an item
    :related-votes:
       2024, attributes of the root group
       <https://github.com/nexusformat/definitions/pull/1418#issuecomment-2383551569>
+      2018, one string or an array of strings
+      <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
    :words: compared release
 
    The compared release is the one release of NeXus with which a data file is compared:
 
-   - if the attribute ``NeXus_release`` of the root group names a release: this release;
+   - if the value of the attribute ``NeXus_release`` of the root group is not an array,
+     and names a release: this release;
    - in all other cases: any release.
 
    In this comparison:
@@ -142,6 +145,7 @@ Which NeXus items can describe an item
    A NeXus item does not match these items:
 
    - an item without a name;
+   - an item without a kind;
    - a group without a class.
 
    The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have
@@ -223,25 +227,29 @@ Coverage
 
    - it is below an ignored group;
    - it is an attribute of an ignored field, or of a field without a name;
-   - it is below a group whose comparison class ignores its content;
    - it is below a group, not the root group, for which one of these is true:
 
      - the group has no name;
      - the group has no class;
      - the group has a class that is not a base class;
 
+   - a candidate matches it, and it is an item in a group, or an attribute of a group,
+     whose comparison class ignores declared items;
    - no candidate matches it, in one of these cases:
 
      - it is a group in a group whose comparison class ignores extra groups;
      - it is a field in a group whose comparison class ignores extra fields;
      - it is an attribute of a group whose comparison class ignores extra attributes;
      - it is an attribute of a field in a group whose comparison class ignores extra
-       attributes.
+       attributes;
+     - it has no kind, and it is in a group whose comparison class ignores extra groups
+       and ignores extra fields.
 
    .. explanation::
 
       An attribute of an ignored group is below that group, so the first case includes
       it. An attribute of a field is not below the field, so it has its own case.
+      An item without a kind is a link without an existing target.
 
    .. case::
       :highlight: 3, 7, 8, 10

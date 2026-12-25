@@ -49,10 +49,12 @@ What one NeXus class says, and the conventions that NeXus classes share.
       <https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon>
       2018, groups that can have the attribute default
       <https://www.nexusformat.org/NIAC2018Minutes.html#decision_default>
+      2018, one string or an array of strings
+      <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
 
    The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or
-   :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is the
-   name of a group in the group that has this attribute. Then:
+   :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is not
+   an array, and is the name of a group in the group that has this attribute. Then:
 
    - If the group with this name has one of these classes, the steps stop.
    - If not, the next step uses the attribute ``default`` of that group.
@@ -92,3 +94,9 @@ What one NeXus class says, and the conventions that NeXus classes share.
       entry:NXentry
         @default = "sample"  # vocab.default.last-group
         sample:NXsample
+
+   .. case::
+
+      entry:NXentry
+        @default = ["data"]  # vocab.default.last-group
+        data:NXdata

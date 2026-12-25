@@ -171,28 +171,31 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
    :related-votes:
       2010, NXcollection
       <https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes>
-   :words: ignores extra groups, ignores extra fields, ignores extra attributes, ignores its content
+   :words: ignores declared items, ignores extra groups, ignores extra fields, ignores extra attributes
 
    A base class can say these things about a group with this class:
 
+   - It ignores declared items.
    - It ignores extra groups.
    - It ignores extra fields.
    - It ignores extra attributes.
-   - It ignores its content. This is everything below the group, also what a NeXus item
-     matches. The NeXus definition of such a base class itself contains no NeXus items,
-     but it can extend a NeXus definition that does.
+
+   An item is declared if a candidate matches it. If not, it is extra.
+
+   A base class that says all of these ignores everything below the group. The NeXus
+   definition of such a base class itself contains no NeXus items, but it can extend a
+   NeXus definition that does.
 
    A NeXus definition that extends the base class does not inherit this.
 
    .. explanation::
 
-      :ref:`check.coverage.ignored` says which items are extra. An item that a NeXus item
-      matches is not extra. It is ignored only if the base class ignores its content, as
-      :ref:`NXcollection` does:
+      :ref:`check.coverage.ignored` says when a declared or an extra item is ignored.
+      :ref:`NXcollection` ignores declared items and all extra items:
 
       - ``NXcollection`` extends :ref:`NXobject`, which contains a NeXus group of type
-        ``NXdata``. A group ``NXdata`` in an ``NXcollection`` is not extra, but it is
-        ignored.
+        ``NXdata``. A group ``NXdata`` in an ``NXcollection`` is thus declared, and it
+        is ignored.
       - The application definition :ref:`NXspe` says that its NeXus group ``NXSPE_info``
         of type ``NXcollection`` contains the field ``fixed_energy``. This tells people
         what to write in the file. The field is still ignored, so it cannot break a
@@ -206,7 +209,7 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
       files with it, so the NeXus name cannot change.
 
    .. case::
-      :highlight: 3, 4, 5, 6, 7
+      :highlight: 3, 4, 5, 6, 7, 8
 
       entry:NXentry
         stuff:NXcollection
@@ -215,6 +218,7 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
           notes  # ignored
           det:NXdetecor  # ignored
             x = 1  # ignored
+          old_scan -> /entry/removed  # ignored
 
    .. case::
       :highlight: 4

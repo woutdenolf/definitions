@@ -67,7 +67,7 @@
         }
       ],
       "format": null,
-      "line": 128,
+      "line": 131,
       "statement": "check.item.kind"
     },
     {
@@ -87,7 +87,7 @@
         }
       ],
       "format": null,
-      "line": 159,
+      "line": 163,
       "statement": "check.item.match"
     },
     {
@@ -127,7 +127,7 @@
         }
       ],
       "format": null,
-      "line": 203,
+      "line": 207,
       "statement": "check.position.candidate"
     },
     {
@@ -199,7 +199,7 @@
         }
       ],
       "format": null,
-      "line": 249,
+      "line": 257,
       "statement": "check.coverage.ignored"
     },
     {
@@ -219,7 +219,7 @@
         }
       ],
       "format": null,
-      "line": 349,
+      "line": 357,
       "statement": "check.group.base-class"
     },
     {
@@ -241,7 +241,7 @@
         }
       ],
       "format": null,
-      "line": 355,
+      "line": 363,
       "statement": "check.group.base-class"
     },
     {
@@ -267,7 +267,7 @@
         }
       ],
       "format": null,
-      "line": 373,
+      "line": 381,
       "statement": "check.group.described"
     },
     {
@@ -295,7 +295,7 @@
         }
       ],
       "format": null,
-      "line": 380,
+      "line": 388,
       "statement": "check.group.described"
     },
     {
@@ -321,7 +321,7 @@
         }
       ],
       "format": null,
-      "line": 390,
+      "line": 398,
       "statement": "check.field.described"
     },
     {
@@ -349,7 +349,7 @@
         }
       ],
       "format": null,
-      "line": 397,
+      "line": 405,
       "statement": "check.field.described"
     },
     {
@@ -375,7 +375,7 @@
         }
       ],
       "format": null,
-      "line": 407,
+      "line": 415,
       "statement": "check.attribute.described"
     },
     {
@@ -397,7 +397,7 @@
         }
       ],
       "format": null,
-      "line": 414,
+      "line": 422,
       "statement": "check.attribute.described"
     },
     {
@@ -927,10 +927,16 @@
           "coverage": "ignored",
           "text": "      x = 1",
           "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    old_scan -> /entry/removed",
+          "validity": null
         }
       ],
       "format": null,
-      "line": 211,
+      "line": 214,
       "statement": "model.class.ignore"
     },
     {
@@ -962,7 +968,7 @@
         }
       ],
       "format": null,
-      "line": 222,
+      "line": 226,
       "statement": "model.class.ignore"
     },
     {
@@ -1266,7 +1272,7 @@
         }
       ],
       "format": null,
-      "line": 74,
+      "line": 76,
       "statement": "vocab.default.last-group"
     },
     {
@@ -1298,7 +1304,7 @@
         }
       ],
       "format": null,
-      "line": 85,
+      "line": 87,
       "statement": "vocab.default.last-group"
     },
     {
@@ -1326,7 +1332,35 @@
         }
       ],
       "format": null,
-      "line": 93,
+      "line": 95,
+      "statement": "vocab.default.last-group"
+    },
+    {
+      "docname": "specification/statements/vocab",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "vocab.default.last-group"
+          ],
+          "coverage": "described",
+          "text": "  @default = [\"data\"]",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 101,
       "statement": "vocab.default.last-group"
     }
   ],
@@ -1364,9 +1398,10 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "An item is ignored in these cases only:  - it is below an ignored group; - it is an attribute of an ignored field, or of a field without a name; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - no candidate matches it, in one of these cases:  - it is a group in a group whose comparison class ignores extra groups; - it is a field in a group whose comparison class ignores extra fields; - it is an attribute of a group whose comparison class ignores extra attributes; - it is an attribute of a field in a group whose comparison class ignores extra attributes.",
+      "statement": "An item is ignored in these cases only:  - it is below an ignored group; - it is an attribute of an ignored field, or of a field without a name; - it is below a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - a candidate matches it, and it is an item in a group, or an attribute of a group, whose comparison class ignores declared items; - no candidate matches it, in one of these cases:  - it is a group in a group whose comparison class ignores extra groups; - it is a field in a group whose comparison class ignores extra fields; - it is an attribute of a group whose comparison class ignores extra attributes; - it is an attribute of a field in a group whose comparison class ignores extra attributes; - it has no kind, and it is in a group whose comparison class ignores extra groups and ignores extra fields.",
       "status": "proposed",
       "uses": [
+        "check.item.kind",
         "check.item.match",
         "check.position.candidate",
         "check.root.class",
@@ -1429,14 +1464,19 @@
         {
           "text": "2024, attributes of the root group",
           "url": "https://github.com/nexusformat/definitions/pull/1418#issuecomment-2383551569"
+        },
+        {
+          "text": "2018, one string or an array of strings",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The compared release is the one release of NeXus with which a data file is compared:  - if the attribute ``NeXus_release`` of the root group names a release: this release; - in all other cases: any release.  In this comparison:  - only the base classes in the compared release count as base classes; - only the statements in the compared release apply.  A result of the comparison is complete only if it says which release this is.",
+      "statement": "The compared release is the one release of NeXus with which a data file is compared:  - if the value of the attribute ``NeXus_release`` of the root group is not an array, and names a release: this release; - in all other cases: any release.  In this comparison:  - only the base classes in the compared release count as base classes; - only the statements in the compared release apply.  A result of the comparison is complete only if it says which release this is.",
       "status": "proposed",
       "uses": [
         "content.attribute.meaning",
         "content.file.meaning",
         "content.item.name",
+        "content.item.value",
         "content.root.group",
         "model.class.base"
       ],
@@ -1497,7 +1537,7 @@
         "nxdl.xsd#groupType/type"
       ],
       "kind": "term",
-      "statement": "A NeXus item matches an item if all of these are true:  - they have the same kind; - the NeXus item allows the name of the item; - if the item is a group, the type of the NeXus group is equal to the class of the group.  A NeXus item does not match these items:  - an item without a name; - a group without a class.  The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have no effect on this.",
+      "statement": "A NeXus item matches an item if all of these are true:  - they have the same kind; - the NeXus item allows the name of the item; - if the item is a group, the type of the NeXus group is equal to the class of the group.  A NeXus item does not match these items:  - an item without a name; - an item without a kind; - a group without a class.  The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have no effect on this.",
       "status": "proposed",
       "uses": [
         "check.item.kind",
@@ -2105,18 +2145,20 @@
           "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
         }
       ],
-      "statement": "A base class can say these things about a group with this class:  - It ignores extra groups. - It ignores extra fields. - It ignores extra attributes. - It ignores its content. This is everything below the group, also what a NeXus item matches. The NeXus definition of such a base class itself contains no NeXus items, but it can extend a NeXus definition that does.  A NeXus definition that extends the base class does not inherit this.",
+      "statement": "A base class can say these things about a group with this class:  - It ignores declared items. - It ignores extra groups. - It ignores extra fields. - It ignores extra attributes.  An item is declared if a candidate matches it. If not, it is extra.  A base class that says all of these ignores everything below the group. The NeXus definition of such a base class itself contains no NeXus items, but it can extend a NeXus definition that does.  A NeXus definition that extends the base class does not inherit this.",
       "status": "proposed",
       "uses": [
         "check.item.match",
+        "check.position.candidate",
         "content.group.class-text",
         "content.group.meaning",
         "content.item.below",
+        "content.item.kinds",
         "model.class.base",
         "model.class.definition",
         "model.item.kinds"
       ],
-      "words": "ignores extra groups, ignores extra fields, ignores extra attributes, ignores its content"
+      "words": "ignores declared items, ignores extra groups, ignores extra fields, ignores extra attributes"
     },
     "model.class.inheritance": {
       "docname": "specification/statements/model",
@@ -2260,13 +2302,13 @@
     "nxdl.class.ignore": {
       "docname": "specification/statements/nxdl",
       "encoded-by": [
-        "nxdl.xsd#definitionType/ignoreContent",
+        "nxdl.xsd#definitionType/ignoreDeclared",
         "nxdl.xsd#definitionType/ignoreExtraGroups",
         "nxdl.xsd#definitionType/ignoreExtraFields",
         "nxdl.xsd#definitionType/ignoreExtraAttributes"
       ],
       "kind": "term",
-      "statement": "What a base class ignores is in the XML attributes of the root element of its own NXDL file:  - It ignores extra groups if ``ignoreExtraGroups`` is true. - It ignores extra fields if ``ignoreExtraFields`` is true. - It ignores extra attributes if ``ignoreExtraAttributes`` is true. - It ignores its content if ``ignoreContent`` is true.",
+      "statement": "What a base class ignores is in the XML attributes of the root element of its own NXDL file:  - It ignores declared items if ``ignoreDeclared`` is true. - It ignores extra groups if ``ignoreExtraGroups`` is true. - It ignores extra fields if ``ignoreExtraFields`` is true. - It ignores extra attributes if ``ignoreExtraAttributes`` is true.",
       "status": "proposed",
       "uses": [
         "model.class.base",
@@ -2696,9 +2738,13 @@
         {
           "text": "2018, groups that can have the attribute default",
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_default"
+        },
+        {
+          "text": "2018, one string or an array of strings",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is the name of a group in the group that has this attribute. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute ``default`` of that group.",
+      "statement": "The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is not an array, and is the name of a group in the group that has this attribute. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute ``default`` of that group.",
       "status": "proposed",
       "uses": [
         "content.attribute.meaning",

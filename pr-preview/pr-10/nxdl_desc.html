@@ -377,15 +377,17 @@ to <em>subclass</em> from another NXDL,
 otherwise <code class="docutils literal notranslate"><span class="pre">extends=&quot;NXobject&quot;</span></code> should be used.</p>
 </div></blockquote>
 </section>
-<section id="ignorecontent">
-<h4>&#64;ignoreContent<a class="headerlink" href="#ignorecontent" title="Link to this heading">¶</a></h4>
+<section id="ignoredeclared">
+<h4>&#64;ignoreDeclared<a class="headerlink" href="#ignoredeclared" title="Link to this heading">¶</a></h4>
 <blockquote>
-<div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreContent=&quot;true&quot;</span></code>, everything in a
-group with this class is ignored. This includes what is declared in the
-NXDL file that this one extends, or in an application definition.
-This NXDL file itself declares no groups, fields, attributes or links.
-The <code class="docutils literal notranslate"><span class="pre">ignoreExtra*</span></code> attributes are only about what is not declared.
-An NXDL file that extends this one does not inherit <code class="docutils literal notranslate"><span class="pre">ignoreContent</span></code>.</p>
+<div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreDeclared=&quot;true&quot;</span></code>, the declared groups,
+fields and attributes in a group with this class are ignored, with
+everything in them. They can be declared in this NXDL file, in one
+that it extends, or in an application definition. The <code class="docutils literal notranslate"><span class="pre">ignoreExtra*</span></code>
+attributes are about what is not declared.
+If these four attributes are all true, everything in the group is ignored.
+This NXDL file itself then declares no groups, fields, attributes or links.
+An NXDL file that extends this one does not inherit these attributes.</p>
 </div></blockquote>
 </section>
 <section id="ignoreextraattributes">
@@ -1342,7 +1344,7 @@ for more details.</p>
 <li><a class="reference internal" href="#attributes-of-definitiontype">Attributes of definitionType</a></li>
 <li><a class="reference internal" href="#category">&#64;category</a></li>
 <li><a class="reference internal" href="#extends">&#64;extends</a></li>
-<li><a class="reference internal" href="#ignorecontent">&#64;ignoreContent</a></li>
+<li><a class="reference internal" href="#ignoredeclared">&#64;ignoreDeclared</a></li>
 <li><a class="reference internal" href="#ignoreextraattributes">&#64;ignoreExtraAttributes</a></li>
 <li><a class="reference internal" href="#ignoreextrafields">&#64;ignoreExtraFields</a></li>
 <li><a class="reference internal" href="#ignoreextragroups">&#64;ignoreExtraGroups</a></li>

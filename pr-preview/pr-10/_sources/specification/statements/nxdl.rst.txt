@@ -64,10 +64,10 @@ See :doc:`model` for what each part means.
    What a base class ignores is in the XML attributes of the root element of its own
    NXDL file:
 
+   - It ignores declared items if ``ignoreDeclared`` is true.
    - It ignores extra groups if ``ignoreExtraGroups`` is true.
    - It ignores extra fields if ``ignoreExtraFields`` is true.
    - It ignores extra attributes if ``ignoreExtraAttributes`` is true.
-   - It ignores its content if ``ignoreContent`` is true.
 
 Not decided here
 ################
