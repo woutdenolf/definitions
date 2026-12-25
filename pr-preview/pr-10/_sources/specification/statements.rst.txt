@@ -37,8 +37,7 @@ Terms
 Removed statements
 ##################
 
-These IDs had a decided statement in an older release. No other subject gets one of these
-IDs. For each ID, this list gives the last release that has the statement, the vote, and the IDs that
-replace it, if there are any.
+These IDs had a decided statement in an older release. No other subject gets one of
+these IDs.
 
 None.

@@ -176,7 +176,8 @@ statement a new meaning. The `constitution of the NIAC
 <https://www.nexusformat.org/NIAC.html#constitution>`__ says how it decides. Also a new
 rule can make data files invalid. So for each vote:
 
-1. Compare the file ``rules.json`` of the last release with the one of your copy:
+1. Compare the file ``rules.json`` of the last release, in ``legacy_docs``, with the one
+   of your copy. The CI also does this, if there is such a file:
 
    .. code-block:: bash
 
@@ -188,8 +189,15 @@ rule can make data files invalid. So for each vote:
 2. Put this list in the pull request. The vote is about the complete list, also about
    the statements that use a changed one and keep their text.
 3. After the vote, put it in ``:decision:`` of each new or changed statement that the
-   NIAC approved, and in :ref:`Specification-Removed` for each removed one. The
-   statements that keep their text also keep their vote.
+   NIAC approved. The statements that keep their text also keep their vote. Add each
+   removed statement to :ref:`Specification-Removed`:
+
+   .. code-block:: rst
+
+      .. removed:: content.item.example
+         :last-release: v2027.01
+         :decision: 2028, <a few words> <https://...>
+         :replaced-by: <IDs, if there are any>
 4. Make the list again before you merge. Another pull request can have changed a
    statement that yours uses. If the list is different, the NIAC must vote again.
 
