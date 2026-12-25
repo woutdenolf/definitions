@@ -1,12 +1,12 @@
 .. _Specification-Words:
 
-==========================
-Words with a fixed meaning
-==========================
+==============
+Kinds of words
+==============
 
 Some words in this chapter have an exact meaning, which can differ from normal English.
 You do not have to learn them. If a word has a dotted line, move the mouse over it to
-see its meaning.
+see its meaning. :doc:`../words` lists all of them.
 
 Who decides what a word means?
 ##############################
@@ -43,9 +43,8 @@ There are five kinds of words. The difference is who decides the meaning:
      - "area", "status", "term"
      - yes
 
-A statement is a rule or a term. It only uses the first four kinds of words. Guide words
-are for the text around the statements: they help you to read, find and change
-statements.
+A rule, a term or a mapping only uses the first four kinds of words. Guide words are for
+the text around the statements: they help you to read, find and change statements.
 
 An example
 ##########
@@ -75,15 +74,7 @@ Words that look the same
   class" with this name is in NeXus, and describes what such groups can contain. Both
   are defined words.
 - The parts of an ID, such as ``class`` in ``model.class.base``, are codes and not
-  words. This ``class`` means a NeXus class: see :ref:`Specification-Areas`.
-
-List of all words
-#################
-
-This table has all defined words, key words and guide words, without their plurals. Move
-the mouse over a word to see its meaning, or click on it.
-
-.. list-of-words::
+  words. This ``class`` means a NeXus class: see :doc:`ids`.
 
 .. _Specification-BasicWords:
 
@@ -95,21 +86,3 @@ some words have no term. Most of these are everyday words. The basic words in th
 are more technical, but have their usual meaning: "array", "contains", "data",
 "dimensions", "directly", "elements", "file format", "part", "regular expression",
 "release", "scalar", "string" and "text".
-
-.. _Specification-NewWord:
-
-Add a word
-##########
-
-1. Look in the table for a word with this meaning. If there is one, use it.
-2. If a statement needs the word, choose one of these:
-
-   - It is a word of a file format: write the name of the format before it, such as
-     "HDF5 attribute".
-   - Its meaning in normal English is exact enough: use it as a basic word. If it is a
-     technical word, add it to the list of
-     :ref:`basic words <Specification-BasicWords>`.
-   - Its meaning in normal English is not exact enough: add a term that defines it.
-
-3. If only the guide needs the word, explain it once in the guide, and mark it there
-   with ``:word:``. Write its other forms after it: ``:word:`area, areas```.

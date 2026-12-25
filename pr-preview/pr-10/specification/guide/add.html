@@ -1,0 +1,294 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4.16. Add a statement or a word &#8212; nexus v2026.01 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=09e94bf2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bolditalic.css?v=504f8cd9" />
+    <link rel="stylesheet" href="../../_static/blockquote.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/rubric.css" type="text/css" />
+    <script src="../../_static/documentation_options.js?v=167d9c14"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="3.4.17. Change a statement, and the vote of the NIAC" href="change.html" />
+    <link rel="prev" title="3.4.15. Find out if a statement about NeXus is true" href="find.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="change.html" title="3.4.17. Change a statement, and the vote of the NIAC"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="find.html" title="3.4.15. Find out if a statement about NeXus is true"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.16. </span>Add a statement or a word</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="add-a-statement-or-a-word">
+<span id="specification-add"></span><h1><span class="section-number">3.4.16. </span>Add a statement or a word<a class="headerlink" href="#add-a-statement-or-a-word" title="Link to this heading">¶</a></h1>
+<section id="steps">
+<h2><span class="section-number">3.4.16.1. </span>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Look for earlier decisions of the NIAC on the topic: on the <a class="reference external" href="https://www.nexusformat.org/NIAC.html">NIAC page</a> and in the notes of its meetings. Then open an issue with an example file, these decisions and the possible answers.</p></li>
+<li><p>Check that it <a class="nx-term reference internal" href="#specification-nostatement"><span class="std std-ref">needs a statement</span></a>. Find the <a class="nx-term reference internal" href="ids.html#label-area" title="It says: which question the statement answers"><span>area</span></a>, and look for <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> on the same topic. Change one of them if you can, instead of adding an exception somewhere else. If it is <a class="nx-term reference internal" href="statements.html#label-decided" title="decided: it has a Decision, the vote with which the NIAC approved it. It applies. If an NXDL file or another chapter of this manual disagrees with it, see Specification-Using."><span>decided</span></a>, see <a class="nx-term reference internal" href="change.html#specification-lifecycle"><span class="std std-ref">Change a statement, and the vote of the NIAC</span></a>.</p></li>
+<li><p>Decide if it is a <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rule</span></a>, a <a class="nx-term reference internal" href="statements.html#label-term" title="What it says: what a word means"><span>term</span></a> or a <a class="nx-term reference internal" href="statements.html#label-mapping" title="What it says: how a file writes something that a term defines"><span>mapping</span></a>: see <a class="reference internal" href="statements.html"><span class="doc">Rules, terms and mappings</span></a>. If it fits more than one of these, split it.</p></li>
+<li><p>Write a rule with one <a class="nx-term reference internal" href="../statements/check.html#check.validity.key-word" title="A key word is one of these, in capitals:  - MUST; - MUST NOT; - SHOULD; - SHOULD NOT; - MAY.  It has the meaning that the standard BCP 14 gives it."><span>key word</span></a>, in its first sentence. Start with the <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> that the rule is about. Write an exception in the rule itself. Say what is correct in a file, never what a validator or another program does, such as “gives a warning”.</p></li>
+<li><p>Write short sentences with plain words. Write cases, conditions and parts as a bullet list, if the list cannot become longer. Put one of them in each bullet, without overlap, and do not combine them with “and” or “or”. Use each word in <a class="reference internal" href="../words.html"><span class="doc">All words with a fixed meaning</span></a> only with its fixed meaning, also outside the statements: it becomes a hyperlink. Do not use another word for the same thing. If you need a new word, see <a class="nx-term reference internal" href="#specification-newword"><span class="std std-ref">Add a word</span></a>.</p></li>
+<li><p>If you change a statement, also read the statements that use it, directly or through other statements: see “Used by”.</p></li>
+<li><p>For a rule about <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data files</span></a>, add an example that follows it and one that <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>breaks</span></a> it, with the expected result for each <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a>: see <a class="nx-term reference internal" href="examples.html#specification-cases"><span class="std std-ref">How to read an example</span></a>. Check that the statement is so exact that a few lines of code can give this result. If there can be two answers, the statement is not ready. Write this code in <code class="docutils literal notranslate"><span class="pre">dev_tools/tests/test_rule_examples.py</span></code>, which checks the expected result of each example.</p></li>
+<li><p>Do not repeat or summarize a statement in other text: the text would not change with the statement. Refer to its ID, or show it with <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">quote-statements::</span> <span class="pre">&lt;IDs&gt;</span></code>.</p></li>
+<li><p>Search the ID in this chapter and in the XSD files, and update what depends on it. If a part of an XSD file encodes the statement, cite the ID there: <code class="docutils literal notranslate"><span class="pre">&lt;statement&gt;ID&lt;/statement&gt;</span></code> in <code class="docutils literal notranslate"><span class="pre">&lt;xs:appinfo&gt;</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">prepare</span> <span class="pre">html</span></code> in your copy of the repository <a class="reference external" href="https://github.com/nexusformat/definitions">nexusformat/definitions</a>.</p></li>
+<li><p>Open a pull request. A new statement can be merged as a <a class="nx-term reference internal" href="statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a> one. For the vote, see <a class="nx-term reference internal" href="change.html#specification-vote"><span class="std std-ref">How the NIAC approves statements</span></a>.</p></li>
+</ol>
+</section>
+<section id="what-needs-no-statement">
+<span id="specification-nostatement"></span><h2><span class="section-number">3.4.16.2. </span>What needs no statement<a class="headerlink" href="#what-needs-no-statement" title="Link to this heading">¶</a></h2>
+<p>Most requirements of NeXus are about one <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> of one <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>, such as the <a class="nx-term reference internal" href="../statements/content.html#content.field.units" title="The units of a field are the units of measurement of its value."><span>units</span></a> of one <a class="nx-term reference internal" href="../statements/content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>. If an NXDL file can express such a requirement, the NXDL file is its only source. The <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> do not repeat what an NXDL file says.</p>
+<p>A requirement of one <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> needs a statement in the <a class="nx-term reference internal" href="ids.html#label-area" title="It says: which question the statement answers"><span>area</span></a> <a class="reference internal" href="../statements/convention.html"><span class="doc">convention</span></a> only if NXDL has no word for it. Example: the length of the <a class="nx-term reference internal" href="../statements/content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> <code class="docutils literal notranslate"><span class="pre">axes</span></code> of <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> depends on another <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a>.</p>
+<p>There are no statements about the grammar of NXDL: <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> is its only source. A statement that <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> encodes says so in “Encoded by”.</p>
+</section>
+<section id="choose-the-id-of-a-new-statement">
+<h2><span class="section-number">3.4.16.3. </span>Choose the ID of a new statement<a class="headerlink" href="#choose-the-id-of-a-new-statement" title="Link to this heading">¶</a></h2>
+<p>To find the <a class="nx-term reference internal" href="ids.html#label-area" title="It says: which question the statement answers"><span>area</span></a>, start with the questions in the table of the areas. If two areas seem possible:</p>
+<ol class="arabic simple">
+<li><p>Split the <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a> until each part is about one thing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model</span></code> or <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>? If it is still true when another language replaces NXDL, it is <code class="docutils literal notranslate"><span class="pre">model</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? What a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> can <em>say</em> is <code class="docutils literal notranslate"><span class="pre">model</span></code>. What follows for a <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> is <code class="docutils literal notranslate"><span class="pre">check</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">convention</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? If it is true for one <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> or one <a class="nx-term reference internal" href="../statements/content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> only, it is <code class="docutils literal notranslate"><span class="pre">convention</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> or <code class="docutils literal notranslate"><span class="pre">convention</span></code>? If it is true for each <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> of a <a class="nx-term reference internal" href="../statements/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. For links:  - A link counts as an item with its own name. - The kind and the other properties of a link are those of its target. - A link without an existing target has no kind. - The kind and the type of a NeXus link are those of its NeXus target. - A NeXus link without an existing NeXus target has no kind."><span>kind</span></a>, with any <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a>, it is <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> or <code class="docutils literal notranslate"><span class="pre">storage</span></code>? If it limits which <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a> a data file can have, it is <code class="docutils literal notranslate"><span class="pre">content</span></code>, also if the reason is a file format. A statement on how a file format holds the <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a> is <code class="docutils literal notranslate"><span class="pre">storage</span></code>, also if a file can <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>break</span></a> it.</p></li>
+</ol>
+<p>If an <a class="nx-term reference internal" href="ids.html#label-aspect" title="It says: what the statement tells about the subject"><span>aspect</span></a> in the table fits, use it. Write a word from NeXus or NXDL in the same way: <code class="docutils literal notranslate"><span class="pre">minOccurs</span></code> becomes <code class="docutils literal notranslate"><span class="pre">min-occurs</span></code>, and <code class="docutils literal notranslate"><span class="pre">depends_on</span></code> becomes <code class="docutils literal notranslate"><span class="pre">depends-on</span></code>. The build of the manual fails for an ID that does not fit this regular expression. Spaces and new lines in it have no meaning:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>(
+    (content|check|storage-(hdf5|hdf4|xml|zarr))\.(file|root|item|group|field|attribute|link)
+  | check\.(coverage|position|validity)
+  | (model|nxdl)\.(class|item|group|field|attribute|link)
+  | convention\.[a-z][a-z0-9]*(-[a-z0-9]+)*
+)
+\.[a-z][a-z0-9]*(-[a-z0-9]+)*
+</pre></div>
+</div>
+</section>
+<section id="write-for-the-whole-of-nexus">
+<h2><span class="section-number">3.4.16.4. </span>Write for the whole of NeXus<a class="headerlink" href="#write-for-the-whole-of-nexus" title="Link to this heading">¶</a></h2>
+<p>A new meaning of a <a class="nx-term reference internal" href="statements.html#label-decided" title="decided: it has a Decision, the vote with which the NIAC approved it. It applies. If an NXDL file or another chapter of this manual disagrees with it, see Specification-Using."><span>decided</span></a> <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a> can make <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data files</span></a> <a class="nx-term reference internal" href="../statements/check.html#check.validity.invalid" title="A judged item is invalid if it breaks a rule with one of these key words:  - MUST; - MUST NOT."><span>invalid</span></a>, and it changes the statements that use it. To add a statement is much easier. So write a statement that stays correct when others are added. Later, there can also be statements about <a class="nx-term reference internal" href="../statements/content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>links</span></a>, required <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a>, <a class="nx-term reference internal" href="../statements/content.html#content.item.data-type" title="The data type of a value says what its elements are, such as whole numbers or text."><span>data types</span></a>, <a class="nx-term reference internal" href="../statements/content.html#content.field.units" title="The units of a field are the units of measurement of its value."><span>units</span></a>, <a class="nx-term reference internal" href="../statements/content.html#content.item.shape" title="The shape of a value is the number of elements in each of its dimensions. A value that is one element has no dimensions."><span>shapes</span></a>, plots, positions and other file formats. Before the NIAC decides, check that the statement stays correct with these statements:</p>
+<ul class="simple">
+<li><p><em>Kinds of <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a></em>: is the answer the same for <a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>groups</span></a>, <a class="nx-term reference internal" href="../statements/content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>fields</span></a>, <a class="nx-term reference internal" href="../statements/content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attributes</span></a> and links? Then write one statement with the <a class="nx-term reference internal" href="ids.html#label-subject" title="It says: what the statement is about"><span>subject</span></a> <code class="docutils literal notranslate"><span class="pre">item</span></code>. If the answer differs, or can differ later, write one statement for each <a class="nx-term reference internal" href="../statements/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. For links:  - A link counts as an item with its own name. - The kind and the other properties of a link are those of its target. - A link without an existing target has no kind. - The kind and the type of a NeXus link are those of its NeXus target. - A NeXus link without an existing NeXus target has no kind."><span>kind</span></a>.</p></li>
+<li><p><em>Lists</em>: do not write a list that can become longer. Write one general statement, and one statement for each case. Example: <a class="nx-term reference internal" href="../statements/storage/hdf5.html#storage-hdf5.item.properties" title="An HDF5 attribute that holds a property of an item is not an attribute of the content."><span class="std std-ref">storage-hdf5.item.properties</span></a> is general, and <a class="nx-term reference internal" href="../statements/storage/hdf5.html#storage-hdf5.field.units" title="In an HDF5 file, the HDF5 attribute units of a field holds its units."><span class="std std-ref">storage-hdf5.field.units</span></a> is one case.</p></li>
+<li><p><em>Words</em>: is the meaning of each word also correct for the other kinds of <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a>?</p></li>
+<li><p><em>What is allowed</em>: if a statement allows or ignores something, files will use it. If a later <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rule</span></a> forbids it, these files become <a class="nx-term reference internal" href="../statements/check.html#check.validity.invalid" title="A judged item is invalid if it breaks a rule with one of these key words:  - MUST; - MUST NOT."><span>invalid</span></a>. So allow or ignore something only if NeXus can always permit it.</p></li>
+</ul>
+</section>
+<section id="add-a-word">
+<span id="specification-newword"></span><h2><span class="section-number">3.4.16.5. </span>Add a word<a class="headerlink" href="#add-a-word" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Look in <a class="reference internal" href="../words.html"><span class="doc">All words with a fixed meaning</span></a> for a word with this meaning. If there is one, use it.</p></li>
+<li><p>If a <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a> needs the word, choose one of these:</p>
+<ul class="simple">
+<li><p>It is a word of a file format: write the <a class="nx-term reference internal" href="../statements/content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> of the format before it, such as “HDF5 attribute”.</p></li>
+<li><p>Its meaning in normal English is exact enough: use it as a <a class="nx-term reference internal" href="words.html#label-basic-word" title="Who decides the meaning: Normal English"><span>basic word</span></a>. If it is a technical word, add it to the list of <a class="nx-term reference internal" href="words.html#specification-basicwords"><span class="std std-ref">basic words</span></a>.</p></li>
+<li><p>Its meaning in normal English is not exact enough: add a <a class="nx-term reference internal" href="statements.html#label-term" title="What it says: what a word means"><span>term</span></a> that defines it.</p></li>
+</ul>
+</li>
+<li><p>If only the guide needs the word, explain it once in the guide, and mark it there with <code class="docutils literal notranslate"><span class="pre">:word:</span></code>. Write its other forms after it: <code class="docutils literal notranslate"><span class="pre">:word:`area,</span> <span class="pre">areas`</span></code>.</p></li>
+</ol>
+</section>
+<section id="syntax">
+<h2><span class="section-number">3.4.16.6. </span>Syntax<a class="headerlink" href="#syntax" title="Link to this heading">¶</a></h2>
+<p>The pages are in <code class="docutils literal notranslate"><span class="pre">manual/source/specification</span></code> in this repository, and the syntax is in <code class="docutils literal notranslate"><span class="pre">dev_tools/ext/nxrules.py</span></code>. Example:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">rule</span><span class="p">::</span> content.group.class
+
+   &lt;the statement&gt;
+
+<span class="p">   ..</span> <span class="ow">explanation</span><span class="p">::</span>
+
+      &lt;why, or what follows from it&gt;
+
+<span class="p">   ..</span> <span class="ow">case</span><span class="p">::</span>
+      <span class="nc">:highlight:</span> 2
+
+      entry:NXentry
+        other:NXcollection
+
+<span class="p">   ..</span> <span class="ow">case</span><span class="p">::</span>
+
+      entry:NXentry
+        other  # undescribed, content.group.class
+</pre></div>
+</div>
+<p>In an example, you can leave out the result of an <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> that is <a class="nx-term reference internal" href="../statements/check.html#check.coverage.described" title="An item is described if both of these are true:  - it is not ignored; - a candidate matches it.  The root group is always described."><span>described</span></a> and <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>breaks</span></a> no <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rule</span></a>. The manual shows it. The web page highlights the lines to which the <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a> applies, and marks their <a class="nx-term reference internal" href="../statements/check.html#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a>. In the box of a rule, these are the <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a> that <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>break</span></a> this rule. In other places, they are the <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a> that <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>break</span></a> any rule. To highlight other lines, for example in an example that follows the rule, give the option <code class="docutils literal notranslate"><span class="pre">:highlight:</span></code>. It has one or more line numbers. The first line of the example is 1.</p>
+<p>If a page becomes too long, split it, and keep the IDs.</p>
+<p>Each statement can have hyperlinks to votes of the NIAC:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">:decision:</span></code> has the vote on the present meaning. It makes the statement a <a class="nx-term reference internal" href="statements.html#label-decided" title="decided: it has a Decision, the vote with which the NIAC approved it. It applies. If an NXDL file or another chapter of this manual disagrees with it, see Specification-Using."><span>decided</span></a> one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:related-votes:</span></code> has earlier decisions about the topic of the statement. Add them also if the statement differs from the decision.</p></li>
+<li><p>Write each hyperlink as the year, a few words about the decision, and the web address: <code class="docutils literal notranslate"><span class="pre">2020,</span> <span class="pre">types</span> <span class="pre">of</span> <span class="pre">links</span> <span class="pre">&lt;https://...&gt;</span></code>. Use the web address of the vote, which is often a comment on GitHub. If the vote has none, use that of the meeting notes.</p></li>
+</ul>
+</section>
+<section id="do-two-statements-contradict-each-other">
+<h2><span class="section-number">3.4.16.7. </span>Do two statements contradict each other?<a class="headerlink" href="#do-two-statements-contradict-each-other" title="Link to this heading">¶</a></h2>
+<p>The build of the manual fails if:</p>
+<ul class="simple">
+<li><p>two <a class="nx-term reference internal" href="statements.html#label-term" title="What it says: what a word means"><span>terms</span></a>, or a term and the guide, define the same word, or two <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> have the same ID;</p></li>
+<li><p>terms use each other in a circle;</p></li>
+<li><p>a statement uses a word that only the guide explains: see <a class="reference internal" href="words.html"><span class="doc">Kinds of words</span></a>;</p></li>
+<li><p>a <a class="nx-term reference internal" href="statements.html#label-decided" title="decided: it has a Decision, the vote with which the NIAC approved it. It applies. If an NXDL file or another chapter of this manual disagrees with it, see Specification-Using."><span>decided</span></a> statement uses a <a class="nx-term reference internal" href="statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a> one;</p></li>
+<li><p>a statement about a meaning depends on how a file is written: see <a class="nx-term reference internal" href="levels.html#specification-levels"><span class="std std-ref">Levels, vocabulary, grammar and semantics</span></a>;</p></li>
+<li><p>a <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rule</span></a> that a file can <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>break</span></a> has no example that follows it, or none that <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>breaks</span></a> it.</p></li>
+</ul>
+<p>These checks cannot find each contradiction. A reviewer thus also reads the other statements on the same page, those that use the same words, and the examples.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">3.4.16. Add a statement or a word</a><ul>
+<li><a class="reference internal" href="#steps">3.4.16.1. Steps</a></li>
+<li><a class="reference internal" href="#what-needs-no-statement">3.4.16.2. What needs no statement</a></li>
+<li><a class="reference internal" href="#choose-the-id-of-a-new-statement">3.4.16.3. Choose the ID of a new statement</a></li>
+<li><a class="reference internal" href="#write-for-the-whole-of-nexus">3.4.16.4. Write for the whole of NeXus</a></li>
+<li><a class="reference internal" href="#add-a-word">3.4.16.5. Add a word</a></li>
+<li><a class="reference internal" href="#syntax">3.4.16.6. Syntax</a></li>
+<li><a class="reference internal" href="#do-two-statements-contradict-each-other">3.4.16.7. Do two statements contradict each other?</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="find.html"
+                          title="previous chapter"><span class="section-number">3.4.15. </span>Find out if a statement about NeXus is true</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="change.html"
+                          title="next chapter"><span class="section-number">3.4.17. </span>Change a statement, and the vote of the NIAC</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <p>Have a Question? <a href="https://github.com/nexusformat/definitions/issues/new">Get help</a></p>
+    <ul class="this-page-menu">
+    <style>
+		  .avatar-container {
+		    display: flex;
+		    align-items: center;
+		  }
+		
+		  .avatar {
+		    width: 32px;
+		    height: 32px;
+		    border-radius: 50%;
+		    margin-right: 5px;
+		  }
+		</style>
+		
+    
+    
+		<div class="avatar-container">
+      
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<div id="google_search" style="display: none">
+	<hr />
+	<h3>Google search</h3>
+	<form method="get" action="https://www.google.com/search">
+		<table border="0" align="center" cellpadding="0">
+			<tr>
+				<td>
+					<input type="text"   name="q" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td align="center" style="font-size:75%">
+					<input type="radio"  name="sitesearch" value="" />global
+					<input type="radio"  name="sitesearch"
+						value="manual.nexusformat.org" 
+						checked />NeXus manual
+					<input type="submit" value="Go" />
+					<br />
+				</td>
+			</tr>
+		</table>
+	</form>                                
+</div>
+<script type="text/javascript">$('#google_search').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="change.html" title="3.4.17. Change a statement, and the vote of the NIAC"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="find.html" title="3.4.15. Find out if a statement about NeXus is true"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.16. </span>Add a statement or a word</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; <a href="../../copyright.html">Copyright</a> 1996-2026, NIAC, https://www.nexusformat.org.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

@@ -1,8 +1,8 @@
 .. _Specification-Levels:
 
-================
-Levels and areas
-================
+=========================================
+Levels, vocabulary, grammar and semantics
+=========================================
 
 Three levels
 ############
@@ -40,7 +40,10 @@ class:
 - A "class" is what a data file says about one group. A "NeXus class" is what NeXus says
   about all groups with that class.
 
-The table also separates the *meaning* from how a file writes it. Each statement is
+A meaning and how a file writes it
+##################################
+
+The table above separates the *meaning* from how a file writes it. Each statement is
 about one of the two. A statement about a meaning never depends on how a file writes it.
 The build of the manual checks this. The result is:
 
@@ -48,148 +51,38 @@ The build of the manual checks this. The result is:
   data.
 - If another language replaces NXDL, only the statements about NXDL change.
 
-.. _Specification-Areas:
+.. _Specification-Semantics:
 
-How to read a statement ID
-##########################
+Vocabulary, grammar and semantics
+#################################
 
-The ID of a statement has three parts, with a dot between them:
-``area.subject.aspect``. This table shows them for :ref:`content.group.class`:
-
-========================== ========================================== =========== ==========================
-Part                       It says                                    Example     Meaning of the example
-========================== ========================================== =========== ==========================
-:word:`area, areas`        which question the statement answers       ``content`` What can a data file hold?
-:word:`subject, subjects`  what the statement is about                ``group``   the groups in a data file
-:word:`aspect, aspects`    what the statement tells about the subject ``class``   the class of a group
-========================== ========================================== =========== ==========================
-
-An ID has exactly three parts. Only the dots separate them: a part has only lower-case
-letters, digits and hyphens.
-
-The area gives the level and the page of the statement:
+Data files, NXDL files and the statements each have a vocabulary (which words there
+are), a grammar (how you can combine them) and semantics (what they mean). This table
+shows where to find each part. For the areas, such as ``content``, see :doc:`ids`:
 
 .. list-table::
    :header-rows: 1
-   :widths: 20 32 22 26
+   :widths: 16 28 28 28
 
-   * - Area
-     - Question
-     - Level
-     - Page
-   * - :label:`content`
-     - What can a data file hold?
-     - Data, meaning
-     - :doc:`content <../statements/content>`
-   * - :label:`storage-<format>`
-     - How does a file format, such as HDF5, store the content?
-     - Data, written as
-     - :doc:`storage <../statements/storage/index>`
-   * - :label:`model`
-     - How does a NeXus class describe a group?
-     - Language, meaning
-     - :doc:`model <../statements/model>`
-   * - :label:`nxdl`
-     - How does an NXDL file write a NeXus class?
-     - Language, written as
-     - :doc:`nxdl <../statements/nxdl>`
-   * - :label:`convention`
-     - What does one NeXus class say, or a convention that NeXus classes share?
-     - NeXus classes, meaning
-     - :doc:`convention <../statements/convention>`
-   * - :label:`check`
-     - Is a data file correct?
-     - Data, compared with NeXus classes
-     - :doc:`check <../statements/check>`
+   * - Of
+     - Vocabulary
+     - Grammar
+     - Semantics
+   * - data files
+     - the NeXus classes and their NeXus items, such as :ref:`NXdetector`
+     - the rules in the areas ``content``, ``convention`` and ``check``, and those of
+       the file format; what the NXDL files require
+     - the terms in the area ``content``, the documentation in the NXDL files, and the
+       mappings of the file format
+   * - NXDL files
+     - the XML elements and XML attributes, such as ``group`` and ``nameType``
+     - ``nxdl.xsd``, and the rules in the area ``model``
+     - the terms in the area ``model``, and the mappings in the area ``nxdl``
+   * - the statements
+     - the words in :doc:`../words`
+     - how to write a rule, a term and a mapping: see :doc:`statements`
+     - the terms, and the standard BCP 14 for the key words
 
-These are the subjects. The last three are the steps of the check in
-the area :doc:`check <../statements/check>`:
-
-=================== =========================================== ===================================
-Subject             The statement is about                      In the areas
-=================== =========================================== ===================================
-:label:`file`       the whole file                              ``content``, ``storage``, ``check``
-:label:`root`       the root group                              ``content``, ``storage``, ``check``
-:label:`class`      a whole NeXus class                         ``model``, ``nxdl``
-:label:`item`       more than one kind of item                  all, except ``convention``
-:label:`group`      groups                                      all, except ``convention``
-:label:`field`      fields                                      all, except ``convention``
-:label:`attribute`  attributes                                  all, except ``convention``
-:label:`link`       links                                       all, except ``convention``
-:label:`coverage`   the step of the check that finds the        ``check``
-                    coverage
-:label:`position`   the step of the check that finds the NeXus  ``check``
-                    items for an item
-:label:`validity`   the step of the check that finds the        ``check``
-                    validity
-=================== =========================================== ===================================
-
-In ``model`` and ``nxdl``, the subject is in a NeXus class: ``group`` is a NeXus group.
-In the other areas, it is in a data file. In ``convention``, the subject is a NeXus
-class in lower case, such as ``nxdata``, or a shared convention, such as ``default``.
-
-More than one statement can have the same aspect, for different subjects or areas.
-The aspect ``class`` is the class of a group, but the subject ``class`` is a NeXus
-class. These are the aspects that more than one statement has:
-
-====================== =================================================================
-Aspect                 The statement is about
-====================== =================================================================
-:label:`.application`  the application definition
-:label:`.class`        the class
-:label:`.class-value`  the stored value of the class
-:label:`.described`    when an item is described, or if it must or should be
-:label:`.file`         a file as a whole
-:label:`.ignore`       what a base class can ignore
-:label:`.kinds`        the different kinds, such as group, field, attribute and link
-:label:`.meaning`      the meaning of the word
-:label:`.name`         the name
-:label:`.name-length`  the length of a name
-:label:`.name-pattern` the characters in a name
-:label:`.properties`   the properties, and how a file stores them
-:label:`.target`       the target of a link
-:label:`.units`        the units of a field
-:label:`.values`       the possible results
-====================== =================================================================
-
-.. _Specification-NoStatement:
-
-What needs no statement
-#######################
-
-Most requirements of NeXus are about one item of one NeXus class, such as the units of
-one field. If an NXDL file can express such a requirement, the NXDL file is its only
-source. The statements do not repeat what an NXDL file says.
-
-A requirement of one NeXus class needs a statement in the area :doc:`convention
-<../statements/convention>` only if NXDL has no word for it. Example: the length of the
-attribute ``axes`` of ``NXdata`` depends on another item.
-
-There are no statements about the grammar of NXDL: ``nxdl.xsd`` is its only source. A
-statement that ``nxdl.xsd`` encodes says so in "Encoded by".
-
-Choose the ID of a new statement
-################################
-
-To find the area, start with the questions in the table of the areas. If two areas
-seem possible:
-
-1. Split the statement until each part is about one thing.
-2. ``model`` or ``nxdl``? If it is still true when another language replaces NXDL, it is
-   ``model``.
-3. ``model`` or ``check``? What a NeXus class can *say* is ``model``. What follows for
-   a data file is ``check``.
-4. ``convention`` or ``check``? If it is true for one NeXus class or one attribute only,
-   it is ``convention``.
-5. ``content`` or ``convention``? If it is true for each item of a kind, with any class,
-   it is ``content``.
-6. ``content`` or ``storage``? If it limits which content a data file can have, it is
-   ``content``, also if the reason is a file format. A statement on how a file
-   format holds the content is ``storage``, also if a file can break it.
-
-If an aspect in the table fits, use it. Write a word from NeXus or NXDL in the same way:
-``minOccurs`` becomes ``min-occurs``, and ``depends_on`` becomes ``depends-on``. The
-build of the manual fails for an ID that does not fit this regular expression. Spaces
-and new lines in it have no meaning:
-
-.. id-format::
+So the three kinds of statements have different tasks. A term gives a word and its
+meaning. A rule limits what is correct. A mapping connects a meaning to what is in a
+file.

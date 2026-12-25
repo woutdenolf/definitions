@@ -5,7 +5,7 @@ Area: ``storage-hdf5`` (how HDF5 holds the content)
 These statements restate and complete the chapter :ref:`Fileformat`. That chapter calls
 itself a guide. The proposal is that it becomes a part of the NeXus standard.
 
-.. term:: storage-hdf5.item.kinds
+.. mapping:: storage-hdf5.item.kinds
    :related-votes:
       2012, file formats
       <https://www.nexusformat.org/NIAC2012.html#meeting-minutes>
@@ -18,7 +18,7 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
    - An attribute is an HDF5 attribute, except as :ref:`storage-hdf5.item.properties`
      says.
 
-.. term:: storage-hdf5.group.class
+.. mapping:: storage-hdf5.group.class
 
    In an HDF5 file, the class of a group is the value of its HDF5 attribute
    ``NX_class``, except in these cases:
@@ -28,16 +28,16 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
    - A group with a value that :ref:`storage-hdf5.group.class-value` does not allow has
      a class that is not a base class.
 
-.. term:: storage-hdf5.item.properties
+.. mapping:: storage-hdf5.item.properties
 
    An HDF5 attribute that holds a property of an item is not an attribute of the
    content.
 
-.. term:: storage-hdf5.field.units
+.. mapping:: storage-hdf5.field.units
 
    In an HDF5 file, the HDF5 attribute ``units`` of a field holds its units.
 
-.. term:: storage-hdf5.link.target
+.. mapping:: storage-hdf5.link.target
    :related-votes:
       2018, target of external links
       <https://www.nexusformat.org/NIAC2018Minutes.html#decision_target>

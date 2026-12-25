@@ -1,0 +1,114 @@
+.. _Specification-Areas:
+
+==========================
+How to read a statement ID
+==========================
+
+The ID of a statement has three parts, with a dot between them:
+``area.subject.aspect``. This table shows them for :ref:`content.group.class`:
+
+========================== ========================================== =========== ==========================
+Part                       It says                                    Example     Meaning of the example
+========================== ========================================== =========== ==========================
+:word:`area, areas`        which question the statement answers       ``content`` What can a data file hold?
+:word:`subject, subjects`  what the statement is about                ``group``   the groups in a data file
+:word:`aspect, aspects`    what the statement tells about the subject ``class``   the class of a group
+========================== ========================================== =========== ==========================
+
+An ID has exactly three parts. Only the dots separate them: a part has only lower-case
+letters, digits and hyphens.
+
+Areas
+#####
+
+The area gives the :ref:`level <Specification-Levels>` and the page of the statement:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 32 22 26
+
+   * - Area
+     - Question
+     - Level
+     - Page
+   * - :label:`content`
+     - What can a data file hold?
+     - Data, meaning
+     - :doc:`content <../statements/content>`
+   * - :label:`storage-<format>`
+     - How does a file format, such as HDF5, store the content?
+     - Data, written as
+     - :doc:`storage <../statements/storage/index>`
+   * - :label:`model`
+     - How does a NeXus class describe a group?
+     - Language, meaning
+     - :doc:`model <../statements/model>`
+   * - :label:`nxdl`
+     - How does an NXDL file write a NeXus class?
+     - Language, written as
+     - :doc:`nxdl <../statements/nxdl>`
+   * - :label:`convention`
+     - What does one NeXus class say, or a convention that NeXus classes share?
+     - NeXus classes, meaning
+     - :doc:`convention <../statements/convention>`
+   * - :label:`check`
+     - Is a data file correct?
+     - Data, compared with NeXus classes
+     - :doc:`check <../statements/check>`
+
+Subjects
+########
+
+The last three subjects are the steps of the check in the area :doc:`check
+<../statements/check>`:
+
+=================== =========================================== ===================================
+Subject             The statement is about                      In the areas
+=================== =========================================== ===================================
+:label:`file`       the whole file                              ``content``, ``storage``, ``check``
+:label:`root`       the root group                              ``content``, ``storage``, ``check``
+:label:`class`      a whole NeXus class                         ``model``, ``nxdl``
+:label:`item`       more than one kind of item                  all, except ``convention``
+:label:`group`      groups                                      all, except ``convention``
+:label:`field`      fields                                      all, except ``convention``
+:label:`attribute`  attributes                                  all, except ``convention``
+:label:`link`       links                                       all, except ``convention``
+:label:`coverage`   the step of the check that finds the        ``check``
+                    coverage
+:label:`position`   the step of the check that finds the NeXus  ``check``
+                    items for an item
+:label:`validity`   the step of the check that finds the        ``check``
+                    validity
+=================== =========================================== ===================================
+
+In ``model`` and ``nxdl``, the subject is in a NeXus class: ``group`` is a NeXus group.
+In ``content``, ``check`` and the areas of the file formats, it is in a data file. In
+``convention``, the subject is a NeXus class in lower case, such as ``nxdata``, or a
+shared convention, such as ``default``.
+
+Aspects
+#######
+
+More than one statement can have the same aspect, for different subjects or areas.
+The aspect ``class`` is the class of a group, but the subject ``class`` is a NeXus
+class. These are the aspects that more than one statement has:
+
+====================== =================================================================
+Aspect                 The statement is about
+====================== =================================================================
+:label:`.application`  the application definition
+:label:`.class`        the class
+:label:`.class-value`  the stored value of the class
+:label:`.described`    when an item is described, or if it must or should be
+:label:`.file`         a file as a whole
+:label:`.ignore`       what a base class can ignore
+:label:`.kinds`        the different kinds, such as group, field, attribute and link
+:label:`.meaning`      the meaning of the word
+:label:`.name`         the name
+:label:`.name-length`  the length of a name
+:label:`.name-pattern` the characters in a name
+:label:`.properties`   the properties, and how a file stores them
+:label:`.target`       the target of a link
+:label:`.units`        the units of a field
+:label:`.values`       the possible results
+====================== =================================================================

@@ -328,7 +328,7 @@ Validity
    :words: rule, rules
    :link-once:
 
-   A rule says what is correct in a file. It has exactly one key word.
+   A rule says what is correct in a data file or in NeXus. It has exactly one key word.
 
 .. term:: check.validity.breaks
    :words: breaks, break
@@ -338,7 +338,7 @@ Validity
    - the rule is about this item;
    - the rule is not true for this item.
 
-   A rule is about the item at the start of its first sentence.
+   A rule is about an item if this item is at the start of its first sentence.
 
 .. term:: check.validity.invalid
    :words: invalid

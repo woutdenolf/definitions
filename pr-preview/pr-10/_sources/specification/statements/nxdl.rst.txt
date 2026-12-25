@@ -4,7 +4,7 @@ Area: ``nxdl`` (how an NXDL file writes a NeXus class)
 
 See the area :doc:`model <model>` for what each part means.
 
-.. term:: nxdl.class.file
+.. mapping:: nxdl.class.file
 
    An NXDL file holds one NeXus definition. These XML attributes of its root element
    say:
@@ -20,7 +20,7 @@ See the area :doc:`model <model>` for what each part means.
       A NeXus definition in the folder ``contributed_definitions`` is thus a base class
       or an application definition, like the others.
 
-.. term:: nxdl.item.kinds
+.. mapping:: nxdl.item.kinds
 
    In an NXDL file, each XML element ``group``, ``field``, ``attribute`` or ``link`` is
    a NeXus item. It contains the NeXus items in its XML element. These XML attributes
@@ -30,13 +30,13 @@ See the area :doc:`model <model>` for what each part means.
    - ``type`` of a ``group``: the type of the NeXus group;
    - ``target`` of a ``link``: what the NeXus target of the NeXus link is.
 
-.. term:: nxdl.group.choice
+.. mapping:: nxdl.group.choice
 
    Each ``group`` in the XML element ``choice`` is a NeXus group. Its NeXus name is the
    XML attribute ``name`` of the ``choice``. The NeXus definition or the NeXus item that
    has the ``choice`` in its XML element directly contains this NeXus group.
 
-.. term:: nxdl.item.name-type
+.. mapping:: nxdl.item.name-type
    :related-votes:
       2024, names that a NeXus item allows
       <https://github.com/nexusformat/definitions/issues/1436#issuecomment-2380569070>
@@ -59,7 +59,7 @@ See the area :doc:`model <model>` for what each part means.
       group without a NeXus name is different. An XML parser that fills in the defaults
       of ``nxdl.xsd`` does not know this.
 
-.. term:: nxdl.class.ignore
+.. mapping:: nxdl.class.ignore
 
    What a base class ignores is in the XML attributes of the root element of its own
    NXDL file:

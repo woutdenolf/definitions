@@ -5,7 +5,7 @@ Area: ``storage-xml`` (how XML holds the content)
 There are NeXus files in XML. These statements say what is in them. Most of these files
 were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
 
-.. term:: storage-xml.item.kinds
+.. mapping:: storage-xml.item.kinds
    :related-votes:
       2012, file formats
       <https://www.nexusformat.org/NIAC2012.html#meeting-minutes>
@@ -20,7 +20,7 @@ were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
    - An attribute is an XML attribute of a group or a field, except as
      :ref:`storage-xml.item.properties` says.
 
-.. term:: storage-xml.item.name
+.. mapping:: storage-xml.item.name
 
    In an XML file:
 
@@ -28,11 +28,11 @@ were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
      attribute, the root group has no name.
    - The name of a field is the XML name of its element.
 
-.. term:: storage-xml.group.class
+.. mapping:: storage-xml.group.class
 
    In an XML file, the class of a group is the XML name of its element.
 
-.. term:: storage-xml.link.target
+.. mapping:: storage-xml.link.target
 
    In an XML file, the XML attribute ``target`` holds the path of the target of a link.
    The name of a link is the value of its XML attribute ``name``. Without this XML
@@ -43,7 +43,7 @@ were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
       A group or field with the XML attribute ``target`` is not always a link: the
       target itself can also have it.
 
-.. term:: storage-xml.item.properties
+.. mapping:: storage-xml.item.properties
 
    These XML attributes are not attributes of the content:
 
@@ -52,11 +52,11 @@ were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
    - an XML attribute that uses an XML namespace;
    - the XML attribute ``NX_class``, which has no effect.
 
-.. term:: storage-xml.field.units
+.. mapping:: storage-xml.field.units
 
    In an XML file, the XML attribute ``units`` of a field holds its units.
 
-.. term:: storage-xml.field.type
+.. mapping:: storage-xml.field.type
 
    In an XML file, the XML attribute ``NAPItype`` of a field holds its data type and its
    shape.

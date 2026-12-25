@@ -27,6 +27,15 @@
     background: #a33a00;
 }
 
+.nx-statement.nx-mapping {
+    border-left-color: #00606b;
+}
+
+.nx-mapping .nx-kind {
+    border-color: #00606b;
+    background: #00606b;
+}
+
 .nx-statement > h2,
 .nx-statement > h3,
 .nx-statement > h4 {

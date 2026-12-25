@@ -4,27 +4,26 @@
 NeXus Specification (draft)
 ===========================
 
-This chapter is a draft. It proposes exact rules for NeXus, and the terms that these
-rules use. Both are called *statements*. Each statement has an ID, so that a validator,
-an XSD file of NeXus or another document can cite it.
+This chapter is a draft. It proposes exact *statements* about NeXus: what is correct
+(rules), what words mean (terms), and how files write this (mappings). Each statement
+has an ID, so that a validator, an XSD file of NeXus or another document can cite it.
 
 A statement applies from the first release of NeXus after the :ref:`NIAC <NIAC>`
 approved it. Until the NIAC approves it, its status is *proposed*. A later release can
 change or remove a statement, as it can a NeXus class: see
 :ref:`Specification-LifeCycle`.
 
+The chapter does not cover all of NeXus. For a topic without a decided statement, the
+other chapters of this manual and the NXDL files apply. If they disagree with a decided
+statement, see :ref:`Specification-Using`.
+
 .. _Specification-Normative:
 
 .. important::
 
-   Only the text of an approved statement is :word:`normative`: it says what is correct. All
-   other text in this chapter only helps to understand the statements:
-
-   - the explanation and the examples in the box of a statement;
-   - the text outside the boxes;
-   - the guide.
-
-   If this other text disagrees with a statement, the statement is correct.
+   Only the text of an approved statement is :word:`normative`: it says what is
+   correct. All other text in this chapter only helps to understand the statements. If
+   it disagrees with a statement, the statement is correct.
 
 If you are new here, read :doc:`guide/start` first.
 
@@ -34,7 +33,17 @@ If you are new here, read :doc:`guide/start` first.
    guide/start
 
 .. toctree::
-   :caption: The statements: one page for each area, and a list of all
+   :caption: How to read the statements
+   :maxdepth: 1
+
+   guide/statements
+   guide/words
+   guide/ids
+   guide/levels
+   guide/examples
+
+.. toctree::
+   :caption: The statements: one page for each area
    :maxdepth: 1
 
    statements/content
@@ -43,23 +52,18 @@ If you are new here, read :doc:`guide/start` first.
    statements/convention
    statements/check
    statements/storage/index
-   statements
 
 .. toctree::
-   :caption: Guide: how to read, use and change the statements
+   :caption: Lists
    :maxdepth: 1
 
-   guide/reading
-   guide/words
-   guide/levels
-   guide/using
+   statements
+   words
 
-.. _Specification-Scope:
+.. toctree::
+   :caption: How to use and change the statements
+   :maxdepth: 1
 
-What the statements cover
-#########################
-
-The statements are new, and their number grows one topic at a time. See the rules in
-:ref:`Specification-Overview`, and all statements in :doc:`statements`. For a topic
-without a decided statement, the other chapters of this manual and the NXDL files apply.
-If they disagree with a decided statement, see :ref:`Specification-Using`.
+   guide/find
+   guide/add
+   guide/change

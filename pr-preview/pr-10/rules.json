@@ -33,7 +33,7 @@
         }
       ],
       "format": null,
-      "line": 36,
+      "line": 37,
       "statement": null
     },
     {
@@ -1642,7 +1642,7 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about the item at the start of its first sentence.",
+      "statement": "A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence.",
       "status": "proposed",
       "uses": [
         "check.validity.judged",
@@ -1720,10 +1720,11 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A rule says what is correct in a file. It has exactly one key word.",
+      "statement": "A rule says what is correct in a data file or in NeXus. It has exactly one key word.",
       "status": "proposed",
       "uses": [
-        "check.validity.key-word"
+        "check.validity.key-word",
+        "content.file.meaning"
       ],
       "words": "rule, rules"
     },
@@ -2273,7 +2274,7 @@
         "nxdl.xsd#validNXClassName",
         "nxdl.xsd#definitionType/name"
       ],
-      "kind": "term",
+      "kind": "rule",
       "related-votes": [
         {
           "text": "2004, use of NX in names",
@@ -2284,7 +2285,7 @@
           "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223"
         }
       ],
-      "statement": "The NeXus name of a NeXus definition starts with ``NX``.",
+      "statement": "The NeXus name of a NeXus definition MUST start with ``NX``.",
       "status": "proposed",
       "uses": [
         "model.class.definition",
@@ -2341,8 +2342,8 @@
       "encoded-by": [
         "nxdl.xsd#validItemName"
       ],
-      "kind": "term",
-      "statement": "These NeXus names have at most 63 characters:  - the NeXus name of a NeXus definition; - the NeXus name of a NeXus item that has one.",
+      "kind": "rule",
+      "statement": "These NeXus names MUST have at most 63 characters:  - the NeXus name of a NeXus definition; - the NeXus name of a NeXus item that has one.",
       "status": "proposed",
       "uses": [
         "model.class.definition",
@@ -2355,14 +2356,14 @@
       "encoded-by": [
         "nxdl.xsd#validItemName"
       ],
-      "kind": "term",
+      "kind": "rule",
       "related-votes": [
         {
           "text": "2020, names of groups and fields",
           "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
         }
       ],
-      "statement": "These NeXus names fit the regular expression in :ref:`content.item.name-pattern`:  - the NeXus name of a NeXus definition; - the NeXus name of a NeXus item that has one.",
+      "statement": "These NeXus names MUST fit the regular expression in :ref:`content.item.name-pattern`:  - the NeXus name of a NeXus definition; - the NeXus name of a NeXus item that has one.",
       "status": "proposed",
       "uses": [
         "content.item.name-pattern",
@@ -2374,7 +2375,7 @@
     "nxdl.class.file": {
       "docname": "specification/statements/nxdl",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "An NXDL file holds one NeXus definition. These XML attributes of its root element say:  - ``name``: the NeXus name of the NeXus definition; - ``category``: the category of the NeXus definition; - ``extends``: the NeXus name of the NeXus definition that it extends.  The folder of the file has no effect.",
       "status": "proposed",
       "uses": [
@@ -2390,7 +2391,7 @@
         "nxdl.xsd#definitionType/ignoreExtraFields",
         "nxdl.xsd#definitionType/ignoreExtraAttributes"
       ],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "What a base class ignores is in the XML attributes of the root element of its own NXDL file:  - It ignores declared items if ``ignoreDeclared`` is true. - It ignores extra groups if ``ignoreExtraGroups`` is true. - It ignores extra fields if ``ignoreExtraFields`` is true. - It ignores extra attributes if ``ignoreExtraAttributes`` is true.",
       "status": "proposed",
       "uses": [
@@ -2403,7 +2404,7 @@
       "encoded-by": [
         "nxdl.xsd#choiceType/name"
       ],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "Each ``group`` in the XML element ``choice`` is a NeXus group. Its NeXus name is the XML attribute ``name`` of the ``choice``. The NeXus definition or the NeXus item that has the ``choice`` in its XML element directly contains this NeXus group.",
       "status": "proposed",
       "uses": [
@@ -2415,7 +2416,7 @@
     "nxdl.item.kinds": {
       "docname": "specification/statements/nxdl",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an NXDL file, each XML element ``group``, ``field``, ``attribute`` or ``link`` is a NeXus item. It contains the NeXus items in its XML element. These XML attributes say:  - ``name``: its NeXus name, but see :ref:`nxdl.group.choice`; - ``type`` of a ``group``: the type of the NeXus group; - ``target`` of a ``link``: what the NeXus target of the NeXus link is.",
       "status": "proposed",
       "uses": [
@@ -2429,7 +2430,7 @@
       "encoded-by": [
         "nxdl.xsd#nameTypeAttributeGroup/nameType"
       ],
-      "kind": "term",
+      "kind": "mapping",
       "related-votes": [
         {
           "text": "2024, names that a NeXus item allows",
@@ -2449,7 +2450,7 @@
     "storage-hdf4.field.units": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an HDF4 file, the HDF4 attribute ``units`` of a field holds its units.",
       "status": "proposed",
       "uses": [
@@ -2460,7 +2461,7 @@
     "storage-hdf4.group.class": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an HDF4 file:  - The class of the root group is the value of the global attribute ``NX_class``, without null characters at the end. Without this global attribute, it is :ref:`NXroot`. - The class of another group is the HDF4-class of its vgroup. A vgroup with an empty HDF4-class is a group without a class.",
       "status": "proposed",
       "uses": [
@@ -2473,7 +2474,7 @@
     "storage-hdf4.item.kinds": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "related-votes": [
         {
           "text": "2007, HDF4",
@@ -2496,7 +2497,7 @@
     "storage-hdf4.item.name": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an HDF4 file:  - The root group has no name. - The name of another group is the name of its vgroup. - The name of a field is the name of its SDS.",
       "status": "proposed",
       "uses": [
@@ -2509,7 +2510,7 @@
     "storage-hdf4.item.properties": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "An HDF4 attribute that holds a property of an item is not an attribute of the content.",
       "status": "proposed",
       "uses": [
@@ -2522,7 +2523,7 @@
     "storage-hdf4.link.target": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an HDF4 file, an object in a group is a link in that group in these cases:  - It is a vgroup with the HDF4-class ``NAPIlink``. - It is an SDS with the HDF4 attribute ``NAPIlink``. - It is a vgroup or an SDS for which both of these are true:  - it is in more than one group; - its HDF4 attribute ``target`` does not give its path in that group.  In the first two cases, the name of the object is the name of the link. The two numbers in its HDF4 attribute ``NAPIlink`` are the tag and the reference number of the target.",
       "status": "proposed",
       "uses": [
@@ -2535,7 +2536,7 @@
     "storage-hdf5.field.units": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an HDF5 file, the HDF5 attribute ``units`` of a field holds its units.",
       "status": "proposed",
       "uses": [
@@ -2546,7 +2547,7 @@
     "storage-hdf5.group.class": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an HDF5 file, the class of a group is the value of its HDF5 attribute ``NX_class``, except in these cases:  - A root group without this HDF5 attribute has the class :ref:`NXroot`. - Another group without this HDF5 attribute has no class. - A group with a value that :ref:`storage-hdf5.group.class-value` does not allow has a class that is not a base class.",
       "status": "proposed",
       "uses": [
@@ -2582,7 +2583,7 @@
     "storage-hdf5.item.kinds": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "related-votes": [
         {
           "text": "2012, file formats",
@@ -2602,7 +2603,7 @@
     "storage-hdf5.item.properties": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "An HDF5 attribute that holds a property of an item is not an attribute of the content.",
       "status": "proposed",
       "uses": [
@@ -2615,7 +2616,7 @@
     "storage-hdf5.link.target": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "related-votes": [
         {
           "text": "2018, target of external links",
@@ -2636,7 +2637,7 @@
     "storage-xml.field.type": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an XML file, the XML attribute ``NAPItype`` of a field holds its data type and its shape.",
       "status": "proposed",
       "uses": [
@@ -2648,7 +2649,7 @@
     "storage-xml.field.units": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an XML file, the XML attribute ``units`` of a field holds its units.",
       "status": "proposed",
       "uses": [
@@ -2659,7 +2660,7 @@
     "storage-xml.group.class": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an XML file, the class of a group is the XML name of its element.",
       "status": "proposed",
       "uses": [
@@ -2670,7 +2671,7 @@
     "storage-xml.item.kinds": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "related-votes": [
         {
           "text": "2012, file formats",
@@ -2691,7 +2692,7 @@
     "storage-xml.item.name": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an XML file:  - The name of a group is the value of its XML attribute ``name``. Without this XML attribute, the root group has no name. - The name of a field is the XML name of its element.",
       "status": "proposed",
       "uses": [
@@ -2705,7 +2706,7 @@
     "storage-xml.item.properties": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "These XML attributes are not attributes of the content:  - an XML attribute that holds a property of an item; - an XML attribute that declares an XML namespace; - an XML attribute that uses an XML namespace; - the XML attribute ``NX_class``, which has no effect.",
       "status": "proposed",
       "uses": [
@@ -2718,7 +2719,7 @@
     "storage-xml.link.target": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In an XML file, the XML attribute ``target`` holds the path of the target of a link. The name of a link is the value of its XML attribute ``name``. Without this XML attribute, it is the name of the target.",
       "status": "proposed",
       "uses": [
@@ -2731,7 +2732,7 @@
     "storage-zarr.field.units": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In a Zarr hierarchy, the user attribute ``units`` of a field holds its units.",
       "status": "proposed",
       "uses": [
@@ -2742,7 +2743,7 @@
     "storage-zarr.group.class": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In a Zarr hierarchy, the class of a group is the value of its user attribute ``NX_class``, except in these cases:  - A root group without this user attribute has the class :ref:`NXroot`. - Another group without this user attribute has no class. - A group with a value that :ref:`storage-zarr.group.class-value` does not allow has a class that is not a base class.",
       "status": "proposed",
       "uses": [
@@ -2774,7 +2775,7 @@
     "storage-zarr.item.kinds": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In a Zarr hierarchy:  - The root group is the root of the hierarchy. - A group is a Zarr group. - A field is a Zarr array. - An attribute is a user attribute of a Zarr group or a Zarr array, except as :ref:`storage-zarr.item.properties` says.",
       "status": "proposed",
       "uses": [
@@ -2788,7 +2789,7 @@
     "storage-zarr.item.properties": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "A user attribute that holds a property of an item is not an attribute of the content.",
       "status": "proposed",
       "uses": [
@@ -2801,7 +2802,7 @@
     "storage-zarr.link.target": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
-      "kind": "term",
+      "kind": "mapping",
       "statement": "In a Zarr hierarchy, the user attribute ``target`` holds the path of the target of a link.",
       "status": "proposed",
       "uses": [

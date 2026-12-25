@@ -33,14 +33,14 @@ file writes it.
    It can extend one other NeXus definition, which means that it adds to what the other
    one says.
 
-.. term:: model.class.name-prefix
+.. rule:: model.class.name-prefix
    :related-votes:
       2004, use of NX in names
       <https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules>
       2020, list of reserved prefixes
       <https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223>
 
-   The NeXus name of a NeXus definition starts with ``NX``.
+   The NeXus name of a NeXus definition MUST start with ``NX``.
 
 .. term:: model.class.base
    :related-votes:
@@ -83,19 +83,19 @@ file writes it.
       The names that an item in a data file can have are a separate topic: see
       :ref:`model.item.allowed-names`.
 
-.. term:: model.item.name-pattern
+.. rule:: model.item.name-pattern
    :related-votes:
       2020, names of groups and fields
       <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
 
-   These NeXus names fit the regular expression in :ref:`content.item.name-pattern`:
+   These NeXus names MUST fit the regular expression in :ref:`content.item.name-pattern`:
 
    - the NeXus name of a NeXus definition;
    - the NeXus name of a NeXus item that has one.
 
-.. term:: model.item.name-length
+.. rule:: model.item.name-length
 
-   These NeXus names have at most 63 characters:
+   These NeXus names MUST have at most 63 characters:
 
    - the NeXus name of a NeXus definition;
    - the NeXus name of a NeXus item that has one.

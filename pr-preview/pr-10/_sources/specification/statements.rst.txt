@@ -13,8 +13,8 @@ tables: the address of this page, ``#`` and the ID. Example:
 
 This address opens this page at the row of the statement. The ID in the row is a
 hyperlink to the statement on its own page, with its examples. The address stays the
-same if the statement moves to another page. It opens the newest text, so also name the
-release of NeXus that you cite: see :ref:`Specification-LifeCycle`.
+same if the statement moves to another page. It opens the newest text, so also give
+the release of NeXus that you cite: see :ref:`Specification-LifeCycle`.
 
 All statements and examples are also in the file `rules.json <../rules.json>`__:
 
@@ -31,6 +31,11 @@ Terms
 #####
 
 .. list-of-statements:: term
+
+Mappings
+########
+
+.. list-of-statements:: mapping
 
 .. _Specification-Removed:
 

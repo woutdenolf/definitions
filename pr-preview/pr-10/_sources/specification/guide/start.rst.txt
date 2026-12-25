@@ -2,19 +2,20 @@
 Start here
 ==========
 
-The rules say when a data file is correct. There are two kinds of files:
+This chapter says when a data file is correct. It is about two kinds of files:
 
 - A *data file* holds the data of an experiment, for example an HDF5 file or a Zarr
   store. This is the file that you check against NeXus.
 - An *NXDL file* is a part of NeXus. It defines one NeXus class, such as :ref:`NXentry`:
   which groups, fields and attributes it describes.
 
-This chapter has two kinds of *statements*:
+This chapter has three kinds of *statements*:
 
-- A *rule* says what a file must, should or may do.
-- A *term* says what a word means, or what a part of a file is.
+- A *rule* says what is correct.
+- A *term* says what a word means.
+- A *mapping* says how a file writes something that a term defines.
 
-Here is one of each:
+Here is a rule, and a term that it uses:
 
 .. quote-statements:: content.group.class content.root.group
 
@@ -65,8 +66,8 @@ This is how to find if NeXus describes the group ``sample``:
 1. ``sample`` is in ``entry``, and ``entry`` has the class ``NXentry``. So look in the
    NXDL file of ``NXentry``.
 2. That file contains a NeXus group of type ``NXsample``, which allows all names.
-3. The class is the same and the name is allowed. So this NeXus group
-   *matches* ``sample``, and ``sample`` is *described*: see :ref:`check.item.match` and
+3. The class is the same and the name is allowed. So this NeXus group *matches*
+   ``sample``, and ``sample`` is *described*: see :ref:`check.item.match` and
    :ref:`check.coverage.described`.
 
 If the field ``definition`` leads to an application definition, such as :ref:`NXmx`, the
@@ -76,8 +77,8 @@ groups are also compared with the NXDL file of that application definition: see
 Where to go next
 ################
 
-First read :doc:`reading`. It is short, and it explains the words MUST and SHOULD, the
-status of a statement and the syntax of the examples. Then choose:
+First read :doc:`statements`. It is short, and it explains the kinds of statements, the
+words MUST and SHOULD, and the status of a statement. Then choose:
 
 ============================================= ==========================================
 You want to                                   Read
@@ -91,10 +92,13 @@ know how a file format stores a group         :doc:`../statements/storage/index`
 find the statement with a certain ID          :doc:`../statements`
 write a validator                             all statements, and ``rules.json`` in
                                               :doc:`../statements`
-discuss, add or change a statement            :doc:`levels`, then :doc:`using`
+find the meaning of a word                    :doc:`../words`
+understand vocabulary, grammar and semantics  :doc:`levels`
+know if NeXus says something                  :doc:`find`
+add or change a statement                     :doc:`add`, :doc:`change`
 ============================================= ==========================================
 
-You do not have to learn the terms first. A defined word has a dotted line: move
-the mouse over it to see its meaning, or click on it.
+You do not have to learn the terms first. A defined word has a dotted line: move the
+mouse over it to see its meaning, or click on it.
 
 The label of each statement says if it is approved. A *proposed* statement is not.

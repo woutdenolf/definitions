@@ -4,7 +4,7 @@ Area: ``storage-zarr`` (how Zarr holds the content)
 
 These statements are for the Zarr formats 2 and 3.
 
-.. term:: storage-zarr.item.kinds
+.. mapping:: storage-zarr.item.kinds
 
    In a Zarr hierarchy:
 
@@ -14,7 +14,7 @@ These statements are for the Zarr formats 2 and 3.
    - An attribute is a user attribute of a Zarr group or a Zarr array, except as
      :ref:`storage-zarr.item.properties` says.
 
-.. term:: storage-zarr.group.class
+.. mapping:: storage-zarr.group.class
 
    In a Zarr hierarchy, the class of a group is the value of its user attribute
    ``NX_class``, except in these cases:
@@ -24,15 +24,15 @@ These statements are for the Zarr formats 2 and 3.
    - A group with a value that :ref:`storage-zarr.group.class-value` does not allow has
      a class that is not a base class.
 
-.. term:: storage-zarr.item.properties
+.. mapping:: storage-zarr.item.properties
 
    A user attribute that holds a property of an item is not an attribute of the content.
 
-.. term:: storage-zarr.field.units
+.. mapping:: storage-zarr.field.units
 
    In a Zarr hierarchy, the user attribute ``units`` of a field holds its units.
 
-.. term:: storage-zarr.link.target
+.. mapping:: storage-zarr.link.target
 
    In a Zarr hierarchy, the user attribute ``target`` holds the path of the target of a
    link.

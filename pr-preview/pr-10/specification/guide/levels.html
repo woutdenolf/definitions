@@ -8,12 +8,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.11. Levels and areas &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.5. Levels, vocabulary, grammar and semantics &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=d76b9deb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=09e94bf2" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.12. Using and changing the statements" href="using.html" />
-    <link rel="prev" title="3.4.10. Words with a fixed meaning" href="words.html" /> 
+    <link rel="next" title="3.4.6. How to read an example" href="examples.html" />
+    <link rel="prev" title="3.4.4. How to read a statement ID" href="ids.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,15 +39,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="using.html" title="3.4.12. Using and changing the statements"
+          <a href="examples.html" title="3.4.6. How to read an example"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="words.html" title="3.4.10. Words with a fixed meaning"
+          <a href="ids.html" title="3.4.4. How to read a statement ID"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.11. </span>Levels and areas</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.5. </span>Levels, vocabulary, grammar and semantics</a></li> 
       </ul>
     </div>  
 
@@ -56,11 +56,11 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <section id="levels-and-areas">
-<span id="specification-levels"></span><h1><span class="section-number">3.4.11. </span>Levels and areas<a class="headerlink" href="#levels-and-areas" title="Link to this heading">¶</a></h1>
+  <section id="levels-vocabulary-grammar-and-semantics">
+<span id="specification-levels"></span><h1><span class="section-number">3.4.5. </span>Levels, vocabulary, grammar and semantics<a class="headerlink" href="#levels-vocabulary-grammar-and-semantics" title="Link to this heading">¶</a></h1>
 <section id="three-levels">
-<h2><span class="section-number">3.4.11.1. </span>Three levels<a class="headerlink" href="#three-levels" title="Link to this heading">¶</a></h2>
-<p>The <em class="nx-label" id="label-level">level</em> of a <a class="nx-term reference internal" href="reading.html#label-statement" title="A statement is a rule or a term, with an ID and a status:"><span>statement</span></a> says what it is about: one <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a>, the <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a>, or the language in which <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a> are written.</p>
+<h2><span class="section-number">3.4.5.1. </span>Three levels<a class="headerlink" href="#three-levels" title="Link to this heading">¶</a></h2>
+<p>The <em class="nx-label" id="label-level">level</em> of a <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a> says what it is about: one <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a>, the <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a>, or the language in which <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a> are written.</p>
 <p>The word “<a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>” can be about each of these. This table shows them for a group with the <a class="nx-term reference internal" href="../statements/content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> <code class="docutils literal notranslate"><span class="pre">notes</span></code>:</p>
 <table class="docutils align-default">
 <colgroup>
@@ -95,229 +95,51 @@
 <li><p>An “<a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a>” is in a data file. A “<a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus item</span></a>” is in a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>.</p></li>
 <li><p>A “<a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a>” is what a data file says about one group. A “<a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>” is what NeXus says about all groups with that <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a>.</p></li>
 </ul>
-<p>The table also separates the <em>meaning</em> from how a file writes it. Each statement is about one of the two. A statement about a meaning never depends on how a file writes it. The build of the manual checks this. The result is:</p>
+</section>
+<section id="a-meaning-and-how-a-file-writes-it">
+<h2><span class="section-number">3.4.5.2. </span>A meaning and how a file writes it<a class="headerlink" href="#a-meaning-and-how-a-file-writes-it" title="Link to this heading">¶</a></h2>
+<p>The table above separates the <em>meaning</em> from how a file writes it. Each <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a> is about one of the two. A statement about a meaning never depends on how a file writes it. The build of the manual checks this. The result is:</p>
 <ul class="simple">
 <li><p>For a new file format, NeXus only needs new statements on how that format stores the data.</p></li>
 <li><p>If another language replaces NXDL, only the statements about NXDL change.</p></li>
 </ul>
 </section>
-<section id="how-to-read-a-statement-id">
-<span id="specification-areas"></span><h2><span class="section-number">3.4.11.2. </span>How to read a statement ID<a class="headerlink" href="#how-to-read-a-statement-id" title="Link to this heading">¶</a></h2>
-<p>The ID of a <a class="nx-term reference internal" href="reading.html#label-statement" title="A statement is a rule or a term, with an ID and a status:"><span>statement</span></a> has three parts, with a dot between them: <code class="docutils literal notranslate"><span class="pre">area.subject.aspect</span></code>. This table shows them for <a class="nx-term reference internal" href="../statements/content.html#content.group.class" title="A group below the root group SHOULD have a class."><span class="std std-ref">content.group.class</span></a>:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Part</p></th>
-<th class="head"><p>It says</p></th>
-<th class="head"><p>Example</p></th>
-<th class="head"><p>Meaning of the example</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><em class="nx-label" id="label-area">area</em></p></td>
-<td><p>which question the statement answers</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">content</span></code></p></td>
-<td><p>What can a <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> hold?</p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-subject">subject</em></p></td>
-<td><p>what the statement is about</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">group</span></code></p></td>
-<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>groups</span></a> in a data file</p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-aspect">aspect</em></p></td>
-<td><p>what the statement tells about the <a class="nx-term reference internal" href="#label-subject" title="It says: what the statement is about"><span>subject</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">class</span></code></p></td>
-<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> of a group</p></td>
-</tr>
-</tbody>
-</table>
-<p>An ID has exactly three parts. Only the dots separate them: a part has only lower-case letters, digits and hyphens.</p>
-<p>The <a class="nx-term reference internal" href="#label-area" title="It says: which question the statement answers"><span>area</span></a> gives the <a class="nx-term reference internal" href="#label-level" title="The level of a statement says what it is about: one data file, the NeXus classes, or the language in which NeXus classes are written."><span>level</span></a> and the page of the statement:</p>
+<section id="vocabulary-grammar-and-semantics">
+<span id="specification-semantics"></span><h2><span class="section-number">3.4.5.3. </span>Vocabulary, grammar and semantics<a class="headerlink" href="#vocabulary-grammar-and-semantics" title="Link to this heading">¶</a></h2>
+<p><a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>Data files</span></a>, NXDL files and the <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> each have a vocabulary (which words there are), a grammar (how you can combine them) and semantics (what they mean). This table shows where to find each part. For the <a class="nx-term reference internal" href="ids.html#label-area" title="It says: which question the statement answers"><span>areas</span></a>, such as <code class="docutils literal notranslate"><span class="pre">content</span></code>, see <a class="reference internal" href="ids.html"><span class="doc">How to read a statement ID</span></a>:</p>
 <table class="docutils align-default">
 <colgroup>
-<col style="width: 20.0%" />
-<col style="width: 32.0%" />
-<col style="width: 22.0%" />
-<col style="width: 26.0%" />
+<col style="width: 16.0%" />
+<col style="width: 28.0%" />
+<col style="width: 28.0%" />
+<col style="width: 28.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Area</p></th>
-<th class="head"><p>Question</p></th>
-<th class="head"><p>Level</p></th>
-<th class="head"><p>Page</p></th>
+<tr class="row-odd"><th class="head"><p>Of</p></th>
+<th class="head"><p>Vocabulary</p></th>
+<th class="head"><p>Grammar</p></th>
+<th class="head"><p>Semantics</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><em class="nx-label" id="label-content">content</em></p></td>
-<td><p>What can a data file hold?</p></td>
-<td><p>Data, meaning</p></td>
-<td><p><a class="reference internal" href="../statements/content.html"><span class="doc">content</span></a></p></td>
+<tr class="row-even"><td><p>data files</p></td>
+<td><p>the <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a> and their <a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus items</span></a>, such as <a class="nx-term reference internal" href="../../classes/base_classes/NXdetector.html#nxdetector" title="A detector, detector bank, or multidetector."><span class="std std-ref">NXdetector</span></a></p></td>
+<td><p>the <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rules</span></a> in the areas <code class="docutils literal notranslate"><span class="pre">content</span></code>, <code class="docutils literal notranslate"><span class="pre">convention</span></code> and <code class="docutils literal notranslate"><span class="pre">check</span></code>, and those of the file format; what the NXDL files require</p></td>
+<td><p>the <a class="nx-term reference internal" href="statements.html#label-term" title="What it says: what a word means"><span>terms</span></a> in the area <code class="docutils literal notranslate"><span class="pre">content</span></code>, the documentation in the NXDL files, and the <a class="nx-term reference internal" href="statements.html#label-mapping" title="What it says: how a file writes something that a term defines"><span>mappings</span></a> of the file format</p></td>
 </tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-storage">storage-&lt;format&gt;</em></p></td>
-<td><p>How does a file format, such as HDF5, store the <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a>?</p></td>
-<td><p>Data, written as</p></td>
-<td><p><a class="reference internal" href="../statements/storage/index.html"><span class="doc">storage</span></a></p></td>
+<tr class="row-odd"><td><p>NXDL files</p></td>
+<td><p>the XML elements and XML attributes, such as <code class="docutils literal notranslate"><span class="pre">group</span></code> and <code class="docutils literal notranslate"><span class="pre">nameType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code>, and the rules in the area <code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>the terms in the area <code class="docutils literal notranslate"><span class="pre">model</span></code>, and the mappings in the area <code class="docutils literal notranslate"><span class="pre">nxdl</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-model">model</em></p></td>
-<td><p>How does a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> describe a group?</p></td>
-<td><p>Language, meaning</p></td>
-<td><p><a class="reference internal" href="../statements/model.html"><span class="doc">model</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-nxdl">nxdl</em></p></td>
-<td><p>How does an NXDL file write a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>?</p></td>
-<td><p>Language, written as</p></td>
-<td><p><a class="reference internal" href="../statements/nxdl.html"><span class="doc">nxdl</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-convention">convention</em></p></td>
-<td><p>What does one <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> say, or a convention that <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a> share?</p></td>
-<td><p><a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a>, meaning</p></td>
-<td><p><a class="reference internal" href="../statements/convention.html"><span class="doc">convention</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-check">check</em></p></td>
-<td><p>Is a data file correct?</p></td>
-<td><p>Data, compared with <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a></p></td>
-<td><p><a class="reference internal" href="../statements/check.html"><span class="doc">check</span></a></p></td>
+<tr class="row-even"><td><p>the statements</p></td>
+<td><p>the words in <a class="reference internal" href="../words.html"><span class="doc">All words with a fixed meaning</span></a></p></td>
+<td><p>how to write a rule, a term and a mapping: see <a class="reference internal" href="statements.html"><span class="doc">Rules, terms and mappings</span></a></p></td>
+<td><p>the terms, and the standard BCP 14 for the <a class="nx-term reference internal" href="../statements/check.html#check.validity.key-word" title="A key word is one of these, in capitals:  - MUST; - MUST NOT; - SHOULD; - SHOULD NOT; - MAY.  It has the meaning that the standard BCP 14 gives it."><span>key words</span></a></p></td>
 </tr>
 </tbody>
 </table>
-<p>These are the subjects. The last three are the steps of the check in the area <a class="reference internal" href="../statements/check.html"><span class="doc">check</span></a>:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Subject</p></th>
-<th class="head"><p>The statement is about</p></th>
-<th class="head"><p>In the areas</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><em class="nx-label" id="label-file">file</em></p></td>
-<td><p>the whole file</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">content</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span></code>, <code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-root">root</em></p></td>
-<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">content</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span></code>, <code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-class">class</em></p></td>
-<td><p>a whole <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">model</span></code>, <code class="docutils literal notranslate"><span class="pre">nxdl</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-item">item</em></p></td>
-<td><p>more than one <a class="nx-term reference internal" href="../statements/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. For links:  - A link counts as an item with its own name. - The kind and the other properties of a link are those of its target. - A link without an existing target has no kind. - The kind and the type of a NeXus link are those of its NeXus target. - A NeXus link without an existing NeXus target has no kind."><span>kind</span></a> of <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a></p></td>
-<td><p>all, except <code class="docutils literal notranslate"><span class="pre">convention</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-group">group</em></p></td>
-<td><p>groups</p></td>
-<td><p>all, except <code class="docutils literal notranslate"><span class="pre">convention</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-field">field</em></p></td>
-<td><p><a class="nx-term reference internal" href="../statements/content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>fields</span></a></p></td>
-<td><p>all, except <code class="docutils literal notranslate"><span class="pre">convention</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-attribute">attribute</em></p></td>
-<td><p><a class="nx-term reference internal" href="../statements/content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attributes</span></a></p></td>
-<td><p>all, except <code class="docutils literal notranslate"><span class="pre">convention</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-link">link</em></p></td>
-<td><p><a class="nx-term reference internal" href="../statements/content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>links</span></a></p></td>
-<td><p>all, except <code class="docutils literal notranslate"><span class="pre">convention</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-coverage">coverage</em></p></td>
-<td><p>the step of the check that finds the <a class="nx-term reference internal" href="../statements/check.html#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-position">position</em></p></td>
-<td><p>the step of the check that finds the <a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus items</span></a> for an <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-validity">validity</em></p></td>
-<td><p>the step of the check that finds the <a class="nx-term reference internal" href="../statements/check.html#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
-</tr>
-</tbody>
-</table>
-<p>In <code class="docutils literal notranslate"><span class="pre">model</span></code> and <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>, the subject is in a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>: <code class="docutils literal notranslate"><span class="pre">group</span></code> is a <a class="nx-term reference internal" href="../statements/model.html#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus group</span></a>. In the other areas, it is in a data file. In <code class="docutils literal notranslate"><span class="pre">convention</span></code>, the subject is a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> in lower case, such as <code class="docutils literal notranslate"><span class="pre">nxdata</span></code>, or a shared convention, such as <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p>
-<p>More than one statement can have the same <a class="nx-term reference internal" href="#label-aspect" title="It says: what the statement tells about the subject"><span>aspect</span></a>, for different subjects or areas. The aspect <code class="docutils literal notranslate"><span class="pre">class</span></code> is the <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> of a group, but the subject <code class="docutils literal notranslate"><span class="pre">class</span></code> is a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>. These are the aspects that more than one statement has:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Aspect</p></th>
-<th class="head"><p>The statement is about</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><em class="nx-label" id="label-name-application">application</em></p></td>
-<td><p>the <a class="nx-term reference internal" href="../statements/model.html#model.class.application" title="An application definition is a NeXus definition with the category application."><span>application definition</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-name-class">class</em></p></td>
-<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-name-class-value">class-value</em></p></td>
-<td><p>the stored <a class="nx-term reference internal" href="../statements/content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of the <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-name-described">described</em></p></td>
-<td><p>when an <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> is <a class="nx-term reference internal" href="../statements/check.html#check.coverage.described" title="An item is described if both of these are true:  - it is not ignored; - a candidate matches it.  The root group is always described."><span>described</span></a>, or if it must or should be</p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-name-file">file</em></p></td>
-<td><p>a file as a whole</p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-name-ignore">ignore</em></p></td>
-<td><p>what a <a class="nx-term reference internal" href="../statements/model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the NeXus name of a base class."><span>base class</span></a> can ignore</p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-name-kinds">kinds</em></p></td>
-<td><p>the different kinds, such as group, field, attribute and link</p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-name-meaning">meaning</em></p></td>
-<td><p>the meaning of the word</p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-name-name">name</em></p></td>
-<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-name-name-length">name-length</em></p></td>
-<td><p>the length of a name</p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-name-name-pattern">name-pattern</em></p></td>
-<td><p>the characters in a name</p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-name-properties">properties</em></p></td>
-<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.item.properties" title="The properties of an item are:  - for a group: its name and its class; - for a field: its name, data type, shape, value and units; - for an attribute: its name, data type, shape and value; - for a link: its name and its target.  A property is not an attribute, also if a file format stores it in an attribute of that format."><span>properties</span></a>, and how a file stores them</p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-name-target">target</em></p></td>
-<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>target</span></a> of a link</p></td>
-</tr>
-<tr class="row-odd"><td><p><em class="nx-label" id="label-name-units">units</em></p></td>
-<td><p>the <a class="nx-term reference internal" href="../statements/content.html#content.field.units" title="The units of a field are the units of measurement of its value."><span>units</span></a> of a field</p></td>
-</tr>
-<tr class="row-even"><td><p><em class="nx-label" id="label-name-values">values</em></p></td>
-<td><p>the possible results</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="what-needs-no-statement">
-<span id="specification-nostatement"></span><h2><span class="section-number">3.4.11.3. </span>What needs no statement<a class="headerlink" href="#what-needs-no-statement" title="Link to this heading">¶</a></h2>
-<p>Most requirements of NeXus are about one <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> of one <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>, such as the <a class="nx-term reference internal" href="../statements/content.html#content.field.units" title="The units of a field are the units of measurement of its value."><span>units</span></a> of one <a class="nx-term reference internal" href="../statements/content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>. If an NXDL file can express such a requirement, the NXDL file is its only source. The <a class="nx-term reference internal" href="reading.html#label-statement" title="A statement is a rule or a term, with an ID and a status:"><span>statements</span></a> do not repeat what an NXDL file says.</p>
-<p>A requirement of one <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> needs a statement in the <a class="nx-term reference internal" href="#label-area" title="It says: which question the statement answers"><span>area</span></a> <a class="reference internal" href="../statements/convention.html"><span class="doc">convention</span></a> only if NXDL has no word for it. Example: the length of the <a class="nx-term reference internal" href="../statements/content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> <code class="docutils literal notranslate"><span class="pre">axes</span></code> of <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> depends on another <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a>.</p>
-<p>There are no statements about the grammar of NXDL: <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> is its only source. A statement that <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> encodes says so in “Encoded by”.</p>
-</section>
-<section id="choose-the-id-of-a-new-statement">
-<h2><span class="section-number">3.4.11.4. </span>Choose the ID of a new statement<a class="headerlink" href="#choose-the-id-of-a-new-statement" title="Link to this heading">¶</a></h2>
-<p>To find the <a class="nx-term reference internal" href="#label-area" title="It says: which question the statement answers"><span>area</span></a>, start with the questions in the table of the areas. If two areas seem possible:</p>
-<ol class="arabic simple">
-<li><p>Split the <a class="nx-term reference internal" href="reading.html#label-statement" title="A statement is a rule or a term, with an ID and a status:"><span>statement</span></a> until each part is about one thing.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">model</span></code> or <code class="docutils literal notranslate"><span class="pre">nxdl</span></code>? If it is still true when another language replaces NXDL, it is <code class="docutils literal notranslate"><span class="pre">model</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">model</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? What a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> can <em>say</em> is <code class="docutils literal notranslate"><span class="pre">model</span></code>. What follows for a <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> is <code class="docutils literal notranslate"><span class="pre">check</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">convention</span></code> or <code class="docutils literal notranslate"><span class="pre">check</span></code>? If it is true for one <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> or one <a class="nx-term reference internal" href="../statements/content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> only, it is <code class="docutils literal notranslate"><span class="pre">convention</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> or <code class="docutils literal notranslate"><span class="pre">convention</span></code>? If it is true for each <a class="nx-term reference internal" href="../statements/content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> of a <a class="nx-term reference internal" href="../statements/check.html#check.item.kind" title="The kind of an item or a NeXus item is group, field or attribute. For links:  - A link counts as an item with its own name. - The kind and the other properties of a link are those of its target. - A link without an existing target has no kind. - The kind and the type of a NeXus link are those of its NeXus target. - A NeXus link without an existing NeXus target has no kind."><span>kind</span></a>, with any <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a>, it is <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> or <code class="docutils literal notranslate"><span class="pre">storage</span></code>? If it limits which <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a> a data file can have, it is <code class="docutils literal notranslate"><span class="pre">content</span></code>, also if the reason is a file format. A statement on how a file format holds the <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a> is <code class="docutils literal notranslate"><span class="pre">storage</span></code>, also if a file can <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about the item at the start of its first sentence."><span>break</span></a> it.</p></li>
-</ol>
-<p>If an <a class="nx-term reference internal" href="#label-aspect" title="It says: what the statement tells about the subject"><span>aspect</span></a> in the table fits, use it. Write a word from NeXus or NXDL in the same way: <code class="docutils literal notranslate"><span class="pre">minOccurs</span></code> becomes <code class="docutils literal notranslate"><span class="pre">min-occurs</span></code>, and <code class="docutils literal notranslate"><span class="pre">depends_on</span></code> becomes <code class="docutils literal notranslate"><span class="pre">depends-on</span></code>. The build of the manual fails for an ID that does not fit this regular expression. Spaces and new lines in it have no meaning:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>(
-    (content|check|storage-(hdf5|hdf4|xml|zarr))\.(file|root|item|group|field|attribute|link)
-  | check\.(coverage|position|validity)
-  | (model|nxdl)\.(class|item|group|field|attribute|link)
-  | convention\.[a-z][a-z0-9]*(-[a-z0-9]+)*
-)
-\.[a-z][a-z0-9]*(-[a-z0-9]+)*
-</pre></div>
-</div>
+<p>So the three kinds of statements have different tasks. A term gives a word and its meaning. A rule limits what is correct. A mapping connects a meaning to what is in a file.</p>
 </section>
 </section>
 
@@ -331,11 +153,10 @@
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.11. Levels and areas</a><ul>
-<li><a class="reference internal" href="#three-levels">3.4.11.1. Three levels</a></li>
-<li><a class="reference internal" href="#how-to-read-a-statement-id">3.4.11.2. How to read a statement ID</a></li>
-<li><a class="reference internal" href="#what-needs-no-statement">3.4.11.3. What needs no statement</a></li>
-<li><a class="reference internal" href="#choose-the-id-of-a-new-statement">3.4.11.4. Choose the ID of a new statement</a></li>
+<li><a class="reference internal" href="#">3.4.5. Levels, vocabulary, grammar and semantics</a><ul>
+<li><a class="reference internal" href="#three-levels">3.4.5.1. Three levels</a></li>
+<li><a class="reference internal" href="#a-meaning-and-how-a-file-writes-it">3.4.5.2. A meaning and how a file writes it</a></li>
+<li><a class="reference internal" href="#vocabulary-grammar-and-semantics">3.4.5.3. Vocabulary, grammar and semantics</a></li>
 </ul>
 </li>
 </ul>
@@ -343,13 +164,13 @@
   </div>
   <div>
     <h4>Previous topic</h4>
-    <p class="topless"><a href="words.html"
-                          title="previous chapter"><span class="section-number">3.4.10. </span>Words with a fixed meaning</a></p>
+    <p class="topless"><a href="ids.html"
+                          title="previous chapter"><span class="section-number">3.4.4. </span>How to read a statement ID</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="using.html"
-                          title="next chapter"><span class="section-number">3.4.12. </span>Using and changing the statements</a></p>
+    <p class="topless"><a href="examples.html"
+                          title="next chapter"><span class="section-number">3.4.6. </span>How to read an example</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -420,15 +241,15 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="using.html" title="3.4.12. Using and changing the statements"
+          <a href="examples.html" title="3.4.6. How to read an example"
              >next</a> |</li>
         <li class="right" >
-          <a href="words.html" title="3.4.10. Words with a fixed meaning"
+          <a href="ids.html" title="3.4.4. How to read a statement ID"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.11. </span>Levels and areas</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.5. </span>Levels, vocabulary, grammar and semantics</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
