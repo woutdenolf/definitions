@@ -40,10 +40,14 @@ Which NeXus items can describe an item
    The compared release is the one release of NeXus with which a data file is compared:
 
    - if the attribute ``NeXus_release`` of the root group names a release: this release;
-   - if the root group does not have this attribute: any release.
+   - in all other cases: any release.
 
-   In this comparison, only the base classes in the compared release count as base
-   classes. A result of the comparison is complete only if it says which release this is.
+   In this comparison:
+
+   - only the base classes in the compared release count as base classes;
+   - only the statements in the compared release apply.
+
+   A result of the comparison is complete only if it says which release this is.
 
    .. explanation::
 
@@ -54,6 +58,13 @@ Which NeXus items can describe an item
       A writer that names a release in the data file thus knows with which classes the
       file is compared. The same file can also be compared with another release. This
       answers another question, for example: is the file also valid for a newer release?
+
+      A new statement thus never changes the result for a data file that names an older
+      release. If that release has no statements, only its NXDL files and its manual say
+      what is valid.
+
+      The value of ``NeXus_release`` can also be a commit between two releases, or a
+      typing error. Such a value does not name a release.
 
 .. term:: check.position.application
    :words: application definition of the entry, entry group
@@ -396,8 +407,6 @@ Rules
 Not decided here
 ################
 
-- which release is the compared release if the attribute ``NeXus_release`` of the root
-  group has a value that is not a release, for example a commit between two releases;
-- if these statements apply to a data file that names a release without them;
+- if a value of the attribute ``NeXus_release`` that does not name a release is invalid;
 - what follows if the attribute ``version`` of the field ``definition`` is not the
   version of the application definition in the compared release.
