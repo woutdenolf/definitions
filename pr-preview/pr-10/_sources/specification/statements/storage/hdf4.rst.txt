@@ -37,8 +37,7 @@ files that have them.
    In an HDF4 file:
 
    - The root group has no name.
-   - The name of another group is the name of its vgroup. A vgroup with an empty name is
-     a group without a name.
+   - The name of another group is the name of its vgroup.
    - The name of a field is the name of its SDS.
 
 .. term:: storage.hdf4.group.class

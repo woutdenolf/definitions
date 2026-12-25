@@ -28,7 +28,8 @@ What is the class of a group?
 Some things are impossible in a format, so a file in that format cannot do them wrong.
 Examples:
 
-- In HDF5 and Zarr, each group below the root group has a name.
+- In HDF5, each item below the root group has a name. In Zarr, each group and field below
+  the root group has a name, but an attribute can have an empty name.
 - In XML, each group has a class.
 - In HDF5 and Zarr, two groups, fields or links in one group cannot have the same name.
   In HDF4 and XML, they can.

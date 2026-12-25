@@ -91,6 +91,8 @@ Line                   Meaning
 ``entry:NXentry``      a group with a class
 ``notes``              a group without a class
 ``:NXdata``            a group without a name
+``= 5``                a field without a name
+``@ = 5``              an attribute without a name
 ``x = [1, 2]``         a field
 ``@default = "data"``  an attribute of the group or field that contains it
 ``x -> /entry/y``      a link to a group or a field

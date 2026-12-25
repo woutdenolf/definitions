@@ -135,7 +135,7 @@ Which NeXus items can describe an item
 
    A NeXus item does not match these items:
 
-   - a group without a name;
+   - an item without a name;
    - a group without a class.
 
    The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have
@@ -213,7 +213,7 @@ Coverage
    An item is ignored in these cases only:
 
    - it is below an ignored group;
-   - it is an attribute of an ignored field;
+   - it is an attribute of an ignored field, or of a field without a name;
    - it is below a group whose comparison class ignores its content;
    - it is below a group, not the root group, for which one of these is true:
 

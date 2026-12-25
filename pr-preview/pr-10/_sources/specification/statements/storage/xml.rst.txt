@@ -21,9 +21,8 @@ were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
 
    In an XML file:
 
-   - The name of a group is the value of its XML attribute ``name``. A group with an
-     empty value is a group without a name. Without this XML attribute, the root group
-     has no name.
+   - The name of a group is the value of its XML attribute ``name``. Without this XML
+     attribute, the root group has no name.
    - The name of a field is the XML name of its element.
 
 .. term:: storage.xml.group.class

@@ -58,6 +58,7 @@ Terms
    :link-once:
 
    A name is a text that is meant to tell a part of a data file apart from other parts.
+   An empty text is not a name.
 
 .. term:: content.item.value
    :words: value, values
@@ -199,28 +200,33 @@ Groups
           temperature = 20  # ignored
           scan:NXdata  # ignored
 
-.. rule:: content.group.name
+Names of items
+##############
 
-   A group below the root group SHOULD have a name.
+.. rule:: content.item.name-presence
+
+   An item below the root group SHOULD have a name.
 
    .. explanation::
 
-      HDF5 and Zarr always store a name. XML and HDF4 files can have a group without a
-      name.
+      Not each file format makes sure that an item has a name: see
+      :doc:`storage/index`.
 
    .. case::
-      :highlight: 2
+      :highlight: 2, 3, 4
 
       entry:NXentry
         data:NXdata
+          x = [1, 2]
+          @signal = "x"
 
    .. case::
 
       entry:NXentry
-        :NXdata  # undescribed, content.group.name
-
-Names of items
-##############
+        :NXdata  # undescribed, content.item.name-presence
+        = 5  # undescribed, content.item.name-presence, check.field.described
+          @my_note = "test"  # ignored
+        @ = 5  # undescribed, content.item.name-presence, check.attribute.described
 
 .. rule:: content.item.name-pattern
 

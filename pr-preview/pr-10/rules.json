@@ -453,7 +453,7 @@
         }
       ],
       "format": null,
-      "line": 159,
+      "line": 160,
       "statement": "content.item.below"
     },
     {
@@ -485,7 +485,7 @@
         }
       ],
       "format": null,
-      "line": 190,
+      "line": 191,
       "statement": "content.group.class"
     },
     {
@@ -519,7 +519,7 @@
         }
       ],
       "format": null,
-      "line": 198,
+      "line": 199,
       "statement": "content.group.class"
     },
     {
@@ -536,11 +536,23 @@
           "coverage": "described",
           "text": "  data:NXdata",
           "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    x = [1, 2]",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    @signal = \"x\"",
+          "validity": "valid"
         }
       ],
       "format": null,
-      "line": 214,
-      "statement": "content.group.name"
+      "line": 218,
+      "statement": "content.item.name-presence"
     },
     {
       "docname": "specification/statements/content",
@@ -553,16 +565,40 @@
         },
         {
           "breaks": [
-            "content.group.name"
+            "content.item.name-presence"
           ],
           "coverage": "undescribed",
           "text": "  :NXdata",
           "validity": "not-recommended"
+        },
+        {
+          "breaks": [
+            "content.item.name-presence",
+            "check.field.described"
+          ],
+          "coverage": "undescribed",
+          "text": "  = 5",
+          "validity": "not-recommended"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    @my_note = \"test\"",
+          "validity": null
+        },
+        {
+          "breaks": [
+            "content.item.name-presence",
+            "check.attribute.described"
+          ],
+          "coverage": "undescribed",
+          "text": "  @ = 5",
+          "validity": "not-recommended"
         }
       ],
       "format": null,
-      "line": 220,
-      "statement": "content.group.name"
+      "line": 226,
+      "statement": "content.item.name-presence"
     },
     {
       "docname": "specification/statements/content",
@@ -593,7 +629,7 @@
         }
       ],
       "format": null,
-      "line": 237,
+      "line": 243,
       "statement": "content.item.name-pattern"
     },
     {
@@ -631,7 +667,7 @@
         }
       ],
       "format": null,
-      "line": 245,
+      "line": 251,
       "statement": "content.item.name-pattern"
     },
     {
@@ -645,7 +681,7 @@
         }
       ],
       "format": null,
-      "line": 264,
+      "line": 270,
       "statement": "content.item.name-length"
     },
     {
@@ -661,7 +697,7 @@
         }
       ],
       "format": null,
-      "line": 269,
+      "line": 275,
       "statement": "content.item.name-length"
     },
     {
@@ -699,7 +735,7 @@
         }
       ],
       "format": null,
-      "line": 284,
+      "line": 290,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -740,7 +776,7 @@
         }
       ],
       "format": null,
-      "line": 293,
+      "line": 299,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -766,7 +802,7 @@
         }
       ],
       "format": null,
-      "line": 320,
+      "line": 326,
       "statement": "content.link.existing-target"
     },
     {
@@ -802,7 +838,7 @@
         }
       ],
       "format": null,
-      "line": 327,
+      "line": 333,
       "statement": "content.link.existing-target"
     },
     {
@@ -822,7 +858,7 @@
         }
       ],
       "format": null,
-      "line": 345,
+      "line": 351,
       "statement": "content.root.class"
     },
     {
@@ -844,7 +880,7 @@
         }
       ],
       "format": null,
-      "line": 351,
+      "line": 357,
       "statement": "content.root.class"
     },
     {
@@ -1264,7 +1300,7 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "An item is ignored in these cases only:  - it is below an ignored group; - it is an attribute of an ignored field; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - no candidate matches it, in one of these cases:  - it is a group in a group whose comparison class ignores extra groups; - it is a field in a group whose comparison class ignores extra fields; - it is an attribute of a group whose comparison class ignores extra attributes; - it is an attribute of a field in a group whose comparison class ignores extra attributes.",
+      "statement": "An item is ignored in these cases only:  - it is below an ignored group; - it is an attribute of an ignored field, or of a field without a name; - it is below a group whose comparison class ignores its content; - it is below a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - no candidate matches it, in one of these cases:  - it is a group in a group whose comparison class ignores extra groups; - it is a field in a group whose comparison class ignores extra fields; - it is an attribute of a group whose comparison class ignores extra attributes; - it is an attribute of a field in a group whose comparison class ignores extra attributes.",
       "status": "proposed",
       "uses": [
         "check.item.match",
@@ -1391,7 +1427,7 @@
         "nxdl.xsd#groupType/type"
       ],
       "kind": "term",
-      "statement": "A NeXus item matches an item if all of these are true:  - they have the same kind; - the NeXus item allows the name of the item; - if the item is a group, the type of the NeXus group is equal to the class of the group.  A NeXus item does not match these items:  - a group without a name; - a group without a class.  The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have no effect on this.",
+      "statement": "A NeXus item matches an item if all of these are true:  - they have the same kind; - the NeXus item allows the name of the item; - if the item is a group, the type of the NeXus group is equal to the class of the group.  A NeXus item does not match these items:  - an item without a name; - a group without a class.  The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have no effect on this.",
       "status": "proposed",
       "uses": [
         "check.item.kind",
@@ -1680,19 +1716,6 @@
       ],
       "words": "group, groups"
     },
-    "content.group.name": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "rule",
-      "statement": "A group below the root group SHOULD have a name.",
-      "status": "proposed",
-      "uses": [
-        "content.group.meaning",
-        "content.item.below",
-        "content.item.name",
-        "content.root.group"
-      ]
-    },
     "content.item.below": {
       "docname": "specification/statements/content",
       "encoded-by": [],
@@ -1739,7 +1762,7 @@
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A name is a text that is meant to tell a part of a data file apart from other parts.",
+      "statement": "A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name.",
       "status": "proposed",
       "uses": [
         "content.file.meaning"
@@ -1764,6 +1787,19 @@
       "encoded-by": [],
       "kind": "rule",
       "statement": "An item below the root group that has a name MUST have a name that fits the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
+      "status": "proposed",
+      "uses": [
+        "content.item.below",
+        "content.item.kinds",
+        "content.item.name",
+        "content.root.group"
+      ]
+    },
+    "content.item.name-presence": {
+      "docname": "specification/statements/content",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "An item below the root group SHOULD have a name.",
       "status": "proposed",
       "uses": [
         "content.item.below",
@@ -2156,7 +2192,7 @@
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "term",
-      "statement": "In an HDF4 file:  - The root group has no name. - The name of another group is the name of its vgroup. A vgroup with an empty name is a group without a name. - The name of a field is the name of its SDS.",
+      "statement": "In an HDF4 file:  - The root group has no name. - The name of another group is the name of its vgroup. - The name of a field is the name of its SDS.",
       "status": "proposed",
       "uses": [
         "content.field.meaning",
@@ -2319,7 +2355,7 @@
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "term",
-      "statement": "In an XML file:  - The name of a group is the value of its XML attribute ``name``. A group with an empty value is a group without a name. Without this XML attribute, the root group has no name. - The name of a field is the XML name of its element.",
+      "statement": "In an XML file:  - The name of a group is the value of its XML attribute ``name``. Without this XML attribute, the root group has no name. - The name of a field is the XML name of its element.",
       "status": "proposed",
       "uses": [
         "content.field.meaning",
