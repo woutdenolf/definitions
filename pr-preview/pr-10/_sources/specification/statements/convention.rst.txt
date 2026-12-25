@@ -52,9 +52,10 @@ What one NeXus class says, and the conventions that NeXus classes share.
       2018, one string or an array of strings
       <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
 
-   The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or
-   :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is not
-   an array, and is the name of a group in the group that has this attribute. Then:
+   The attribute ``default`` of a group MUST lead to a group with the class
+   :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of
+   ``default`` is not an array, and is the name of a group in the group that has this
+   attribute. Then:
 
    - If the group with this name has one of these classes, the steps stop.
    - If not, the next step uses the attribute ``default`` of that group.
@@ -64,8 +65,10 @@ What one NeXus class says, and the conventions that NeXus classes share.
       ``default`` leads to the data to plot, which is in a group ``NXdata``. The last
       group can also be an ``NXentry``. If it has the attribute ``default``, this leads
       to the data. If not, the data to plot is in any ``NXdata`` in it: see
-      :ref:`Data Rules <Find-Plottable-Data-v3>`. The
-      steps can go through ignored groups.
+      :ref:`Data Rules <Find-Plottable-Data-v3>`.
+
+      The steps can go through ignored groups and through links to groups. The last group is still judged, because
+      ``default`` leads to it: see :ref:`check.item.default-path`.
 
       This rule does not say if the ``NXdata`` can be plotted, for example if it has the
       attribute ``signal``.
@@ -75,6 +78,7 @@ What one NeXus class says, and the conventions that NeXus classes share.
 
       entry:NXentry
         @default = "stuff"
+          scan:NXdata
         stuff:NXcollection
           @default = "raw"  # ignored
           raw  # ignored

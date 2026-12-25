@@ -9,7 +9,7 @@ A statement can have examples. They are in the box of the statement: see
 data file as text. In the box of a rule, the title says if the example follows this rule
 or breaks it.
 
-Each line is one item. The items in a group, and the attributes of a group or field, are
+Each line is one item on one path. The items in a group, and the attributes of a group or field, are
 on the next lines, with more spaces at the start. The syntax is:
 
 ====================== =====================================================
@@ -29,6 +29,12 @@ Line                   Meaning
 ``/:NXroot``           the root group. This line is optional
 ``@NX_class = 5``      the class as the file stores it, to show a wrong value
 ====================== =====================================================
+
+Below a link or an attribute ``default``, lines with more spaces at the start show where
+it leads: what is in the target of the link, or the last group of ``default``. They are
+not other items in the file, but they have their own result, because this is another path
+to the same item: see :ref:`Specification-Path`. If an example does not have these lines,
+no item on these paths breaks a rule.
 
 The text after ``#`` is not in the file. It is the expected result for the item on that
 line: first its coverage, which is described, undescribed or ignored, and then the IDs

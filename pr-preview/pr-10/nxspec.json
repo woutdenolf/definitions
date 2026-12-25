@@ -113,8 +113,114 @@
         }
       ],
       "format": null,
-      "line": 124,
+      "line": 40,
       "statement": "check.item.kind"
+    },
+    {
+      "docname": "specification/statements/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample -> /entry/stuff/raw",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.field.described"
+          ],
+          "coverage": "undescribed",
+          "text": "    my_value = 5",
+          "validity": "not-recommended"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  stuff:NXcollection",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    raw:NXsample",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "      my_value = 5",
+          "validity": null
+        }
+      ],
+      "format": null,
+      "line": 77,
+      "statement": "check.item.path"
+    },
+    {
+      "docname": "specification/statements/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  @default = \"stuff\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "content.item.name-pattern"
+          ],
+          "coverage": "described",
+          "text": "    my-scan:NXdata",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "check.group.described"
+          ],
+          "coverage": "undescribed",
+          "text": "      sample:NXsample",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  stuff:NXcollection",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    @default = \"my-scan\"",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    my-scan:NXdata",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "      sample:NXsample",
+          "validity": null
+        }
+      ],
+      "format": null,
+      "line": 101,
+      "statement": "check.item.default-path"
     },
     {
       "docname": "specification/statements/check",
@@ -133,7 +239,7 @@
         }
       ],
       "format": null,
-      "line": 156,
+      "line": 239,
       "statement": "check.item.match"
     },
     {
@@ -173,7 +279,7 @@
         }
       ],
       "format": null,
-      "line": 200,
+      "line": 284,
       "statement": "check.position.candidate"
     },
     {
@@ -237,7 +343,109 @@
         }
       ],
       "format": null,
-      "line": 217,
+      "line": 301,
+      "statement": "check.position.candidate"
+    },
+    {
+      "docname": "specification/statements/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  definition = \"NXtomo\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample -> /raw/sample",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    y_translation = [0, 1]",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "raw:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.field.described"
+          ],
+          "coverage": "undescribed",
+          "text": "    y_translation = [0, 1]",
+          "validity": "not-recommended"
+        }
+      ],
+      "format": null,
+      "line": 321,
+      "statement": "check.position.candidate"
+    },
+    {
+      "docname": "specification/statements/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  definition = \"NXazint1d\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  @default = \"data\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "      @interpretation = \"spectrum\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    @interpretation = \"spectrum\"",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 336,
       "statement": "check.position.candidate"
     },
     {
@@ -309,7 +517,7 @@
         }
       ],
       "format": null,
-      "line": 271,
+      "line": 388,
       "statement": "check.coverage.ignored"
     },
     {
@@ -329,7 +537,7 @@
         }
       ],
       "format": null,
-      "line": 396,
+      "line": 513,
       "statement": "check.group.base-class"
     },
     {
@@ -351,7 +559,7 @@
         }
       ],
       "format": null,
-      "line": 402,
+      "line": 519,
       "statement": "check.group.base-class"
     },
     {
@@ -377,7 +585,7 @@
         }
       ],
       "format": null,
-      "line": 420,
+      "line": 537,
       "statement": "check.group.described"
     },
     {
@@ -405,7 +613,7 @@
         }
       ],
       "format": null,
-      "line": 427,
+      "line": 544,
       "statement": "check.group.described"
     },
     {
@@ -431,7 +639,7 @@
         }
       ],
       "format": null,
-      "line": 437,
+      "line": 554,
       "statement": "check.field.described"
     },
     {
@@ -459,7 +667,7 @@
         }
       ],
       "format": null,
-      "line": 444,
+      "line": 561,
       "statement": "check.field.described"
     },
     {
@@ -485,7 +693,7 @@
         }
       ],
       "format": null,
-      "line": 454,
+      "line": 571,
       "statement": "check.attribute.described"
     },
     {
@@ -507,7 +715,7 @@
         }
       ],
       "format": null,
-      "line": 461,
+      "line": 578,
       "statement": "check.attribute.described"
     },
     {
@@ -1136,6 +1344,12 @@
         {
           "breaks": [],
           "coverage": "described",
+          "text": "    scan:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
           "text": "  stuff:NXcollection",
           "validity": "valid"
         },
@@ -1165,7 +1379,7 @@
         }
       ],
       "format": null,
-      "line": 76,
+      "line": 79,
       "statement": "convention.default.last-group"
     },
     {
@@ -1197,7 +1411,7 @@
         }
       ],
       "format": null,
-      "line": 87,
+      "line": 91,
       "statement": "convention.default.last-group"
     },
     {
@@ -1225,7 +1439,7 @@
         }
       ],
       "format": null,
-      "line": 95,
+      "line": 99,
       "statement": "convention.default.last-group"
     },
     {
@@ -1253,7 +1467,7 @@
         }
       ],
       "format": null,
-      "line": 101,
+      "line": 105,
       "statement": "convention.default.last-group"
     },
     {
@@ -1580,12 +1794,13 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The coverage of an item is ignored, described or undescribed.",
+      "statement": "The coverage of an item on a path is ignored, described or undescribed.",
       "status": "proposed",
       "uses": [
         "check.coverage.described",
         "check.coverage.ignored",
         "check.coverage.undescribed",
+        "check.item.path",
         "content.item"
       ],
       "words": "coverage"
@@ -1594,12 +1809,14 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "An item is described if both of these are true:  - it is not ignored; - a candidate matches it.  The root group is always described.",
+      "statement": "An item is described if both of these are true:  - it is not ignored; - a candidate matches it, or it is the last group of a default path.  The root group is always described.",
       "status": "proposed",
       "uses": [
         "check.coverage.ignored",
+        "check.item.default-path",
         "check.item.match",
         "check.position.candidate",
+        "content.group",
         "content.item",
         "content.root"
       ],
@@ -1609,11 +1826,14 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "An item is ignored in these cases only:  - it is below an ignored group; - it is an attribute of an ignored field, or of a field without a name; - it is below a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - a candidate matches it, and it is an item in a group, or an attribute of a group, whose comparison class ignores declared items; - no candidate matches it, in one of these cases:  - it is a group in a group whose comparison class ignores extra groups; - it is a field in a group whose comparison class ignores extra fields; - it is an attribute of a group whose comparison class ignores extra attributes; - it is an attribute of a field in a group whose comparison class ignores extra attributes; - it has no kind, and it is in a group whose comparison class ignores extra groups and ignores extra fields.",
+      "statement": "The last group of a default path is ignored if the attribute ``default`` on this path is ignored, and not in any other case. Another item is ignored in these cases only:  - its parent is ignored; - its parent is a field without a name; - its parent is a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - a candidate matches it, and the comparison class of its parent ignores declared items; - no candidate matches it, in one of these cases:  - it is a group, and the comparison class of its parent ignores extra groups; - it is a field, and the comparison class of its parent ignores extra fields; - it is an attribute, and the comparison class of its parent ignores extra attributes; - it is an attribute of a field, and the comparison class of the parent of that field ignores extra attributes; - it has no kind, and the comparison class of its parent ignores extra groups and ignores extra fields.",
       "status": "proposed",
       "uses": [
+        "check.item.default-path",
         "check.item.kind",
         "check.item.match",
+        "check.item.parent",
+        "check.item.path",
         "check.position.candidate",
         "check.root.class",
         "content.attribute",
@@ -1621,7 +1841,6 @@
         "content.group",
         "content.group.class",
         "content.item",
-        "content.item.below",
         "content.item.name",
         "content.root",
         "model.class.base",
@@ -1711,6 +1930,21 @@
         "model.class.base"
       ]
     },
+    "check.item.default-path": {
+      "docname": "specification/statements/check",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "An attribute ``default`` for which :ref:`convention.default.last-group` is true gives a default path. It is the path to this attribute, followed by the groups in the steps of that rule. So it leads to the last group.",
+      "status": "proposed",
+      "uses": [
+        "check.item.path",
+        "check.validity.rule",
+        "content.attribute",
+        "content.group",
+        "convention.default.last-group"
+      ],
+      "words": "default path, default paths"
+    },
     "check.item.kind": {
       "docname": "specification/statements/check",
       "encoded-by": [],
@@ -1752,6 +1986,36 @@
       ],
       "words": "match, matches"
     },
+    "check.item.parent": {
+      "docname": "specification/statements/check",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "The parent of an item on a path is the last item before it on this path that is not an attribute.",
+      "status": "proposed",
+      "uses": [
+        "check.item.path",
+        "content.attribute",
+        "content.item"
+      ],
+      "words": "parent"
+    },
+    "check.item.path": {
+      "docname": "specification/statements/check",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A path is a series of items that starts with the root group. The next item after each item is one of these:  - after a group: an item that the group directly contains, or an attribute of the group; - after a field: an attribute of the field; - after a link: an item that can come after its target.  Only the first item of a path counts as the root group, also if a link has the root group as its target.  A path leads to its last item. What is true for an item is true on one path that leads to it, and has no effect on another path to the same item.",
+      "status": "proposed",
+      "uses": [
+        "content.attribute",
+        "content.field",
+        "content.group",
+        "content.item",
+        "content.link",
+        "content.link.target",
+        "content.root"
+      ],
+      "words": "path, paths"
+    },
     "check.position.application": {
       "docname": "specification/statements/check",
       "encoded-by": [],
@@ -1762,15 +2026,15 @@
           "url": "https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules"
         }
       ],
-      "statement": "The entry group of an item is the nearest group for which all of these are true:  - the item is below the group; - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the applicable release; - the value of the field ``definition`` of the entry group is not an array, and is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
+      "statement": "The entry group of an item on a path is the last group before it on this path for which both of these are true:  - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the applicable release; - the value of the field ``definition`` of the entry group is not an array, and is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
       "status": "proposed",
       "uses": [
         "check.file.release",
+        "check.item.path",
         "content.field",
         "content.group",
         "content.group.class",
         "content.item",
-        "content.item.below",
         "content.item.value",
         "content.root",
         "model.class.application",
@@ -1782,10 +2046,11 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The candidates for an item in a group, or for an attribute of a group, are:  - the NeXus items that belong to the comparison class of that group; - the NeXus items that belong to one of the NeXus groups that the group corresponds to.  The candidates for an attribute of a field are the NeXus items for attributes that belong to one of the candidates that match the field.",
+      "statement": "If the parent of an item is a group, the candidates for the item are:  - the NeXus items that belong to the comparison class of the parent; - the NeXus items that belong to one of the NeXus groups that the parent corresponds to.  If the parent is a field, the candidates are the NeXus items for attributes that belong to one of the candidates that match the field.",
       "status": "proposed",
       "uses": [
         "check.item.match",
+        "check.item.parent",
         "check.position.corresponds",
         "check.root.class",
         "content.attribute",
@@ -1807,13 +2072,17 @@
           "url": "https://github.com/nexusformat/definitions/issues/1438#issuecomment-2380634851"
         }
       ],
-      "statement": "Here, G is a group and N is a NeXus group. G corresponds to N in these cases:  - All of these are true:  - G is the entry group of the items that it directly contains; - N has the type ``NXentry``, with any NeXus name; - N belongs to the application definition of the entry for these items.  - Both of these are true:  - N matches G; - the group that contains G corresponds to a NeXus group to which N belongs.",
+      "statement": "Here, G is a group on a path and N is a NeXus group. G corresponds to N in these cases:  - All of these are true:  - G has the class :ref:`NXentry` or :ref:`NXsubentry`, and is not the root group; - N has the type ``NXentry``, with any NeXus name; - N belongs to the application definition of the entry for an item with the parent G.  - Both of these are true:  - N matches G; - the parent of G corresponds to a NeXus group to which N belongs.",
       "status": "proposed",
       "uses": [
         "check.item.match",
+        "check.item.parent",
+        "check.item.path",
         "check.position.application",
         "content.group",
+        "content.group.class",
         "content.item",
+        "content.root",
         "model.class.inheritance",
         "model.item",
         "model.item.name"
@@ -1868,9 +2137,10 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A data file is an invalid file if at least one of its items is invalid. Otherwise, it is a valid file.",
+      "statement": "A data file is an invalid file if at least one of its items is invalid on at least one path. Otherwise, it is a valid file.",
       "status": "proposed",
       "uses": [
+        "check.item.path",
         "check.validity.invalid",
         "content.file",
         "content.item"
@@ -2321,7 +2591,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is not an array, and is the name of a group in the group that has this attribute. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute ``default`` of that group.",
+      "statement": "The attribute ``default`` of a group MUST lead to a group with the class :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is not an array, and is the name of a group in the group that has this attribute. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute ``default`` of that group.",
       "status": "proposed",
       "uses": [
         "content.attribute",
@@ -2754,6 +3024,7 @@
       "statement": "In an HDF4 file, an object in a group is a link in that group in these cases:  - It is a vgroup with the HDF4-class ``NAPIlink``. - It is an SDS with the HDF4 attribute ``NAPIlink``. - It is a vgroup or an SDS for which both of these are true:  - it is in more than one group; - its HDF4 attribute ``target`` does not give its path in that group.  In the first two cases, the name of the object is the name of the link. The two numbers in its HDF4 attribute ``NAPIlink`` are the tag and the reference number of the target.",
       "status": "proposed",
       "uses": [
+        "check.item.path",
         "content.group",
         "content.item.name",
         "content.link",
@@ -2860,6 +3131,7 @@
       "statement": "In an HDF5 file, the HDF5 attribute ``target`` holds the path of the target of a link.",
       "status": "proposed",
       "uses": [
+        "check.item.path",
         "content.link",
         "content.link.target",
         "storage-hdf5.file"
@@ -2970,6 +3242,7 @@
       "statement": "In an XML file, the XML attribute ``target`` holds the path of the target of a link. The name of a link is the value of its XML attribute ``name``. Without this XML attribute, it is the name of the target.",
       "status": "proposed",
       "uses": [
+        "check.item.path",
         "content.item.name",
         "content.item.value",
         "content.link",
@@ -3056,6 +3329,7 @@
       "statement": "In a Zarr hierarchy, the user attribute ``target`` holds the path of the target of a link.",
       "status": "proposed",
       "uses": [
+        "check.item.path",
         "content.link",
         "content.link.target",
         "storage-zarr.file"

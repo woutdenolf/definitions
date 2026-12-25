@@ -3,14 +3,121 @@ Area: ``check`` (if a data file is correct)
 ===========================================
 
 How to decide if a data file is correct. :doc:`../guide/check` has the steps. The check
-finds the *coverage* of each group, field, attribute and link, which says if NeXus
-describes it. If the item is judged, the check also finds its *validity*, which says if
-it is correct.
+judges a *path*, such as ``/entry/instrument/detector``, and not only the ``detector``.
+It finds the *coverage* of the item on this path, which says if NeXus describes it. If
+the item is judged, the check also finds its *validity*, which says if it is correct.
 
 A :word:`validator, validators` is a program that does this check. These statements
 define the coverage and the validity. They do not say how a validator shows them to its
 user: for example, if it gives a warning for an undescribed field, or lists what it
 ignored.
+
+.. _Specification-Path:
+
+Paths
+#####
+
+.. term:: check.item.kind
+   :words: kind
+
+   The kind of an item or a NeXus item is group, field or attribute. For links:
+
+   - A link counts as an item with its own name.
+   - The kind and the other properties of a link are those of its target.
+   - A link without an existing target has no kind.
+   - The kind and the type of a NeXus link are those of its NeXus target.
+   - A NeXus link without an existing NeXus target has no kind.
+
+   .. explanation::
+
+      A link is thus checked on its own path, and a rule for a group is also for a link
+      to a group. The path to the target has no effect. In the example, an ``NXsample``
+      can be in an ``NXentry``, but not in an ``NXdata``.
+
+   .. example::
+
+      entry:NXentry
+        sample:NXsample
+        data:NXdata
+          my_link -> /entry/sample  # undescribed, check.group.described
+
+.. term:: check.item.path
+   :words: path, paths
+
+   A path is a series of items that starts with the root group. The next item after each
+   item is one of these:
+
+   - after a group: an item that the group directly contains, or an attribute of the
+     group;
+   - after a field: an attribute of the field;
+   - after a link: an item that can come after its target.
+
+   Only the first item of a path counts as the root group, also if a link has the root
+   group as its target.
+
+   A path leads to its last item. What is true for an item is true on one path that leads
+   to it, and has no effect on another path to the same item.
+
+   .. explanation::
+
+      More than one path can lead to an item, because of links. So the item can be valid
+      on one path, invalid on another path, and ignored on a third path.
+
+      In the example, two paths lead to the field ``my_value``. On the path
+      ``/entry/stuff/raw/my_value`` it is ignored. On the path
+      ``/entry/sample/my_value`` it is judged. The lines below the link show this second
+      path: they are not other items in the file.
+
+      Links can form a circle. Then the number of paths has no limit, but the number of
+      different results has one.
+
+   .. example::
+      :highlight: 3, 6
+
+      entry:NXentry
+        sample -> /entry/stuff/raw
+          my_value = 5  # undescribed, check.field.described
+        stuff:NXcollection
+          raw:NXsample  # ignored
+            my_value = 5  # ignored
+
+.. term:: check.item.default-path
+   :words: default path, default paths
+
+   An attribute ``default`` for which :ref:`convention.default.last-group` is true gives
+   a default path. It is the path to this attribute, followed by the groups in the steps of
+   that rule. So it leads to the last group.
+
+   .. explanation::
+
+      In the example, the group ``my-scan`` is ignored on the path
+      ``/entry/stuff/my-scan``. The attribute ``default`` of ``entry`` gives the default
+      path ``/entry/@default/stuff/my-scan``. On this path, the group is judged. The lines
+      below ``default`` show the last group of the default path, and the items after it.
+
+   .. example::
+      :highlight: 3, 4, 7, 8
+
+      entry:NXentry
+        @default = "stuff"
+          my-scan:NXdata  # described, content.item.name-pattern
+            sample:NXsample  # undescribed, check.group.described
+        stuff:NXcollection
+          @default = "my-scan"  # ignored
+          my-scan:NXdata  # ignored
+            sample:NXsample  # ignored
+
+.. term:: check.item.parent
+   :words: parent
+
+   The parent of an item on a path is the last item before it on this path that is not an
+   attribute.
+
+   .. explanation::
+
+      The parent can be a link. Its class is that of its target. Only on a default path
+      does an attribute come before another item. In the path ``/entry/@default/data``,
+      the parent of ``data`` is ``entry``.
 
 .. _Specification-Position:
 
@@ -71,9 +178,9 @@ Which NeXus items can describe an item
       <https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules>
    :words: application definition of the entry, entry group
 
-   The entry group of an item is the nearest group for which all of these are true:
+   The entry group of an item on a path is the last group before it on this path for
+   which both of these are true:
 
-   - the item is below the group;
    - the group is not the root group;
    - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.
 
@@ -100,30 +207,6 @@ Which NeXus items can describe an item
      is equal to the class of the group.
 
    Another group has no comparison class if there is no such NeXus class.
-
-.. term:: check.item.kind
-   :words: kind
-
-   The kind of an item or a NeXus item is group, field or attribute. For links:
-
-   - A link counts as an item with its own name.
-   - The kind and the other properties of a link are those of its target.
-   - A link without an existing target has no kind.
-   - The kind and the type of a NeXus link are those of its NeXus target.
-   - A NeXus link without an existing NeXus target has no kind.
-
-   .. explanation::
-
-      A link is thus checked at its own place, and a rule for a group is also for a
-      link to a group. The place of the target has no effect. In the example, an
-      ``NXsample`` can be in an ``NXentry``, but not in an ``NXdata``.
-
-   .. example::
-
-      entry:NXentry
-        sample:NXsample
-        data:NXdata
-          my_link -> /entry/sample  # undescribed, check.group.described
 
 .. term:: check.item.match
    :words: match, matches
@@ -162,30 +245,31 @@ Which NeXus items can describe an item
       <https://github.com/nexusformat/definitions/issues/1438#issuecomment-2380634851>
    :words: corresponds to, correspond to
 
-   Here, G is a group and N is a NeXus group. G corresponds to N in these
+   Here, G is a group on a path and N is a NeXus group. G corresponds to N in these
    cases:
 
    - All of these are true:
 
-     - G is the entry group of the items that it directly contains;
+     - G has the class :ref:`NXentry` or :ref:`NXsubentry`, and is not the root group;
      - N has the type ``NXentry``, with any NeXus name;
-     - N belongs to the application definition of the entry for these items.
+     - N belongs to the application definition of the entry for an item with the parent
+       G.
 
    - Both of these are true:
 
      - N matches G;
-     - the group that contains G corresponds to a NeXus group to which N belongs.
+     - the parent of G corresponds to a NeXus group to which N belongs.
 
 .. term:: check.position.candidate
    :words: candidate, candidates
 
-   The candidates for an item in a group, or for an attribute of a group, are:
+   If the parent of an item is a group, the candidates for the item are:
 
-   - the NeXus items that belong to the comparison class of that group;
-   - the NeXus items that belong to one of the NeXus groups that the group corresponds
+   - the NeXus items that belong to the comparison class of the parent;
+   - the NeXus items that belong to one of the NeXus groups that the parent corresponds
      to.
 
-   The candidates for an attribute of a field are the NeXus items for attributes that
+   If the parent is a field, the candidates are the NeXus items for attributes that
    belong to one of the candidates that match the field.
 
    .. explanation::
@@ -224,6 +308,39 @@ Which NeXus items can describe an item
           definition = "NXmx"
           source:NXsource
 
+   .. explanation::
+
+      The application definition also adds candidates on the path of a link, and on a
+      default path. In the example, only the application definition :ref:`NXtomo`
+      describes ``y_translation``, so the field is described in ``entry`` but not in
+      ``raw``.
+
+   .. example::
+      :highlight: 4, 7
+
+      entry:NXentry
+        definition = "NXtomo"
+        sample -> /raw/sample
+          y_translation = [0, 1]
+      raw:NXentry
+        sample:NXsample
+          y_translation = [0, 1]  # undescribed, check.field.described
+
+   .. explanation::
+
+      In the next example, only :ref:`NXazint1d` describes ``interpretation``.
+
+   .. example::
+      :highlight: 5, 7
+
+      entry:NXentry
+        definition = "NXazint1d"
+        @default = "data"
+          data:NXdata
+            @interpretation = "spectrum"
+        data:NXdata
+          @interpretation = "spectrum"
+
 .. _Specification-Coverage:
 
 Coverage
@@ -232,37 +349,37 @@ Coverage
 .. term:: check.coverage
    :words: coverage
 
-   The coverage of an item is ignored, described or undescribed.
+   The coverage of an item on a path is ignored, described or undescribed.
 
 .. term:: check.coverage.ignored
    :words: ignored
 
-   An item is ignored in these cases only:
+   The last group of a default path is ignored if the attribute ``default`` on this path
+   is ignored, and not in any other case. Another item is ignored in these cases only:
 
-   - it is below an ignored group;
-   - it is an attribute of an ignored field, or of a field without a name;
-   - it is below a group, not the root group, for which one of these is true:
+   - its parent is ignored;
+   - its parent is a field without a name;
+   - its parent is a group, not the root group, for which one of these is true:
 
      - the group has no name;
      - the group has no class;
      - the group has a class that is not a base class;
 
-   - a candidate matches it, and it is an item in a group, or an attribute of a group,
-     whose comparison class ignores declared items;
+   - a candidate matches it, and the comparison class of its parent ignores declared
+     items;
    - no candidate matches it, in one of these cases:
 
-     - it is a group in a group whose comparison class ignores extra groups;
-     - it is a field in a group whose comparison class ignores extra fields;
-     - it is an attribute of a group whose comparison class ignores extra attributes;
-     - it is an attribute of a field in a group whose comparison class ignores extra
+     - it is a group, and the comparison class of its parent ignores extra groups;
+     - it is a field, and the comparison class of its parent ignores extra fields;
+     - it is an attribute, and the comparison class of its parent ignores extra
        attributes;
-     - it has no kind, and it is in a group whose comparison class ignores extra groups
-       and ignores extra fields.
+     - it is an attribute of a field, and the comparison class of the parent of that
+       field ignores extra attributes;
+     - it has no kind, and the comparison class of its parent ignores extra groups and
+       ignores extra fields.
 
    .. explanation::
 
-      An attribute of an ignored group is below that group, so the first case includes
-      it. An attribute of a field is not below the field, so it has its own case.
       An item without a kind is a link without an existing target.
 
    .. example::
@@ -285,7 +402,7 @@ Coverage
    An item is described if both of these are true:
 
    - it is not ignored;
-   - a candidate matches it.
+   - a candidate matches it, or it is the last group of a default path.
 
    The root group is always described.
 
@@ -310,8 +427,8 @@ Validity
 
    .. explanation::
 
-      The validity of an item is about that item only. An invalid group does not make
-      its parent invalid.
+      The validity is about the last item of the path only. An invalid group does not
+      make its parent invalid.
 
 .. term:: check.validity.judged
    :words: judged
@@ -380,8 +497,8 @@ Validity
 .. term:: check.validity.file
    :words: valid file, invalid file
 
-   A data file is an invalid file if at least one of its items is invalid. Otherwise, it
-   is a valid file.
+   A data file is an invalid file if at least one of its items is invalid on at least one
+   path. Otherwise, it is a valid file.
 
 Rules
 #####
