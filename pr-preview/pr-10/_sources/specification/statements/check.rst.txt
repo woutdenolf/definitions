@@ -1,6 +1,6 @@
-==================================
-Checking a data file against NeXus
-==================================
+===========================================
+Area: ``check`` (if a data file is correct)
+===========================================
 
 How to decide if a data file is correct. :doc:`../guide/start` has a simple example. The
 check finds the *coverage* of each group, field, attribute and link, which says if NeXus

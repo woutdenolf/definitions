@@ -52,7 +52,7 @@ An example
 
 This rule has a word of each of the first four kinds:
 
-.. quote-statements:: storage.hdf5.group.class-value
+.. quote-statements:: storage-hdf5.group.class-value
 
 ================ ======================= ==============================================
 In the rule      Kind                    Its meaning

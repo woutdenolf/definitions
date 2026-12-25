@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.6. Checking a data file against NeXus &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.6. Area: check (if a data file is correct) &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.7. Storage: how each file format holds the content" href="storage/index.html" />
-    <link rel="prev" title="3.4.5. NeXus classes and shared conventions" href="convention.html" /> 
+    <link rel="next" title="3.4.7. Area: storage-&lt;format&gt; (how a file format holds the content)" href="storage/index.html" />
+    <link rel="prev" title="3.4.5. Area: convention (what NeXus classes say or share)" href="convention.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,15 +39,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="storage/index.html" title="3.4.7. Storage: how each file format holds the content"
+          <a href="storage/index.html" title="3.4.7. Area: storage-&lt;format&gt; (how a file format holds the content)"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="convention.html" title="3.4.5. NeXus classes and shared conventions"
+          <a href="convention.html" title="3.4.5. Area: convention (what NeXus classes say or share)"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>Checking a data file against NeXus</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a></li> 
       </ul>
     </div>  
 
@@ -56,8 +56,8 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <section id="checking-a-data-file-against-nexus">
-<h1><span class="section-number">3.4.6. </span>Checking a data file against NeXus<a class="headerlink" href="#checking-a-data-file-against-nexus" title="Link to this heading">¶</a></h1>
+  <section id="area-check-if-a-data-file-is-correct">
+<h1><span class="section-number">3.4.6. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)<a class="headerlink" href="#area-check-if-a-data-file-is-correct" title="Link to this heading">¶</a></h1>
 <p>How to decide if a <a class="nx-term reference internal" href="content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> is correct. <a class="reference internal" href="../guide/start.html"><span class="doc">Start here</span></a> has a simple example. The check finds the <em><a class="nx-term reference internal" href="#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a></em> of each <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, <a class="nx-term reference internal" href="content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>, <a class="nx-term reference internal" href="content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> and <a class="nx-term reference internal" href="content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a>, which says if NeXus describes it. If the <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> is <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a>, the check also finds its <em><a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a></em>, which says if it is correct.</p>
 <p>A program that does this check is called a <em>validator</em>. These <a class="nx-term reference internal" href="../guide/reading.html#label-statement" title="A statement is a rule or a term, with an ID and a status:"><span>statements</span></a> define the <a class="nx-term reference internal" href="#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a> and the <a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a>. They do not say how a validator shows them to its user: for example, if it gives a warning for an <a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if both of these are true:  - it is not ignored; - it is not described."><span>undescribed</span></a> field, or lists what it <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group; - it is an attribute of an ignored field, or of a field without a name; - it is below a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - a candidate matches it, and it is an item in a group, or an attribute of a group, whose comparison class ignores declared items; - no candidate matches it, in one of these cases:  - it is a group in a group whose comparison class ignores extra groups; - it is a field in a group whose comparison class ignores extra fields; - it is an attribute of a group whose comparison class ignores extra attributes; - it is an attribute of a field in a group whose comparison class ignores extra attributes; - it has no kind, and it is in a group whose comparison class ignores extra groups and ignores extra fields."><span>ignored</span></a>.</p>
 <section id="overview">
@@ -171,7 +171,7 @@
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="storage/hdf5.html#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a scalar, not as an array."><span>storage.hdf5.group.class-value</span></a></p></td>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="storage/hdf5.html#storage-hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a scalar, not as an array."><span>storage-hdf5.group.class-value</span></a></p></td>
 <td><div class="docutils container">
 <p>A <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> in an HDF5 file that has the HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> <a class="nx-term reference internal" href="../guide/reading.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a <a class="nx-term reference internal" href="content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of it for which both of these are true:</p>
 <ul class="simple">
@@ -181,7 +181,7 @@
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="storage/zarr.html#storage.zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a string, not as a list."><span>storage.zarr.group.class-value</span></a></p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="storage/zarr.html#storage-zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a string, not as a list."><span>storage-zarr.group.class-value</span></a></p></td>
 <td><div class="docutils container">
 <p>A <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> in a Zarr hierarchy that has the user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> <a class="nx-term reference internal" href="../guide/reading.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a <a class="nx-term reference internal" href="content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of it for which both of these are true:</p>
 <ul class="simple">
@@ -913,7 +913,7 @@
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.6. Checking a data file against NeXus</a><ul>
+<li><a class="reference internal" href="#">3.4.6. Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a><ul>
 <li><a class="reference internal" href="#overview">3.4.6.1. Overview</a></li>
 <li><a class="reference internal" href="#which-nexus-items-can-describe-an-item">3.4.6.2. Which NeXus items can describe an item</a><ul>
 <li><a class="reference internal" href="#check.file.release">check.file.release</a></li>
@@ -960,12 +960,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="convention.html"
-                          title="previous chapter"><span class="section-number">3.4.5. </span>NeXus classes and shared conventions</a></p>
+                          title="previous chapter"><span class="section-number">3.4.5. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="storage/index.html"
-                          title="next chapter"><span class="section-number">3.4.7. </span>Storage: how each file format holds the content</a></p>
+                          title="next chapter"><span class="section-number">3.4.7. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -1036,15 +1036,15 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="storage/index.html" title="3.4.7. Storage: how each file format holds the content"
+          <a href="storage/index.html" title="3.4.7. Area: storage-&lt;format&gt; (how a file format holds the content)"
              >next</a> |</li>
         <li class="right" >
-          <a href="convention.html" title="3.4.5. NeXus classes and shared conventions"
+          <a href="convention.html" title="3.4.5. Area: convention (what NeXus classes say or share)"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>Checking a data file against NeXus</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

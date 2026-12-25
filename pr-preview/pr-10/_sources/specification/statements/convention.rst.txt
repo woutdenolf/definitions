@@ -1,6 +1,6 @@
-====================================
-NeXus classes and shared conventions
-====================================
+======================================================
+Area: ``convention`` (what NeXus classes say or share)
+======================================================
 
 What one NeXus class says, and the conventions that NeXus classes share.
 

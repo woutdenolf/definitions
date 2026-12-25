@@ -64,7 +64,8 @@ Part                       It says                                    Example   
 :word:`aspect, aspects`    what the statement tells about the subject ``class``   the class of a group
 ========================== ========================================== =========== ==========================
 
-Only the area for a file format has a dot itself, such as ``storage.hdf5``.
+An ID has exactly three parts. Only the dots separate them: a part has only lower-case
+letters, digits and hyphens.
 
 The area gives the level and the page of the statement:
 
@@ -79,30 +80,30 @@ The area gives the level and the page of the statement:
    * - :label:`content`
      - What can a data file hold?
      - Data, meaning
-     - :doc:`../statements/content`
-   * - :label:`storage.<format>`
+     - :doc:`content <../statements/content>`
+   * - :label:`storage-<format>`
      - How does a file format, such as HDF5, store the content?
      - Data, written as
-     - :doc:`../statements/storage/index`
+     - :doc:`storage <../statements/storage/index>`
    * - :label:`model`
      - How does a NeXus class describe a group?
      - Language, meaning
-     - :doc:`../statements/model`
+     - :doc:`model <../statements/model>`
    * - :label:`nxdl`
      - How does an NXDL file write a NeXus class?
      - Language, written as
-     - :doc:`../statements/nxdl`
+     - :doc:`nxdl <../statements/nxdl>`
    * - :label:`convention`
      - What does one NeXus class say, or a convention that NeXus classes share?
      - NeXus classes, meaning
-     - :doc:`../statements/convention`
+     - :doc:`convention <../statements/convention>`
    * - :label:`check`
      - Is a data file correct?
      - Data, compared with NeXus classes
-     - :doc:`../statements/check`
+     - :doc:`check <../statements/check>`
 
 These are the subjects. The last three are the steps of the check in
-:doc:`../statements/check`:
+the area :doc:`check <../statements/check>`:
 
 =================== =========================================== ===================================
 Subject             The statement is about                      In the areas
@@ -160,9 +161,9 @@ Most requirements of NeXus are about one item of one NeXus class, such as the un
 one field. If an NXDL file can express such a requirement, the NXDL file is its only
 source. The statements do not repeat what an NXDL file says.
 
-A requirement of one NeXus class needs a statement in :doc:`../statements/convention`
-only if NXDL has no word for it. Example: the length of the attribute ``axes`` of
-``NXdata`` depends on another item.
+A requirement of one NeXus class needs a statement in the area :doc:`convention
+<../statements/convention>` only if NXDL has no word for it. Example: the length of the
+attribute ``axes`` of ``NXdata`` depends on another item.
 
 There are no statements about the grammar of NXDL: ``nxdl.xsd`` is its only source. A
 statement that ``nxdl.xsd`` encodes says so in "Encoded by".
@@ -186,8 +187,7 @@ seem possible:
    ``content``, also if the reason is a file format. A statement on how a file
    format holds the content is ``storage``, also if a file can break it.
 
-The subject and the aspect have only lower-case letters, digits and hyphens. If an
-aspect in the table fits, use it. Write a word from NeXus or NXDL in the same way:
+If an aspect in the table fits, use it. Write a word from NeXus or NXDL in the same way:
 ``minOccurs`` becomes ``min-occurs``, and ``depends_on`` becomes ``depends-on``. The
 build of the manual fails for an ID that does not fit this regular expression. Spaces
 and new lines in it have no meaning:

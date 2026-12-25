@@ -26,7 +26,7 @@ An example
 This is the content of a small data file, written as text. It can be an HDF5 file or a
 file in another format. Each line is a group, with its name and its class. The class
 says what the group holds. For how an HDF5 file stores it, see
-:ref:`storage.hdf5.group.class`. The groups ``sample``, ``det`` and ``other`` are in the
+:ref:`storage-hdf5.group.class`. The groups ``sample``, ``det`` and ``other`` are in the
 group ``entry``. The group ``entry`` is in the root group, ``/``, which has the class
 ``NXroot``.
 

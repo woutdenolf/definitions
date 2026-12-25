@@ -29,7 +29,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.2. Content: what a data file can hold" href="../statements/content.html" />
+    <link rel="next" title="3.4.2. Area: content (what a data file can hold)" href="../statements/content.html" />
     <link rel="prev" title="3.4. NeXus Specification (draft)" href="../index.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
@@ -39,7 +39,7 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="../statements/content.html" title="3.4.2. Content: what a data file can hold"
+          <a href="../statements/content.html" title="3.4.2. Area: content (what a data file can hold)"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="../index.html" title="3.4. NeXus Specification (draft)"
@@ -97,7 +97,7 @@
 <p>This page explains the idea with one example, and then says which page to read next.</p>
 <section id="an-example">
 <h2><span class="section-number">3.4.1.1. </span>An example<a class="headerlink" href="#an-example" title="Link to this heading">¶</a></h2>
-<p>This is the <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a> of a small <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a>, written as text. It can be an HDF5 file or a file in another format. Each line is a <a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, with its <a class="nx-term reference internal" href="../statements/content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> and its <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a>. The <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> says what the group holds. For how an HDF5 file stores it, see <a class="nx-term reference internal" href="../statements/storage/hdf5.html#storage.hdf5.group.class" title="In an HDF5 file, the class of a group is the value of its HDF5 attribute NX_class, except in these cases:  - A root group without this HDF5 attribute has the class NXroot. - Another group without this HDF5 attribute has no class. - A group with a value that storage.hdf5.group.class-value does not allow has a class that is not a base class."><span class="std std-ref">storage.hdf5.group.class</span></a>. The groups <code class="docutils literal notranslate"><span class="pre">sample</span></code>, <code class="docutils literal notranslate"><span class="pre">det</span></code> and <code class="docutils literal notranslate"><span class="pre">other</span></code> are in the group <code class="docutils literal notranslate"><span class="pre">entry</span></code>. The group <code class="docutils literal notranslate"><span class="pre">entry</span></code> is in the <a class="nx-term reference internal" href="../statements/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, <code class="docutils literal notranslate"><span class="pre">/</span></code>, which has the <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> <code class="docutils literal notranslate"><span class="pre">NXroot</span></code>.</p>
+<p>This is the <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a> of a small <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a>, written as text. It can be an HDF5 file or a file in another format. Each line is a <a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, with its <a class="nx-term reference internal" href="../statements/content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> and its <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a>. The <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> says what the group holds. For how an HDF5 file stores it, see <a class="nx-term reference internal" href="../statements/storage/hdf5.html#storage-hdf5.group.class" title="In an HDF5 file, the class of a group is the value of its HDF5 attribute NX_class, except in these cases:  - A root group without this HDF5 attribute has the class NXroot. - Another group without this HDF5 attribute has no class. - A group with a value that storage-hdf5.group.class-value does not allow has a class that is not a base class."><span class="std std-ref">storage-hdf5.group.class</span></a>. The groups <code class="docutils literal notranslate"><span class="pre">sample</span></code>, <code class="docutils literal notranslate"><span class="pre">det</span></code> and <code class="docutils literal notranslate"><span class="pre">other</span></code> are in the group <code class="docutils literal notranslate"><span class="pre">entry</span></code>. The group <code class="docutils literal notranslate"><span class="pre">entry</span></code> is in the <a class="nx-term reference internal" href="../statements/content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, <code class="docutils literal notranslate"><span class="pre">/</span></code>, which has the <a class="nx-term reference internal" href="../statements/content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> <code class="docutils literal notranslate"><span class="pre">NXroot</span></code>.</p>
 <p><strong>Example</strong></p>
 <pre class="nx-example literal-block"><span><a class="nx-term reference internal" href="../statements/check.html#check.validity.valid" title="This item is valid."><span>entry</span></a>:<a class="nx-term reference internal" href="../../classes/base_classes/NXentry.html#nxentry" title="(required) NXentry describes the measurement."><span>NXentry</span></a></span>      # <span class="nx-coverage"><a class="nx-term reference internal" href="../statements/check.html#check.coverage.described" title="An item is described if both of these are true:  - it is not ignored; - a candidate matches it.  The root group is always described."><span>described</span></a></span>
   <span><a class="nx-term reference internal" href="../statements/check.html#check.validity.valid" title="This item is valid."><span>sample</span></a>:<a class="nx-term reference internal" href="../../classes/base_classes/NXsample.html#nxsample" title="Any information on the sample."><span>NXsample</span></a></span>  # <span class="nx-coverage"><a class="nx-term reference internal" href="../statements/check.html#check.coverage.described" title="An item is described if both of these are true:  - it is not ignored; - a candidate matches it.  The root group is always described."><span>described</span></a></span>
@@ -193,19 +193,19 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>know if a <a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> in your file is correct</p></td>
-<td><p><a class="reference internal" href="../statements/content.html"><span class="doc">Content: what a data file can hold</span></a>, then <a class="reference internal" href="../statements/check.html"><span class="doc">Checking a data file against NeXus</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/content.html"><span class="doc">Area: content (what a data file can hold)</span></a>, then <a class="reference internal" href="../statements/check.html"><span class="doc">Area: check (if a data file is correct)</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>know how a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> describes a group</p></td>
-<td><p><a class="reference internal" href="../statements/model.html"><span class="doc">Model: how a NeXus class describes a group</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/model.html"><span class="doc">Area: model (how a NeXus class describes a group)</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>know what a word in an NXDL file means</p></td>
-<td><p><a class="reference internal" href="../statements/nxdl.html"><span class="doc">NXDL: how an NXDL file writes a NeXus class</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/nxdl.html"><span class="doc">Area: nxdl (how an NXDL file writes a NeXus class)</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>know the <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule" title="A rule says what is correct in a file. It has exactly one key word."><span>rules</span></a> of a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> or convention</p></td>
-<td><p><a class="reference internal" href="../statements/convention.html"><span class="doc">NeXus classes and shared conventions</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/convention.html"><span class="doc">Area: convention (what NeXus classes say or share)</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>know how a file format stores a group</p></td>
-<td><p><a class="reference internal" href="../statements/storage/index.html"><span class="doc">Storage: how each file format holds the content</span></a></p></td>
+<td><p><a class="reference internal" href="../statements/storage/index.html"><span class="doc">Area: storage-&lt;format&gt; (how a file format holds the content)</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>find the statement with a certain ID</p></td>
 <td><p><a class="reference internal" href="../statements.html"><span class="doc">All statements</span></a></p></td>
@@ -250,7 +250,7 @@
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="../statements/content.html"
-                          title="next chapter"><span class="section-number">3.4.2. </span>Content: what a data file can hold</a></p>
+                          title="next chapter"><span class="section-number">3.4.2. </span>Area: <code class="docutils literal notranslate"><span class="pre">content</span></code> (what a data file can hold)</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -321,7 +321,7 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="../statements/content.html" title="3.4.2. Content: what a data file can hold"
+          <a href="../statements/content.html" title="3.4.2. Area: content (what a data file can hold)"
              >next</a> |</li>
         <li class="right" >
           <a href="../index.html" title="3.4. NeXus Specification (draft)"

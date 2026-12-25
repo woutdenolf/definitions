@@ -1,6 +1,6 @@
-==================================
-Content: what a data file can hold
-==================================
+=============================================
+Area: ``content`` (what a data file can hold)
+=============================================
 
 What a data file can hold, in any file format.
 
@@ -216,7 +216,7 @@ Names of items
    .. explanation::
 
       Not each file format makes sure that an item has a name: see
-      :doc:`storage/index`.
+      :doc:`storage <storage/index>`.
 
    .. case::
       :highlight: 2, 3, 4
@@ -360,7 +360,7 @@ The root group
 
    .. explanation::
 
-      A file format can let a file omit this class: see :ref:`storage.hdf5.group.class`.
+      A file format can let a file omit this class: see :ref:`storage-hdf5.group.class`.
 
    .. case::
       :highlight: 1

@@ -1,6 +1,6 @@
-====
-HDF4
-====
+===================================================
+Area: ``storage-hdf4`` (how HDF4 holds the content)
+===================================================
 
 There are NeXus files in HDF4. These statements say what is in them. Most of these files
 were written with the :ref:`NeXus API <NAPI>`, which is no longer maintained.
@@ -9,7 +9,7 @@ They also restate and complete the chapter :ref:`Fileformat`. That chapter says 
 HDF4 does not support attributes of a group. HDF4 supports them, and there are NeXus
 files that have them.
 
-.. term:: storage.hdf4.item.kinds
+.. term:: storage-hdf4.item.kinds
    :related-votes:
       2007, HDF4
       <https://www.nexusformat.org/NIAC2007_Minutes.html#hdf4>
@@ -22,11 +22,11 @@ files that have them.
    - An attribute of the root group is a global attribute of the file.
    - An attribute of another group is an attribute of its vgroup.
    - An attribute of a field is an attribute of its SDS.
-   - A link is an object that :ref:`storage.hdf4.link.target` describes.
+   - A link is an object that :ref:`storage-hdf4.link.target` describes.
 
    These objects are not items:
 
-   - an attribute that :ref:`storage.hdf4.item.properties` describes;
+   - an attribute that :ref:`storage-hdf4.item.properties` describes;
    - a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``,
      ``RIG0.0`` or ``RI0.0``;
    - a coordinate variable of the HDF4 library.
@@ -35,7 +35,7 @@ files that have them.
 
       The HDF4 library makes these vgroups and coordinate variables for itself.
 
-.. term:: storage.hdf4.item.name
+.. term:: storage-hdf4.item.name
 
    In an HDF4 file:
 
@@ -43,7 +43,7 @@ files that have them.
    - The name of another group is the name of its vgroup.
    - The name of a field is the name of its SDS.
 
-.. term:: storage.hdf4.group.class
+.. term:: storage-hdf4.group.class
 
    In an HDF4 file:
 
@@ -53,7 +53,7 @@ files that have them.
    - The class of another group is the HDF4-class of its vgroup. A vgroup with an empty
      HDF4-class is a group without a class.
 
-.. term:: storage.hdf4.link.target
+.. term:: storage-hdf4.link.target
 
    In an HDF4 file, an object in a group is a link in that group in these cases:
 
@@ -68,12 +68,12 @@ files that have them.
    numbers in its HDF4 attribute ``NAPIlink`` are the tag and the reference number of
    the target.
 
-.. term:: storage.hdf4.item.properties
+.. term:: storage-hdf4.item.properties
 
    An HDF4 attribute that holds a property of an item is not an attribute of the
    content.
 
-.. term:: storage.hdf4.field.units
+.. term:: storage-hdf4.field.units
 
    In an HDF4 file, the HDF4 attribute ``units`` of a field holds its units.
 

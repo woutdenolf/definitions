@@ -1160,7 +1160,7 @@
         }
       ],
       "format": null,
-      "line": 220,
+      "line": 221,
       "statement": "model.class.ignore"
     },
     {
@@ -1192,7 +1192,7 @@
         }
       ],
       "format": null,
-      "line": 232,
+      "line": 233,
       "statement": "model.class.ignore"
     },
     {
@@ -1219,7 +1219,7 @@
       ],
       "format": "hdf5",
       "line": 71,
-      "statement": "storage.hdf5.group.class-value"
+      "statement": "storage-hdf5.group.class-value"
     },
     {
       "docname": "specification/statements/storage/hdf5",
@@ -1232,7 +1232,7 @@
         },
         {
           "breaks": [
-            "storage.hdf5.group.class-value",
+            "storage-hdf5.group.class-value",
             "check.group.base-class"
           ],
           "coverage": "undescribed",
@@ -1248,7 +1248,7 @@
       ],
       "format": "hdf5",
       "line": 79,
-      "statement": "storage.hdf5.group.class-value"
+      "statement": "storage-hdf5.group.class-value"
     },
     {
       "docname": "specification/statements/storage/hdf5",
@@ -1261,7 +1261,7 @@
         },
         {
           "breaks": [
-            "storage.hdf5.group.class-value",
+            "storage-hdf5.group.class-value",
             "check.group.base-class"
           ],
           "coverage": "undescribed",
@@ -1277,7 +1277,7 @@
       ],
       "format": "hdf5",
       "line": 87,
-      "statement": "storage.hdf5.group.class-value"
+      "statement": "storage-hdf5.group.class-value"
     },
     {
       "docname": "specification/statements/storage/zarr",
@@ -1303,7 +1303,7 @@
       ],
       "format": "zarr",
       "line": 59,
-      "statement": "storage.zarr.group.class-value"
+      "statement": "storage-zarr.group.class-value"
     },
     {
       "docname": "specification/statements/storage/zarr",
@@ -1316,7 +1316,7 @@
         },
         {
           "breaks": [
-            "storage.zarr.group.class-value",
+            "storage-zarr.group.class-value",
             "check.group.base-class"
           ],
           "coverage": "undescribed",
@@ -1332,7 +1332,7 @@
       ],
       "format": "zarr",
       "line": 67,
-      "statement": "storage.zarr.group.class-value"
+      "statement": "storage-zarr.group.class-value"
     },
     {
       "docname": "specification/statements/storage/zarr",
@@ -1345,7 +1345,7 @@
         },
         {
           "breaks": [
-            "storage.zarr.group.class-value",
+            "storage-zarr.group.class-value",
             "check.group.base-class"
           ],
           "coverage": "undescribed",
@@ -1361,7 +1361,7 @@
       ],
       "format": "zarr",
       "line": 75,
-      "statement": "storage.zarr.group.class-value"
+      "statement": "storage-zarr.group.class-value"
     }
   ],
   "format-version": 1,
@@ -2446,7 +2446,7 @@
         "model.item.name"
       ]
     },
-    "storage.hdf4.field.units": {
+    "storage-hdf4.field.units": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "term",
@@ -2457,7 +2457,7 @@
         "content.field.units"
       ]
     },
-    "storage.hdf4.group.class": {
+    "storage-hdf4.group.class": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "term",
@@ -2470,7 +2470,7 @@
         "content.root.group"
       ]
     },
-    "storage.hdf4.item.kinds": {
+    "storage-hdf4.item.kinds": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "term",
@@ -2480,7 +2480,7 @@
           "url": "https://www.nexusformat.org/NIAC2007_Minutes.html#hdf4"
         }
       ],
-      "statement": "In an HDF4 file:  - The root group contains the vgroups and the SDSs that are in no other group. - Another group is a vgroup, in a place where it is not a link. - A field is a scientific data set (SDS), in a place where it is not a link. - An attribute of the root group is a global attribute of the file. - An attribute of another group is an attribute of its vgroup. - An attribute of a field is an attribute of its SDS. - A link is an object that :ref:`storage.hdf4.link.target` describes.  These objects are not items:  - an attribute that :ref:`storage.hdf4.item.properties` describes; - a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``, ``RIG0.0`` or ``RI0.0``; - a coordinate variable of the HDF4 library.",
+      "statement": "In an HDF4 file:  - The root group contains the vgroups and the SDSs that are in no other group. - Another group is a vgroup, in a place where it is not a link. - A field is a scientific data set (SDS), in a place where it is not a link. - An attribute of the root group is a global attribute of the file. - An attribute of another group is an attribute of its vgroup. - An attribute of a field is an attribute of its SDS. - A link is an object that :ref:`storage-hdf4.link.target` describes.  These objects are not items:  - an attribute that :ref:`storage-hdf4.item.properties` describes; - a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``, ``RIG0.0`` or ``RI0.0``; - a coordinate variable of the HDF4 library.",
       "status": "proposed",
       "uses": [
         "content.attribute.meaning",
@@ -2489,11 +2489,11 @@
         "content.item.kinds",
         "content.link.meaning",
         "content.root.group",
-        "storage.hdf4.item.properties",
-        "storage.hdf4.link.target"
+        "storage-hdf4.item.properties",
+        "storage-hdf4.link.target"
       ]
     },
-    "storage.hdf4.item.name": {
+    "storage-hdf4.item.name": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "term",
@@ -2506,7 +2506,7 @@
         "content.root.group"
       ]
     },
-    "storage.hdf4.item.properties": {
+    "storage-hdf4.item.properties": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "term",
@@ -2519,7 +2519,7 @@
         "content.item.properties"
       ]
     },
-    "storage.hdf4.link.target": {
+    "storage-hdf4.link.target": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "term",
@@ -2532,7 +2532,7 @@
         "content.link.target"
       ]
     },
-    "storage.hdf5.field.units": {
+    "storage-hdf5.field.units": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "term",
@@ -2543,11 +2543,11 @@
         "content.field.units"
       ]
     },
-    "storage.hdf5.group.class": {
+    "storage-hdf5.group.class": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "term",
-      "statement": "In an HDF5 file, the class of a group is the value of its HDF5 attribute ``NX_class``, except in these cases:  - A root group without this HDF5 attribute has the class :ref:`NXroot`. - Another group without this HDF5 attribute has no class. - A group with a value that :ref:`storage.hdf5.group.class-value` does not allow has a class that is not a base class.",
+      "statement": "In an HDF5 file, the class of a group is the value of its HDF5 attribute ``NX_class``, except in these cases:  - A root group without this HDF5 attribute has the class :ref:`NXroot`. - Another group without this HDF5 attribute has no class. - A group with a value that :ref:`storage-hdf5.group.class-value` does not allow has a class that is not a base class.",
       "status": "proposed",
       "uses": [
         "content.group.class-text",
@@ -2555,10 +2555,10 @@
         "content.item.value",
         "content.root.group",
         "model.class.base",
-        "storage.hdf5.group.class-value"
+        "storage-hdf5.group.class-value"
       ]
     },
-    "storage.hdf5.group.class-value": {
+    "storage-hdf5.group.class-value": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "rule",
@@ -2579,7 +2579,7 @@
         "content.item.value"
       ]
     },
-    "storage.hdf5.item.kinds": {
+    "storage-hdf5.item.kinds": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "term",
@@ -2589,17 +2589,17 @@
           "url": "https://www.nexusformat.org/NIAC2012.html#meeting-minutes"
         }
       ],
-      "statement": "In an HDF5 file:  - The root group is the HDF5 root group. - A group is an HDF5 group. - A field is an HDF5 dataset. - An attribute is an HDF5 attribute, except as :ref:`storage.hdf5.item.properties` says.",
+      "statement": "In an HDF5 file:  - The root group is the HDF5 root group. - A group is an HDF5 group. - A field is an HDF5 dataset. - An attribute is an HDF5 attribute, except as :ref:`storage-hdf5.item.properties` says.",
       "status": "proposed",
       "uses": [
         "content.attribute.meaning",
         "content.field.meaning",
         "content.group.meaning",
         "content.root.group",
-        "storage.hdf5.item.properties"
+        "storage-hdf5.item.properties"
       ]
     },
-    "storage.hdf5.item.properties": {
+    "storage-hdf5.item.properties": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "term",
@@ -2612,7 +2612,7 @@
         "content.item.properties"
       ]
     },
-    "storage.hdf5.link.target": {
+    "storage-hdf5.link.target": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "term",
@@ -2633,7 +2633,7 @@
         "content.link.target"
       ]
     },
-    "storage.xml.field.type": {
+    "storage-xml.field.type": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "term",
@@ -2645,7 +2645,7 @@
         "content.item.shape"
       ]
     },
-    "storage.xml.field.units": {
+    "storage-xml.field.units": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "term",
@@ -2656,7 +2656,7 @@
         "content.field.units"
       ]
     },
-    "storage.xml.group.class": {
+    "storage-xml.group.class": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "term",
@@ -2667,7 +2667,7 @@
         "content.group.meaning"
       ]
     },
-    "storage.xml.item.kinds": {
+    "storage-xml.item.kinds": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "term",
@@ -2677,7 +2677,7 @@
           "url": "https://www.nexusformat.org/NIAC2012.html#meeting-minutes"
         }
       ],
-      "statement": "In an XML file:  - The root group is the element ``NXroot``. - A link is an element ``NAPIlink`` in a group. - Another element in a group is a group if it has the XML attribute ``name``. - Another element in a group is a field if it does not have the XML attribute ``name``. - An attribute is an XML attribute of a group or a field, except as :ref:`storage.xml.item.properties` says.",
+      "statement": "In an XML file:  - The root group is the element ``NXroot``. - A link is an element ``NAPIlink`` in a group. - Another element in a group is a group if it has the XML attribute ``name``. - Another element in a group is a field if it does not have the XML attribute ``name``. - An attribute is an XML attribute of a group or a field, except as :ref:`storage-xml.item.properties` says.",
       "status": "proposed",
       "uses": [
         "content.attribute.meaning",
@@ -2685,10 +2685,10 @@
         "content.group.meaning",
         "content.link.meaning",
         "content.root.group",
-        "storage.xml.item.properties"
+        "storage-xml.item.properties"
       ]
     },
-    "storage.xml.item.name": {
+    "storage-xml.item.name": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "term",
@@ -2702,7 +2702,7 @@
         "content.root.group"
       ]
     },
-    "storage.xml.item.properties": {
+    "storage-xml.item.properties": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "term",
@@ -2715,7 +2715,7 @@
         "content.item.properties"
       ]
     },
-    "storage.xml.link.target": {
+    "storage-xml.link.target": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "term",
@@ -2728,7 +2728,7 @@
         "content.link.target"
       ]
     },
-    "storage.zarr.field.units": {
+    "storage-zarr.field.units": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "term",
@@ -2739,11 +2739,11 @@
         "content.field.units"
       ]
     },
-    "storage.zarr.group.class": {
+    "storage-zarr.group.class": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "term",
-      "statement": "In a Zarr hierarchy, the class of a group is the value of its user attribute ``NX_class``, except in these cases:  - A root group without this user attribute has the class :ref:`NXroot`. - Another group without this user attribute has no class. - A group with a value that :ref:`storage.zarr.group.class-value` does not allow has a class that is not a base class.",
+      "statement": "In a Zarr hierarchy, the class of a group is the value of its user attribute ``NX_class``, except in these cases:  - A root group without this user attribute has the class :ref:`NXroot`. - Another group without this user attribute has no class. - A group with a value that :ref:`storage-zarr.group.class-value` does not allow has a class that is not a base class.",
       "status": "proposed",
       "uses": [
         "content.group.class-text",
@@ -2751,10 +2751,10 @@
         "content.item.value",
         "content.root.group",
         "model.class.base",
-        "storage.zarr.group.class-value"
+        "storage-zarr.group.class-value"
       ]
     },
-    "storage.zarr.group.class-value": {
+    "storage-zarr.group.class-value": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "rule",
@@ -2771,21 +2771,21 @@
         "content.item.value"
       ]
     },
-    "storage.zarr.item.kinds": {
+    "storage-zarr.item.kinds": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "term",
-      "statement": "In a Zarr hierarchy:  - The root group is the root of the hierarchy. - A group is a Zarr group. - A field is a Zarr array. - An attribute is a user attribute of a Zarr group or a Zarr array, except as :ref:`storage.zarr.item.properties` says.",
+      "statement": "In a Zarr hierarchy:  - The root group is the root of the hierarchy. - A group is a Zarr group. - A field is a Zarr array. - An attribute is a user attribute of a Zarr group or a Zarr array, except as :ref:`storage-zarr.item.properties` says.",
       "status": "proposed",
       "uses": [
         "content.attribute.meaning",
         "content.field.meaning",
         "content.group.meaning",
         "content.root.group",
-        "storage.zarr.item.properties"
+        "storage-zarr.item.properties"
       ]
     },
-    "storage.zarr.item.properties": {
+    "storage-zarr.item.properties": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "term",
@@ -2798,7 +2798,7 @@
         "content.item.properties"
       ]
     },
-    "storage.zarr.link.target": {
+    "storage-zarr.link.target": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "term",

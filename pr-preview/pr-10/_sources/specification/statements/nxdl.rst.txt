@@ -1,8 +1,8 @@
-===========================================
-NXDL: how an NXDL file writes a NeXus class
-===========================================
+======================================================
+Area: ``nxdl`` (how an NXDL file writes a NeXus class)
+======================================================
 
-See :doc:`model` for what each part means.
+See the area :doc:`model <model>` for what each part means.
 
 .. term:: nxdl.class.file
 

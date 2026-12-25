@@ -1,6 +1,6 @@
-===============================================
-Storage: how each file format holds the content
-===============================================
+================================================================
+Area: ``storage-<format>`` (how a file format holds the content)
+================================================================
 
 How a file format holds the content. Each file format in which there are NeXus files has
 its own page:
@@ -16,14 +16,14 @@ its own page:
 What is a group, a field and an attribute?
 
 .. quote-statements::
-   storage.hdf5.item.kinds storage.hdf4.item.kinds
-   storage.xml.item.kinds storage.zarr.item.kinds
+   storage-hdf5.item.kinds storage-hdf4.item.kinds
+   storage-xml.item.kinds storage-zarr.item.kinds
 
 What is the class of a group?
 
 .. quote-statements::
-   storage.hdf5.group.class storage.hdf4.group.class
-   storage.xml.group.class storage.zarr.group.class
+   storage-hdf5.group.class storage-hdf4.group.class
+   storage-xml.group.class storage-zarr.group.class
 
 Some things are impossible in a format, so a file in that format cannot do them wrong.
 Examples:

@@ -34,7 +34,7 @@ If you are new here, read :doc:`guide/start` first.
    guide/start
 
 .. toctree::
-   :caption: The statements
+   :caption: The statements: one page for each area, and a list of all
    :maxdepth: 1
 
    statements/content
