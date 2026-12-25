@@ -30,8 +30,9 @@ Steps
 7. For a rule about data files, add an example that follows it and one that breaks it,
    with the expected result for each item: see :ref:`Specification-Examples`. Check that
    the statement is so exact that a few lines of code can give this result. If there can
-   be two answers, the statement is not ready. Write this code in ``dev_tools/nxspec``.
-   The tests use it to check the expected result of each example.
+   be two answers, the statement is not ready. Write this code in
+   ``dev_tools/nxspec/statements``, with the ID of the statement. The tests use it to
+   check the expected result of each example.
 8. Do not repeat or summarize a statement in other text: the text would not change with
    the statement. Refer to its ID, or show it with ``.. quote-statements:: <IDs>``.
 9. Search the ID in the NeXus Specification and in the XSD files, and update what
