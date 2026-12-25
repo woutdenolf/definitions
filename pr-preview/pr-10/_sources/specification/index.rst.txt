@@ -8,9 +8,10 @@ This chapter is a draft. It proposes exact rules for NeXus, and the terms that t
 rules use. Both are called *statements*. Each statement has an ID, so that a validator,
 an XSD file of NeXus or another document can cite it.
 
-A statement applies when the :ref:`NIAC <NIAC>` approves it. From then on, its ID and
-its meaning are permanent. Until then, its status is *proposed*: it does not apply, and
-its text and its ID can change.
+A statement applies from the first release of NeXus after the :ref:`NIAC <NIAC>`
+approved it. Until the NIAC approves it, its status is *proposed*. A later release can
+change or remove a statement, as it can a NeXus class: see
+:ref:`Specification-LifeCycle`.
 
 .. _Specification-Normative:
 

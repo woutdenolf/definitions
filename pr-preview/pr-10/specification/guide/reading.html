@@ -92,7 +92,7 @@
 <p id="specification-basicwords">The defined words need basic words, because terms cannot define each other in a circle. Most basic words are everyday words. These look like technical words, but they have no term on purpose: “array”, “contains”, “data”, “dimensions”, “directly”, “elements”, “file format”, “part”, “regular expression”, “release” and “text”.</p>
 <p>Each statement is in a box. The label at the top says if it is a rule or a term, and its status. The text under the label is the statement. Only this text is <a class="nx-term reference internal" href="../index.html#specification-normative"><span class="std std-ref">normative</span></a>. Open “Details” in the box to see:</p>
 <ul class="simple">
-<li><p><em>ID</em>: the heading of the statement. It is a hyperlink to the address to use when you cite the statement.</p></li>
+<li><p><em>ID</em>: the heading of the statement. It is a hyperlink to the address to use when you cite the statement. Also name the release of NeXus.</p></li>
 <li><p><em>Decision</em>: the hyperlink to the vote of the NIAC on this statement. A proposed statement has none.</p></li>
 <li><p><em>Related votes</em>: hyperlinks to votes and other decisions of the NIAC on the same subject. The statement can differ from them.</p></li>
 <li><p><em>Encoded by</em>: the parts of <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> or <code class="docutils literal notranslate"><span class="pre">nxdlTypes.xsd</span></code> that cite the statement.</p></li>
@@ -101,10 +101,10 @@
 </ul>
 <p>Each statement has a status:</p>
 <ul class="simple">
-<li><p><em class="nx-label" id="label-proposed">proposed</em>: the <a class="nx-term reference internal" href="../../niac.html#niac"><span class="std std-ref">NIAC</span></a> has not approved it. It does not apply. Its text and its ID can change, and it can disappear. If you cite it, also give the release of NeXus.</p></li>
-<li><p><em class="nx-label" id="label-decided">decided</em>: the NIAC has approved it. It applies, and its ID and its meaning do not change. If another text of NeXus disagrees, see <a class="nx-term reference internal" href="using.html#specification-using"><span class="std std-ref">Using and changing the statements</span></a>.</p></li>
-<li><p><em class="nx-label" id="label-withdrawn">withdrawn</em>: it was decided, but it no longer applies. Its ID is not used again.</p></li>
+<li><p><em class="nx-label" id="label-proposed">proposed</em>: it has no <em>Decision</em>, because the <a class="nx-term reference internal" href="../../niac.html#niac"><span class="std std-ref">NIAC</span></a> has not approved it. It does not apply.</p></li>
+<li><p><em class="nx-label" id="label-decided">decided</em>: it has a <em>Decision</em>, the vote with which the NIAC approved it. It applies, unless another text of NeXus disagrees: see <a class="nx-term reference internal" href="using.html#specification-using"><span class="std std-ref">Using and changing the statements</span></a>.</p></li>
 </ul>
+<p>This is the status in the release that you read. The status and the text can be different in another release: see <a class="nx-term reference internal" href="using.html#specification-lifecycle"><span class="std std-ref">How a statement changes over time</span></a>.</p>
 </section>
 <section id="how-to-read-an-example">
 <span id="specification-cases"></span><h2><span class="section-number">3.4.9.3. </span>How to read an example<a class="headerlink" href="#how-to-read-an-example" title="Link to this heading">¶</a></h2>

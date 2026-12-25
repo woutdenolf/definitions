@@ -62,8 +62,12 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>https://manual.nexusformat.org/specification/statements.html#content.group.class
 </pre></div>
 </div>
-<p>This address opens this page at the row of the statement. The ID in the row is a hyperlink to the statement on its own page, with its examples. The address stays the same if the statement moves to another page.</p>
-<p>All statements and examples are also in the file <a class="reference external" href="../rules.json">rules.json</a>. Its <code class="docutils literal notranslate"><span class="pre">format-version</span></code> changes when a program that reads the file must change.</p>
+<p>This address opens this page at the row of the statement. The ID in the row is a hyperlink to the statement on its own page, with its examples. The address stays the same if the statement moves to another page. It opens the newest text, so also <a class="nx-term reference internal" href="statements/content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> the release of NeXus that you cite: see <a class="nx-term reference internal" href="guide/using.html#specification-lifecycle"><span class="std std-ref">How a statement changes over time</span></a>.</p>
+<p>All statements and examples are also in the file <a class="reference external" href="../rules.json">rules.json</a>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">release</span></code> is the release of NeXus. The file on this website can also have changes that are made after that release.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">format-version</span></code> changes when a program that reads the file must change.</p></li>
+</ul>
 <section id="rules">
 <h2><span class="section-number">3.4.8.1. </span>Rules<a class="headerlink" href="#rules" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
@@ -1047,6 +1051,11 @@
 </tbody>
 </table>
 </section>
+<section id="removed-statements">
+<span id="specification-removed"></span><h2><span class="section-number">3.4.8.3. </span>Removed statements<a class="headerlink" href="#removed-statements" title="Link to this heading">¶</a></h2>
+<p>These IDs had a decided statement in an older release. No other subject gets one of these IDs. For each ID, this list gives the last release that has the statement, the vote, and the IDs that replace it, if there are any.</p>
+<p>None.</p>
+</section>
 </section>
 
 
@@ -1062,6 +1071,7 @@
 <li><a class="reference internal" href="#">3.4.8. All statements</a><ul>
 <li><a class="reference internal" href="#rules">3.4.8.1. Rules</a></li>
 <li><a class="reference internal" href="#terms">3.4.8.2. Terms</a></li>
+<li><a class="reference internal" href="#removed-statements">3.4.8.3. Removed statements</a></li>
 </ul>
 </li>
 </ul>

@@ -1331,6 +1331,7 @@
     }
   ],
   "format-version": 1,
+  "release": "v2026.01",
   "statements": {
     "check.attribute.described": {
       "docname": "specification/statements/check",

@@ -62,8 +62,8 @@ Which NeXus items can describe an item
       file is compared. The same file can also be compared with another release. This
       answers another question, for example: is the file also valid for a newer release?
 
-      A new statement thus never changes the result for a data file that names an older
-      release. If that release has no statements, only its NXDL files and its manual say
+      A new or changed statement thus never changes the result for a data file that names
+      an older release. If that release has no statements, only its NXDL files and its manual say
       what is valid.
 
       The value of ``NeXus_release`` can also be a commit between two releases, or a

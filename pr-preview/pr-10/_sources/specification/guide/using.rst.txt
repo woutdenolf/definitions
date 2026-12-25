@@ -18,10 +18,9 @@ Is a statement about NeXus true?
 You find             Then
 ==================== ===================================================================
 a decided statement  It is the answer, unless another text of NeXus disagrees (see
-                     the text after this table). Cite its ID.
-a proposed statement It is not decided. The other chapters and the NXDL files apply. Say
-                     that it is proposed, and cite its ID and the release of NeXus: the
-                     ID can change.
+                     the text after this table).
+a proposed statement It is not decided. The other chapters and the NXDL files apply. If
+                     you cite it, say that it is proposed.
 nothing              There is no statement for it. The other chapters and the NXDL
                      files apply. Do not conclude that it is allowed or forbidden. If
                      they are not clear, open an issue.
@@ -32,7 +31,7 @@ applies until the NIAC gives the statements on that topic precedence.
 
 To cite a statement in this manual, refer to its ID:
 ``:ref:`content.group.class``` gives :ref:`content.group.class`. Elsewhere, use its
-address in :ref:`Specification-List`.
+address in :ref:`Specification-List`, and name the release of NeXus.
 
 Add or change a statement
 #########################
@@ -42,8 +41,8 @@ Add or change a statement
    open an issue with an example file, these decisions and the possible answers.
 2. Check that it :ref:`needs a statement <Specification-NoStatement>`. Find the place,
    and look for statements on the same subject. Change one of them if you can, instead
-   of adding an exception somewhere else. If it is decided, only the NIAC can replace
-   it.
+   of adding an exception somewhere else. If it is decided, see
+   :ref:`Specification-LifeCycle`.
 3. Decide if it is a rule or a term. If a file can break it, it is a rule. If it
    says what a word means, or what a part of a file is, it is a term.
 4. Write a rule with one key word, in its first sentence. Start with the item that the
@@ -55,7 +54,8 @@ Add or change a statement
    defined meaning only, also outside the statements: it can become a hyperlink. Do not
    use another word for the same thing. If you need a new
    word, add a term, or add it to the :ref:`basic words <Specification-BasicWords>`.
-6. If you change a term, read each statement in its list "Used by".
+6. If you change a statement, also read the statements that use it, directly or through
+   other statements: see "Used by".
 7. Add an example that follows the rule and one that breaks it, with the expected result
    for each item: see :ref:`Specification-Cases`. Check that the statement is so exact
    that a few lines of code can give this result. If there can be two answers, the
@@ -68,6 +68,8 @@ Add or change a statement
    ``<statement>ID</statement>`` in ``<xs:appinfo>``.
 10. Run ``make test`` and ``make prepare html`` in your copy of the repository
     `nexusformat/definitions <https://github.com/nexusformat/definitions>`__.
+11. Open a pull request. A new statement can be merged as a proposed one. For the vote,
+    see :ref:`Specification-Vote`.
 
 The pages are in ``manual/source/specification`` in this repository, and the syntax is
 in ``dev_tools/ext/nxrules.py``. Example:
@@ -102,29 +104,107 @@ It has one or more line numbers. The first line of the example is 1.
 
 If a page becomes too long, split it, and keep the IDs.
 
-The ID and the status:
+Each statement can have hyperlinks to votes of the NIAC:
 
-- A proposed statement can change freely. You can also change its ID or remove it.
-- The ID and the meaning of a decided statement do not change. For another meaning, set
-  its status to ``withdrawn``, and add a statement with a new ID.
-- The ID of a withdrawn statement is never used again.
-- Only a decision of the NIAC sets the status to ``decided``. Then add the option
-  ``:decision:`` with a hyperlink to that vote. The `constitution of the NIAC
-  <https://www.nexusformat.org/NIAC.html#constitution>`__ says how it decides.
-- If the NIAC decided something about the subject of a statement before, add the option
-  ``:related-votes:`` with a hyperlink to each of these decisions. Do this also if the
-  statement differs from the decision.
+- ``:decision:`` has the vote on the present meaning. It makes the statement a decided
+  one.
+- ``:related-votes:`` has earlier decisions about the subject of the statement. Add them
+  also if the statement differs from the decision.
 - Write each hyperlink as the year, a few words about the decision, and the web address:
-  ``2020, types of links <https://...>``. Use the web address of the vote, which is often
-  a comment on GitHub. If the vote has none, use that of the meeting notes.
+  ``2020, types of links <https://...>``. Use the web address of the vote, which is
+  often a comment on GitHub. If the vote has none, use that of the meeting notes.
+
+.. _Specification-LifeCycle:
+
+How a statement changes over time
+#################################
+
+A statement belongs to a release of NeXus, as a NeXus class does. In one release, an ID
+has one text. In a later release, the same ID can have another text. So a citation is
+exact only with the release, for example "``content.group.class`` in v2026.01". A data
+file that names an older release is compared with the statements of that release: see
+:ref:`check.file.release`. The PDF manuals of older releases are in the directory
+`legacy_docs <https://github.com/nexusformat/definitions/tree/main/legacy_docs>`__.
+
+An ID names the subject of a statement, not its present meaning. What you can do depends
+on the status. If one of the statements is decided, use the last column:
+
+=========== ==================== =====================================================
+You want to A proposed statement A decided statement
+=========== ==================== =====================================================
+change it   You can.             Keep the ID. The NIAC must approve it, unless it is a
+                                 correction (see the text after this table).
+rename it   You can.             Only if its subject changes. Then remove it, and add a
+                                 statement with a new ID.
+split it    You can.             The part with the same subject keeps the ID. The other
+                                 parts get new IDs. The NIAC must approve it.
+merge two   You can.             Keep the ID of the one that has the subject of the
+                                 result, or use a new ID. Remove each old ID that you
+                                 do not keep. The NIAC must approve it.
+remove it   You can.             The NIAC must approve it. A replacement is not
+                                 necessary. Add the ID to
+                                 :ref:`Specification-Removed`. Do not use it for
+                                 another subject.
+restore it  You can.             If the subject is the same, use the old ID again, and
+                                 take it off the list. The NIAC must approve it.
+=========== ==================== =====================================================
+
+A *correction* of a decided statement keeps its meaning, for example a typing error. It
+needs no vote if no example gets another result, and if no member of the NIAC asks for a
+vote.
+
+A new meaning also changes the meaning of the statements that use this one. Their text
+and their ID can stay the same. Example: almost all statements use
+:ref:`content.item.value`, directly or through other statements. If you remove a
+statement, those that use it must change. To give a decided statement a new meaning, for
+example a stricter rule, or to remove, split or merge it:
+
+1. Change or remove the text in a pull request. Do not merge this before the vote.
+2. Read the statements in the list "Used by", then those in their lists "Used by", and
+   so on. Correct or remove each one that is no longer correct.
+3. Correct the examples whose expected result changes. For a new meaning, add an example
+   that shows the difference.
+4. Ask for a vote: see :ref:`Specification-Vote`.
+
+.. _Specification-Vote:
+
+How the NIAC approves statements
+################################
+
+Only a vote of the NIAC makes a proposed statement a decided one, or gives a decided
+statement a new meaning. The `constitution of the NIAC
+<https://www.nexusformat.org/NIAC.html#constitution>`__ says how it decides. Also a new
+rule can make data files invalid. So for each vote:
+
+1. Compare the file ``rules.json`` of the last release with the one of your copy:
+
+   .. code-block:: bash
+
+      python3 -m dev_tools statements <old rules.json> <new rules.json>
+
+   This lists the new, changed and removed statements, the statements that use them, and
+   the examples with another result. These examples show which data files become valid
+   or invalid.
+2. Put this list in the pull request. The vote is about the complete list, also about
+   the statements that use a changed one and keep their text.
+3. After the vote, put it in ``:decision:`` of each new or changed statement that the
+   NIAC approved, and in :ref:`Specification-Removed` for each removed one. The
+   statements that keep their text also keep their vote.
+4. Make the list again before you merge. Another pull request can have changed a
+   statement that yours uses. If the list is different, the NIAC must vote again.
+
+A new text applies from the next release. A rule that becomes stricter makes
+data files invalid that do not name a release, if they are compared with the new one.
+Many files do not name a release, so be careful with a stricter rule.
 
 Write for the whole of NeXus
 ############################
 
-The meaning of a decided statement cannot change, but it is possible to add a statement.
-Later, there can also be statements about links, required items, data types, units,
-shapes, plots, positions and other file formats. Before the NIAC decides, check that the
-statement stays correct with these statements:
+A new meaning of a decided statement can make data files invalid, and it changes the
+statements that use it. To add a statement is much easier. So write a statement that
+stays correct when others are added. Later, there can also be statements about links,
+required items, data types, units, shapes, plots, positions and other file formats.
+Before the NIAC decides, check that the statement stays correct with these statements:
 
 - *Kinds of items*: is the answer the same for groups, fields, attributes and links?
   Then write one statement with the subject ``item``. If the answer differs, or can
@@ -144,8 +224,7 @@ The build of the manual fails if:
 
 - two terms define the same word, or two statements have the same ID;
 - terms use each other in a circle;
-- a decided statement uses a statement that is not decided, or any statement uses a
-  withdrawn one;
+- a decided statement uses a proposed one;
 - a statement about a meaning depends on how a file is written: see
   :ref:`Specification-Levels`;
 - a rule that a file can break has no example that follows it, or none that breaks it.

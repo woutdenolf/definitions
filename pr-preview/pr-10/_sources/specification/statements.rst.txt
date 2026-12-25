@@ -13,10 +13,14 @@ tables: the address of this page, ``#`` and the ID. Example:
 
 This address opens this page at the row of the statement. The ID in the row is a
 hyperlink to the statement on its own page, with its examples. The address stays the
-same if the statement moves to another page.
+same if the statement moves to another page. It opens the newest text, so also name the
+release of NeXus that you cite: see :ref:`Specification-LifeCycle`.
 
-All statements and examples are also in the file `rules.json <../rules.json>`__. Its
-``format-version`` changes when a program that reads the file must change.
+All statements and examples are also in the file `rules.json <../rules.json>`__:
+
+- ``release`` is the release of NeXus. The file on this website can also have changes
+  that are made after that release.
+- ``format-version`` changes when a program that reads the file must change.
 
 Rules
 #####
@@ -27,3 +31,14 @@ Terms
 #####
 
 .. list-of-statements:: term
+
+.. _Specification-Removed:
+
+Removed statements
+##################
+
+These IDs had a decided statement in an older release. No other subject gets one of these
+IDs. For each ID, this list gives the last release that has the statement, the vote, and the IDs that
+replace it, if there are any.
+
+None.

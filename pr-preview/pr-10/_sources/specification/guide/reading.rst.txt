@@ -60,7 +60,7 @@ and its status. The text under the label is the statement. Only this text is
 :ref:`normative <Specification-Normative>`. Open "Details" in the box to see:
 
 - *ID*: the heading of the statement. It is a hyperlink to the address to use when you
-  cite the statement.
+  cite the statement. Also name the release of NeXus.
 - *Decision*: the hyperlink to the vote of the NIAC on this statement. A proposed
   statement has none.
 - *Related votes*: hyperlinks to votes and other decisions of the NIAC on the same
@@ -71,13 +71,13 @@ and its status. The text under the label is the statement. Only this text is
 
 Each statement has a status:
 
-- :label:`proposed`: the :ref:`NIAC <NIAC>` has not approved it. It does not apply. Its
-  text and its ID can change, and it can disappear. If you cite it, also give the
-  release of NeXus.
-- :label:`decided`: the NIAC has approved it. It applies, and its ID and its meaning do
-  not change. If another text of NeXus disagrees, see :ref:`Specification-Using`.
-- :label:`withdrawn`: it was decided, but it no longer applies. Its ID is not used
-  again.
+- :label:`proposed`: it has no *Decision*, because the :ref:`NIAC <NIAC>` has not
+  approved it. It does not apply.
+- :label:`decided`: it has a *Decision*, the vote with which the NIAC approved it. It
+  applies, unless another text of NeXus disagrees: see :ref:`Specification-Using`.
+
+This is the status in the release that you read. The status and the text can be different
+in another release: see :ref:`Specification-LifeCycle`.
 
 .. _Specification-Cases:
 
