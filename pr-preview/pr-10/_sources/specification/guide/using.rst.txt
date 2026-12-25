@@ -183,14 +183,14 @@ rule can make data files invalid. So for each vote:
 
       python3 -m dev_tools statements <old rules.json> <new rules.json>
 
-   This lists the new, changed and removed statements, the statements that use them, and
-   the examples with another result. These examples show which data files become valid
-   or invalid.
+   This lists the new, restored, changed and removed statements, the statements that use
+   them, and the examples with another result. These examples show which data files
+   become valid or invalid.
 2. Put this list in the pull request. The vote is about the complete list, also about
    the statements that use a changed one and keep their text.
-3. After the vote, put it in ``:decision:`` of each new or changed statement that the
-   NIAC approved. The statements that keep their text also keep their vote. Add each
-   removed statement to :ref:`Specification-Removed`:
+3. After the vote, put it in ``:decision:`` of each new, restored or changed statement
+   that the NIAC approved. The statements that keep their text also keep their vote. Add
+   each removed statement to :ref:`Specification-Removed`:
 
    .. code-block:: rst
 
