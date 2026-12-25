@@ -4,7 +4,9 @@
 Rules, terms and mappings
 =========================
 
-A :word:`statement, statements` has an ID and a status. There are three kinds:
+A :word:`statement, statements` has an ID and a status.
+
+There are three kinds:
 
 .. list-table::
    :header-rows: 1
@@ -27,7 +29,7 @@ A :word:`statement, statements` has an ID and a status. There are three kinds:
 Here is one of each. They are all about the class of a group:
 
 .. quote-statements::
-   content.group.class content.group.class-text storage-hdf5.group.class
+   content.group.class-presence content.group.class storage-hdf5.group.class
 
 Only a rule can be broken. Without the term, you do not know what the rule is about.
 Without the mapping, you do not know where to find the class in an HDF5 file.

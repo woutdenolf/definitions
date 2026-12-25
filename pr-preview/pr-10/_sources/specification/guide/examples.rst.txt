@@ -5,9 +5,9 @@ How to read the example of a statement
 ======================================
 
 A statement can have examples. They are in the box of the statement: see
-:ref:`content.group.class`, for example. Each example shows the content of a data file
-as text. In the box of a rule, the title says if the example follows this rule or breaks
-it.
+:ref:`content.group.class-presence`, for example. Each example shows the content of a
+data file as text. In the box of a rule, the title says if the example follows this rule
+or breaks it.
 
 Each line is one item. The items in a group, and the attributes of a group or field, are
 on the next lines, with more spaces at the start. The syntax is:

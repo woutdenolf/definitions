@@ -11,7 +11,7 @@ committee, the :ref:`NIAC <NIAC>`, decides what is in it.
 This part of the manual, with all its pages, is called the "NeXus Specification". It is
 a draft. It proposes exact *statements* about NeXus: what is correct (rules), what words
 mean (terms), and how files write this (mappings). Each statement has an ID, so that a
-validator, an XSD file of NeXus or another document can cite it.
+validator, an :ref:`XSD file <NXDL>` of NeXus or another document can cite it.
 
 A statement applies from the first release of NeXus after the NIAC approved it. Until
 the NIAC approves it, its status is *proposed*. A later release can change or remove a

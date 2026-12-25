@@ -31,7 +31,7 @@ Steps
    with the expected result for each item: see :ref:`Specification-Examples`. Check that
    the statement is so exact that a few lines of code can give this result. If there can
    be two answers, the statement is not ready. Write this code in
-   ``dev_tools/tests/test_rule_examples.py``, which checks the expected result of each
+   ``dev_tools/tests/test_nxspec_examples.py``, which checks the expected result of each
    example.
 8. Do not repeat or summarize a statement in other text: the text would not change with
    the statement. Refer to its ID, or show it with ``.. quote-statements:: <IDs>``.
@@ -78,10 +78,16 @@ seem possible:
 6. ``model`` or ``check``? What a NeXus class can *say* is ``model``. What follows for
    a data file is ``check``.
 
-If an aspect in the table fits, use it. Write a word from NeXus or NXDL in the same way:
-``minOccurs`` becomes ``min-occurs``, and ``depends_on`` becomes ``depends-on``. The
-build of the manual fails for an ID that does not fit this regular expression. Spaces
-and new lines in it have no meaning:
+If the statement says what the subject itself is, leave out the aspect. Otherwise:
+
+- If an aspect in the table fits, use it. If not, choose a new one.
+- If a term and a rule are about the same aspect, the rule adds a word to it. Example:
+  the term :ref:`content.group.class` and the rule :ref:`content.group.class-presence`.
+- Write a word from NeXus or NXDL in the same way: ``minOccurs`` becomes ``min-occurs``,
+  and ``depends_on`` becomes ``depends-on``.
+
+The build of the manual fails for an ID that does not fit this regular expression.
+Spaces and new lines in it have no meaning:
 
 .. id-format::
 
@@ -131,7 +137,7 @@ in ``dev_tools/ext/nxspec/__init__.py``. Example:
 
 .. code-block:: rst
 
-   .. rule:: content.group.class
+   .. rule:: content.group.class-presence
 
       <the statement>
 
@@ -148,7 +154,7 @@ in ``dev_tools/ext/nxspec/__init__.py``. Example:
       .. example::
 
          entry:NXentry
-           other  # undescribed, content.group.class
+           other  # undescribed, content.group.class-presence
 
 In an example, you can leave out the result of an item that is described and breaks no
 rule. The manual shows it. The web page highlights the lines to which the statement

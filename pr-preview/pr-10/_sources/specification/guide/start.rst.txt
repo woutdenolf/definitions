@@ -46,7 +46,7 @@ The items in a group are on the next lines, with more spaces at the start.
        my_value = 5  # undescribed, check.field.described
      monitor:NXmonitr  # undescribed, check.group.base-class
        mode = "timer"  # ignored
-     other  # undescribed, content.group.class
+     other  # undescribed, content.group.class-presence
 
 The result
 ##########
@@ -65,7 +65,7 @@ These are the rules:
 
 .. quote-statements::
    check.attribute.described check.field.described check.group.base-class
-   content.group.class
+   content.group.class-presence
 
 The key word of the rule, such as MUST or SHOULD, says if the item is invalid or only
 not recommended:

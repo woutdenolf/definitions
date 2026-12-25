@@ -7,7 +7,7 @@ What a data file can hold, in any file format.
 Terms
 #####
 
-.. term:: content.file.meaning
+.. term:: content.file
    :words: data file, data files
    :link-once:
 
@@ -17,13 +17,13 @@ Terms
 
       Example: a Zarr hierarchy can be a directory with many files. It is one data file.
 
-.. term:: content.group.meaning
+.. term:: content.group
    :words: group, groups
    :link-once:
 
    A group is a part of a data file that can contain other parts. It has no value.
 
-.. term:: content.field.meaning
+.. term:: content.field
    :words: field, fields
    :link-once:
 
@@ -32,14 +32,14 @@ Terms
    - it has a value;
    - a group directly contains it.
 
-.. term:: content.attribute.meaning
+.. term:: content.attribute
    :words: attribute, attributes
    :link-once:
 
    An attribute is a name with a value that is attached to one group or one field. It
    has no attributes itself.
 
-.. term:: content.link.meaning
+.. term:: content.link
    :related-votes:
       2020, types of links
       <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
@@ -113,7 +113,7 @@ Terms
       The content does not depend on the file format: it stays the same when the file is
       converted to another file format.
 
-.. term:: content.item.kinds
+.. term:: content.item
    :words: item, items
 
    An item is a group, a field, an attribute or a link in a data file.
@@ -138,7 +138,7 @@ Terms
       ``default``. The test: without a property, you cannot identify the item or read
       its value.
 
-.. term:: content.root.group
+.. term:: content.root
    :words: root group
 
    The root group is the one group that is not in another group.
@@ -175,7 +175,7 @@ Terms
 Groups
 ######
 
-.. term:: content.group.class-text
+.. term:: content.group.class
    :words: class, classes
 
    The class of a group is a text that is meant to say what the group contains. Any text
@@ -187,7 +187,7 @@ Groups
       :ref:`check.group.base-class` says that it is invalid. What NeXus says about
       ``NXsample`` is a NeXus class.
 
-.. rule:: content.group.class
+.. rule:: content.group.class-presence
 
    A group below the root group SHOULD have a class.
 
@@ -202,7 +202,7 @@ Groups
    .. example::
 
       entry:NXentry
-        my_notes  # undescribed, content.group.class
+        my_notes  # undescribed, content.group.class-presence
           temperature = 20  # ignored
           scan:NXdata  # ignored
 

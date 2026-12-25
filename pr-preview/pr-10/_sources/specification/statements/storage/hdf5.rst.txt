@@ -5,7 +5,7 @@ Area: ``storage-hdf5`` (how HDF5 holds the content)
 These statements restate and complete the chapter :ref:`Fileformat`. That chapter calls
 itself a guide. The proposal is that it becomes a part of the NeXus standard.
 
-.. term:: storage-hdf5.file.meaning
+.. term:: storage-hdf5.file
    :words: HDF5 file, HDF5 files
    :link-once:
 
@@ -16,7 +16,7 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
       The `HDF5 documentation <https://support.hdfgroup.org/documentation/hdf5/latest/>`__
       describes this format.
 
-.. mapping:: storage-hdf5.item.kinds
+.. mapping:: storage-hdf5.item
    :related-votes:
       2012, file formats
       <https://www.nexusformat.org/NIAC2012.html#meeting-minutes>
@@ -99,8 +99,3 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
       entry:NXentry
         data  # undescribed, storage-hdf5.group.class-value, check.group.base-class
           @NX_class = 5
-
-Not decided here
-################
-
-- how an HDF5 file holds a link.

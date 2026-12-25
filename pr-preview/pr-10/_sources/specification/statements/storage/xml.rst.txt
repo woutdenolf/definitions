@@ -6,7 +6,7 @@ There are data files in XML that use NeXus. These statements say what is in them
 of these files were written with the :ref:`NeXus API <NAPI>`, which is no longer
 maintained.
 
-.. term:: storage-xml.file.meaning
+.. term:: storage-xml.file
    :words: XML file, XML files
    :link-once:
 
@@ -17,7 +17,7 @@ maintained.
       The `XML standard <https://www.w3.org/TR/xml/>`__ describes this format. An NXDL file
       also uses XML, but it is not a data file.
 
-.. mapping:: storage-xml.item.kinds
+.. mapping:: storage-xml.item
    :related-votes:
       2012, file formats
       <https://www.nexusformat.org/NIAC2012.html#meeting-minutes>
@@ -72,14 +72,6 @@ maintained.
 
    In an XML file, the XML attribute ``NAPItype`` of a field holds its data type and its
    shape.
-
-Not decided here
-################
-
-- the XML attribute ``napimount``, which makes a link to another file;
-- the data type of an attribute, such as ``NX_INT32:1``;
-- the elements ``columns`` and ``row``, which hold a table;
-- the XML attribute ``type``, which some older files have instead of ``NAPItype``.
 
 Example
 #######

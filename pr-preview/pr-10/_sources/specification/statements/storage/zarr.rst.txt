@@ -2,7 +2,7 @@
 Area: ``storage-zarr`` (how Zarr holds the content)
 ===================================================
 
-.. term:: storage-zarr.file.meaning
+.. term:: storage-zarr.file
    :words: Zarr hierarchy, Zarr hierarchies
    :link-once:
 
@@ -14,7 +14,7 @@ Area: ``storage-zarr`` (how Zarr holds the content)
       describe these formats. In Zarr, a "store" is the place that holds a hierarchy,
       such as a directory.
 
-.. mapping:: storage-zarr.item.kinds
+.. mapping:: storage-zarr.item
 
    In a Zarr hierarchy:
 
@@ -49,8 +49,9 @@ Area: ``storage-zarr`` (how Zarr holds the content)
 
    .. explanation::
 
-      A group or field with this user attribute is not always a link: the target itself
-      can also have it.
+      The Zarr formats have no links, and no statement says how a Zarr hierarchy holds
+      one. A group or field with this user attribute is not always a link: the target
+      itself can also have it.
 
 .. rule:: storage-zarr.group.class-value
    :related-votes:
@@ -86,9 +87,3 @@ Area: ``storage-zarr`` (how Zarr holds the content)
       entry:NXentry
         data  # undescribed, storage-zarr.group.class-value, check.group.base-class
           @NX_class = {"name": "NXdata"}
-
-Not decided here
-################
-
-- how a Zarr hierarchy holds a link. The Zarr formats have no links. The user
-  attribute ``target`` is reserved for this.

@@ -4,8 +4,10 @@
 How to read a statement ID
 ==========================
 
-The ID of a statement has three parts, with a dot between them:
-``area.subject.aspect``. This table shows them for :ref:`content.group.class`:
+The :word:`ID, IDs` of a statement is a short text with which you can cite it. It says
+what the statement is about, in the form ``area.subject.aspect``.
+
+This table shows the parts of :ref:`content.group.class`:
 
 ========================== ========================================== =========== ==========================
 Part                       It says                                    Example     Meaning of the example
@@ -15,8 +17,12 @@ Part                       It says                                    Example   
 :word:`aspect, aspects`    what the statement tells about the subject ``class``   the class of a group
 ========================== ========================================== =========== ==========================
 
-An ID has exactly three parts. Only the dots separate them: a part has only lower-case
-letters, digits and hyphens.
+If the statement says what the subject itself is, the ID has no aspect:
+:ref:`content.group` says what a group is, and :ref:`storage-hdf5.item` says what the
+items are in an HDF5 file.
+
+Only the dots separate the parts: a part has only lower-case letters, digits and
+hyphens.
 
 Areas
 #####
@@ -59,7 +65,7 @@ The area gives the level and the page of the statement:
 Subjects
 ########
 
-The last three subjects are the steps of the check in the area :doc:`check
+The last three subjects are what the steps of the check find, in the area :doc:`check
 <../statements/check>`:
 
 =================== =========================================== ===================================
@@ -74,18 +80,15 @@ Subject             The statement is about                      In the areas
 :label:`field`      fields                                      all, except ``convention``
 :label:`attribute`  attributes                                  all, except ``convention``
 :label:`link`       links                                       all, except ``convention``
-:label:`coverage`   the step of the check that finds the        ``check``
-                    coverage
-:label:`position`   the step of the check that finds the NeXus  ``check``
-                    items for an item
-:label:`validity`   the step of the check that finds the        ``check``
-                    validity
+:label:`coverage`   the coverage of an item                     ``check``
+:label:`position`   the NeXus items that can describe an item   ``check``
+:label:`validity`   the validity of an item or a file           ``check``
 =================== =========================================== ===================================
 
-In ``content``, ``check`` and the areas of the file formats, the subject is in a data
-file. In ``convention``, it is a NeXus class in lower case, such as ``nxdata``, or a
-shared convention, such as ``default``. In ``model`` and ``nxdl``, it is in a NeXus
-class: ``group`` is a NeXus group.
+In ``content``, ``check`` and the areas of the file formats, the subjects ``file`` to
+``link`` are a data file or a part of it. In ``convention``, the subject is a NeXus class
+in lower case, such as ``nxdata``, or a shared convention, such as ``default``. In
+``model`` and ``nxdl``, it is in a NeXus class: ``group`` is a NeXus group.
 
 Aspects
 #######
@@ -103,13 +106,10 @@ Aspect                 The statement is about
 :label:`.described`    when an item is described, or if it must or should be
 :label:`.file`         a file as a whole
 :label:`.ignore`       what a base class can ignore
-:label:`.kinds`        the different kinds, such as group, field, attribute and link
-:label:`.meaning`      the meaning of the word
 :label:`.name`         the name
 :label:`.name-length`  the length of a name
 :label:`.name-pattern` the characters in a name
 :label:`.properties`   the properties, and how a file stores them
 :label:`.target`       the target of a link
 :label:`.units`        the units of a field
-:label:`.values`       the possible results
 ====================== =================================================================

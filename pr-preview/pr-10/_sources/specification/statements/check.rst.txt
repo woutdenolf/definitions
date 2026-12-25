@@ -220,7 +220,7 @@ Which NeXus items can describe an item
 Coverage
 ########
 
-.. term:: check.coverage.values
+.. term:: check.coverage
    :words: coverage
 
    The coverage of an item is ignored, described or undescribed.
@@ -267,7 +267,7 @@ Coverage
           axes:NXtransformations
             beam:NXbeam  # ignored
               distance = 2.5  # ignored
-        other  # undescribed, content.group.class
+        other  # undescribed, content.group.class-presence
           x = 1  # ignored
 
 .. term:: check.coverage.described
@@ -293,7 +293,7 @@ Coverage
 Validity
 ########
 
-.. term:: check.validity.values
+.. term:: check.validity
    :words: validity
 
    The validity of a judged item is invalid, valid but not recommended, or valid. An
@@ -450,10 +450,3 @@ Rules
 
       entry:NXentry
         @my_note = "test"  # undescribed, check.attribute.described
-
-Not decided here
-################
-
-- if a value of the attribute ``NeXus_release`` that does not name a release is invalid;
-- what follows if the attribute ``version`` of the field ``definition`` is not the
-  version of the application definition in the applicable release.

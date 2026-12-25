@@ -60,7 +60,7 @@ This rule has a word of each of the first four kinds:
 ================ ======================= ==============================================
 In the rule      Kind                    Its meaning
 ================ ======================= ==============================================
-"group"          defined word            in the term :ref:`content.group.meaning`
+"group"          defined word            in the term :ref:`content.group`
 "MUST"           key word                it is required, without exceptions
 "HDF5 attribute" word of a file format   in the documentation of HDF5
 "array"          basic word              as in normal English

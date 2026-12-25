@@ -17,7 +17,7 @@ file writes it.
       in a data file has a "name". Example: :ref:`NXdata` has a NeXus item with
       the NeXus name ``DATA``. It allows an item with the name ``counts``.
 
-.. term:: model.class.definition
+.. term:: model.class
    :related-votes:
       2024, inheritance of base classes
       <https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900>
@@ -64,7 +64,7 @@ file writes it.
 
    An application definition is a NeXus definition with the category application.
 
-.. term:: model.item.kinds
+.. term:: model.item
    :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links, type, NeXus target
 
    A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus

@@ -11,9 +11,10 @@ data file names an older release, the statements of that release apply: see
 :ref:`check.file.release`. The PDF manuals of older releases are in the directory
 `legacy_docs <https://github.com/nexusformat/definitions/tree/main/legacy_docs>`__.
 
-An ID names the :word:`topic, topics` of a statement with an area, a subject and an
-aspect. The meaning of the statement can change while the topic stays the same. What you
-can do depends on the status. If one of the statements is decided, use the last column:
+An ID names the :word:`topic, topics` of a statement with an area, a subject and, in
+most IDs, an aspect. The meaning of the statement can change while the topic stays the
+same. What you can do depends on the status. If one of the statements is decided, use
+the last column:
 
 =========== ==================== =====================================================
 You want to A proposed statement A decided statement

@@ -16,8 +16,8 @@ its own page:
 What is a group, a field and an attribute?
 
 .. quote-statements::
-   storage-hdf5.item.kinds storage-hdf4.item.kinds
-   storage-xml.item.kinds storage-zarr.item.kinds
+   storage-hdf5.item storage-hdf4.item
+   storage-xml.item storage-zarr.item
 
 What is the class of a group?
 

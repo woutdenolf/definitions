@@ -10,7 +10,7 @@ They also restate and complete the chapter :ref:`Fileformat`. That chapter says 
 HDF4 does not support attributes of a group. HDF4 supports them, and there are data
 files that have them.
 
-.. term:: storage-hdf4.file.meaning
+.. term:: storage-hdf4.file
    :words: HDF4 file, HDF4 files
    :link-once:
 
@@ -21,7 +21,7 @@ files that have them.
       The `HDF documentation <https://support.hdfgroup.org/documentation/>`__ describes
       this format.
 
-.. mapping:: storage-hdf4.item.kinds
+.. mapping:: storage-hdf4.item
    :related-votes:
       2007, HDF4
       <https://www.nexusformat.org/NIAC2007_Minutes.html#hdf4>
@@ -80,6 +80,10 @@ files that have them.
    numbers in its HDF4 attribute ``NAPIlink`` are the tag and the reference number of
    the target.
 
+   .. explanation::
+
+      This does not say what the name and the target of the link are in the third case.
+
 .. mapping:: storage-hdf4.item.properties
 
    An HDF4 attribute that holds a property of an item is not an attribute of the
@@ -88,10 +92,3 @@ files that have them.
 .. mapping:: storage-hdf4.field.units
 
    In an HDF4 file, the HDF4 attribute ``units`` of a field holds its units.
-
-Not decided here
-################
-
-- the HDF4 attribute ``napimount``, which makes a link to another file;
-- the name and the target of a link, if the link is a vgroup or an SDS that is in more
-  than one group.

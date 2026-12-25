@@ -4,7 +4,7 @@ Area: ``nxdl`` (how an NXDL file writes a NeXus class)
 
 See the area :doc:`model <model>` for what each part means.
 
-.. term:: nxdl.file.meaning
+.. term:: nxdl.file
    :words: NXDL, NXDL file, NXDL files
    :link-once:
 
@@ -31,7 +31,7 @@ See the area :doc:`model <model>` for what each part means.
       A NeXus definition in the folder ``contributed_definitions`` is thus a base class
       or an application definition, like the others.
 
-.. mapping:: nxdl.item.kinds
+.. mapping:: nxdl.item
 
    In an NXDL file, each XML element ``group``, ``field``, ``attribute`` or ``link`` is
    a NeXus item. It contains the NeXus items in its XML element. These XML attributes
@@ -97,8 +97,3 @@ See the area :doc:`model <model>` for what each part means.
    - It ignores extra groups if ``ignoreExtraGroups`` is true.
    - It ignores extra fields if ``ignoreExtraFields`` is true.
    - It ignores extra attributes if ``ignoreExtraAttributes`` is true.
-
-Not decided here
-################
-
-- how to read the path in ``target`` of a ``link``.
