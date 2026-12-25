@@ -67,8 +67,9 @@ What one NeXus class says, and the conventions that NeXus classes share.
       to the data. If not, the data to plot is in any ``NXdata`` in it: see
       :ref:`Data Rules <Find-Plottable-Data-v3>`.
 
-      The steps can go through ignored groups and through links to groups. The last group is still judged, because
-      ``default`` leads to it: see :ref:`check.item.default-path`.
+      The steps can go through ignored groups and through links to groups. The last
+      group is still judged, because ``default`` leads to it: see
+      :ref:`check.item.default-path`.
 
       This rule does not say if the ``NXdata`` can be plotted, for example if it has the
       attribute ``signal``.

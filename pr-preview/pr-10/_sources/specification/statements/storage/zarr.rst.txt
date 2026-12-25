@@ -63,6 +63,7 @@ Area: ``storage-zarr`` (how Zarr holds the content)
 .. mapping:: storage-zarr.item.properties
 
    A user attribute that holds a property of an item is not an attribute of the content.
+   The user attribute ``target`` is never one, also if the group or field is not a link.
 
 .. mapping:: storage-zarr.field.units
 

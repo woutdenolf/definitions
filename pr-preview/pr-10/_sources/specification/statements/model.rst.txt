@@ -31,7 +31,7 @@ file writes it.
    - a category, which is base or application.
 
    It can extend one other NeXus definition, which means that it adds to what the other
-   one says.
+   one says, or replaces parts of it.
 
 .. rule:: model.class.name-prefix
    :related-votes:
@@ -68,8 +68,8 @@ file writes it.
    :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links, type, NeXus target
 
    A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus
-   definition contains it, directly or in another NeXus item. Two kinds of NeXus items
-   have their own word:
+   definition contains it, directly or in another NeXus item. The NeXus items for groups
+   and those for links have their own word:
 
    - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of
      a NeXus class.
@@ -189,11 +189,11 @@ file writes it.
 
    An item is declared if a candidate matches it. If not, it is extra.
 
-   A base class that says all of these ignores everything below the group. The NeXus
-   definition of such a base class itself contains no NeXus items, but it can extend a
-   NeXus definition that does.
+   A base class that says all of these contains no NeXus items. It can extend a NeXus
+   definition that contains NeXus items.
 
-   A NeXus definition that extends the base class does not inherit this.
+   If a NeXus definition extends a base class, it does not inherit what this base class
+   ignores.
 
    .. explanation::
 

@@ -48,8 +48,8 @@ The rules
 #########
 
 These are all rules that an item can break, in the release of this manual. For another
-release, use its own manual. If that manual has no rules, use the NXDL files of that
-release.
+release, use its own manual. If that manual has no such rules, the rest of its text and
+the NXDL files of that release say what is valid.
 
 .. list-of-rules::
 
@@ -69,9 +69,9 @@ What the result says
 A valid file breaks no rule with MUST or MUST NOT. That does not make it a complete or a
 useful file:
 
-- It can use little or nothing of NeXus. For example, a file can be a valid file if no
-  group below the root group has a class: these groups are only not recommended, and
-  what is in them is ignored.
+- It can use little or nothing of NeXus. For example, a file can be a valid file if only
+  the root group has a class: the other groups are only not recommended, and what is in
+  them is ignored.
 - The rules do not say what the NXDL files require, such as an item that must exist.
   To find what is required in a group, read the NXDL file of its class. If the field
   ``definition`` gives an application definition, also read that NXDL file.

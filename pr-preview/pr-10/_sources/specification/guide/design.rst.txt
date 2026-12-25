@@ -90,7 +90,7 @@ Two choices are about the tools of this manual:
 
 - ``nxdl.xsd`` **cites the statements that it encodes.**
 
-  - *Considered instead:* generate ``nxdl.xsd`` from another source. NeXus must then
+  - *Considered instead:* generate ``nxdl.xsd`` from another source. The NIAC must then
     choose a language for that source, and maintain the program that generates the file.
     For example, `LinkML <https://linkml.io>`__ generates files in many languages, but
     not in XSD.
@@ -98,7 +98,7 @@ Two choices are about the tools of this manual:
 - **The manual has its own Sphinx extension.**
 
   - *Considered instead:* `sphinx-needs <https://sphinx-needs.readthedocs.io>`__, which
-    has IDs, a status and an export. NeXus must then still maintain the code for the
+    has IDs, a status and an export. The NIAC must then still maintain the code for the
     defined words and the examples, and also follow the changes of sphinx-needs.
 
 Languages that a program can run
@@ -134,7 +134,7 @@ Describe data files, instead of NXDL
 
 *Why not now:* a general validator could then check data files. But to convert the NeXus
 definitions, you must first know exactly what they mean for a data file, and this is
-what the statements say. If NeXus makes this choice later, only the statements about
+what the statements say. If the NIAC makes this choice later, only the statements about
 NXDL change.
 
 Add an expression to a rule
@@ -148,6 +148,6 @@ Add an expression to a rule
   expressions. It also generates parts of its text from the same source, so that the two
   agree.
 
-*Why not now:* NeXus must first choose a language that can also express the coverage,
+*Why not now:* the NIAC must first choose a language that can also express the coverage,
 which depends on all NeXus items that can describe an item. Each rule already has an ID,
 a text and examples, so an expression can be added later.

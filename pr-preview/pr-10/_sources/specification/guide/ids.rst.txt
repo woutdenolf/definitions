@@ -73,7 +73,7 @@ Subject             The statement is about                      In the areas
 =================== =========================================== ===================================
 :label:`file`       the whole file                              all, except ``model`` and
                                                                 ``convention``
-:label:`root`       the root group                              ``content``, ``storage``, ``check``
+:label:`root`       the root group                              ``content``, ``storage``
 :label:`class`      a whole NeXus class                         ``model``, ``nxdl``
 :label:`item`       more than one kind of item                  all, except ``convention``
 :label:`group`      groups                                      all, except ``convention``

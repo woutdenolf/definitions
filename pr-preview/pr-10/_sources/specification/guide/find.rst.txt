@@ -14,8 +14,7 @@ Find out if a statement about NeXus is true
 ==================== ===================================================================
 You find             Then
 ==================== ===================================================================
-a decided statement  It is the answer, unless another text of NeXus disagrees (see
-                     the text after this table).
+a decided statement  It is the answer.
 a proposed statement It is not decided. The other chapters and the NXDL files apply. If
                      you cite it, say that it is proposed.
 nothing              There is no statement for it. The other chapters and the NXDL
@@ -23,8 +22,9 @@ nothing              There is no statement for it. The other chapters and the NX
                      they are not clear, open an issue.
 ==================== ===================================================================
 
-If a decided statement and another text of NeXus disagree, open an issue. The other text
-applies until the NIAC gives the statements on that topic precedence.
+From the release in which it applies, a decided statement replaces the other texts of
+NeXus about the same thing. If a text in the same release disagrees with it, that text is
+a mistake: open an issue. For an older release, the texts of that release apply.
 
 To cite a statement in this manual, refer to its ID: ``:ref:`content.group.class```
 gives :ref:`content.group.class`. Elsewhere, use its address in

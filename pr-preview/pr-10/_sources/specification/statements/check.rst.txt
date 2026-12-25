@@ -22,8 +22,8 @@ Paths
 
    The kind of an item or a NeXus item is group, field or attribute. For links:
 
-   - A link counts as an item with its own name.
-   - The kind and the other properties of a link are those of its target.
+   - A link counts as an item with its own name and the other properties of its target.
+   - The kind of a link is that of its target.
    - A link without an existing target has no kind.
    - The kind and the type of a NeXus link are those of its NeXus target.
    - A NeXus link without an existing NeXus target has no kind.
@@ -44,13 +44,18 @@ Paths
 .. term:: check.item.path
    :words: path, paths
 
-   A path is a series of items that starts with the root group. The next item after each
-   item is one of these:
+   A path is a series of items that starts with the root group. What comes next after
+   each item is one of these:
 
    - after a group: an item that the group directly contains, or an attribute of the
      group;
    - after a field: an attribute of the field;
-   - after a link: an item that can come after its target.
+   - after a link: an item that can come after its target;
+   - after an attribute ``default`` for which :ref:`convention.default.last-group` is
+     true: all groups in the steps of that rule, in the order of the steps.
+
+   A path does not end between these groups. After the last one, it can continue as after
+   each group.
 
    Only the first item of a path counts as the root group, also if a link has the root
    group as its target.
@@ -197,7 +202,7 @@ Which NeXus items can describe an item
    - the field ``definition`` is missing;
    - there is no application definition for which both conditions above are true.
 
-.. term:: check.root.class
+.. term:: check.group.comparison-class
    :words: comparison class
 
    The comparison class of a group is:
@@ -503,7 +508,8 @@ Rules
 
 .. rule:: check.group.base-class
 
-   A group below the root group that has a class MUST have a class that is a base class.
+   A group that has a class and is not the root group MUST have a class that is a base
+   class.
 
    .. example::
       :highlight: 2
@@ -520,7 +526,7 @@ Rules
 
    A group MUST be described if all of these are true:
 
-   - it is below the root group;
+   - it is not the root group;
    - it has a name;
    - its class is a base class.
 

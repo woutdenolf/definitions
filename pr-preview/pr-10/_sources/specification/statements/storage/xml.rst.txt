@@ -59,6 +59,7 @@ maintained.
    These XML attributes are not attributes of the content:
 
    - an XML attribute that holds a property of an item;
+   - the XML attribute ``target``, also if the group or field is not a link;
    - an XML attribute that declares an XML namespace;
    - an XML attribute that uses an XML namespace;
    - the XML attribute ``NX_class``, which has no effect.

@@ -32,8 +32,8 @@ Terms
 .. term:: content.attribute
    :words: attribute, attributes
 
-   An attribute is a name with a value that is attached to one group or one field. It
-   has no attributes itself.
+   An attribute is a part of a data file that is attached to one group or one field. It
+   has a value, and it has no attributes itself.
 
 .. term:: content.link
    :related-votes:
@@ -103,8 +103,8 @@ Terms
 
    .. explanation::
 
-      The content does not depend on the file format: it stays the same when the file is
-      converted to another file format.
+      The content does not depend on the file format: files in different file formats
+      can have the same content.
 
 .. term:: content.item
    :words: item, items
@@ -182,7 +182,7 @@ Groups
 
 .. rule:: content.group.class-presence
 
-   A group below the root group SHOULD have a class.
+   A group that is not the root group SHOULD have a class.
 
    .. example::
       :highlight: 2
@@ -204,13 +204,13 @@ Names of items
 
 .. rule:: content.item.name-presence
 
-   An item below the root group SHOULD have a name.
+   An item that is not the root group SHOULD have a name.
 
    .. explanation::
 
-      The :doc:`storage <storage/index>` statements give a name to each item below the
-      root group. This rule is thus for a file format that they do not describe. An
-      empty name is a name: it breaks :ref:`content.item.name-pattern`, not this rule.
+      An item without a name is rare: many file formats, such as HDF5, cannot store one.
+      An empty name is a name: it breaks :ref:`content.item.name-pattern`, not this
+      rule.
 
    .. example::
       :highlight: 2, 3, 4
@@ -233,8 +233,8 @@ Names of items
       2020, names of groups and fields
       <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
 
-   An item below the root group that has a name MUST have a name that fits the regular
-   expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
+   An item that has a name and is not the root group MUST have a name that fits the
+   regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
 
    .. explanation::
 
@@ -266,7 +266,7 @@ Names of items
 
 .. rule:: content.item.name-length
 
-   An item below the root group that has a name SHOULD have a name of at most 63
+   An item that has a name and is not the root group SHOULD have a name of at most 63
    characters.
 
    .. explanation::
@@ -333,9 +333,9 @@ Links
 
       Links that only point to each other have no target.
 
-      A link without an existing target has no kind: see :ref:`check.item.kind`. It is
-      thus not an extra group or an extra field, and it is also invalid in a group that
-      ignores these, such as an :ref:`NXdata`.
+      A link without an existing target has no kind: see :ref:`check.item.kind`. A group
+      that ignores extra fields but not extra groups, such as an :ref:`NXdata`, does not
+      ignore it. A group that ignores both, such as an :ref:`NXtransformations`, does.
 
    .. example::
       :highlight: 3

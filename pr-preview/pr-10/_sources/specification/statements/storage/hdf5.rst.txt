@@ -70,7 +70,8 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
 .. mapping:: storage-hdf5.item.properties
 
    An HDF5 attribute that holds a property of an item is not an attribute of the
-   content.
+   content. The HDF5 attribute ``target`` is never one, also if the group or field is not
+   a link.
 
 .. mapping:: storage-hdf5.field.units
 

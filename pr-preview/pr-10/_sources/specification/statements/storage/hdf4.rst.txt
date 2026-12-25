@@ -61,9 +61,16 @@ files that have them.
 
    - The class of the root group is the value of the global attribute ``NX_class``,
      without null characters at the end. Without this global attribute, it is
-     :ref:`NXroot`.
+     :ref:`NXroot`. If the value is not a text, or is an empty text, the root group has
+     a class that is not a base class.
    - The class of another group is the HDF4-class of its vgroup. A vgroup with an empty
      HDF4-class is a group without a class.
+
+   .. explanation::
+
+      An empty HDF4-class is the only way in which HDF4 can store a vgroup without a
+      class. In HDF5, a group can omit ``NX_class``, so an empty ``NX_class`` is a class
+      that is not a base class. The same is true for the global attribute ``NX_class``.
 
 .. mapping:: storage-hdf4.link.target
 
@@ -87,7 +94,8 @@ files that have them.
 .. mapping:: storage-hdf4.item.properties
 
    An HDF4 attribute that holds a property of an item is not an attribute of the
-   content.
+   content. The HDF4 attributes ``NAPIlink`` and ``target`` are never one, also if the
+   group or field is not a link.
 
 .. mapping:: storage-hdf4.field.units
 

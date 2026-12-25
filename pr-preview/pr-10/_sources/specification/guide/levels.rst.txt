@@ -47,7 +47,7 @@ for what NeXus says about them:
   item" is a part of a NeXus class, and describes items. So a "NeXus group" describes
   groups, and a "NeXus link" describes links.
 - A "class" is what a data file says about one group. A "NeXus class" is what NeXus says
-  about all groups with that class.
+  about a group for one purpose, such as the data of a detector.
 
 In the table, ``/entry/notes`` is a group. What :ref:`NXentry` says about ``notes`` is a
 NeXus group.

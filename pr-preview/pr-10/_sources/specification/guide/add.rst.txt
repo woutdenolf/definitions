@@ -101,13 +101,13 @@ stays correct when others are added. Later, there can also be statements about l
 required items, data types, units, shapes, plots, positions and other file formats.
 Before the NIAC decides, check that the statement stays correct with these statements:
 
-- *Kinds of items*: is the answer the same for groups, fields, attributes and links?
+- *Other items*: is the answer the same for groups, fields, attributes and links?
   Then write one statement with the subject ``item``. If the answer differs, or can
-  differ later, write one statement for each kind.
+  differ later, write one statement for each of them.
 - *Lists*: do not write a list that can become longer. Write one general statement, and
   one statement for each case. Example: :ref:`storage-hdf5.item.properties` is general,
   and :ref:`storage-hdf5.field.units` is one case.
-- *Words*: is the meaning of each word also correct for the other kinds of items?
+- *Words*: is the meaning of each word also correct for the other items?
 - *What is allowed*: if a statement allows or ignores something, files will use it. If a
   later rule forbids it, these files become invalid. So allow or ignore something only
   if NeXus can always permit it.
@@ -168,8 +168,8 @@ If a page becomes too long, split it, and keep the IDs.
 
 Each statement can have hyperlinks to votes of the NIAC:
 
-- ``:decision:`` has the vote on the present meaning. It makes the statement a decided
-  one.
+- ``:decision:`` has the last vote with which the NIAC approved the statement. It makes
+  the statement a decided one. A correction does not change it.
 - ``:related-votes:`` has earlier decisions about the topic of the statement. Add them
   also if the statement differs from the decision.
 - Write each hyperlink as the year, a few words about the decision, and the web address:
