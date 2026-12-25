@@ -4,9 +4,9 @@
 Kinds of words
 ==============
 
-Some words in this chapter have an exact meaning, which can differ from normal English.
-You do not have to learn them. If a word has a dotted line, move the mouse over it to
-see its meaning. :doc:`../words` lists all of them.
+Some words in the NeXus Specification have an exact meaning, which can differ from
+normal English. You do not have to learn them. If a word has a dotted line, move the
+mouse over it to see its meaning. :doc:`../words` lists all of them.
 
 Who decides what a word means?
 ##############################
@@ -22,7 +22,7 @@ There are five kinds of words. The difference is who decides the meaning:
      - Examples
      - Dotted line
    * - :word:`defined word, defined words`
-     - NeXus: the :ref:`NIAC <NIAC>` votes on a statement that defines the word. Such a
+     - The :ref:`NIAC <NIAC>`: it votes on a statement that defines the word. Such a
        statement is a term
      - "item", "group", "valid"
      - yes
@@ -43,8 +43,12 @@ There are five kinds of words. The difference is who decides the meaning:
      - "area", "status", "term"
      - yes
 
-A rule, a term or a mapping only uses the first four kinds of words. Guide words are for
-the text around the statements: they help you to read, find and change statements.
+Of these kinds, a rule, a term or a mapping only uses the first four. Guide words are
+for the text around the statements: they help you to read, find and change statements.
+
+A statement can also contain "NeXus", "BCP 14" or "HDF5". These are none of the five
+kinds, because they only say which standard or file format it is. "NeXus" is always the
+standard, and never the people who decide about it: these are the NIAC.
 
 An example
 ##########

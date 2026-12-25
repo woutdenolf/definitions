@@ -35,8 +35,8 @@ Steps
    example.
 8. Do not repeat or summarize a statement in other text: the text would not change with
    the statement. Refer to its ID, or show it with ``.. quote-statements:: <IDs>``.
-9. Search the ID in this chapter and in the XSD files, and update what depends on it. If
-   a part of an XSD file encodes the statement, cite the ID there:
+9. Search the ID in the NeXus Specification and in the XSD files, and update what
+   depends on it. If a part of an XSD file encodes the statement, cite the ID there:
    ``<statement>ID</statement>`` in ``<xs:appinfo>``.
 10. Run ``make test`` and ``make prepare html`` in your copy of the repository
     `nexusformat/definitions <https://github.com/nexusformat/definitions>`__.

@@ -8,9 +8,8 @@ See the area :doc:`model <model>` for what each part means.
    :words: NXDL, NXDL file, NXDL files
    :link-once:
 
-   NXDL is the NeXus Definition Language, in which NeXus writes its NeXus definitions.
-   It is based on XML. An NXDL file is a file in this language. It holds one NeXus
-   definition.
+   NXDL is the NeXus Definition Language, in which NeXus definitions are written. It is
+   based on XML. An NXDL file is a file in this language. It holds one NeXus definition.
 
    .. explanation::
 

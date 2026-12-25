@@ -2,8 +2,8 @@
 Introduction: how a data file is checked
 ========================================
 
-This page compares an example of a data file with the rules of this chapter. After it,
-you know:
+This page compares an example of a data file with the rules of the NeXus Specification.
+After it, you know:
 
 - what a rule is, and what the result is if a part of a file breaks it;
 - how NeXus describes what can be in a data file;

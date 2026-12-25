@@ -2,7 +2,7 @@
 Area: ``storage-<format>`` (how a file format holds the content)
 ================================================================
 
-How a file format holds the content. Each file format in which there are NeXus files has
+How a file format holds the content. Each file format with data files that use NeXus has
 its own page:
 
 .. toctree::

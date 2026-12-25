@@ -2451,7 +2451,7 @@
       "docname": "specification/statements/nxdl",
       "encoded-by": [],
       "kind": "term",
-      "statement": "NXDL is the NeXus Definition Language, in which NeXus writes its NeXus definitions. It is based on XML. An NXDL file is a file in this language. It holds one NeXus definition.",
+      "statement": "NXDL is the NeXus Definition Language, in which NeXus definitions are written. It is based on XML. An NXDL file is a file in this language. It holds one NeXus definition.",
       "status": "proposed",
       "uses": [
         "model.class.definition"

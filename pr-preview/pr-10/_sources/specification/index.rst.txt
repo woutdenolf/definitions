@@ -4,26 +4,30 @@
 NeXus Specification (draft)
 ===========================
 
-This chapter is a draft. It proposes exact *statements* about NeXus: what is correct
-(rules), what words mean (terms), and how files write this (mappings). Each statement
-has an ID, so that a validator, an XSD file of NeXus or another document can cite it.
+NeXus is a standard for files with scientific data. It says what the parts of a data
+file are called, how to combine them and what they mean. It is published in releases. A
+committee, the :ref:`NIAC <NIAC>`, decides what is in it.
 
-A statement applies from the first release of NeXus after the :ref:`NIAC <NIAC>`
-approved it. Until the NIAC approves it, its status is *proposed*. A later release can
-change or remove a statement, as it can a NeXus class: see
-:ref:`Specification-LifeCycle`.
+This part of the manual, with all its pages, is called the "NeXus Specification". It is
+a draft. It proposes exact *statements* about NeXus: what is correct (rules), what words
+mean (terms), and how files write this (mappings). Each statement has an ID, so that a
+validator, an XSD file of NeXus or another document can cite it.
 
-The chapter does not cover all of NeXus. For a topic without a decided statement, the
-other chapters of this manual and the NXDL files apply. If they disagree with a decided
-statement, see :ref:`Specification-Using`.
+A statement applies from the first release of NeXus after the NIAC approved it. Until
+the NIAC approves it, its status is *proposed*. A later release can change or remove a
+statement, as it can a NeXus class: see :ref:`Specification-LifeCycle`.
+
+The NeXus Specification currently does not cover all of NeXus. For a topic without a
+decided statement, the other chapters of this manual and the NXDL files apply. If they
+disagree with a decided statement, see :ref:`Specification-Using`.
 
 .. _Specification-Normative:
 
 .. important::
 
    Only the text of an approved statement is :word:`normative`: it says what is
-   correct. All other text in this chapter only helps to understand the statements. If
-   it disagrees with a statement, the statement is correct.
+   correct. All other text in the NeXus Specification only helps to understand the
+   statements. If it disagrees with a statement, the statement is correct.
 
 .. toctree::
    :caption: If you are new here

@@ -73,9 +73,10 @@ approved it. Open "Details" in the box to see:
 - *Uses*: the statements with the defined words in this one, and those that it cites.
 - *Used by*: the opposite, the statements that use this one.
 
-In the whole chapter, a dotted line marks a hyperlink to the meaning of a word, to a
-statement or to a NeXus class. In the heading of a statement, it marks a hyperlink to
-this guide. Move the mouse over it to see the text, or click on it. See :doc:`words`.
+In the whole NeXus Specification, a dotted line marks a hyperlink to the meaning of a
+word, to a statement or to a NeXus class. In the heading of a statement, it marks a
+hyperlink to this guide. Move the mouse over it to see the text, or click on it. See
+:doc:`words`.
 
 Status
 ######
