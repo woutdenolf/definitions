@@ -1,0 +1,69 @@
+.. _Specification-Overview:
+
+==========================================
+Find out if a data file is NeXus compliant
+==========================================
+
+A data file that follows NeXus is often called "compliant". This chapter calls it a
+valid file, and says exactly what that is:
+
+.. quote-statements:: check.validity.file check.validity.invalid
+
+Check a file
+############
+
+1. Find the release of NeXus with which to compare the file. If the attribute
+   ``NeXus_release`` of the root group gives a release, use that one. If not, choose a
+   release, for example the newest one: see :ref:`check.file.release`.
+2. Find out how the file format stores groups, fields, attributes and links: see the
+   area :doc:`storage <../statements/storage/index>`.
+3. Start with the root group, and do these steps for each item:
+
+   a. Find its coverage, which says if NeXus describes it: see
+      :ref:`Specification-Coverage`.
+   b. If the item is judged, find the rules that it breaks: see
+      :ref:`Specification-FileRules`. Their key words give its validity: see
+      :ref:`Specification-Validity`.
+   c. If the item is a group, do these steps for each of its attributes, and for each
+      group, field and link in it. If it is a field, do them for each of its attributes.
+      If it is a link, stop here: the items and the attributes of its target are only
+      checked at the place of the target.
+
+4. If no item is invalid, the file is a valid file. Say with which release you compared
+   it.
+
+:doc:`start` has an example of a small file with its result. :ref:`Verification` lists
+programs that check files. They can use other rules than this chapter.
+
+.. _Specification-FileRules:
+
+The rules
+#########
+
+These are all rules that an item can break, in the release of this manual. For another
+release, use its own manual. If that manual has no rules, use the NXDL files of that
+release.
+
+.. list-of-rules::
+
+A *proposed* rule does not apply, because the NIAC has not approved it. So a result that
+depends on a proposed rule says if the file follows the proposal, not if it follows an
+approved standard.
+
+What the result says
+####################
+
+- *An invalid file*: at least one item breaks a rule with MUST or MUST NOT. Correct
+  these items.
+- *A valid file with items that are not recommended*: these items break a rule with
+  SHOULD or SHOULD NOT. Correct them, unless you have a good reason.
+- *A valid file without such items*: it breaks none of these rules.
+
+A valid file is not always a complete or a useful file:
+
+- The rules do not say what the NXDL files require, such as an item that must exist.
+  Compare each group also with the NXDL file of its class. If the field ``definition``
+  gives an application definition, compare the entry also with that NXDL file.
+- NeXus does not say what an undescribed item means. The rules say if such an item is
+  invalid or not recommended.
+- NeXus does not say if the data itself is correct.

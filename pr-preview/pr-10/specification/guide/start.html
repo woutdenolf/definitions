@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=09e94bf2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=256214ea" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -29,7 +29,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.2. Rules, terms and mappings" href="statements.html" />
+    <link rel="next" title="3.4.2. Find out if a data file is NeXus compliant" href="check.html" />
     <link rel="prev" title="3.4. NeXus Specification (draft)" href="../index.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
@@ -39,7 +39,7 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="statements.html" title="3.4.2. Rules, terms and mappings"
+          <a href="check.html" title="3.4.2. Find out if a data file is NeXus compliant"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="../index.html" title="3.4. NeXus Specification (draft)"
@@ -170,7 +170,7 @@
 </tr>
 </tbody>
 </table>
-<p>The groups <code class="docutils literal notranslate"><span class="pre">entry</span></code> and <code class="docutils literal notranslate"><span class="pre">sample</span></code> <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>break</span></a> no rule, so they are <a class="nx-term reference internal" href="../statements/check.html#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>valid</span></a>. This does not mean that they are complete: the check uses only the rules in <a class="nx-term reference internal" href="../statements/check.html#specification-overview"><span class="std std-ref">Overview</span></a>.</p>
+<p>The groups <code class="docutils literal notranslate"><span class="pre">entry</span></code> and <code class="docutils literal notranslate"><span class="pre">sample</span></code> <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>break</span></a> no rule, so they are <a class="nx-term reference internal" href="../statements/check.html#check.validity.valid" title="A judged item is valid if it breaks no rule."><span>valid</span></a>. This does not mean that they are complete: the check uses only <a class="nx-term reference internal" href="check.html#specification-filerules"><span class="std std-ref">these rules</span></a>.</p>
 <p>Follow one of the hyperlinks to a rule. You see the rule, its ID, its <a class="nx-term reference internal" href="statements.html#label-status" title="The status of a statement says if the NIAC approved it:"><span>status</span></a>, and an example that <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>breaks</span></a> it.</p>
 </section>
 <section id="how-nexus-describes-a-group">
@@ -193,10 +193,10 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>know if a <a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> in your file is correct</p></td>
-<td><p><a class="reference internal" href="../statements/content.html"><span class="doc">Area: content (what a data file can hold)</span></a>, then <a class="reference internal" href="../statements/check.html"><span class="doc">Area: check (if a data file is correct)</span></a></p></td>
+<tr class="row-even"><td><p>know if your <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> is NeXus compliant</p></td>
+<td><p><a class="reference internal" href="check.html"><span class="doc">Find out if a data file is NeXus compliant</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>know how a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> describes a group</p></td>
+<tr class="row-odd"><td><p>know how a <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> describes a <a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a></p></td>
 <td><p><a class="reference internal" href="../statements/model.html"><span class="doc">Area: model (how a NeXus class describes a group)</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>know what a word in an NXDL file means</p></td>
@@ -259,8 +259,8 @@
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="statements.html"
-                          title="next chapter"><span class="section-number">3.4.2. </span>Rules, terms and mappings</a></p>
+    <p class="topless"><a href="check.html"
+                          title="next chapter"><span class="section-number">3.4.2. </span>Find out if a data file is NeXus compliant</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -331,7 +331,7 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="statements.html" title="3.4.2. Rules, terms and mappings"
+          <a href="check.html" title="3.4.2. Find out if a data file is NeXus compliant"
              >next</a> |</li>
         <li class="right" >
           <a href="../index.html" title="3.4. NeXus Specification (draft)"

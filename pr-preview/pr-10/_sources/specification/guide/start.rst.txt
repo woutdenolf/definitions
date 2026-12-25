@@ -52,7 +52,7 @@ The key word of the rule gives the result:
 .. quote-statements:: check.validity.invalid check.validity.not-recommended
 
 The groups ``entry`` and ``sample`` break no rule, so they are valid. This does not mean
-that they are complete: the check uses only the rules in :ref:`Specification-Overview`.
+that they are complete: the check uses only :ref:`these rules <Specification-FileRules>`.
 
 Follow one of the hyperlinks to a rule. You see the rule, its ID, its status, and an
 example that breaks it.
@@ -83,8 +83,7 @@ words MUST and SHOULD, and the status of a statement. Then choose:
 ============================================= ==========================================
 You want to                                   Read
 ============================================= ==========================================
-know if a group in your file is correct       :doc:`../statements/content`, then
-                                              :doc:`../statements/check`
+know if your data file is NeXus compliant     :doc:`check`
 know how a NeXus class describes a group       :doc:`../statements/model`
 know what a word in an NXDL file means        :doc:`../statements/nxdl`
 know the rules of a NeXus class or convention :doc:`../statements/convention`

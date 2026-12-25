@@ -11,6 +11,7 @@
     padding: 0.1em 0.6em;
     border: 1px solid #666;
     border-radius: 3px;
+    white-space: nowrap;
 }
 
 .nx-kind {

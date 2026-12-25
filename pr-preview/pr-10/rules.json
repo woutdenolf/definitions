@@ -67,7 +67,7 @@
         }
       ],
       "format": null,
-      "line": 132,
+      "line": 114,
       "statement": "check.item.kind"
     },
     {
@@ -87,7 +87,7 @@
         }
       ],
       "format": null,
-      "line": 164,
+      "line": 146,
       "statement": "check.item.match"
     },
     {
@@ -127,7 +127,7 @@
         }
       ],
       "format": null,
-      "line": 208,
+      "line": 190,
       "statement": "check.position.candidate"
     },
     {
@@ -199,7 +199,7 @@
         }
       ],
       "format": null,
-      "line": 258,
+      "line": 240,
       "statement": "check.coverage.ignored"
     },
     {
@@ -219,7 +219,7 @@
         }
       ],
       "format": null,
-      "line": 383,
+      "line": 365,
       "statement": "check.group.base-class"
     },
     {
@@ -241,7 +241,7 @@
         }
       ],
       "format": null,
-      "line": 389,
+      "line": 371,
       "statement": "check.group.base-class"
     },
     {
@@ -267,7 +267,7 @@
         }
       ],
       "format": null,
-      "line": 407,
+      "line": 389,
       "statement": "check.group.described"
     },
     {
@@ -295,7 +295,7 @@
         }
       ],
       "format": null,
-      "line": 414,
+      "line": 396,
       "statement": "check.group.described"
     },
     {
@@ -321,7 +321,7 @@
         }
       ],
       "format": null,
-      "line": 424,
+      "line": 406,
       "statement": "check.field.described"
     },
     {
@@ -349,7 +349,7 @@
         }
       ],
       "format": null,
-      "line": 431,
+      "line": 413,
       "statement": "check.field.described"
     },
     {
@@ -375,7 +375,7 @@
         }
       ],
       "format": null,
-      "line": 441,
+      "line": 423,
       "statement": "check.attribute.described"
     },
     {
@@ -397,7 +397,7 @@
         }
       ],
       "format": null,
-      "line": 448,
+      "line": 430,
       "statement": "check.attribute.described"
     },
     {

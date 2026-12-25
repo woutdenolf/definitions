@@ -8,12 +8,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.8. Area: model (how a NeXus class describes a group) &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.10. Area: model (how a NeXus class describes a group) &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=09e94bf2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=256214ea" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.9. Area: nxdl (how an NXDL file writes a NeXus class)" href="nxdl.html" />
-    <link rel="prev" title="3.4.7. Area: content (what a data file can hold)" href="content.html" /> 
+    <link rel="next" title="3.4.11. Area: nxdl (how an NXDL file writes a NeXus class)" href="nxdl.html" />
+    <link rel="prev" title="3.4.9. Area: content (what a data file can hold)" href="content.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,15 +39,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="nxdl.html" title="3.4.9. Area: nxdl (how an NXDL file writes a NeXus class)"
+          <a href="nxdl.html" title="3.4.11. Area: nxdl (how an NXDL file writes a NeXus class)"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="content.html" title="3.4.7. Area: content (what a data file can hold)"
+          <a href="content.html" title="3.4.9. Area: content (what a data file can hold)"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.8. </span>Area: <code class="docutils literal notranslate"><span class="pre">model</span></code> (how a NeXus class describes a group)</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.10. </span>Area: <code class="docutils literal notranslate"><span class="pre">model</span></code> (how a NeXus class describes a group)</a></li> 
       </ul>
     </div>  
 
@@ -57,7 +57,7 @@
           <div class="body" role="main">
             
   <section id="area-model-how-a-nexus-class-describes-a-group">
-<h1><span class="section-number">3.4.8. </span>Area: <code class="docutils literal notranslate"><span class="pre">model</span></code> (how a NeXus class describes a group)<a class="headerlink" href="#area-model-how-a-nexus-class-describes-a-group" title="Link to this heading">¶</a></h1>
+<h1><span class="section-number">3.4.10. </span>Area: <code class="docutils literal notranslate"><span class="pre">model</span></code> (how a NeXus class describes a group)<a class="headerlink" href="#area-model-how-a-nexus-class-describes-a-group" title="Link to this heading">¶</a></h1>
 <p>How a <a class="nx-term reference internal" href="#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> describes a <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, for example with <a class="nx-term reference internal" href="#model.item.kinds" title="A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. Two kinds of NeXus items have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none."><span>NeXus items</span></a>. This does not depend on the language of the <a class="nx-term reference internal" href="#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus definition</span></a>. The <a class="nx-term reference internal" href="../guide/ids.html#label-area" title="It says: which question the statement answers"><span>area</span></a> <a class="reference internal" href="nxdl.html"><span class="doc">nxdl</span></a> says how an NXDL file writes it.</p>
 <section class="nx-statement nx-term" id="model.item.name">
 <h2><a class="nx-term reference internal" href="../guide/ids.html#label-model" title="Question: How does a NeXus class describe a group?"><span>model</span></a>.<a class="nx-term reference internal" href="../guide/ids.html#label-item" title="The statement is about: more than one kind of item"><span>item</span></a>.<a class="nx-term reference internal" href="../guide/ids.html#label-name-name" title="The statement is about: the name"><span>name</span></a><a class="headerlink" href="#model.item.name" title="Link to this heading">¶</a></h2>
@@ -428,7 +428,7 @@
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.8. Area: <code class="docutils literal notranslate"><span class="pre">model</span></code> (how a NeXus class describes a group)</a><ul>
+<li><a class="reference internal" href="#">3.4.10. Area: <code class="docutils literal notranslate"><span class="pre">model</span></code> (how a NeXus class describes a group)</a><ul>
 <li><a class="reference internal" href="#model.item.name">model.item.name</a></li>
 <li><a class="reference internal" href="#model.class.definition">model.class.definition</a></li>
 <li><a class="reference internal" href="#model.class.name-prefix">model.class.name-prefix</a></li>
@@ -448,12 +448,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="content.html"
-                          title="previous chapter"><span class="section-number">3.4.7. </span>Area: <code class="docutils literal notranslate"><span class="pre">content</span></code> (what a data file can hold)</a></p>
+                          title="previous chapter"><span class="section-number">3.4.9. </span>Area: <code class="docutils literal notranslate"><span class="pre">content</span></code> (what a data file can hold)</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="nxdl.html"
-                          title="next chapter"><span class="section-number">3.4.9. </span>Area: <code class="docutils literal notranslate"><span class="pre">nxdl</span></code> (how an NXDL file writes a NeXus class)</a></p>
+                          title="next chapter"><span class="section-number">3.4.11. </span>Area: <code class="docutils literal notranslate"><span class="pre">nxdl</span></code> (how an NXDL file writes a NeXus class)</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -524,15 +524,15 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="nxdl.html" title="3.4.9. Area: nxdl (how an NXDL file writes a NeXus class)"
+          <a href="nxdl.html" title="3.4.11. Area: nxdl (how an NXDL file writes a NeXus class)"
              >next</a> |</li>
         <li class="right" >
-          <a href="content.html" title="3.4.7. Area: content (what a data file can hold)"
+          <a href="content.html" title="3.4.9. Area: content (what a data file can hold)"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.8. </span>Area: <code class="docutils literal notranslate"><span class="pre">model</span></code> (how a NeXus class describes a group)</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.10. </span>Area: <code class="docutils literal notranslate"><span class="pre">model</span></code> (how a NeXus class describes a group)</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

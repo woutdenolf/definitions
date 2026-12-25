@@ -8,12 +8,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.5. Levels, vocabulary, grammar and semantics &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.7. Levels, vocabulary, grammar and semantics &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=09e94bf2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=256214ea" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.6. How to read an example" href="examples.html" />
-    <link rel="prev" title="3.4.4. How to read a statement ID" href="ids.html" /> 
+    <link rel="next" title="3.4.8. How to read an example" href="examples.html" />
+    <link rel="prev" title="3.4.6. How to read a statement ID" href="ids.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,15 +39,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="examples.html" title="3.4.6. How to read an example"
+          <a href="examples.html" title="3.4.8. How to read an example"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="ids.html" title="3.4.4. How to read a statement ID"
+          <a href="ids.html" title="3.4.6. How to read a statement ID"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.5. </span>Levels, vocabulary, grammar and semantics</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7. </span>Levels, vocabulary, grammar and semantics</a></li> 
       </ul>
     </div>  
 
@@ -57,9 +57,9 @@
           <div class="body" role="main">
             
   <section id="levels-vocabulary-grammar-and-semantics">
-<span id="specification-levels"></span><h1><span class="section-number">3.4.5. </span>Levels, vocabulary, grammar and semantics<a class="headerlink" href="#levels-vocabulary-grammar-and-semantics" title="Link to this heading">¶</a></h1>
+<span id="specification-levels"></span><h1><span class="section-number">3.4.7. </span>Levels, vocabulary, grammar and semantics<a class="headerlink" href="#levels-vocabulary-grammar-and-semantics" title="Link to this heading">¶</a></h1>
 <section id="three-levels">
-<h2><span class="section-number">3.4.5.1. </span>Three levels<a class="headerlink" href="#three-levels" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">3.4.7.1. </span>Three levels<a class="headerlink" href="#three-levels" title="Link to this heading">¶</a></h2>
 <p>The <em class="nx-label" id="label-level">level</em> of a <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a> says what it is about: one <a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a>, the <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a>, or the language in which <a class="nx-term reference internal" href="../statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a> are written.</p>
 <p>The word “<a class="nx-term reference internal" href="../statements/content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>” can be about each of these. This table shows them for a group with the <a class="nx-term reference internal" href="../statements/content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> <code class="docutils literal notranslate"><span class="pre">notes</span></code>:</p>
 <table class="docutils align-default">
@@ -97,7 +97,7 @@
 </ul>
 </section>
 <section id="a-meaning-and-how-a-file-writes-it">
-<h2><span class="section-number">3.4.5.2. </span>A meaning and how a file writes it<a class="headerlink" href="#a-meaning-and-how-a-file-writes-it" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">3.4.7.2. </span>A meaning and how a file writes it<a class="headerlink" href="#a-meaning-and-how-a-file-writes-it" title="Link to this heading">¶</a></h2>
 <p>The table above separates the <em>meaning</em> from how a file writes it. Each <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statement</span></a> is about one of the two. A statement about a meaning never depends on how a file writes it. The build of the manual checks this. The result is:</p>
 <ul class="simple">
 <li><p>For a new file format, NeXus only needs new statements on how that format stores the data.</p></li>
@@ -105,7 +105,7 @@
 </ul>
 </section>
 <section id="vocabulary-grammar-and-semantics">
-<span id="specification-semantics"></span><h2><span class="section-number">3.4.5.3. </span>Vocabulary, grammar and semantics<a class="headerlink" href="#vocabulary-grammar-and-semantics" title="Link to this heading">¶</a></h2>
+<span id="specification-semantics"></span><h2><span class="section-number">3.4.7.3. </span>Vocabulary, grammar and semantics<a class="headerlink" href="#vocabulary-grammar-and-semantics" title="Link to this heading">¶</a></h2>
 <p><a class="nx-term reference internal" href="../statements/content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>Data files</span></a>, NXDL files and the <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> each have a vocabulary (which words there are), a grammar (how you can combine them) and semantics (what they mean). This table shows where to find each part. For the <a class="nx-term reference internal" href="ids.html#label-area" title="It says: which question the statement answers"><span>areas</span></a>, such as <code class="docutils literal notranslate"><span class="pre">content</span></code>, see <a class="reference internal" href="ids.html"><span class="doc">How to read a statement ID</span></a>:</p>
 <table class="docutils align-default">
 <colgroup>
@@ -153,10 +153,10 @@
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.5. Levels, vocabulary, grammar and semantics</a><ul>
-<li><a class="reference internal" href="#three-levels">3.4.5.1. Three levels</a></li>
-<li><a class="reference internal" href="#a-meaning-and-how-a-file-writes-it">3.4.5.2. A meaning and how a file writes it</a></li>
-<li><a class="reference internal" href="#vocabulary-grammar-and-semantics">3.4.5.3. Vocabulary, grammar and semantics</a></li>
+<li><a class="reference internal" href="#">3.4.7. Levels, vocabulary, grammar and semantics</a><ul>
+<li><a class="reference internal" href="#three-levels">3.4.7.1. Three levels</a></li>
+<li><a class="reference internal" href="#a-meaning-and-how-a-file-writes-it">3.4.7.2. A meaning and how a file writes it</a></li>
+<li><a class="reference internal" href="#vocabulary-grammar-and-semantics">3.4.7.3. Vocabulary, grammar and semantics</a></li>
 </ul>
 </li>
 </ul>
@@ -165,12 +165,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="ids.html"
-                          title="previous chapter"><span class="section-number">3.4.4. </span>How to read a statement ID</a></p>
+                          title="previous chapter"><span class="section-number">3.4.6. </span>How to read a statement ID</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="examples.html"
-                          title="next chapter"><span class="section-number">3.4.6. </span>How to read an example</a></p>
+                          title="next chapter"><span class="section-number">3.4.8. </span>How to read an example</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -241,15 +241,15 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="examples.html" title="3.4.6. How to read an example"
+          <a href="examples.html" title="3.4.8. How to read an example"
              >next</a> |</li>
         <li class="right" >
-          <a href="ids.html" title="3.4.4. How to read a statement ID"
+          <a href="ids.html" title="3.4.6. How to read a statement ID"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.5. </span>Levels, vocabulary, grammar and semantics</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.7. </span>Levels, vocabulary, grammar and semantics</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

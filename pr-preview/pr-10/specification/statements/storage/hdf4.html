@@ -8,12 +8,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.12.2. Area: storage-hdf4 (how HDF4 holds the content) &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.14.2. Area: storage-hdf4 (how HDF4 holds the content) &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=09e94bf2" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nxrules.css?v=256214ea" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="copyright" title="Copyright" href="../../../copyright.html" />
-    <link rel="next" title="3.4.12.3. Area: storage-xml (how XML holds the content)" href="xml.html" />
-    <link rel="prev" title="3.4.12.1. Area: storage-hdf5 (how HDF5 holds the content)" href="hdf5.html" /> 
+    <link rel="next" title="3.4.14.3. Area: storage-xml (how XML holds the content)" href="xml.html" />
+    <link rel="prev" title="3.4.14.1. Area: storage-hdf5 (how HDF5 holds the content)" href="hdf5.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,16 +39,16 @@
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="xml.html" title="3.4.12.3. Area: storage-xml (how XML holds the content)"
+          <a href="xml.html" title="3.4.14.3. Area: storage-xml (how XML holds the content)"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="hdf5.html" title="3.4.12.1. Area: storage-hdf5 (how HDF5 holds the content)"
+          <a href="hdf5.html" title="3.4.14.1. Area: storage-hdf5 (how HDF5 holds the content)"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.12. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.12.2. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf4</span></code> (how HDF4 holds the content)</a></li> 
+          <li class="nav-item nav-item-3"><a href="index.html" accesskey="U"><span class="section-number">3.4.14. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.14.2. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf4</span></code> (how HDF4 holds the content)</a></li> 
       </ul>
     </div>  
 
@@ -58,7 +58,7 @@
           <div class="body" role="main">
             
   <section id="area-storage-hdf4-how-hdf4-holds-the-content">
-<h1><span class="section-number">3.4.12.2. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf4</span></code> (how HDF4 holds the content)<a class="headerlink" href="#area-storage-hdf4-how-hdf4-holds-the-content" title="Link to this heading">¶</a></h1>
+<h1><span class="section-number">3.4.14.2. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf4</span></code> (how HDF4 holds the content)<a class="headerlink" href="#area-storage-hdf4-how-hdf4-holds-the-content" title="Link to this heading">¶</a></h1>
 <p>There are NeXus files in HDF4. These <a class="nx-term reference internal" href="../../guide/statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> say what is in them. Most of these files were written with the <a class="nx-term reference internal" href="../../../napi.html#napi"><span class="std std-ref">NeXus API</span></a>, which is no longer maintained.</p>
 <p>They also restate and complete the chapter <a class="nx-term reference internal" href="../../../fileformat.html#fileformat"><span class="std std-ref">Physical File format</span></a>. That chapter says that HDF4 does not support <a class="nx-term reference internal" href="../content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attributes</span></a> of a <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>. HDF4 supports them, and there are NeXus files that have them.</p>
 <section class="nx-statement nx-mapping" id="storage-hdf4.item.kinds">
@@ -230,7 +230,7 @@
   <div>
     <h3><a href="../../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.12.2. Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf4</span></code> (how HDF4 holds the content)</a><ul>
+<li><a class="reference internal" href="#">3.4.14.2. Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf4</span></code> (how HDF4 holds the content)</a><ul>
 <li><a class="reference internal" href="#storage-hdf4.item.kinds">storage-hdf4.item.kinds</a></li>
 <li><a class="reference internal" href="#storage-hdf4.item.name">storage-hdf4.item.name</a></li>
 <li><a class="reference internal" href="#storage-hdf4.group.class">storage-hdf4.group.class</a></li>
@@ -246,12 +246,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="hdf5.html"
-                          title="previous chapter"><span class="section-number">3.4.12.1. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf5</span></code> (how HDF5 holds the content)</a></p>
+                          title="previous chapter"><span class="section-number">3.4.14.1. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf5</span></code> (how HDF5 holds the content)</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="xml.html"
-                          title="next chapter"><span class="section-number">3.4.12.3. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-xml</span></code> (how XML holds the content)</a></p>
+                          title="next chapter"><span class="section-number">3.4.14.3. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-xml</span></code> (how XML holds the content)</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -322,16 +322,16 @@
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="xml.html" title="3.4.12.3. Area: storage-xml (how XML holds the content)"
+          <a href="xml.html" title="3.4.14.3. Area: storage-xml (how XML holds the content)"
              >next</a> |</li>
         <li class="right" >
-          <a href="hdf5.html" title="3.4.12.1. Area: storage-hdf5 (how HDF5 holds the content)"
+          <a href="hdf5.html" title="3.4.14.1. Area: storage-hdf5 (how HDF5 holds the content)"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.12. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.12.2. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf4</span></code> (how HDF4 holds the content)</a></li> 
+          <li class="nav-item nav-item-3"><a href="index.html" ><span class="section-number">3.4.14. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.14.2. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-hdf4</span></code> (how HDF4 holds the content)</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

@@ -8,12 +8,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.11. Area: check (if a data file is correct) &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.13. Area: check (if a data file is correct) &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=09e94bf2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=256214ea" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.12. Area: storage-&lt;format&gt; (how a file format holds the content)" href="storage/index.html" />
-    <link rel="prev" title="3.4.10. Area: convention (what NeXus classes say or share)" href="convention.html" /> 
+    <link rel="next" title="3.4.14. Area: storage-&lt;format&gt; (how a file format holds the content)" href="storage/index.html" />
+    <link rel="prev" title="3.4.12. Area: convention (what NeXus classes say or share)" href="convention.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,15 +39,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="storage/index.html" title="3.4.12. Area: storage-&lt;format&gt; (how a file format holds the content)"
+          <a href="storage/index.html" title="3.4.14. Area: storage-&lt;format&gt; (how a file format holds the content)"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="convention.html" title="3.4.10. Area: convention (what NeXus classes say or share)"
+          <a href="convention.html" title="3.4.12. Area: convention (what NeXus classes say or share)"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.11. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.13. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a></li> 
       </ul>
     </div>  
 
@@ -57,145 +57,11 @@
           <div class="body" role="main">
             
   <section id="area-check-if-a-data-file-is-correct">
-<h1><span class="section-number">3.4.11. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)<a class="headerlink" href="#area-check-if-a-data-file-is-correct" title="Link to this heading">¶</a></h1>
-<p>How to decide if a <a class="nx-term reference internal" href="content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> is correct. <a class="reference internal" href="../guide/start.html"><span class="doc">Start here</span></a> has a simple example. The check finds the <em><a class="nx-term reference internal" href="#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a></em> of each <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, <a class="nx-term reference internal" href="content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>, <a class="nx-term reference internal" href="content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> and <a class="nx-term reference internal" href="content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a>, which says if NeXus describes it. If the <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> is <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a>, the check also finds its <em><a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a></em>, which says if it is correct.</p>
+<h1><span class="section-number">3.4.13. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)<a class="headerlink" href="#area-check-if-a-data-file-is-correct" title="Link to this heading">¶</a></h1>
+<p>How to decide if a <a class="nx-term reference internal" href="content.html#content.file.meaning" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> is correct. <a class="reference internal" href="../guide/check.html"><span class="doc">Find out if a data file is NeXus compliant</span></a> has the steps. The check finds the <em><a class="nx-term reference internal" href="#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a></em> of each <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, <a class="nx-term reference internal" href="content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>, <a class="nx-term reference internal" href="content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> and <a class="nx-term reference internal" href="content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a>, which says if NeXus describes it. If the <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> is <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a>, the check also finds its <em><a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a></em>, which says if it is correct.</p>
 <p>A program that does this check is called a <em>validator</em>. These <a class="nx-term reference internal" href="../guide/statements.html#label-statement" title="A statement has an ID and a status. There are three kinds:"><span>statements</span></a> define the <a class="nx-term reference internal" href="#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a> and the <a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a>. They do not say how a validator shows them to its user: for example, if it gives a warning for an <a class="nx-term reference internal" href="#check.coverage.undescribed" title="An item is undescribed if both of these are true:  - it is not ignored; - it is not described."><span>undescribed</span></a> field, or lists what it <a class="nx-term reference internal" href="#check.coverage.ignored" title="An item is ignored in these cases only:  - it is below an ignored group; - it is an attribute of an ignored field, or of a field without a name; - it is below a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - a candidate matches it, and it is an item in a group, or an attribute of a group, whose comparison class ignores declared items; - no candidate matches it, in one of these cases:  - it is a group in a group whose comparison class ignores extra groups; - it is a field in a group whose comparison class ignores extra fields; - it is an attribute of a group whose comparison class ignores extra attributes; - it is an attribute of a field in a group whose comparison class ignores extra attributes; - it has no kind, and it is in a group whose comparison class ignores extra groups and ignores extra fields."><span>ignored</span></a>.</p>
-<section id="overview">
-<span id="specification-overview"></span><h2><span class="section-number">3.4.11.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p>Start with the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>, and do these steps for each <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a>:</p>
-<ol class="arabic simple">
-<li><p>Find its <a class="nx-term reference internal" href="#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a>: see <a class="nx-term reference internal" href="#specification-coverage"><span class="std std-ref">Coverage</span></a>.</p></li>
-<li><p>If the <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> is <a class="nx-term reference internal" href="#check.validity.judged" title="An item is judged if it is not ignored."><span>judged</span></a>, find the <a class="nx-term reference internal" href="#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rules</span></a> that it <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>breaks</span></a>. Their <a class="nx-term reference internal" href="#check.validity.key-word" title="A key word is one of these, in capitals:  - MUST; - MUST NOT; - SHOULD; - SHOULD NOT; - MAY.  It has the meaning that the standard BCP 14 gives it."><span>key words</span></a> give its <a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a>: see <a class="nx-term reference internal" href="#specification-validity"><span class="std std-ref">Validity</span></a>.</p></li>
-<li><p>If the <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> is a <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, do these steps for each <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> in it. If it is a <a class="nx-term reference internal" href="content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>, do them for each of its <a class="nx-term reference internal" href="content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attributes</span></a>. If it is a <a class="nx-term reference internal" href="content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a>, stop here: the <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a> and the attributes of its <a class="nx-term reference internal" href="content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>target</span></a> are only checked at the place of the <a class="nx-term reference internal" href="content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>target</span></a>.</p></li>
-</ol>
-<p>These are all rules that an <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> can <a class="nx-term reference internal" href="#check.validity.breaks" title="A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence."><span>break</span></a>:</p>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 32.0%" />
-<col style="width: 68.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>ID</p></th>
-<th class="head"><p>Statement</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="#check.attribute.described" title="An attribute SHOULD be described."><span>check.attribute.described</span></a></p></td>
-<td><div class="docutils container">
-<p>An <a class="nx-term reference internal" href="content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-SHOULD" title="SHOULD: it is recommended. There can be good reasons not to do it."><span>SHOULD</span></a> be <a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if both of these are true:  - it is not ignored; - a candidate matches it.  The root group is always described."><span>described</span></a>.</p>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="#check.field.described" title="A field SHOULD be described."><span>check.field.described</span></a></p></td>
-<td><div class="docutils container">
-<p>A <a class="nx-term reference internal" href="content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-SHOULD" title="SHOULD: it is recommended. There can be good reasons not to do it."><span>SHOULD</span></a> be <a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if both of these are true:  - it is not ignored; - a candidate matches it.  The root group is always described."><span>described</span></a>.</p>
-</div>
-</td>
-</tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="#check.group.base-class" title="A group below the root group that has a class MUST have a class that is a base class."><span>check.group.base-class</span></a></p></td>
-<td><div class="docutils container">
-<p>A <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group in these cases only:  - the group directly contains the item; - the item is an attribute of the group; - the item is an attribute of a field that the group directly contains; - the item is below another group that the group directly contains.  A link does not put the items in its target below the group that contains the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> that has a <a class="nx-term reference internal" href="content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a <a class="nx-term reference internal" href="content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> that is a <a class="nx-term reference internal" href="model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the NeXus name of a base class."><span>base class</span></a>.</p>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="#check.group.described" title="A group MUST be described if all of these are true:  - it is below the root group; - it has a name; - its class is a base class."><span>check.group.described</span></a></p></td>
-<td><div class="docutils container">
-<p>A <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> be <a class="nx-term reference internal" href="#check.coverage.described" title="An item is described if both of these are true:  - it is not ignored; - a candidate matches it.  The root group is always described."><span>described</span></a> if all of these are true:</p>
-<ul class="simple">
-<li><p>it is <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group in these cases only:  - the group directly contains the item; - the item is an attribute of the group; - the item is an attribute of a field that the group directly contains; - the item is below another group that the group directly contains.  A link does not put the items in its target below the group that contains the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a>;</p></li>
-<li><p>it has a <a class="nx-term reference internal" href="content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a>;</p></li>
-<li><p>its <a class="nx-term reference internal" href="content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> is a <a class="nx-term reference internal" href="model.html#model.class.base" title="A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the NeXus name of a base class."><span>base class</span></a>.</p></li>
-</ul>
-</div>
-</td>
-</tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.attribute.reserved-prefix" title="An attribute SHOULD NOT have a name that starts with NX_."><span>content.attribute.reserved-prefix</span></a></p></td>
-<td><div class="docutils container">
-<p>An <a class="nx-term reference internal" href="content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-SHOULD-NOT" title="SHOULD NOT: it is not recommended. There can be good reasons to do it."><span>SHOULD NOT</span></a> have a <a class="nx-term reference internal" href="content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> that starts with <code class="docutils literal notranslate"><span class="pre">NX_</span></code>.</p>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="content.html#content.group.class" title="A group below the root group SHOULD have a class."><span>content.group.class</span></a></p></td>
-<td><div class="docutils container">
-<p>A <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group in these cases only:  - the group directly contains the item; - the item is an attribute of the group; - the item is an attribute of a field that the group directly contains; - the item is below another group that the group directly contains.  A link does not put the items in its target below the group that contains the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-SHOULD" title="SHOULD: it is recommended. There can be good reasons not to do it."><span>SHOULD</span></a> have a <a class="nx-term reference internal" href="content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a>.</p>
-</div>
-</td>
-</tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.item.name-length" title="An item below the root group that has a name SHOULD have a name of at most 63 characters."><span>content.item.name-length</span></a></p></td>
-<td><div class="docutils container">
-<p>An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group in these cases only:  - the group directly contains the item; - the item is an attribute of the group; - the item is an attribute of a field that the group directly contains; - the item is below another group that the group directly contains.  A link does not put the items in its target below the group that contains the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> that has a <a class="nx-term reference internal" href="content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-SHOULD" title="SHOULD: it is recommended. There can be good reasons not to do it."><span>SHOULD</span></a> have a name of at most 63 characters.</p>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="content.html#content.item.name-pattern" title="An item below the root group that has a name MUST have a name that fits the regular expression ^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$."><span>content.item.name-pattern</span></a></p></td>
-<td><div class="docutils container">
-<p>An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group in these cases only:  - the group directly contains the item; - the item is an attribute of the group; - the item is an attribute of a field that the group directly contains; - the item is below another group that the group directly contains.  A link does not put the items in its target below the group that contains the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> that has a <a class="nx-term reference internal" href="content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a name that fits the regular expression <code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$</span></code>.</p>
-</div>
-</td>
-</tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.item.name-presence" title="An item below the root group SHOULD have a name."><span>content.item.name-presence</span></a></p></td>
-<td><div class="docutils container">
-<p>An <a class="nx-term reference internal" href="content.html#content.item.kinds" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> <a class="nx-term reference internal" href="content.html#content.item.below" title="An item is below a group in these cases only:  - the group directly contains the item; - the item is an attribute of the group; - the item is an attribute of a field that the group directly contains; - the item is below another group that the group directly contains.  A link does not put the items in its target below the group that contains the link."><span>below</span></a> the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-SHOULD" title="SHOULD: it is recommended. There can be good reasons not to do it."><span>SHOULD</span></a> have a <a class="nx-term reference internal" href="content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a>.</p>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="content.html#content.link.existing-target" title="A link MUST have a target that exists."><span>content.link.existing-target</span></a></p></td>
-<td><div class="docutils container">
-<p>A <a class="nx-term reference internal" href="content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a <a class="nx-term reference internal" href="content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>target</span></a> that exists.</p>
-</div>
-</td>
-</tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="content.html#content.root.class" title="The root group MUST have the class NXroot."><span>content.root.class</span></a></p></td>
-<td><div class="docutils container">
-<p>The <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have the <a class="nx-term reference internal" href="content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> <a class="nx-term reference internal" href="../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>.</p>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="convention.html#convention.default.last-group" title="The attribute default MUST lead to a group with the class NXdata or NXentry, in one or more steps. In each step, the value of default is not an array, and is the name of a group in the group that has this attribute. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute default of that group."><span>convention.default.last-group</span></a></p></td>
-<td><div class="docutils container">
-<p>The <a class="nx-term reference internal" href="content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> <code class="docutils literal notranslate"><span class="pre">default</span></code> <a class="nx-term reference internal" href="../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> lead to a <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> with the <a class="nx-term reference internal" href="content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> <a class="nx-term reference internal" href="../../classes/base_classes/NXdata.html#nxdata" title="The NXdata class is designed to encapsulate all the information required for a set of data to be plotted."><span class="std std-ref">NXdata</span></a> or <a class="nx-term reference internal" href="../../classes/base_classes/NXentry.html#nxentry" title="(required) NXentry describes the measurement."><span class="std std-ref">NXentry</span></a>, in one or more steps. In each step, the <a class="nx-term reference internal" href="content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of <code class="docutils literal notranslate"><span class="pre">default</span></code> is not an array, and is the <a class="nx-term reference internal" href="content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> of a group in the group that has this attribute. Then:</p>
-<ul class="simple">
-<li><p>If the group with this name has one of these <a class="nx-term reference internal" href="content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>classes</span></a>, the steps stop.</p></li>
-<li><p>If not, the next step uses the attribute <code class="docutils literal notranslate"><span class="pre">default</span></code> of that group.</p></li>
-</ul>
-</div>
-</td>
-</tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="convention.html#convention.definition.application" title="The field definition of a group with the class NXentry or NXsubentry that is not the root group MUST have a value for which both of these are true:  - it is not an array; - it is the NeXus name of an application definition in the compared release."><span>convention.definition.application</span></a></p></td>
-<td><div class="docutils container">
-<p>The <a class="nx-term reference internal" href="content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> <code class="docutils literal notranslate"><span class="pre">definition</span></code> of a <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> with the <a class="nx-term reference internal" href="content.html#content.group.class-text" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> <a class="nx-term reference internal" href="../../classes/base_classes/NXentry.html#nxentry" title="(required) NXentry describes the measurement."><span class="std std-ref">NXentry</span></a> or <a class="nx-term reference internal" href="../../classes/base_classes/NXsubentry.html#nxsubentry" title="Group of multiple application definitions for &quot;multi-modal&quot; (e.g. SAXS/WAXS) measurements."><span class="std std-ref">NXsubentry</span></a> that is not the <a class="nx-term reference internal" href="content.html#content.root.group" title="The root group is the one group that is not in another group."><span>root group</span></a> <a class="nx-term reference internal" href="../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a <a class="nx-term reference internal" href="content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> for which both of these are true:</p>
-<ul class="simple">
-<li><p>it is not an array;</p></li>
-<li><p>it is the <a class="nx-term reference internal" href="model.html#model.item.name" title="A NeXus name is a text that is meant to tell a part of NeXus apart from other parts."><span>NeXus name</span></a> of an <a class="nx-term reference internal" href="model.html#model.class.application" title="An application definition is a NeXus definition with the category application."><span>application definition</span></a> in the <a class="nx-term reference internal" href="#check.file.release" title="The compared release is the one release of NeXus with which a data file is compared:  - if the value of the attribute NeXus_release of the root group is not an array, and names a release: this release; - in all other cases: any release.  In this comparison:  - only the base classes in the compared release count as base classes; - only the rules in the compared release apply, and their words have the meaning of that release.  A result of the comparison is complete only if it says which release this is."><span>compared release</span></a>.</p></li>
-</ul>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="storage/hdf5.html#storage-hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a scalar, not as an array."><span>storage-hdf5.group.class-value</span></a></p></td>
-<td><div class="docutils container">
-<p>A <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> in an HDF5 file that has the HDF5 attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> <a class="nx-term reference internal" href="../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a <a class="nx-term reference internal" href="content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of it for which both of these are true:</p>
-<ul class="simple">
-<li><p>the value is one string that is not empty;</p></li>
-<li><p>the value is stored as a scalar, not as an array.</p></li>
-</ul>
-</div>
-</td>
-</tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="storage/zarr.html#storage-zarr.group.class-value" title="A group in a Zarr hierarchy that has the user attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a string, not as a list."><span>storage-zarr.group.class-value</span></a></p></td>
-<td><div class="docutils container">
-<p>A <a class="nx-term reference internal" href="content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> in a Zarr hierarchy that has the user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> <a class="nx-term reference internal" href="../guide/statements.html#label-MUST" title="MUST: it is required, without exceptions."><span>MUST</span></a> have a <a class="nx-term reference internal" href="content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of it for which both of these are true:</p>
-<ul class="simple">
-<li><p>the value is one string that is not empty;</p></li>
-<li><p>the value is stored as a string, not as a list.</p></li>
-</ul>
-</div>
-</td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="which-nexus-items-can-describe-an-item">
-<span id="specification-position"></span><h2><span class="section-number">3.4.11.2. </span>Which NeXus items can describe an item<a class="headerlink" href="#which-nexus-items-can-describe-an-item" title="Link to this heading">¶</a></h2>
+<span id="specification-position"></span><h2><span class="section-number">3.4.13.1. </span>Which NeXus items can describe an item<a class="headerlink" href="#which-nexus-items-can-describe-an-item" title="Link to this heading">¶</a></h2>
 <section class="nx-statement nx-term" id="check.file.release">
 <h3><a class="nx-term reference internal" href="../guide/ids.html#label-check" title="Question: Is a data file correct?"><span>check</span></a>.<a class="nx-term reference internal" href="../guide/ids.html#label-file" title="The statement is about: the whole file"><span>file</span></a>.release<a class="headerlink" href="#check.file.release" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../guide/statements.html#label-term" title="What it says: what a word means"><span>Term</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span> Defines: <strong><a class="nx-term reference internal" href="#check.file.release" title="The compared release is the one release of NeXus with which a data file is compared:  - if the value of the attribute NeXus_release of the root group is not an array, and names a release: this release; - in all other cases: any release.  In this comparison:  - only the base classes in the compared release count as base classes; - only the rules in the compared release apply, and their words have the meaning of that release.  A result of the comparison is complete only if it says which release this is."><span>compared release</span></a></strong></p>
@@ -453,7 +319,7 @@
 </section>
 </section>
 <section id="coverage">
-<span id="specification-coverage"></span><h2><span class="section-number">3.4.11.3. </span>Coverage<a class="headerlink" href="#coverage" title="Link to this heading">¶</a></h2>
+<span id="specification-coverage"></span><h2><span class="section-number">3.4.13.2. </span>Coverage<a class="headerlink" href="#coverage" title="Link to this heading">¶</a></h2>
 <section class="nx-statement nx-term" id="check.coverage.values">
 <h3><a class="nx-term reference internal" href="../guide/ids.html#label-check" title="Question: Is a data file correct?"><span>check</span></a>.<a class="nx-term reference internal" href="../guide/ids.html#label-coverage" title="The statement is about: the step of the check that finds the coverage"><span>coverage</span></a>.<a class="nx-term reference internal" href="../guide/ids.html#label-name-values" title="The statement is about: the possible results"><span>values</span></a><a class="headerlink" href="#check.coverage.values" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../guide/statements.html#label-term" title="What it says: what a word means"><span>Term</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span> Defines: <strong><a class="nx-term reference internal" href="#check.coverage.values" title="The coverage of an item is ignored, described or undescribed."><span>coverage</span></a></strong></p>
@@ -578,7 +444,7 @@
 </section>
 </section>
 <section id="validity">
-<span id="specification-validity"></span><h2><span class="section-number">3.4.11.4. </span>Validity<a class="headerlink" href="#validity" title="Link to this heading">¶</a></h2>
+<span id="specification-validity"></span><h2><span class="section-number">3.4.13.3. </span>Validity<a class="headerlink" href="#validity" title="Link to this heading">¶</a></h2>
 <section class="nx-statement nx-term" id="check.validity.values">
 <h3><a class="nx-term reference internal" href="../guide/ids.html#label-check" title="Question: Is a data file correct?"><span>check</span></a>.<a class="nx-term reference internal" href="../guide/ids.html#label-validity" title="The statement is about: the step of the check that finds the validity"><span>validity</span></a>.<a class="nx-term reference internal" href="../guide/ids.html#label-name-values" title="The statement is about: the possible results"><span>values</span></a><a class="headerlink" href="#check.validity.values" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="../guide/statements.html#label-term" title="What it says: what a word means"><span>Term</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span> Defines: <strong><a class="nx-term reference internal" href="#check.validity.values" title="The validity of a judged item is invalid, valid but not recommended, or valid. An item that is not judged has no validity."><span>validity</span></a></strong></p>
@@ -786,7 +652,7 @@
 </section>
 </section>
 <section id="rules">
-<h2><span class="section-number">3.4.11.5. </span>Rules<a class="headerlink" href="#rules" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">3.4.13.4. </span>Rules<a class="headerlink" href="#rules" title="Link to this heading">¶</a></h2>
 <section class="nx-statement nx-rule" id="check.group.base-class">
 <h3><a class="nx-term reference internal" href="../guide/ids.html#label-check" title="Question: Is a data file correct?"><span>check</span></a>.<a class="nx-term reference internal" href="../guide/ids.html#label-group" title="The statement is about: groups"><span>group</span></a>.base-class<a class="headerlink" href="#check.group.base-class" title="Link to this heading">¶</a></h3>
 <p><strong class="nx-kind"><a class="nx-term reference internal" href="#check.validity.rule" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>Rule</span></a></strong> <span class="nx-status"><a class="nx-term reference internal" href="../guide/statements.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></span></p>
@@ -895,7 +761,7 @@
 </section>
 </section>
 <section id="not-decided-here">
-<h2><span class="section-number">3.4.11.6. </span>Not decided here<a class="headerlink" href="#not-decided-here" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">3.4.13.5. </span>Not decided here<a class="headerlink" href="#not-decided-here" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>if a <a class="nx-term reference internal" href="content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of the <a class="nx-term reference internal" href="content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>attribute</span></a> <code class="docutils literal notranslate"><span class="pre">NeXus_release</span></code> that does not <a class="nx-term reference internal" href="content.html#content.item.name" title="A name is a text that is meant to tell a part of a data file apart from other parts. An empty text is not a name."><span>name</span></a> a release is <a class="nx-term reference internal" href="#check.validity.invalid" title="A judged item is invalid if it breaks a rule with one of these key words:  - MUST; - MUST NOT."><span>invalid</span></a>;</p></li>
 <li><p>what follows if the attribute <code class="docutils literal notranslate"><span class="pre">version</span></code> of the <a class="nx-term reference internal" href="content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> <code class="docutils literal notranslate"><span class="pre">definition</span></code> is not the version of the <a class="nx-term reference internal" href="model.html#model.class.application" title="An application definition is a NeXus definition with the category application."><span>application definition</span></a> in the <a class="nx-term reference internal" href="#check.file.release" title="The compared release is the one release of NeXus with which a data file is compared:  - if the value of the attribute NeXus_release of the root group is not an array, and names a release: this release; - in all other cases: any release.  In this comparison:  - only the base classes in the compared release count as base classes; - only the rules in the compared release apply, and their words have the meaning of that release.  A result of the comparison is complete only if it says which release this is."><span>compared release</span></a>.</p></li>
@@ -913,9 +779,8 @@
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.11. Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a><ul>
-<li><a class="reference internal" href="#overview">3.4.11.1. Overview</a></li>
-<li><a class="reference internal" href="#which-nexus-items-can-describe-an-item">3.4.11.2. Which NeXus items can describe an item</a><ul>
+<li><a class="reference internal" href="#">3.4.13. Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a><ul>
+<li><a class="reference internal" href="#which-nexus-items-can-describe-an-item">3.4.13.1. Which NeXus items can describe an item</a><ul>
 <li><a class="reference internal" href="#check.file.release">check.file.release</a></li>
 <li><a class="reference internal" href="#check.position.application">check.position.application</a></li>
 <li><a class="reference internal" href="#check.root.class">check.root.class</a></li>
@@ -925,14 +790,14 @@
 <li><a class="reference internal" href="#check.position.candidate">check.position.candidate</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#coverage">3.4.11.3. Coverage</a><ul>
+<li><a class="reference internal" href="#coverage">3.4.13.2. Coverage</a><ul>
 <li><a class="reference internal" href="#check.coverage.values">check.coverage.values</a></li>
 <li><a class="reference internal" href="#check.coverage.ignored">check.coverage.ignored</a></li>
 <li><a class="reference internal" href="#check.coverage.described">check.coverage.described</a></li>
 <li><a class="reference internal" href="#check.coverage.undescribed">check.coverage.undescribed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#validity">3.4.11.4. Validity</a><ul>
+<li><a class="reference internal" href="#validity">3.4.13.3. Validity</a><ul>
 <li><a class="reference internal" href="#check.validity.values">check.validity.values</a></li>
 <li><a class="reference internal" href="#check.validity.judged">check.validity.judged</a></li>
 <li><a class="reference internal" href="#check.validity.key-word">check.validity.key-word</a></li>
@@ -944,14 +809,14 @@
 <li><a class="reference internal" href="#check.validity.file">check.validity.file</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#rules">3.4.11.5. Rules</a><ul>
+<li><a class="reference internal" href="#rules">3.4.13.4. Rules</a><ul>
 <li><a class="reference internal" href="#check.group.base-class">check.group.base-class</a></li>
 <li><a class="reference internal" href="#check.group.described">check.group.described</a></li>
 <li><a class="reference internal" href="#check.field.described">check.field.described</a></li>
 <li><a class="reference internal" href="#check.attribute.described">check.attribute.described</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#not-decided-here">3.4.11.6. Not decided here</a></li>
+<li><a class="reference internal" href="#not-decided-here">3.4.13.5. Not decided here</a></li>
 </ul>
 </li>
 </ul>
@@ -960,12 +825,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="convention.html"
-                          title="previous chapter"><span class="section-number">3.4.10. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a></p>
+                          title="previous chapter"><span class="section-number">3.4.12. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="storage/index.html"
-                          title="next chapter"><span class="section-number">3.4.12. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a></p>
+                          title="next chapter"><span class="section-number">3.4.14. </span>Area: <code class="docutils literal notranslate"><span class="pre">storage-&lt;format&gt;</span></code> (how a file format holds the content)</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -1036,15 +901,15 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="storage/index.html" title="3.4.12. Area: storage-&lt;format&gt; (how a file format holds the content)"
+          <a href="storage/index.html" title="3.4.14. Area: storage-&lt;format&gt; (how a file format holds the content)"
              >next</a> |</li>
         <li class="right" >
-          <a href="convention.html" title="3.4.10. Area: convention (what NeXus classes say or share)"
+          <a href="convention.html" title="3.4.12. Area: convention (what NeXus classes say or share)"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.11. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.13. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

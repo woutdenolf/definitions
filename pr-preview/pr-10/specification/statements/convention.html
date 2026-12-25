@@ -8,12 +8,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.10. Area: convention (what NeXus classes say or share) &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.12. Area: convention (what NeXus classes say or share) &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=09e94bf2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxrules.css?v=256214ea" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.11. Area: check (if a data file is correct)" href="check.html" />
-    <link rel="prev" title="3.4.9. Area: nxdl (how an NXDL file writes a NeXus class)" href="nxdl.html" /> 
+    <link rel="next" title="3.4.13. Area: check (if a data file is correct)" href="check.html" />
+    <link rel="prev" title="3.4.11. Area: nxdl (how an NXDL file writes a NeXus class)" href="nxdl.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,15 +39,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="check.html" title="3.4.11. Area: check (if a data file is correct)"
+          <a href="check.html" title="3.4.13. Area: check (if a data file is correct)"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="nxdl.html" title="3.4.9. Area: nxdl (how an NXDL file writes a NeXus class)"
+          <a href="nxdl.html" title="3.4.11. Area: nxdl (how an NXDL file writes a NeXus class)"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.10. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.12. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a></li> 
       </ul>
     </div>  
 
@@ -57,7 +57,7 @@
           <div class="body" role="main">
             
   <section id="area-convention-what-nexus-classes-say-or-share">
-<h1><span class="section-number">3.4.10. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)<a class="headerlink" href="#area-convention-what-nexus-classes-say-or-share" title="Link to this heading">¶</a></h1>
+<h1><span class="section-number">3.4.12. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)<a class="headerlink" href="#area-convention-what-nexus-classes-say-or-share" title="Link to this heading">¶</a></h1>
 <p>What one <a class="nx-term reference internal" href="model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a> says, and the conventions that <a class="nx-term reference internal" href="model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus classes</span></a> share.</p>
 <section class="nx-statement nx-rule" id="convention.definition.application">
 <h2><a class="nx-term reference internal" href="../guide/ids.html#label-convention" title="Question: What does one NeXus class say, or a convention that NeXus classes share?"><span>convention</span></a>.definition.<a class="nx-term reference internal" href="../guide/ids.html#label-name-application" title="The statement is about: the application definition"><span>application</span></a><a class="headerlink" href="#convention.definition.application" title="Link to this heading">¶</a></h2>
@@ -161,7 +161,7 @@
   <div>
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
-<li><a class="reference internal" href="#">3.4.10. Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a><ul>
+<li><a class="reference internal" href="#">3.4.12. Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a><ul>
 <li><a class="reference internal" href="#convention.definition.application">convention.definition.application</a></li>
 <li><a class="reference internal" href="#convention.default.last-group">convention.default.last-group</a></li>
 </ul>
@@ -172,12 +172,12 @@
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="nxdl.html"
-                          title="previous chapter"><span class="section-number">3.4.9. </span>Area: <code class="docutils literal notranslate"><span class="pre">nxdl</span></code> (how an NXDL file writes a NeXus class)</a></p>
+                          title="previous chapter"><span class="section-number">3.4.11. </span>Area: <code class="docutils literal notranslate"><span class="pre">nxdl</span></code> (how an NXDL file writes a NeXus class)</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="check.html"
-                          title="next chapter"><span class="section-number">3.4.11. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a></p>
+                          title="next chapter"><span class="section-number">3.4.13. </span>Area: <code class="docutils literal notranslate"><span class="pre">check</span></code> (if a data file is correct)</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -248,15 +248,15 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="check.html" title="3.4.11. Area: check (if a data file is correct)"
+          <a href="check.html" title="3.4.13. Area: check (if a data file is correct)"
              >next</a> |</li>
         <li class="right" >
-          <a href="nxdl.html" title="3.4.9. Area: nxdl (how an NXDL file writes a NeXus class)"
+          <a href="nxdl.html" title="3.4.11. Area: nxdl (how an NXDL file writes a NeXus class)"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.10. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.12. </span>Area: <code class="docutils literal notranslate"><span class="pre">convention</span></code> (what NeXus classes say or share)</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
