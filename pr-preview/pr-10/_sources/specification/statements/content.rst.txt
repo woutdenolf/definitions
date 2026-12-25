@@ -40,6 +40,9 @@ Terms
    has no attributes itself.
 
 .. term:: content.link.meaning
+   :related-votes:
+      2020, types of links
+      <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
    :words: link, links
    :link-once:
 
@@ -84,6 +87,9 @@ Terms
    that is one element has no dimensions.
 
 .. term:: content.field.units
+   :related-votes:
+      2003, units of measurement
+      <https://www.nexusformat.org/NIACDesign.html#general-rules>
    :words: units
 
    The units of a field are the units of measurement of its value.
@@ -229,6 +235,9 @@ Names of items
         @ = 5  # undescribed, content.item.name-presence, check.attribute.described
 
 .. rule:: content.item.name-pattern
+   :related-votes:
+      2020, names of groups and fields
+      <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
 
    An item below the root group that has a name MUST have a name that fits the regular
    expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
@@ -274,6 +283,11 @@ Names of items
       tomography_of_the_first_sample_with_very_high_resolution_part_12:NXentry  # content.item.name-length
 
 .. rule:: content.attribute.reserved-prefix
+   :related-votes:
+      2020, reserved prefixes
+      <https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383140>
+      2020, list of reserved prefixes
+      <https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223>
 
    An attribute SHOULD NOT have a name that starts with ``NX_``.
 
@@ -338,6 +352,9 @@ The root group
 ##############
 
 .. rule:: content.root.class
+   :related-votes:
+      2003, NXroot
+      <https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes>
 
    The root group MUST have the class :ref:`NXroot`.
 

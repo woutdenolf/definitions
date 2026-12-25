@@ -43,6 +43,9 @@ These statements are for the Zarr formats 2 and 3.
       can also have it.
 
 .. rule:: storage.zarr.group.class-value
+   :related-votes:
+      2018, one string or an array of strings
+      <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
 
    A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have a
    value of it for which both of these are true:

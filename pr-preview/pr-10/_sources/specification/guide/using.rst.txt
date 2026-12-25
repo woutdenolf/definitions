@@ -109,8 +109,14 @@ The ID and the status:
   its status to ``withdrawn``, and add a statement with a new ID.
 - The ID of a withdrawn statement is never used again.
 - Only a decision of the NIAC sets the status to ``decided``. Then add the option
-  ``:decision:`` with a hyperlink to that decision. The `constitution of the NIAC
+  ``:decision:`` with a hyperlink to that vote. The `constitution of the NIAC
   <https://www.nexusformat.org/NIAC.html#constitution>`__ says how it decides.
+- If the NIAC decided something about the subject of a statement before, add the option
+  ``:related-votes:`` with a hyperlink to each of these decisions. Do this also if the
+  statement differs from the decision.
+- Write each hyperlink as the year, a few words about the decision, and the web address:
+  ``2020, types of links <https://...>``. Use the web address of the vote, which is often
+  a comment on GitHub. If the vote has none, use that of the meeting notes.
 
 Write for the whole of NeXus
 ############################

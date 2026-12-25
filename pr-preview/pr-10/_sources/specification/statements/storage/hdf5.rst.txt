@@ -6,6 +6,9 @@ These statements restate and complete the chapter :ref:`Fileformat`. That chapte
 itself a guide. The proposal is that it becomes a part of the NeXus standard.
 
 .. term:: storage.hdf5.item.kinds
+   :related-votes:
+      2012, file formats
+      <https://www.nexusformat.org/NIAC2012.html#meeting-minutes>
 
    In an HDF5 file:
 
@@ -35,6 +38,11 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
    In an HDF5 file, the HDF5 attribute ``units`` of a field holds its units.
 
 .. term:: storage.hdf5.link.target
+   :related-votes:
+      2018, target of external links
+      <https://www.nexusformat.org/NIAC2018Minutes.html#decision_target>
+      2020, types of links
+      <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
 
    In an HDF5 file, the HDF5 attribute ``target`` holds the path of the target of a
    link.
@@ -45,6 +53,11 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
       can also have it.
 
 .. rule:: storage.hdf5.group.class-value
+   :related-votes:
+      2016, strings of fixed and variable length
+      <https://www.nexusformat.org/NIAC2016Minutes.html#variable-length-strings>
+      2018, one string or an array of strings
+      <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
 
    A group in an HDF5 file that has the HDF5 attribute ``NX_class`` MUST have a value of
    it for which both of these are true:

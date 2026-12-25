@@ -67,7 +67,7 @@
         }
       ],
       "format": null,
-      "line": 122,
+      "line": 128,
       "statement": "check.item.kind"
     },
     {
@@ -87,7 +87,7 @@
         }
       ],
       "format": null,
-      "line": 153,
+      "line": 159,
       "statement": "check.item.match"
     },
     {
@@ -127,7 +127,7 @@
         }
       ],
       "format": null,
-      "line": 194,
+      "line": 203,
       "statement": "check.position.candidate"
     },
     {
@@ -199,7 +199,7 @@
         }
       ],
       "format": null,
-      "line": 240,
+      "line": 249,
       "statement": "check.coverage.ignored"
     },
     {
@@ -219,7 +219,7 @@
         }
       ],
       "format": null,
-      "line": 340,
+      "line": 349,
       "statement": "check.group.base-class"
     },
     {
@@ -241,7 +241,7 @@
         }
       ],
       "format": null,
-      "line": 346,
+      "line": 355,
       "statement": "check.group.base-class"
     },
     {
@@ -267,7 +267,7 @@
         }
       ],
       "format": null,
-      "line": 364,
+      "line": 373,
       "statement": "check.group.described"
     },
     {
@@ -295,7 +295,7 @@
         }
       ],
       "format": null,
-      "line": 371,
+      "line": 380,
       "statement": "check.group.described"
     },
     {
@@ -321,7 +321,7 @@
         }
       ],
       "format": null,
-      "line": 381,
+      "line": 390,
       "statement": "check.field.described"
     },
     {
@@ -349,7 +349,7 @@
         }
       ],
       "format": null,
-      "line": 388,
+      "line": 397,
       "statement": "check.field.described"
     },
     {
@@ -375,7 +375,7 @@
         }
       ],
       "format": null,
-      "line": 398,
+      "line": 407,
       "statement": "check.attribute.described"
     },
     {
@@ -397,7 +397,7 @@
         }
       ],
       "format": null,
-      "line": 405,
+      "line": 414,
       "statement": "check.attribute.described"
     },
     {
@@ -453,7 +453,7 @@
         }
       ],
       "format": null,
-      "line": 160,
+      "line": 166,
       "statement": "content.item.below"
     },
     {
@@ -485,7 +485,7 @@
         }
       ],
       "format": null,
-      "line": 191,
+      "line": 197,
       "statement": "content.group.class"
     },
     {
@@ -519,7 +519,7 @@
         }
       ],
       "format": null,
-      "line": 199,
+      "line": 205,
       "statement": "content.group.class"
     },
     {
@@ -551,7 +551,7 @@
         }
       ],
       "format": null,
-      "line": 218,
+      "line": 224,
       "statement": "content.item.name-presence"
     },
     {
@@ -597,7 +597,7 @@
         }
       ],
       "format": null,
-      "line": 226,
+      "line": 232,
       "statement": "content.item.name-presence"
     },
     {
@@ -629,7 +629,7 @@
         }
       ],
       "format": null,
-      "line": 243,
+      "line": 252,
       "statement": "content.item.name-pattern"
     },
     {
@@ -667,7 +667,7 @@
         }
       ],
       "format": null,
-      "line": 251,
+      "line": 260,
       "statement": "content.item.name-pattern"
     },
     {
@@ -681,7 +681,7 @@
         }
       ],
       "format": null,
-      "line": 270,
+      "line": 279,
       "statement": "content.item.name-length"
     },
     {
@@ -697,7 +697,7 @@
         }
       ],
       "format": null,
-      "line": 275,
+      "line": 284,
       "statement": "content.item.name-length"
     },
     {
@@ -735,7 +735,7 @@
         }
       ],
       "format": null,
-      "line": 290,
+      "line": 304,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -776,7 +776,7 @@
         }
       ],
       "format": null,
-      "line": 299,
+      "line": 313,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -802,7 +802,7 @@
         }
       ],
       "format": null,
-      "line": 326,
+      "line": 340,
       "statement": "content.link.existing-target"
     },
     {
@@ -838,7 +838,7 @@
         }
       ],
       "format": null,
-      "line": 333,
+      "line": 347,
       "statement": "content.link.existing-target"
     },
     {
@@ -858,7 +858,7 @@
         }
       ],
       "format": null,
-      "line": 351,
+      "line": 368,
       "statement": "content.root.class"
     },
     {
@@ -880,7 +880,7 @@
         }
       ],
       "format": null,
-      "line": 357,
+      "line": 374,
       "statement": "content.root.class"
     },
     {
@@ -930,7 +930,7 @@
         }
       ],
       "format": null,
-      "line": 185,
+      "line": 211,
       "statement": "model.class.ignore"
     },
     {
@@ -962,7 +962,7 @@
         }
       ],
       "format": null,
-      "line": 196,
+      "line": 222,
       "statement": "model.class.ignore"
     },
     {
@@ -988,7 +988,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 61,
+      "line": 74,
       "statement": "storage.hdf5.group.class-value"
     },
     {
@@ -1017,7 +1017,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 69,
+      "line": 82,
       "statement": "storage.hdf5.group.class-value"
     },
     {
@@ -1043,7 +1043,7 @@
         }
       ],
       "format": "zarr",
-      "line": 59,
+      "line": 62,
       "statement": "storage.zarr.group.class-value"
     },
     {
@@ -1072,7 +1072,7 @@
         }
       ],
       "format": "zarr",
-      "line": 67,
+      "line": 70,
       "statement": "storage.zarr.group.class-value"
     },
     {
@@ -1098,7 +1098,7 @@
         }
       ],
       "format": null,
-      "line": 26,
+      "line": 31,
       "statement": "vocab.definition.application"
     },
     {
@@ -1124,7 +1124,7 @@
         }
       ],
       "format": null,
-      "line": 33,
+      "line": 38,
       "statement": "vocab.definition.application"
     },
     {
@@ -1154,7 +1154,7 @@
         }
       ],
       "format": null,
-      "line": 40,
+      "line": 45,
       "statement": "vocab.definition.application"
     },
     {
@@ -1204,7 +1204,7 @@
         }
       ],
       "format": null,
-      "line": 66,
+      "line": 76,
       "statement": "vocab.default.last-group"
     },
     {
@@ -1236,7 +1236,7 @@
         }
       ],
       "format": null,
-      "line": 77,
+      "line": 87,
       "statement": "vocab.default.last-group"
     },
     {
@@ -1264,7 +1264,7 @@
         }
       ],
       "format": null,
-      "line": 85,
+      "line": 95,
       "statement": "vocab.default.last-group"
     }
   ],
@@ -1361,6 +1361,12 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2024, attributes of the root group",
+          "url": "https://github.com/nexusformat/definitions/pull/1418#issuecomment-2383551569"
+        }
+      ],
       "statement": "The compared release is the one release of NeXus with which a data file is compared:  - if the attribute ``NeXus_release`` of the root group names a release: this release; - in all other cases: any release.  In this comparison:  - only the base classes in the compared release count as base classes; - only the statements in the compared release apply.  A result of the comparison is complete only if it says which release this is.",
       "status": "proposed",
       "uses": [
@@ -1446,6 +1452,12 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2010, NXsubentry",
+          "url": "https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules"
+        }
+      ],
       "statement": "The entry group of an item is the nearest group for which all of these are true:  - the item is below the group; - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the compared release; - the value of the field ``definition`` of the entry group has one element, which is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
       "status": "proposed",
       "uses": [
@@ -1485,6 +1497,12 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2024, name of the entry group",
+          "url": "https://github.com/nexusformat/definitions/issues/1438#issuecomment-2380634851"
+        }
+      ],
       "statement": "In this statement, G is a group and N is a NeXus group. G corresponds to N in these cases:  - All of these are true:  - G is the entry group of the items that it directly contains; - N has the type ``NXentry``, with any NeXus name; - N belongs to the application definition of the entry for these items.  - Both of these are true:  - N matches G; - the group that contains G corresponds to a NeXus group to which N belongs.",
       "status": "proposed",
       "uses": [
@@ -1624,6 +1642,16 @@
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2020, reserved prefixes",
+          "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383140"
+        },
+        {
+          "text": "2020, list of reserved prefixes",
+          "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223"
+        }
+      ],
       "statement": "An attribute SHOULD NOT have a name that starts with ``NX_``.",
       "status": "proposed",
       "uses": [
@@ -1648,6 +1676,12 @@
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2003, units of measurement",
+          "url": "https://www.nexusformat.org/NIACDesign.html#general-rules"
+        }
+      ],
       "statement": "The units of a field are the units of measurement of its value.",
       "status": "proposed",
       "uses": [
@@ -1786,6 +1820,12 @@
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2020, names of groups and fields",
+          "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
+        }
+      ],
       "statement": "An item below the root group that has a name MUST have a name that fits the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
       "status": "proposed",
       "uses": [
@@ -1865,6 +1905,12 @@
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2020, types of links",
+          "url": "https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766"
+        }
+      ],
       "statement": "A link is a part of a data file that a group directly contains. It is meant to point to a group or a field.",
       "status": "proposed",
       "uses": [
@@ -1891,6 +1937,12 @@
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2003, NXroot",
+          "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
+        }
+      ],
       "statement": "The root group MUST have the class :ref:`NXroot`.",
       "status": "proposed",
       "uses": [
@@ -1926,6 +1978,12 @@
         "nxdl.xsd#definitionType/category"
       ],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2014, terms application definition and base class",
+          "url": "https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon"
+        }
+      ],
       "statement": "An application definition is a NeXus definition with the category application.",
       "status": "proposed",
       "uses": [
@@ -1939,6 +1997,12 @@
         "nxdl.xsd#definitionType/category"
       ],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2014, terms application definition and base class",
+          "url": "https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon"
+        }
+      ],
       "statement": "A base class is a NeXus definition with the category base. The class of a group is a base class if it is equal to the NeXus name of a base class.",
       "status": "proposed",
       "uses": [
@@ -1953,6 +2017,12 @@
       "docname": "specification/statements/model",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2024, inheritance of base classes",
+          "url": "https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900"
+        }
+      ],
       "statement": "A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says.",
       "status": "proposed",
       "uses": [
@@ -1965,6 +2035,12 @@
       "docname": "specification/statements/model",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2010, NXcollection",
+          "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
+        }
+      ],
       "statement": "A base class can say these things about a group with this class:  - It ignores extra groups. - It ignores extra fields. - It ignores extra attributes. - It ignores its content. This is everything below the group, also what a NeXus item matches. The NeXus definition of such a base class itself contains no NeXus items, but it can extend a NeXus definition that does.  A NeXus definition that extends the base class does not inherit this.",
       "status": "proposed",
       "uses": [
@@ -1984,6 +2060,12 @@
         "nxdl.xsd#definitionType/extends"
       ],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2024, inheritance of base classes",
+          "url": "https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900"
+        }
+      ],
       "statement": "A NeXus item belongs to:  - the NeXus definition that directly contains it; - the other NeXus item that directly contains it; - each NeXus definition that extends a NeXus definition to which it belongs.  If a NeXus definition extends another one, directly or through other ones, each can contain a NeXus item for the same thing. These two are one NeXus item if both of these are true:  - They are in the same place, which means one of these:  - The two NeXus definitions directly contain them. - The two NeXus items that directly contain them are one NeXus item.  - They are one of these pairs:  - two NeXus groups with the same type and the same NeXus name; - two NeXus groups with the same type and without a NeXus name; - two NeXus items for fields, with the same NeXus name; - two NeXus items for attributes, with the same NeXus name; - two NeXus items for links, with the same NeXus name.  What belongs to each of the two belongs to this one NeXus item.",
       "status": "proposed",
       "uses": [
@@ -2003,6 +2085,16 @@
         "nxdl.xsd#definitionType/name"
       ],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2004, use of NX in names",
+          "url": "https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules"
+        },
+        {
+          "text": "2020, list of reserved prefixes",
+          "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223"
+        }
+      ],
       "statement": "The NeXus name of a NeXus definition starts with ``NX``.",
       "status": "proposed",
       "uses": [
@@ -2014,6 +2106,12 @@
       "docname": "specification/statements/model",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2024, names that a NeXus item allows",
+          "url": "https://github.com/nexusformat/definitions/issues/1436#issuecomment-2380569070"
+        }
+      ],
       "statement": "A NeXus item says which names an item can have, as one of these:  - one name; - all names that fit a pattern; - all names.  It allows the name of an item if this name is one of them. A pattern has fixed parts and free parts. A name fits the pattern if you can get it by replacing each free part by any characters or by nothing.",
       "status": "proposed",
       "uses": [
@@ -2069,6 +2167,12 @@
         "nxdl.xsd#validItemName"
       ],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2020, names of groups and fields",
+          "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
+        }
+      ],
       "statement": "These NeXus names fit the regular expression in :ref:`content.item.name-pattern`:  - the NeXus name of a NeXus definition; - the NeXus name of a NeXus item that has one.",
       "status": "proposed",
       "uses": [
@@ -2137,6 +2241,12 @@
         "nxdl.xsd#nameTypeAttributeGroup/nameType"
       ],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2024, names that a NeXus item allows",
+          "url": "https://github.com/nexusformat/definitions/issues/1436#issuecomment-2380569070"
+        }
+      ],
       "statement": "The XML attribute ``nameType`` says which names a NeXus item allows:  - ``specified``: it allows the name that is equal to its own NeXus name. - ``partial``: its own NeXus name is a pattern in which each sequence of capital letters is a free part. It allows the name of an item that fits this pattern. - ``any``: it allows all names.  Without ``nameType``, the NeXus item allows the same names as with:  - ``any`` for a NeXus group without a NeXus name; - ``specified`` for another NeXus item.",
       "status": "proposed",
       "uses": [
@@ -2175,6 +2285,12 @@
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2007, HDF4",
+          "url": "https://www.nexusformat.org/NIAC2007_Minutes.html#hdf4"
+        }
+      ],
       "statement": "In an HDF4 file:  - The root group contains the vgroups and the SDSs that are in no other group. - Another group is a vgroup, in a place where it is not a link. - A field is a scientific data set (SDS), in a place where it is not a link. - An attribute of the root group is a global attribute of the file. - An attribute of another group is an attribute of its vgroup. - An attribute of a field is an attribute of its SDS. - A link is an object that :ref:`storage.hdf4.link.target` describes.  These objects are not items:  - an attribute that :ref:`storage.hdf4.item.properties` describes; - a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``, ``RIG0.0`` or ``RI0.0``; - a coordinate variable of the HDF4 library.",
       "status": "proposed",
       "uses": [
@@ -2257,6 +2373,16 @@
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2016, strings of fixed and variable length",
+          "url": "https://www.nexusformat.org/NIAC2016Minutes.html#variable-length-strings"
+        },
+        {
+          "text": "2018, one string or an array of strings",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
+        }
+      ],
       "statement": "A group in an HDF5 file that has the HDF5 attribute ``NX_class`` MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored in one of these ways:  - as a scalar; - as an array with one element.",
       "status": "proposed",
       "uses": [
@@ -2268,6 +2394,12 @@
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2012, file formats",
+          "url": "https://www.nexusformat.org/NIAC2012.html#meeting-minutes"
+        }
+      ],
       "statement": "In an HDF5 file:  - The root group is the HDF5 root group. - A group is an HDF5 group. - A field is an HDF5 dataset. - An attribute is an HDF5 attribute, except as :ref:`storage.hdf5.item.properties` says.",
       "status": "proposed",
       "uses": [
@@ -2295,6 +2427,16 @@
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2018, target of external links",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_target"
+        },
+        {
+          "text": "2020, types of links",
+          "url": "https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766"
+        }
+      ],
       "statement": "In an HDF5 file, the HDF5 attribute ``target`` holds the path of the target of a link.",
       "status": "proposed",
       "uses": [
@@ -2340,6 +2482,12 @@
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "term",
+      "related-votes": [
+        {
+          "text": "2012, file formats",
+          "url": "https://www.nexusformat.org/NIAC2012.html#meeting-minutes"
+        }
+      ],
       "statement": "In an XML file:  - The root group is the element ``NXroot``. - A link is an element ``NAPIlink`` in a group. - Another element in a group is a group if it has the XML attribute ``name``. - Another element in a group is a field if it does not have the XML attribute ``name``. - An attribute is an XML attribute of a group or a field, except as :ref:`storage.xml.item.properties` says.",
       "status": "proposed",
       "uses": [
@@ -2421,6 +2569,12 @@
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2018, one string or an array of strings",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
+        }
+      ],
       "statement": "A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored in one of these ways:  - as a string; - as a list with one element.",
       "status": "proposed",
       "uses": [
@@ -2470,6 +2624,16 @@
       "docname": "specification/statements/vocab",
       "encoded-by": [],
       "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2014, default data to plot",
+          "url": "https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon"
+        },
+        {
+          "text": "2018, groups that can have the attribute default",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_default"
+        }
+      ],
       "statement": "The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is the name of a group in the group that has this attribute. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute ``default`` of that group.",
       "status": "proposed",
       "uses": [
@@ -2484,6 +2648,16 @@
       "docname": "specification/statements/vocab",
       "encoded-by": [],
       "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2003, field definition",
+          "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
+        },
+        {
+          "text": "2018, one string or an array of strings",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
+        }
+      ],
       "statement": "The field ``definition`` of a group with the class :ref:`NXentry` or :ref:`NXsubentry` that is not the root group MUST have a value for which both of these are true:  - it has one element; - this element is the NeXus name of an application definition in the compared release.",
       "status": "proposed",
       "uses": [

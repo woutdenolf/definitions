@@ -61,7 +61,10 @@ and its status. The text under the label is the statement. Only this text is
 
 - *ID*: the heading of the statement. It is a hyperlink to the address to use when you
   cite the statement.
-- *Decision*: the hyperlink to the decision of the NIAC. A proposed statement has none.
+- *Decision*: the hyperlink to the vote of the NIAC on this statement. A proposed
+  statement has none.
+- *Related votes*: hyperlinks to votes and other decisions of the NIAC on the same
+  subject. The statement can differ from them.
 - *Encoded by*: the parts of ``nxdl.xsd`` or ``nxdlTypes.xsd`` that cite the statement.
 - *Uses*: the statements with the defined words in this one, and those that it cites.
 - *Used by*: the opposite, the statements that use this one.

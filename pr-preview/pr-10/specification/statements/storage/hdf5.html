@@ -77,8 +77,11 @@
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.hdf5.item.kinds" title="In an HDF5 file:  - The root group is the HDF5 root group. - A group is an HDF5 group. - A field is an HDF5 dataset. - An attribute is an HDF5 attribute, except as storage.hdf5.item.properties says."><code class="docutils literal notranslate"><span class="pre">storage.hdf5.item.kinds</span></code></a></p>
 </dd>
-<dt class="field-even">Uses<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>content.attribute.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>content.field.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>content.root.group</span></a>, <a class="nx-term reference internal" href="#storage.hdf5.item.properties" title="An HDF5 attribute that holds a property of an item is not an attribute of the content."><span>storage.hdf5.item.properties</span></a></p>
+<dt class="field-even">Related votes<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://www.nexusformat.org/NIAC2012.html#meeting-minutes">2012, file formats</a></p>
+</dd>
+<dt class="field-odd">Uses<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../content.html#content.attribute.meaning" title="An attribute is a name with a value that is attached to one group or one field. It has no attributes itself."><span>content.attribute.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.field.meaning" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>content.field.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.root.group" title="The root group is the one group that is not in another group."><span>content.root.group</span></a>, <a class="nx-term reference internal" href="#storage.hdf5.item.properties" title="An HDF5 attribute that holds a property of an item is not an attribute of the content."><span>storage.hdf5.item.properties</span></a></p>
 </dd>
 </dl>
 </details>
@@ -157,8 +160,11 @@
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.hdf5.link.target" title="In an HDF5 file, the HDF5 attribute target holds the path of the target of a link."><code class="docutils literal notranslate"><span class="pre">storage.hdf5.link.target</span></code></a></p>
 </dd>
-<dt class="field-even">Uses<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>content.link.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>content.link.target</span></a></p>
+<dt class="field-even">Related votes<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://www.nexusformat.org/NIAC2018Minutes.html#decision_target">2018, target of external links</a>; <a class="reference external" href="https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766">2020, types of links</a></p>
+</dd>
+<dt class="field-odd">Uses<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../content.html#content.link.meaning" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>content.link.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.link.target" title="The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing."><span>content.link.target</span></a></p>
 </dd>
 </dl>
 </details>
@@ -192,11 +198,14 @@
 <dt class="field-odd">ID<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="nx-term reference internal" href="../../statements.html#storage.hdf5.group.class-value" title="A group in an HDF5 file that has the HDF5 attribute NX_class MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored in one of these ways:  - as a scalar; - as an array with one element."><code class="docutils literal notranslate"><span class="pre">storage.hdf5.group.class-value</span></code></a></p>
 </dd>
-<dt class="field-even">Uses<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>content.item.value</span></a></p>
+<dt class="field-even">Related votes<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://www.nexusformat.org/NIAC2016Minutes.html#variable-length-strings">2016, strings of fixed and variable length</a>; <a class="reference external" href="https://www.nexusformat.org/NIAC2018Minutes.html#decision_string">2018, one string or an array of strings</a></p>
 </dd>
-<dt class="field-odd">Used by<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="nx-term reference internal" href="#storage.hdf5.group.class" title="In an HDF5 file, the class of a group is the value of its HDF5 attribute NX_class, except in these cases:  - A root group without this HDF5 attribute has the class NXroot. - Another group without this HDF5 attribute has no class. - A group with a value that storage.hdf5.group.class-value does not allow has a class that is not a base class."><span>storage.hdf5.group.class</span></a></p>
+<dt class="field-odd">Uses<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="nx-term reference internal" href="../content.html#content.group.meaning" title="A group is a part of a data file that can contain other parts. It has no value."><span>content.group.meaning</span></a>, <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>content.item.value</span></a></p>
+</dd>
+<dt class="field-even">Used by<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="nx-term reference internal" href="#storage.hdf5.group.class" title="In an HDF5 file, the class of a group is the value of its HDF5 attribute NX_class, except in these cases:  - A root group without this HDF5 attribute has the class NXroot. - Another group without this HDF5 attribute has no class. - A group with a value that storage.hdf5.group.class-value does not allow has a class that is not a base class."><span>storage.hdf5.group.class</span></a></p>
 </dd>
 </dl>
 </details>

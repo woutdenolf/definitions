@@ -37,6 +37,9 @@ See :doc:`model` for what each part means.
    has the ``choice`` in its XML element directly contains this NeXus group.
 
 .. term:: nxdl.item.name-type
+   :related-votes:
+      2024, names that a NeXus item allows
+      <https://github.com/nexusformat/definitions/issues/1436#issuecomment-2380569070>
 
    The XML attribute ``nameType`` says which names a NeXus item allows:
 

@@ -17,6 +17,9 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
       the NeXus name ``DATA``. It allows an item with the name ``counts``.
 
 .. term:: model.class.definition
+   :related-votes:
+      2024, inheritance of base classes
+      <https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900>
    :words: NeXus class, NeXus classes, NeXus definition, NeXus definitions, category, extend, extends
 
    A NeXus class describes what is in a group, for one purpose, such as the data of a
@@ -30,10 +33,18 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
    one says.
 
 .. term:: model.class.name-prefix
+   :related-votes:
+      2004, use of NX in names
+      <https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules>
+      2020, list of reserved prefixes
+      <https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223>
 
    The NeXus name of a NeXus definition starts with ``NX``.
 
 .. term:: model.class.base
+   :related-votes:
+      2014, terms application definition and base class
+      <https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon>
    :words: base class, base classes
 
    A base class is a NeXus definition with the category base. The class of a group is a
@@ -45,6 +56,9 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
       class.
 
 .. term:: model.class.application
+   :related-votes:
+      2014, terms application definition and base class
+      <https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon>
    :words: application definition, application definitions
 
    An application definition is a NeXus definition with the category application.
@@ -69,6 +83,9 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
       :ref:`model.item.allowed-names`.
 
 .. term:: model.item.name-pattern
+   :related-votes:
+      2020, names of groups and fields
+      <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
 
    These NeXus names fit the regular expression in :ref:`content.item.name-pattern`:
 
@@ -88,6 +105,9 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
       names must thus be usable in every file format.
 
 .. term:: model.item.allowed-names
+   :related-votes:
+      2024, names that a NeXus item allows
+      <https://github.com/nexusformat/definitions/issues/1436#issuecomment-2380569070>
    :words: allows the name, pattern
 
    A NeXus item says which names an item can have, as one of these:
@@ -107,6 +127,9 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
       :ref:`check.item.match`.
 
 .. term:: model.class.inheritance
+   :related-votes:
+      2024, inheritance of base classes
+      <https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900>
    :words: belongs to, belong to
 
    A NeXus item belongs to:
@@ -145,6 +168,9 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
       these are also one NeXus item.
 
 .. term:: model.class.ignore
+   :related-votes:
+      2010, NXcollection
+      <https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes>
    :words: ignores extra groups, ignores extra fields, ignores extra attributes, ignores its content
 
    A base class can say these things about a group with this class:

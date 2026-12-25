@@ -35,6 +35,9 @@ Which NeXus items can describe an item
 ######################################
 
 .. term:: check.file.release
+   :related-votes:
+      2024, attributes of the root group
+      <https://github.com/nexusformat/definitions/pull/1418#issuecomment-2383551569>
    :words: compared release
 
    The compared release is the one release of NeXus with which a data file is compared:
@@ -67,6 +70,9 @@ Which NeXus items can describe an item
       typing error. Such a value does not name a release.
 
 .. term:: check.position.application
+   :related-votes:
+      2010, NXsubentry
+      <https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules>
    :words: application definition of the entry, entry group
 
    The entry group of an item is the nearest group for which all of these are true:
@@ -154,6 +160,9 @@ Which NeXus items can describe an item
         notes:NXdata
 
 .. term:: check.position.corresponds
+   :related-votes:
+      2024, name of the entry group
+      <https://github.com/nexusformat/definitions/issues/1438#issuecomment-2380634851>
    :words: corresponds to, correspond to
 
    In this statement, G is a group and N is a NeXus group. G corresponds to N in these

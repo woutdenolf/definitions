@@ -10,6 +10,9 @@ HDF4 does not support attributes of a group. HDF4 supports them, and there are N
 files that have them.
 
 .. term:: storage.hdf4.item.kinds
+   :related-votes:
+      2007, HDF4
+      <https://www.nexusformat.org/NIAC2007_Minutes.html#hdf4>
 
    In an HDF4 file:
 
