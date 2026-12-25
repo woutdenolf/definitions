@@ -51,7 +51,8 @@ Which NeXus items can describe an item
    In this comparison:
 
    - only the base classes in the compared release count as base classes;
-   - only the statements in the compared release apply.
+   - only the rules in the compared release apply, and their words have the meaning of
+     that release.
 
    A result of the comparison is complete only if it says which release this is.
 
@@ -169,7 +170,7 @@ Which NeXus items can describe an item
       <https://github.com/nexusformat/definitions/issues/1438#issuecomment-2380634851>
    :words: corresponds to, correspond to
 
-   In this statement, G is a group and N is a NeXus group. G corresponds to N in these
+   Here, G is a group and N is a NeXus group. G corresponds to N in these
    cases:
 
    - All of these are true:
@@ -304,6 +305,31 @@ Validity
 
    An item is judged if it is not ignored.
 
+.. term:: check.validity.key-word
+   :words: key word, key words
+   :link-once:
+
+   A key word is one of these, in capitals:
+
+   - ``MUST``;
+   - ``MUST NOT``;
+   - ``SHOULD``;
+   - ``SHOULD NOT``;
+   - ``MAY``.
+
+   It has the meaning that the standard BCP 14 gives it.
+
+   .. explanation::
+
+      See `BCP 14 <https://www.rfc-editor.org/info/bcp14>`__.
+      :ref:`Specification-Reading` has a short form of these meanings.
+
+.. term:: check.validity.rule
+   :words: rule, rules
+   :link-once:
+
+   A rule says what is correct in a file. It has exactly one key word.
+
 .. term:: check.validity.breaks
    :words: breaks, break
 
@@ -312,7 +338,7 @@ Validity
    - the rule is about this item;
    - the rule is not true for this item.
 
-   A rule is about the subject of its sentence.
+   A rule is about the item at the start of its first sentence.
 
 .. term:: check.validity.invalid
    :words: invalid

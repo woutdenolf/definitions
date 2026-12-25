@@ -86,7 +86,7 @@ know if a group in your file is correct       :doc:`../statements/content`, then
                                               :doc:`../statements/check`
 know how a NeXus class describes a group       :doc:`../statements/model`
 know what a word in an NXDL file means        :doc:`../statements/nxdl`
-know the rules of a NeXus class or convention :doc:`../statements/vocab`
+know the rules of a NeXus class or convention :doc:`../statements/convention`
 know how a file format stores a group         :doc:`../statements/storage/index`
 find the statement with a certain ID          :doc:`../statements`
 write a validator                             all statements, and ``rules.json`` in

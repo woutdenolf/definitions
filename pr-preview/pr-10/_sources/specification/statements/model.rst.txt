@@ -79,7 +79,7 @@ on the language of the NeXus definition. :doc:`nxdl` says how an NXDL file write
 
    .. explanation::
 
-      The names that an item in a data file can have are a separate subject: see
+      The names that an item in a data file can have are a separate topic: see
       :ref:`model.item.allowed-names`.
 
 .. term:: model.item.name-pattern

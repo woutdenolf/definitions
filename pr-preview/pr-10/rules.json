@@ -67,7 +67,7 @@
         }
       ],
       "format": null,
-      "line": 131,
+      "line": 132,
       "statement": "check.item.kind"
     },
     {
@@ -87,7 +87,7 @@
         }
       ],
       "format": null,
-      "line": 163,
+      "line": 164,
       "statement": "check.item.match"
     },
     {
@@ -127,7 +127,7 @@
         }
       ],
       "format": null,
-      "line": 207,
+      "line": 208,
       "statement": "check.position.candidate"
     },
     {
@@ -199,7 +199,7 @@
         }
       ],
       "format": null,
-      "line": 257,
+      "line": 258,
       "statement": "check.coverage.ignored"
     },
     {
@@ -219,7 +219,7 @@
         }
       ],
       "format": null,
-      "line": 357,
+      "line": 383,
       "statement": "check.group.base-class"
     },
     {
@@ -241,7 +241,7 @@
         }
       ],
       "format": null,
-      "line": 363,
+      "line": 389,
       "statement": "check.group.base-class"
     },
     {
@@ -267,7 +267,7 @@
         }
       ],
       "format": null,
-      "line": 381,
+      "line": 407,
       "statement": "check.group.described"
     },
     {
@@ -295,7 +295,7 @@
         }
       ],
       "format": null,
-      "line": 388,
+      "line": 414,
       "statement": "check.group.described"
     },
     {
@@ -321,7 +321,7 @@
         }
       ],
       "format": null,
-      "line": 398,
+      "line": 424,
       "statement": "check.field.described"
     },
     {
@@ -349,7 +349,7 @@
         }
       ],
       "format": null,
-      "line": 405,
+      "line": 431,
       "statement": "check.field.described"
     },
     {
@@ -375,7 +375,7 @@
         }
       ],
       "format": null,
-      "line": 415,
+      "line": 441,
       "statement": "check.attribute.described"
     },
     {
@@ -397,7 +397,7 @@
         }
       ],
       "format": null,
-      "line": 422,
+      "line": 448,
       "statement": "check.attribute.described"
     },
     {
@@ -884,6 +884,230 @@
       "statement": "content.root.class"
     },
     {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  definition = \"NXmx\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  source:NXsource",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 30,
+      "statement": "convention.definition.application"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "convention.definition.application"
+          ],
+          "coverage": "described",
+          "text": "  definition = [\"NXmx\"]",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "check.group.described"
+          ],
+          "coverage": "undescribed",
+          "text": "  source:NXsource",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 37,
+      "statement": "convention.definition.application"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "convention.definition.application"
+          ],
+          "coverage": "described",
+          "text": "  definition = \"NXmxx\"",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "check.group.described"
+          ],
+          "coverage": "undescribed",
+          "text": "  source:NXsource",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 43,
+      "statement": "convention.definition.application"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  @default = \"stuff\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  stuff:NXcollection",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    @default = \"raw\"",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    raw",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "      @default = \"scan\"",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "      scan:NXdata",
+          "validity": null
+        }
+      ],
+      "format": null,
+      "line": 76,
+      "statement": "convention.default.last-group"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "/:NXroot",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  @default = \"entry\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    data:NXdata",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 87,
+      "statement": "convention.default.last-group"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "convention.default.last-group"
+          ],
+          "coverage": "described",
+          "text": "  @default = \"sample\"",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 95,
+      "statement": "convention.default.last-group"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "convention.default.last-group"
+          ],
+          "coverage": "described",
+          "text": "  @default = [\"data\"]",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 101,
+      "statement": "convention.default.last-group"
+    },
+    {
       "docname": "specification/statements/model",
       "file": [
         {
@@ -1138,230 +1362,6 @@
       "format": "zarr",
       "line": 75,
       "statement": "storage.zarr.group.class-value"
-    },
-    {
-      "docname": "specification/statements/vocab",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  definition = \"NXmx\"",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  source:NXsource",
-          "validity": "valid"
-        }
-      ],
-      "format": null,
-      "line": 30,
-      "statement": "vocab.definition.application"
-    },
-    {
-      "docname": "specification/statements/vocab",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [
-            "vocab.definition.application"
-          ],
-          "coverage": "described",
-          "text": "  definition = [\"NXmx\"]",
-          "validity": "invalid"
-        },
-        {
-          "breaks": [
-            "check.group.described"
-          ],
-          "coverage": "undescribed",
-          "text": "  source:NXsource",
-          "validity": "invalid"
-        }
-      ],
-      "format": null,
-      "line": 37,
-      "statement": "vocab.definition.application"
-    },
-    {
-      "docname": "specification/statements/vocab",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [
-            "vocab.definition.application"
-          ],
-          "coverage": "described",
-          "text": "  definition = \"NXmxx\"",
-          "validity": "invalid"
-        },
-        {
-          "breaks": [
-            "check.group.described"
-          ],
-          "coverage": "undescribed",
-          "text": "  source:NXsource",
-          "validity": "invalid"
-        }
-      ],
-      "format": null,
-      "line": 43,
-      "statement": "vocab.definition.application"
-    },
-    {
-      "docname": "specification/statements/vocab",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  @default = \"stuff\"",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  stuff:NXcollection",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "ignored",
-          "text": "    @default = \"raw\"",
-          "validity": null
-        },
-        {
-          "breaks": [],
-          "coverage": "ignored",
-          "text": "    raw",
-          "validity": null
-        },
-        {
-          "breaks": [],
-          "coverage": "ignored",
-          "text": "      @default = \"scan\"",
-          "validity": null
-        },
-        {
-          "breaks": [],
-          "coverage": "ignored",
-          "text": "      scan:NXdata",
-          "validity": null
-        }
-      ],
-      "format": null,
-      "line": 76,
-      "statement": "vocab.default.last-group"
-    },
-    {
-      "docname": "specification/statements/vocab",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "/:NXroot",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  @default = \"entry\"",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "    data:NXdata",
-          "validity": "valid"
-        }
-      ],
-      "format": null,
-      "line": 87,
-      "statement": "vocab.default.last-group"
-    },
-    {
-      "docname": "specification/statements/vocab",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [
-            "vocab.default.last-group"
-          ],
-          "coverage": "described",
-          "text": "  @default = \"sample\"",
-          "validity": "invalid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  sample:NXsample",
-          "validity": "valid"
-        }
-      ],
-      "format": null,
-      "line": 95,
-      "statement": "vocab.default.last-group"
-    },
-    {
-      "docname": "specification/statements/vocab",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [
-            "vocab.default.last-group"
-          ],
-          "coverage": "described",
-          "text": "  @default = [\"data\"]",
-          "validity": "invalid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  data:NXdata",
-          "validity": "valid"
-        }
-      ],
-      "format": null,
-      "line": 101,
-      "statement": "vocab.default.last-group"
     }
   ],
   "format-version": 1,
@@ -1470,9 +1470,10 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The compared release is the one release of NeXus with which a data file is compared:  - if the value of the attribute ``NeXus_release`` of the root group is not an array, and names a release: this release; - in all other cases: any release.  In this comparison:  - only the base classes in the compared release count as base classes; - only the statements in the compared release apply.  A result of the comparison is complete only if it says which release this is.",
+      "statement": "The compared release is the one release of NeXus with which a data file is compared:  - if the value of the attribute ``NeXus_release`` of the root group is not an array, and names a release: this release; - in all other cases: any release.  In this comparison:  - only the base classes in the compared release count as base classes; - only the rules in the compared release apply, and their words have the meaning of that release.  A result of the comparison is complete only if it says which release this is.",
       "status": "proposed",
       "uses": [
+        "check.validity.rule",
         "content.attribute.meaning",
         "content.file.meaning",
         "content.item.name",
@@ -1541,6 +1542,7 @@
       "status": "proposed",
       "uses": [
         "check.item.kind",
+        "check.validity.rule",
         "content.group.class-text",
         "content.group.meaning",
         "content.item.kinds",
@@ -1607,7 +1609,7 @@
           "url": "https://github.com/nexusformat/definitions/issues/1438#issuecomment-2380634851"
         }
       ],
-      "statement": "In this statement, G is a group and N is a NeXus group. G corresponds to N in these cases:  - All of these are true:  - G is the entry group of the items that it directly contains; - N has the type ``NXentry``, with any NeXus name; - N belongs to the application definition of the entry for these items.  - Both of these are true:  - N matches G; - the group that contains G corresponds to a NeXus group to which N belongs.",
+      "statement": "Here, G is a group and N is a NeXus group. G corresponds to N in these cases:  - All of these are true:  - G is the entry group of the items that it directly contains; - N has the type ``NXentry``, with any NeXus name; - N belongs to the application definition of the entry for these items.  - Both of these are true:  - N matches G; - the group that contains G corresponds to a NeXus group to which N belongs.",
       "status": "proposed",
       "uses": [
         "check.item.match",
@@ -1640,10 +1642,11 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about the subject of its sentence.",
+      "statement": "A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about the item at the start of its first sentence.",
       "status": "proposed",
       "uses": [
         "check.validity.judged",
+        "check.validity.rule",
         "content.item.kinds"
       ],
       "words": "breaks, break"
@@ -1670,6 +1673,8 @@
       "uses": [
         "check.validity.breaks",
         "check.validity.judged",
+        "check.validity.key-word",
+        "check.validity.rule",
         "content.item.kinds"
       ],
       "words": "invalid"
@@ -1686,6 +1691,15 @@
       ],
       "words": "judged"
     },
+    "check.validity.key-word": {
+      "docname": "specification/statements/check",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A key word is one of these, in capitals:  - ``MUST``; - ``MUST NOT``; - ``SHOULD``; - ``SHOULD NOT``; - ``MAY``.  It has the meaning that the standard BCP 14 gives it.",
+      "status": "proposed",
+      "uses": [],
+      "words": "key word, key words"
+    },
     "check.validity.not-recommended": {
       "docname": "specification/statements/check",
       "encoded-by": [],
@@ -1696,9 +1710,22 @@
         "check.validity.breaks",
         "check.validity.invalid",
         "check.validity.judged",
+        "check.validity.key-word",
+        "check.validity.rule",
         "content.item.kinds"
       ],
       "words": "valid but not recommended"
+    },
+    "check.validity.rule": {
+      "docname": "specification/statements/check",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A rule says what is correct in a file. It has exactly one key word.",
+      "status": "proposed",
+      "uses": [
+        "check.validity.key-word"
+      ],
+      "words": "rule, rules"
     },
     "check.validity.valid": {
       "docname": "specification/statements/check",
@@ -1709,6 +1736,7 @@
       "uses": [
         "check.validity.breaks",
         "check.validity.judged",
+        "check.validity.rule",
         "content.item.kinds"
       ],
       "words": "valid"
@@ -2074,6 +2102,61 @@
       "uses": [
         "content.item.name",
         "content.root.group"
+      ]
+    },
+    "convention.default.last-group": {
+      "docname": "specification/statements/convention",
+      "encoded-by": [],
+      "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2014, default data to plot",
+          "url": "https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon"
+        },
+        {
+          "text": "2018, groups that can have the attribute default",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_default"
+        },
+        {
+          "text": "2018, one string or an array of strings",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
+        }
+      ],
+      "statement": "The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is not an array, and is the name of a group in the group that has this attribute. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute ``default`` of that group.",
+      "status": "proposed",
+      "uses": [
+        "content.attribute.meaning",
+        "content.group.class-text",
+        "content.group.meaning",
+        "content.item.name",
+        "content.item.value"
+      ]
+    },
+    "convention.definition.application": {
+      "docname": "specification/statements/convention",
+      "encoded-by": [],
+      "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2003, field definition",
+          "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
+        },
+        {
+          "text": "2018, one string or an array of strings",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
+        }
+      ],
+      "statement": "The field ``definition`` of a group with the class :ref:`NXentry` or :ref:`NXsubentry` that is not the root group MUST have a value for which both of these are true:  - it is not an array; - it is the NeXus name of an application definition in the compared release.",
+      "status": "proposed",
+      "uses": [
+        "check.file.release",
+        "content.field.meaning",
+        "content.group.class-text",
+        "content.group.meaning",
+        "content.item.value",
+        "content.root.group",
+        "model.class.application",
+        "model.item.name"
       ]
     },
     "model.class.application": {
@@ -2724,61 +2807,6 @@
       "uses": [
         "content.link.meaning",
         "content.link.target"
-      ]
-    },
-    "vocab.default.last-group": {
-      "docname": "specification/statements/vocab",
-      "encoded-by": [],
-      "kind": "rule",
-      "related-votes": [
-        {
-          "text": "2014, default data to plot",
-          "url": "https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon"
-        },
-        {
-          "text": "2018, groups that can have the attribute default",
-          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_default"
-        },
-        {
-          "text": "2018, one string or an array of strings",
-          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
-        }
-      ],
-      "statement": "The attribute ``default`` MUST lead to a group with the class :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is not an array, and is the name of a group in the group that has this attribute. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute ``default`` of that group.",
-      "status": "proposed",
-      "uses": [
-        "content.attribute.meaning",
-        "content.group.class-text",
-        "content.group.meaning",
-        "content.item.name",
-        "content.item.value"
-      ]
-    },
-    "vocab.definition.application": {
-      "docname": "specification/statements/vocab",
-      "encoded-by": [],
-      "kind": "rule",
-      "related-votes": [
-        {
-          "text": "2003, field definition",
-          "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
-        },
-        {
-          "text": "2018, one string or an array of strings",
-          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
-        }
-      ],
-      "statement": "The field ``definition`` of a group with the class :ref:`NXentry` or :ref:`NXsubentry` that is not the root group MUST have a value for which both of these are true:  - it is not an array; - it is the NeXus name of an application definition in the compared release.",
-      "status": "proposed",
-      "uses": [
-        "check.file.release",
-        "content.field.meaning",
-        "content.group.class-text",
-        "content.group.meaning",
-        "content.item.value",
-        "content.root.group",
-        "model.class.application",
-        "model.item.name"
       ]
     }
   }

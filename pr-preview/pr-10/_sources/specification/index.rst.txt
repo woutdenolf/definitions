@@ -17,7 +17,7 @@ change or remove a statement, as it can a NeXus class: see
 
 .. important::
 
-   Only the text of an approved statement is *normative*: it says what is correct. All
+   Only the text of an approved statement is :word:`normative`: it says what is correct. All
    other text in this chapter only helps to understand the statements:
 
    - the explanation and the examples in the box of a statement;
@@ -40,7 +40,7 @@ If you are new here, read :doc:`guide/start` first.
    statements/content
    statements/model
    statements/nxdl
-   statements/vocab
+   statements/convention
    statements/check
    statements/storage/index
    statements
@@ -50,6 +50,7 @@ If you are new here, read :doc:`guide/start` first.
    :maxdepth: 1
 
    guide/reading
+   guide/words
    guide/levels
    guide/using
 
@@ -59,6 +60,6 @@ What the statements cover
 #########################
 
 The statements are new, and their number grows one topic at a time. See the rules in
-:ref:`Specification-Overview`, and all statements in :doc:`statements`. For a subject
+:ref:`Specification-Overview`, and all statements in :doc:`statements`. For a topic
 without a decided statement, the other chapters of this manual and the NXDL files apply.
 If they disagree with a decided statement, see :ref:`Specification-Using`.

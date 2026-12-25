@@ -57,11 +57,11 @@
             
   <section id="nexus-specification-draft">
 <span id="specification"></span><h1><span class="section-number">3.4. </span>NeXus Specification (draft)<a class="headerlink" href="#nexus-specification-draft" title="Link to this heading">¶</a></h1>
-<p>This chapter is a draft. It proposes exact rules for NeXus, and the terms that these rules use. Both are called <em>statements</em>. Each statement has an ID, so that a validator, an XSD file of NeXus or another document can cite it.</p>
-<p>A statement applies from the first release of NeXus after the <a class="nx-term reference internal" href="../niac.html#niac"><span class="std std-ref">NIAC</span></a> approved it. Until the NIAC approves it, its status is <em>proposed</em>. A later release can change or remove a statement, as it can a <a class="nx-term reference internal" href="statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>: see <a class="nx-term reference internal" href="guide/using.html#specification-lifecycle"><span class="std std-ref">How a statement changes over time</span></a>.</p>
+<p>This chapter is a draft. It proposes exact <a class="nx-term reference internal" href="statements/check.html#check.validity.rule" title="A rule says what is correct in a file. It has exactly one key word."><span>rules</span></a> for NeXus, and the <a class="nx-term reference internal" href="guide/reading.html#label-term" title="A term says what a word means, or what a part of a file is. A file cannot break it. If it defines a word, the word is after “Defines” at the top."><span>terms</span></a> that these rules use. Both are called <em><a class="nx-term reference internal" href="guide/reading.html#label-statement" title="A statement is a rule or a term, with an ID and a status:"><span>statements</span></a></em>. Each statement has an ID, so that a validator, an XSD file of NeXus or another document can cite it.</p>
+<p>A statement applies from the first release of NeXus after the <a class="nx-term reference internal" href="../niac.html#niac"><span class="std std-ref">NIAC</span></a> approved it. Until the NIAC approves it, its <a class="nx-term reference internal" href="guide/reading.html#label-status" title="The status of a statement says if the NIAC approved it:"><span>status</span></a> is <em><a class="nx-term reference internal" href="guide/reading.html#label-proposed" title="proposed: it has no Decision, because the NIAC has not approved it. It does not apply."><span>proposed</span></a></em>. A later release can change or remove a statement, as it can a <a class="nx-term reference internal" href="statements/model.html#model.class.definition" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says."><span>NeXus class</span></a>: see <a class="nx-term reference internal" href="guide/using.html#specification-lifecycle"><span class="std std-ref">How a statement changes over time</span></a>.</p>
 <div class="admonition important" id="specification-normative">
 <p class="admonition-title">Important</p>
-<p>Only the text of an approved statement is <em>normative</em>: it says what is correct. All other text in this chapter only helps to understand the statements:</p>
+<p>Only the text of an approved statement is <em class="nx-label" id="label-normative">normative</em>: it says what is correct. All other text in this chapter only helps to understand the statements:</p>
 <ul class="simple">
 <li><p>the explanation and the examples in the box of a statement;</p></li>
 <li><p>the text outside the boxes;</p></li>
@@ -81,7 +81,7 @@
 <li class="toctree-l1"><a class="reference internal" href="statements/content.html">3.4.2. Content: what a data file can hold</a></li>
 <li class="toctree-l1"><a class="reference internal" href="statements/model.html">3.4.3. Model: how a NeXus class describes a group</a></li>
 <li class="toctree-l1"><a class="reference internal" href="statements/nxdl.html">3.4.4. NXDL: how an NXDL file writes a NeXus class</a></li>
-<li class="toctree-l1"><a class="reference internal" href="statements/vocab.html">3.4.5. NeXus classes and shared conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="statements/convention.html">3.4.5. NeXus classes and shared conventions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="statements/check.html">3.4.6. Checking a data file against NeXus</a></li>
 <li class="toctree-l1"><a class="reference internal" href="statements/storage/index.html">3.4.7. Storage: how each file format holds the content</a></li>
 <li class="toctree-l1"><a class="reference internal" href="statements.html">3.4.8. All statements</a></li>
@@ -91,13 +91,14 @@
 <p class="caption" role="heading"><span class="caption-text">Guide: how to read, use and change the statements</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="guide/reading.html">3.4.9. Reading the statements</a></li>
-<li class="toctree-l1"><a class="reference internal" href="guide/levels.html">3.4.10. Levels and areas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="guide/using.html">3.4.11. Using and changing the statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide/words.html">3.4.10. Words with a fixed meaning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide/levels.html">3.4.11. Levels and areas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide/using.html">3.4.12. Using and changing the statements</a></li>
 </ul>
 </div>
 <section id="what-the-statements-cover">
-<span id="specification-scope"></span><h2><span class="section-number">3.4.12. </span>What the statements cover<a class="headerlink" href="#what-the-statements-cover" title="Link to this heading">¶</a></h2>
-<p>The statements are new, and their number grows one topic at a time. See the rules in <a class="nx-term reference internal" href="statements/check.html#specification-overview"><span class="std std-ref">Overview</span></a>, and all statements in <a class="reference internal" href="statements.html"><span class="doc">All statements</span></a>. For a subject without a decided statement, the other chapters of this manual and the NXDL files apply. If they disagree with a decided statement, see <a class="nx-term reference internal" href="guide/using.html#specification-using"><span class="std std-ref">Using and changing the statements</span></a>.</p>
+<span id="specification-scope"></span><h2><span class="section-number">3.4.13. </span>What the statements cover<a class="headerlink" href="#what-the-statements-cover" title="Link to this heading">¶</a></h2>
+<p>The <a class="nx-term reference internal" href="guide/reading.html#label-statement" title="A statement is a rule or a term, with an ID and a status:"><span>statements</span></a> are new, and their number grows one topic at a time. See the <a class="nx-term reference internal" href="statements/check.html#check.validity.rule" title="A rule says what is correct in a file. It has exactly one key word."><span>rules</span></a> in <a class="nx-term reference internal" href="statements/check.html#specification-overview"><span class="std std-ref">Overview</span></a>, and all statements in <a class="reference internal" href="statements.html"><span class="doc">All statements</span></a>. For a topic without a <a class="nx-term reference internal" href="guide/reading.html#label-decided" title="decided: it has a Decision, the vote with which the NIAC approved it. It applies, unless another text of NeXus disagrees: see Specification-Using."><span>decided</span></a> statement, the other chapters of this manual and the NXDL files apply. If they disagree with a decided statement, see <a class="nx-term reference internal" href="guide/using.html#specification-using"><span class="std std-ref">Using and changing the statements</span></a>.</p>
 </section>
 </section>
 
@@ -112,7 +113,7 @@
     <h3><a href="../index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">3.4. NeXus Specification (draft)</a><ul>
-<li><a class="reference internal" href="#what-the-statements-cover">3.4.12. What the statements cover</a></li>
+<li><a class="reference internal" href="#what-the-statements-cover">3.4.13. What the statements cover</a></li>
 </ul>
 </li>
 </ul>

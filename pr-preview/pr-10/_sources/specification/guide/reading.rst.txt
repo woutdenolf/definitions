@@ -19,25 +19,16 @@ another program sees, such as messages or errors.
 How to read a statement
 #######################
 
-There are two kinds of statements:
+A :word:`statement, statements` is a rule or a term, with an ID and a status:
 
-- A :label:`rule` says what a file must, should or may do. It has exactly one key word.
-- A :label:`term` says what a word means, or what a part of a file is. A file cannot
-  break it. If it defines a word, the word is after "Defines" at the top.
+- A *rule* says what a file must, should or may do, with one key word.
+- A :word:`term, terms` says what a word means, or what a part of a file is. A file
+  cannot break it. If it defines a word, the word is after "Defines" at the top.
 
 In the whole chapter, a dotted line marks a hyperlink to the meaning of a word, to a
-statement or to a NeXus class. In the heading and the labels of a statement, it marks a
-hyperlink to this guide. Move the mouse over it to see the text, or click on it.
-
-A word in a statement is one of these:
-
-- A *key word* says how strict a rule is, such as MUST. Its meaning comes from BCP 14.
-- A *defined word* has the exact meaning that a term gives it, such as "item". Some of
-  these words occur often, such as "group" and "name". They are hyperlinks only at their
-  first use in a statement, or in a section of other text.
-- A *basic word* has its normal meaning in English.
-- A *word of a file format*, such as "HDF5 attribute", has the meaning that this format
-  gives it.
+statement or to a NeXus class. In the heading of a statement, it marks a hyperlink to
+this guide. Move the mouse over it to see the text, or click on it.
+:doc:`words` lists all words that have a fixed meaning.
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 `BCP 14 <https://www.rfc-editor.org/info/bcp14>`__, when they are in capitals. In short:
@@ -48,36 +39,29 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
 - :label:`SHOULD NOT`: it is not recommended. There can be good reasons to do it.
 - :label:`MAY`: it is allowed. A file cannot break a rule with MAY.
 
-.. _Specification-BasicWords:
-
-The defined words need basic words, because terms cannot define each other in a circle.
-Most basic words are everyday words. These look like technical words, but they have no
-term on purpose: "array", "contains", "data", "dimensions", "directly", "elements",
-"file format", "part", "regular expression", "release" and "text".
-
 Each statement is in a box. The label at the top says if it is a rule or a term,
 and its status. The text under the label is the statement. Only this text is
-:ref:`normative <Specification-Normative>`. Open "Details" in the box to see:
+normative. Open "Details" in the box to see:
 
 - *ID*: the heading of the statement. It is a hyperlink to the address to use when you
   cite the statement. Also name the release of NeXus.
 - *Decision*: the hyperlink to the vote of the NIAC on this statement. A proposed
   statement has none.
 - *Related votes*: hyperlinks to votes and other decisions of the NIAC on the same
-  subject. The statement can differ from them.
+  topic. The statement can differ from them.
 - *Encoded by*: the parts of ``nxdl.xsd`` or ``nxdlTypes.xsd`` that cite the statement.
 - *Uses*: the statements with the defined words in this one, and those that it cites.
 - *Used by*: the opposite, the statements that use this one.
 
-Each statement has a status:
+The :word:`status` of a statement says if the NIAC approved it:
 
-- :label:`proposed`: it has no *Decision*, because the :ref:`NIAC <NIAC>` has not
+- :word:`proposed`: it has no *Decision*, because the :ref:`NIAC <NIAC>` has not
   approved it. It does not apply.
-- :label:`decided`: it has a *Decision*, the vote with which the NIAC approved it. It
+- :word:`decided`: it has a *Decision*, the vote with which the NIAC approved it. It
   applies, unless another text of NeXus disagrees: see :ref:`Specification-Using`.
 
-This is the status in the release that you read. The status and the text can be different
-in another release: see :ref:`Specification-LifeCycle`.
+This is the status in the release that you read. The status and the text can be
+different in another release: see :ref:`Specification-LifeCycle`.
 
 .. _Specification-Cases:
 

@@ -4,7 +4,7 @@ NeXus classes and shared conventions
 
 What one NeXus class says, and the conventions that NeXus classes share.
 
-.. rule:: vocab.definition.application
+.. rule:: convention.definition.application
    :related-votes:
       2003, field definition
       <https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes>
@@ -34,16 +34,16 @@ What one NeXus class says, and the conventions that NeXus classes share.
    .. case::
 
       entry:NXentry
-        definition = ["NXmx"]  # vocab.definition.application
+        definition = ["NXmx"]  # convention.definition.application
         source:NXsource  # undescribed, check.group.described
 
    .. case::
 
       entry:NXentry
-        definition = "NXmxx"  # vocab.definition.application
+        definition = "NXmxx"  # convention.definition.application
         source:NXsource  # undescribed, check.group.described
 
-.. rule:: vocab.default.last-group
+.. rule:: convention.default.last-group
    :related-votes:
       2014, default data to plot
       <https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon>
@@ -92,11 +92,11 @@ What one NeXus class says, and the conventions that NeXus classes share.
    .. case::
 
       entry:NXentry
-        @default = "sample"  # vocab.default.last-group
+        @default = "sample"  # convention.default.last-group
         sample:NXsample
 
    .. case::
 
       entry:NXentry
-        @default = ["data"]  # vocab.default.last-group
+        @default = ["data"]  # convention.default.last-group
         data:NXdata

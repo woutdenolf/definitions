@@ -1,0 +1,115 @@
+.. _Specification-Words:
+
+==========================
+Words with a fixed meaning
+==========================
+
+Some words in this chapter have an exact meaning, which can differ from normal English.
+You do not have to learn them. If a word has a dotted line, move the mouse over it to
+see its meaning.
+
+Who decides what a word means?
+##############################
+
+There are five kinds of words. The difference is who decides the meaning:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 21 31 30 18
+
+   * - Kind
+     - Who decides the meaning
+     - Examples
+     - Dotted line
+   * - :word:`defined word, defined words`
+     - NeXus: the :ref:`NIAC <NIAC>` votes on a statement that defines the word. Such a
+       statement is a term
+     - "item", "group", "valid"
+     - yes
+   * - key word
+     - The standard BCP 14
+     - "MUST", "SHOULD", "MAY"
+     - yes
+   * - word of a file format
+     - The file format
+     - "HDF5 attribute"
+     - no
+   * - :word:`basic word, basic words`
+     - Normal English
+     - "array", "contains", "text"
+     - no
+   * - :word:`guide word, guide words`
+     - This guide
+     - "area", "status", "term"
+     - yes
+
+A statement is a rule or a term. It only uses the first four kinds of words. Guide words
+are for the text around the statements: they help you to read, find and change
+statements.
+
+An example
+##########
+
+This rule has a word of each of the first four kinds:
+
+.. quote-statements:: storage.hdf5.group.class-value
+
+================ ======================= ==============================================
+In the rule      Kind                    Its meaning
+================ ======================= ==============================================
+"group"          defined word            in the term :ref:`content.group.meaning`
+"MUST"           key word                it is required, without exceptions
+"HDF5 attribute" word of a file format   in the documentation of HDF5
+"array"          basic word              as in normal English
+================ ======================= ==============================================
+
+The box of this rule also has the label "proposed". This is a guide word: it says
+something about the rule, not about a file.
+
+Words that look the same
+########################
+
+- "Attribute" is a defined word: a part of the content of a data file, in any file
+  format. "HDF5 attribute" is a word of a file format: a part of an HDF5 file.
+- The "class" of a group is a text in a data file, such as ``NXdetector``. The "NeXus
+  class" with this name is in NeXus, and describes what such groups can contain. Both
+  are defined words.
+- The parts of an ID, such as ``class`` in ``model.class.base``, are codes and not
+  words. This ``class`` means a NeXus class: see :ref:`Specification-Areas`.
+
+List of all words
+#################
+
+This table has all defined words, key words and guide words, without their plurals. Move
+the mouse over a word to see its meaning, or click on it.
+
+.. list-of-words::
+
+.. _Specification-BasicWords:
+
+Basic words
+###########
+
+A term uses other words to define a word. Terms cannot define each other in a circle, so
+some words have no term. Most of these are everyday words. The basic words in this list
+are more technical, but have their usual meaning: "array", "contains", "data",
+"dimensions", "directly", "elements", "file format", "part", "regular expression",
+"release", "scalar", "string" and "text".
+
+.. _Specification-NewWord:
+
+Add a word
+##########
+
+1. Look in the table for a word with this meaning. If there is one, use it.
+2. If a statement needs the word, choose one of these:
+
+   - It is a word of a file format: write the name of the format before it, such as
+     "HDF5 attribute".
+   - Its meaning in normal English is exact enough: use it as a basic word. If it is a
+     technical word, add it to the list of
+     :ref:`basic words <Specification-BasicWords>`.
+   - Its meaning in normal English is not exact enough: add a term that defines it.
+
+3. If only the guide needs the word, explain it once in the guide, and mark it there
+   with ``:word:``. Write its other forms after it: ``:word:`area, areas```.

@@ -7,8 +7,11 @@ Levels and areas
 Three levels
 ############
 
-The word "group" can be about three different things. This table shows them for a group
-with the name ``notes``:
+The :word:`level, levels` of a statement says what it is about: one data file, the NeXus
+classes, or the language in which NeXus classes are written.
+
+The word "group" can be about each of these. This table shows them for a group with the
+name ``notes``:
 
 .. list-table::
    :header-rows: 1
@@ -53,13 +56,13 @@ How to read a statement ID
 The ID of a statement has three parts, with a dot between them:
 ``area.subject.aspect``. This table shows them for :ref:`content.group.class`:
 
-======= ============================================= =========== ==========================
-Part    It says                                       Example     Meaning of the example
-======= ============================================= =========== ==========================
-area    which question the statement answers          ``content`` What can a data file hold?
-subject what the statement is about                   ``group``   the groups in a data file
-aspect  what the statement tells about the subject    ``class``   the class of a group
-======= ============================================= =========== ==========================
+========================== ========================================== =========== ==========================
+Part                       It says                                    Example     Meaning of the example
+========================== ========================================== =========== ==========================
+:word:`area, areas`        which question the statement answers       ``content`` What can a data file hold?
+:word:`subject, subjects`  what the statement is about                ``group``   the groups in a data file
+:word:`aspect, aspects`    what the statement tells about the subject ``class``   the class of a group
+========================== ========================================== =========== ==========================
 
 Only the area for a file format has a dot itself, such as ``storage.hdf5``.
 
@@ -89,10 +92,10 @@ The area gives the level and the page of the statement:
      - How does an NXDL file write a NeXus class?
      - Language, written as
      - :doc:`../statements/nxdl`
-   * - :label:`vocab`
+   * - :label:`convention`
      - What does one NeXus class say, or a convention that NeXus classes share?
      - NeXus classes, meaning
-     - :doc:`../statements/vocab`
+     - :doc:`../statements/convention`
    * - :label:`check`
      - Is a data file correct?
      - Data, compared with NeXus classes
@@ -107,11 +110,11 @@ Subject             The statement is about                      In the areas
 :label:`file`       the whole file                              ``content``, ``storage``, ``check``
 :label:`root`       the root group                              ``content``, ``storage``, ``check``
 :label:`class`      a whole NeXus class                         ``model``, ``nxdl``
-:label:`item`       more than one kind of item                  all, except ``vocab``
-:label:`group`      groups                                      all, except ``vocab``
-:label:`field`      fields                                      all, except ``vocab``
-:label:`attribute`  attributes                                  all, except ``vocab``
-:label:`link`       links                                       all, except ``vocab``
+:label:`item`       more than one kind of item                  all, except ``convention``
+:label:`group`      groups                                      all, except ``convention``
+:label:`field`      fields                                      all, except ``convention``
+:label:`attribute`  attributes                                  all, except ``convention``
+:label:`link`       links                                       all, except ``convention``
 :label:`coverage`   the step of the check that finds the        ``check``
                     coverage
 :label:`position`   the step of the check that finds the NeXus  ``check``
@@ -121,11 +124,12 @@ Subject             The statement is about                      In the areas
 =================== =========================================== ===================================
 
 In ``model`` and ``nxdl``, the subject is in a NeXus class: ``group`` is a NeXus group.
-In the other areas, it is in a data file. In ``vocab``, the subject is a NeXus class in
-lower case, such as ``nxdata``, or a shared convention, such as ``default``.
+In the other areas, it is in a data file. In ``convention``, the subject is a NeXus
+class in lower case, such as ``nxdata``, or a shared convention, such as ``default``.
 
 More than one statement can have the same aspect, for different subjects or areas.
-These are the aspects that more than one statement has:
+The aspect ``class`` is the class of a group, but the subject ``class`` is a NeXus
+class. These are the aspects that more than one statement has:
 
 ====================== =================================================================
 Aspect                 The statement is about
@@ -156,9 +160,9 @@ Most requirements of NeXus are about one item of one NeXus class, such as the un
 one field. If an NXDL file can express such a requirement, the NXDL file is its only
 source. The statements do not repeat what an NXDL file says.
 
-A requirement of one NeXus class needs a statement in :doc:`../statements/vocab` only if
-NXDL has no word for it. Example: the length of the attribute ``axes`` of ``NXdata``
-depends on another item.
+A requirement of one NeXus class needs a statement in :doc:`../statements/convention`
+only if NXDL has no word for it. Example: the length of the attribute ``axes`` of
+``NXdata`` depends on another item.
 
 There are no statements about the grammar of NXDL: ``nxdl.xsd`` is its only source. A
 statement that ``nxdl.xsd`` encodes says so in "Encoded by".
@@ -174,10 +178,10 @@ seem possible:
    ``model``.
 3. ``model`` or ``check``? What a NeXus class can *say* is ``model``. What follows for
    a data file is ``check``.
-4. ``vocab`` or ``check``? If it is true for one NeXus class or one attribute only, it
-   is ``vocab``.
-5. ``content`` or ``vocab``? If it is true for each item of a kind, with any class, it
-   is ``content``.
+4. ``convention`` or ``check``? If it is true for one NeXus class or one attribute only,
+   it is ``convention``.
+5. ``content`` or ``convention``? If it is true for each item of a kind, with any class,
+   it is ``content``.
 6. ``content`` or ``storage``? If it limits which content a data file can have, it is
    ``content``, also if the reason is a file format. A statement on how a file
    format holds the content is ``storage``, also if a file can break it.

@@ -37,7 +37,7 @@ Terms
 Removed statements
 ##################
 
-These IDs had a decided statement in an older release. No other subject gets one of
-these IDs.
+These IDs had a decided statement in an older release. No other topic gets one of these
+IDs.
 
 None.

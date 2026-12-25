@@ -36,24 +36,24 @@ address in :ref:`Specification-List`, and name the release of NeXus.
 Add or change a statement
 #########################
 
-1. Look for earlier decisions of the NIAC on the subject: on the `NIAC page
+1. Look for earlier decisions of the NIAC on the topic: on the `NIAC page
    <https://www.nexusformat.org/NIAC.html>`__ and in the notes of its meetings. Then
    open an issue with an example file, these decisions and the possible answers.
 2. Check that it :ref:`needs a statement <Specification-NoStatement>`. Find the area,
-   and look for statements on the same subject. Change one of them if you can, instead
+   and look for statements on the same topic. Change one of them if you can, instead
    of adding an exception somewhere else. If it is decided, see
    :ref:`Specification-LifeCycle`.
-3. Decide if it is a rule or a term. If a file can break it, it is a rule. If it
-   says what a word means, or what a part of a file is, it is a term.
+3. Decide if it is a rule or a term. If it says what a file must, should or may do, it
+   is a rule. If it says what a word means, or what a part of a file is, it is a term.
 4. Write a rule with one key word, in its first sentence. Start with the item that the
    rule is about. Write an exception in the rule itself. Say what is correct in a file,
    never what a validator or another program does, such as "gives a warning".
 5. Write short sentences with plain words. Write cases, conditions and parts as a bullet
    list, if the list cannot become longer. Put one of them in each bullet, without
-   overlap, and do not combine them with "and" or "or". Use a defined word in its
-   defined meaning only, also outside the statements: it can become a hyperlink. Do not
-   use another word for the same thing. If you need a new
-   word, add a term, or add it to the :ref:`basic words <Specification-BasicWords>`.
+   overlap, and do not combine them with "and" or "or". Use each word in
+   the table of :doc:`words` only with its fixed meaning, also outside the statements:
+   it becomes a hyperlink. Do not use another word for the same thing. If you need a new
+   word, see :ref:`Specification-NewWord`.
 6. If you change a statement, also read the statements that use it, directly or through
    other statements: see "Used by".
 7. Add an example that follows the rule and one that breaks it, with the expected result
@@ -108,7 +108,7 @@ Each statement can have hyperlinks to votes of the NIAC:
 
 - ``:decision:`` has the vote on the present meaning. It makes the statement a decided
   one.
-- ``:related-votes:`` has earlier decisions about the subject of the statement. Add them
+- ``:related-votes:`` has earlier decisions about the topic of the statement. Add them
   also if the statement differs from the decision.
 - Write each hyperlink as the year, a few words about the decision, and the web address:
   ``2020, types of links <https://...>``. Use the web address of the vote, which is
@@ -126,26 +126,27 @@ file that names an older release is compared with the statements of that release
 :ref:`check.file.release`. The PDF manuals of older releases are in the directory
 `legacy_docs <https://github.com/nexusformat/definitions/tree/main/legacy_docs>`__.
 
-An ID names the subject of a statement, not its present meaning. What you can do depends
-on the status. If one of the statements is decided, use the last column:
+An ID names the topic of a statement with an area, a subject and an aspect. The meaning
+of the statement can change while the topic stays the same. What you can do depends on
+the status. If one of the statements is decided, use the last column:
 
 =========== ==================== =====================================================
 You want to A proposed statement A decided statement
 =========== ==================== =====================================================
 change it   You can.             Keep the ID. The NIAC must approve it, unless it is a
                                  correction (see the text after this table).
-rename it   You can.             Only if its subject changes. Then remove it, and add a
+rename it   You can.             Only if its topic changes. Then remove it, and add a
                                  statement with a new ID.
-split it    You can.             The part with the same subject keeps the ID. The other
+split it    You can.             The part with the same topic keeps the ID. The other
                                  parts get new IDs. The NIAC must approve it.
-merge two   You can.             Keep the ID of the one that has the subject of the
+merge two   You can.             Keep the ID of the one that has the topic of the
                                  result, or use a new ID. Remove each old ID that you
                                  do not keep. The NIAC must approve it.
 remove it   You can.             The NIAC must approve it. A replacement is not
                                  necessary. Add the ID to
                                  :ref:`Specification-Removed`. Do not use it for
-                                 another subject.
-restore it  You can.             If the subject is the same, use the old ID again, and
+                                 another topic.
+restore it  You can.             If the topic is the same, use the old ID again, and
                                  take it off the list. The NIAC must approve it.
 =========== ==================== =====================================================
 
@@ -230,8 +231,10 @@ Do two statements contradict each other?
 
 The build of the manual fails if:
 
-- two terms define the same word, or two statements have the same ID;
+- two terms, or a term and the guide, define the same word, or two statements have the
+  same ID;
 - terms use each other in a circle;
+- a statement uses a word that only the guide explains: see :doc:`words`;
 - a decided statement uses a proposed one;
 - a statement about a meaning depends on how a file is written: see
   :ref:`Specification-Levels`;
