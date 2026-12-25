@@ -102,7 +102,6 @@ Aspect                 The statement is about
 ====================== =================================================================
 :label:`.application`  the application definition
 :label:`.class`        the class
-:label:`.class-value`  the stored value of the class
 :label:`.described`    when an item is described, or if it must or should be
 :label:`.file`         a file as a whole
 :label:`.ignore`       what a base class can ignore

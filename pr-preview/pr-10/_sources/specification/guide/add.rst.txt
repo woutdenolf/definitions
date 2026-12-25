@@ -68,7 +68,8 @@ seem possible:
 1. Split the statement until each part is about one thing.
 2. ``content`` or ``storage``? If it limits which content a data file can have, it is
    ``content``, also if the reason is a file format. A statement on how a file
-   format holds the content is ``storage``, also if a file can break it.
+   format holds the content is ``storage``. It is a term or a mapping, never a rule:
+   what is allowed is the same in each file format.
 3. ``content`` or ``convention``? If it is true for each item of a kind, with any class,
    it is ``content``.
 4. ``convention`` or ``check``? If it is true for one NeXus class or one attribute only,

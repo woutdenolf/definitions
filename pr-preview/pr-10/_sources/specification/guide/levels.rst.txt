@@ -86,7 +86,7 @@ For a data file, which is on the level *Data*:
    * - Grammar
      - the rules in the areas ``content``, ``convention`` and ``check``; what the NeXus
        classes require
-     - the documentation of the file format; the rules in the area ``storage-<format>``
+     - the documentation of the file format
    * - Semantics
      - the terms in the area ``content``; the documentation of the NeXus classes
      - the mappings in the area ``storage-<format>``, which give the NeXus words for it

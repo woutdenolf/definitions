@@ -1380,8 +1380,8 @@
         }
       ],
       "format": "hdf5",
-      "line": 82,
-      "statement": "storage-hdf5.group.class-value"
+      "line": 50,
+      "statement": "storage-hdf5.group.class"
     },
     {
       "docname": "specification/statements/storage/hdf5",
@@ -1394,7 +1394,6 @@
         },
         {
           "breaks": [
-            "storage-hdf5.group.class-value",
             "check.group.base-class"
           ],
           "coverage": "undescribed",
@@ -1409,8 +1408,8 @@
         }
       ],
       "format": "hdf5",
-      "line": 90,
-      "statement": "storage-hdf5.group.class-value"
+      "line": 58,
+      "statement": "storage-hdf5.group.class"
     },
     {
       "docname": "specification/statements/storage/hdf5",
@@ -1423,7 +1422,6 @@
         },
         {
           "breaks": [
-            "storage-hdf5.group.class-value",
             "check.group.base-class"
           ],
           "coverage": "undescribed",
@@ -1438,8 +1436,8 @@
         }
       ],
       "format": "hdf5",
-      "line": 98,
-      "statement": "storage-hdf5.group.class-value"
+      "line": 66,
+      "statement": "storage-hdf5.group.class"
     },
     {
       "docname": "specification/statements/storage/zarr",
@@ -1464,8 +1462,8 @@
         }
       ],
       "format": "zarr",
-      "line": 70,
-      "statement": "storage-zarr.group.class-value"
+      "line": 43,
+      "statement": "storage-zarr.group.class"
     },
     {
       "docname": "specification/statements/storage/zarr",
@@ -1478,7 +1476,6 @@
         },
         {
           "breaks": [
-            "storage-zarr.group.class-value",
             "check.group.base-class"
           ],
           "coverage": "undescribed",
@@ -1493,8 +1490,8 @@
         }
       ],
       "format": "zarr",
-      "line": 78,
-      "statement": "storage-zarr.group.class-value"
+      "line": 51,
+      "statement": "storage-zarr.group.class"
     },
     {
       "docname": "specification/statements/storage/zarr",
@@ -1507,7 +1504,6 @@
         },
         {
           "breaks": [
-            "storage-zarr.group.class-value",
             "check.group.base-class"
           ],
           "coverage": "undescribed",
@@ -1522,8 +1518,8 @@
         }
       ],
       "format": "zarr",
-      "line": 86,
-      "statement": "storage-zarr.group.class-value"
+      "line": 59,
+      "statement": "storage-zarr.group.class"
     }
   ],
   "format-version": 1,
@@ -2753,22 +2749,6 @@
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an HDF5 file, the class of a group is the value of its HDF5 attribute ``NX_class``, except in these cases:  - A root group without this HDF5 attribute has the class :ref:`NXroot`. - Another group without this HDF5 attribute has no class. - A group with a value that :ref:`storage-hdf5.group.class-value` does not allow has a class that is not a base class.",
-      "status": "proposed",
-      "uses": [
-        "content.group",
-        "content.group.class",
-        "content.item.value",
-        "content.root",
-        "model.class.base",
-        "storage-hdf5.file",
-        "storage-hdf5.group.class-value"
-      ]
-    },
-    "storage-hdf5.group.class-value": {
-      "docname": "specification/statements/storage/hdf5",
-      "encoded-by": [],
-      "kind": "rule",
       "related-votes": [
         {
           "text": "2016, strings of fixed and variable length",
@@ -2779,11 +2759,14 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "A group in an HDF5 file that has the HDF5 attribute ``NX_class`` MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a scalar, not as an array.",
+      "statement": "In an HDF5 file, the class of a group is the value of its HDF5 attribute ``NX_class``, except in these cases:  - A root group without this HDF5 attribute has the class :ref:`NXroot`. - Another group without this HDF5 attribute has no class. - A group has a class that is not a base class if the value is not a string, is an empty string, or is stored as an array.",
       "status": "proposed",
       "uses": [
         "content.group",
+        "content.group.class",
         "content.item.value",
+        "content.root",
+        "model.class.base",
         "storage-hdf5.file"
       ]
     },
@@ -2982,7 +2965,13 @@
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In a Zarr hierarchy, the class of a group is the value of its user attribute ``NX_class``, except in these cases:  - A root group without this user attribute has the class :ref:`NXroot`. - Another group without this user attribute has no class. - A group with a value that :ref:`storage-zarr.group.class-value` does not allow has a class that is not a base class.",
+      "related-votes": [
+        {
+          "text": "2018, one string or an array of strings",
+          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
+        }
+      ],
+      "statement": "In a Zarr hierarchy, the class of a group is the value of its user attribute ``NX_class``, except in these cases:  - A root group without this user attribute has the class :ref:`NXroot`. - Another group without this user attribute has no class. - A group has a class that is not a base class if the value is not a string, is an empty string, or is stored as a list.",
       "status": "proposed",
       "uses": [
         "content.group",
@@ -2990,25 +2979,6 @@
         "content.item.value",
         "content.root",
         "model.class.base",
-        "storage-zarr.file",
-        "storage-zarr.group.class-value"
-      ]
-    },
-    "storage-zarr.group.class-value": {
-      "docname": "specification/statements/storage/zarr",
-      "encoded-by": [],
-      "kind": "rule",
-      "related-votes": [
-        {
-          "text": "2018, one string or an array of strings",
-          "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
-        }
-      ],
-      "statement": "A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have a value of it for which both of these are true:  - the value is one string that is not empty; - the value is stored as a string, not as a list.",
-      "status": "proposed",
-      "uses": [
-        "content.group",
-        "content.item.value",
         "storage-zarr.file"
       ]
     },

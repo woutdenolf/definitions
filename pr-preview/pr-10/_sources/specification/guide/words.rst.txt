@@ -53,21 +53,21 @@ standard, and never the people who decide about it: these are the NIAC.
 An example
 ##########
 
-This rule has a word of each of the first four kinds:
+This rule and this mapping together have a word of each of the first four kinds:
 
-.. quote-statements:: storage-hdf5.group.class-value
+.. quote-statements:: content.group.class-presence storage-hdf5.group.class
 
 ================ ======================= ==============================================
-In the rule      Kind                    Its meaning
+Word             Kind                    Its meaning
 ================ ======================= ==============================================
 "group"          defined word            in the term :ref:`content.group`
-"MUST"           key word                it is required, without exceptions
+"SHOULD"         key word                it is recommended
 "HDF5 attribute" word of a file format   in the documentation of HDF5
 "array"          basic word              as in normal English
 ================ ======================= ==============================================
 
-The box of this rule also has the label "proposed". This is a guide word: it says
-something about the rule, not about a file.
+The boxes also have the label "proposed". This is a guide word: it says something about
+the statement, not about a file.
 
 Words that look the same
 ########################

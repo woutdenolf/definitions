@@ -25,14 +25,41 @@ Area: ``storage-zarr`` (how Zarr holds the content)
      :ref:`storage-zarr.item.properties` says.
 
 .. mapping:: storage-zarr.group.class
+   :related-votes:
+      2018, one string or an array of strings
+      <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
 
    In a Zarr hierarchy, the class of a group is the value of its user attribute
    ``NX_class``, except in these cases:
 
    - A root group without this user attribute has the class :ref:`NXroot`.
    - Another group without this user attribute has no class.
-   - A group with a value that :ref:`storage-zarr.group.class-value` does not allow has
-     a class that is not a base class.
+   - A group has a class that is not a base class if the value is not a string, is an
+     empty string, or is stored as a list.
+
+   .. example::
+      :format: zarr
+      :highlight: 2, 3
+
+      entry:NXentry
+        data
+          @NX_class = "NXdata"
+
+   .. example::
+      :format: zarr
+      :highlight: 2, 3
+
+      entry:NXentry
+        data  # undescribed, check.group.base-class
+          @NX_class = ["NXdata"]
+
+   .. example::
+      :format: zarr
+      :highlight: 2, 3
+
+      entry:NXentry
+        data  # undescribed, check.group.base-class
+          @NX_class = {"name": "NXdata"}
 
 .. mapping:: storage-zarr.item.properties
 
@@ -52,38 +79,3 @@ Area: ``storage-zarr`` (how Zarr holds the content)
       The Zarr formats have no links, and no statement says how a Zarr hierarchy holds
       one. A group or field with this user attribute is not always a link: the target
       itself can also have it.
-
-.. rule:: storage-zarr.group.class-value
-   :related-votes:
-      2018, one string or an array of strings
-      <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
-
-   A group in a Zarr hierarchy that has the user attribute ``NX_class`` MUST have a
-   value of it for which both of these are true:
-
-   - the value is one string that is not empty;
-   - the value is stored as a string, not as a list.
-
-   .. example::
-      :format: zarr
-      :highlight: 2, 3
-
-      entry:NXentry
-        data
-          @NX_class = "NXdata"
-
-   .. example::
-      :format: zarr
-      :highlight: 2, 3
-
-      entry:NXentry
-        data  # undescribed, storage-zarr.group.class-value, check.group.base-class
-          @NX_class = ["NXdata"]
-
-   .. example::
-      :format: zarr
-      :highlight: 2, 3
-
-      entry:NXentry
-        data  # undescribed, storage-zarr.group.class-value, check.group.base-class
-          @NX_class = {"name": "NXdata"}
