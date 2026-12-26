@@ -86,6 +86,9 @@ Subject             The statement is about                      In the areas
 :label:`validity`   the validity of an item or a file           ``check``
 =================== =========================================== ===================================
 
+A rule that is only about the root group has the subject ``root``. The rules with the
+subject ``group`` are about all groups except the root group.
+
 In ``content``, ``check`` and the areas of the file formats, the subjects ``file`` to
 ``attribute`` are a data file or a part of it. In ``convention``, the subject is a NeXus
 class in lower case, such as ``nxdata``, or a shared convention, such as ``default``. In
