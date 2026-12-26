@@ -20,8 +20,8 @@ Area: ``storage-hdf5`` (how HDF5 holds the content)
    In an HDF5 file:
 
    - The root group is the HDF5 root group of this HDF5 file.
-   - Another group is another HDF5 group. It can be in another HDF5 file, also as the
-     HDF5 root group of that file.
+   - A group that is not the root group is any other HDF5 group, in this HDF5 file or in
+     another one. It can be the HDF5 root group of that other HDF5 file.
    - A field is an HDF5 dataset.
 
    These are not items:
@@ -80,7 +80,7 @@ Area: ``storage-hdf5`` (how HDF5 holds the content)
 
    - An HDF5 root group without this HDF5 attribute has the class :ref:`NXroot`, also if
      it is the HDF5 root group of another HDF5 file.
-   - Another group without this HDF5 attribute has no class.
+   - A group without this HDF5 attribute that is not an HDF5 root group has no class.
    - A group has a class that is not a base class if the value is not a string, is an
      empty string, or is stored as an array.
 

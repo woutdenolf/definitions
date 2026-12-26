@@ -205,7 +205,7 @@
         }
       ],
       "format": null,
-      "line": 248,
+      "line": 247,
       "statement": "check.item.match.draft"
     },
     {
@@ -263,7 +263,7 @@
         }
       ],
       "format": null,
-      "line": 287,
+      "line": 286,
       "statement": "check.position.corresponds.draft"
     },
     {
@@ -303,7 +303,7 @@
         }
       ],
       "format": null,
-      "line": 317,
+      "line": 316,
       "statement": "check.position.candidate.draft"
     },
     {
@@ -367,7 +367,7 @@
         }
       ],
       "format": null,
-      "line": 334,
+      "line": 333,
       "statement": "check.position.candidate.draft"
     },
     {
@@ -419,7 +419,7 @@
         }
       ],
       "format": null,
-      "line": 354,
+      "line": 353,
       "statement": "check.position.candidate.draft"
     },
     {
@@ -469,7 +469,7 @@
         }
       ],
       "format": null,
-      "line": 369,
+      "line": 368,
       "statement": "check.position.candidate.draft"
     },
     {
@@ -541,7 +541,7 @@
         }
       ],
       "format": null,
-      "line": 419,
+      "line": 418,
       "statement": "check.coverage.ignored.draft"
     },
     {
@@ -561,7 +561,7 @@
         }
       ],
       "format": null,
-      "line": 554,
+      "line": 553,
       "statement": "check.group.base-class.draft"
     },
     {
@@ -583,7 +583,7 @@
         }
       ],
       "format": null,
-      "line": 560,
+      "line": 559,
       "statement": "check.group.base-class.draft"
     },
     {
@@ -609,7 +609,7 @@
         }
       ],
       "format": null,
-      "line": 587,
+      "line": 586,
       "statement": "check.group.described.draft"
     },
     {
@@ -637,7 +637,7 @@
         }
       ],
       "format": null,
-      "line": 594,
+      "line": 593,
       "statement": "check.group.described.draft"
     },
     {
@@ -671,7 +671,7 @@
         }
       ],
       "format": null,
-      "line": 605,
+      "line": 604,
       "statement": "check.group.described.draft"
     },
     {
@@ -697,7 +697,7 @@
         }
       ],
       "format": null,
-      "line": 624,
+      "line": 623,
       "statement": "check.field.described.draft"
     },
     {
@@ -725,7 +725,7 @@
         }
       ],
       "format": null,
-      "line": 631,
+      "line": 630,
       "statement": "check.field.described.draft"
     },
     {
@@ -751,7 +751,7 @@
         }
       ],
       "format": null,
-      "line": 647,
+      "line": 646,
       "statement": "check.attribute.described.draft"
     },
     {
@@ -773,7 +773,7 @@
         }
       ],
       "format": null,
-      "line": 654,
+      "line": 653,
       "statement": "check.attribute.described.draft"
     },
     {
@@ -1779,7 +1779,7 @@
         }
       ],
       "format": "zarr",
-      "line": 73,
+      "line": 74,
       "statement": "storage-zarr.group.class.draft"
     },
     {
@@ -1807,7 +1807,7 @@
         }
       ],
       "format": "zarr",
-      "line": 81,
+      "line": 82,
       "statement": "storage-zarr.group.class.draft"
     },
     {
@@ -1835,7 +1835,7 @@
         }
       ],
       "format": "zarr",
-      "line": 89,
+      "line": 90,
       "statement": "storage-zarr.group.class.draft"
     }
   ],
@@ -1895,7 +1895,7 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The last group of a default path is ignored if the last attribute ``default`` on this\npath is ignored, and not in any other case.\n\nFor another item, C is the comparison class of its parent. If its parent is a field,\nC is the comparison class of the parent of that field. The item is ignored in these\ncases only:\n\n- its parent is ignored;\n- its parent is a field without a name;\n- its parent is a group, not the root group, for which one of these is true:\n\n  - the group has no name;\n  - the group has no class;\n  - the group has a class that is not a base class;\n\n- it is declared, and C ignores declared items;\n- it is an extra group, and C ignores extra groups;\n- it is an extra field, and C ignores extra fields;\n- it is an extra attribute, and C ignores extra attributes;\n- it is a missing item, and C ignores extra groups and extra fields.",
+      "statement": "The last group of a default path is ignored if the last attribute ``default`` on this\npath is ignored, and not in any other case.\n\nFor each item that is not the last group of a default path, C is the comparison class\nof its parent. If its parent is a field, C is the comparison class of the parent of\nthat field. The item is ignored in these cases only:\n\n- its parent is ignored;\n- its parent is a field without a name;\n- its parent is a group, not the root group, for which one of these is true:\n\n  - the group has no name;\n  - the group has no class;\n  - the group has a class that is not a base class;\n\n- it is declared, and C ignores declared items;\n- it is an extra group, and C ignores extra groups;\n- it is an extra field, and C ignores extra fields;\n- it is an extra attribute, and C ignores extra attributes;\n- it is a missing item, and C ignores extra groups and extra fields.",
       "status": "draft",
       "uses": [
         "check.group.comparison-class.draft",
@@ -1994,7 +1994,7 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The comparison class of a group is:\n\n- for the root group: :ref:`NXroot`, also if the root group has another class;\n- for another group: the NeXus class in the applicable release with a NeXus name that\n  is equal to the class of the group.\n\nAnother group has no comparison class if there is no such NeXus class.",
+      "statement": "The comparison class of a group is:\n\n- for the root group: :ref:`NXroot`, also if the root group has another class;\n- for a group that is not the root group: the NeXus class in the applicable release\n  with a NeXus name that is equal to the class of the group. If there is no such\n  NeXus class, the group has no comparison class.",
       "status": "draft",
       "uses": [
         "check.file.release.draft",
@@ -3258,7 +3258,7 @@
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an HDF4 file:\n\n- An attribute of the root group is a global attribute of the file.\n- An attribute of another group is an HDF4 attribute of its vgroup.\n- An attribute of a field is an HDF4 attribute of its SDS.\n\nThese HDF4 attributes are not attributes:\n\n- the global attribute ``NX_class``;\n- ``units`` of a field;\n- ``target`` and ``NAPIlink`` of a group or a field.",
+      "statement": "In an HDF4 file:\n\n- An attribute of the root group is a global attribute of the file.\n- An attribute of a group that is not the root group is an HDF4 attribute of its\n  vgroup.\n- An attribute of a field is an HDF4 attribute of its SDS.\n\nThese HDF4 attributes are not attributes:\n\n- the global attribute ``NX_class``;\n- ``units`` of a field;\n- ``target`` and ``NAPIlink`` of a group or a field.",
       "status": "draft",
       "uses": [
         "content.attribute.draft",
@@ -3300,7 +3300,7 @@
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an HDF4 file:\n\n- The class of the root group is the value of the global attribute ``NX_class``,\n  without null characters at the end. Without this global attribute, it is\n  :ref:`NXroot`. If the value is not a text, or is an empty text, the root group has\n  a class that is not a base class.\n- The class of another group is the HDF4-class of its vgroup. A vgroup with an empty\n  HDF4-class is a group without a class.",
+      "statement": "In an HDF4 file:\n\n- The class of the root group is the value of the global attribute ``NX_class``,\n  without null characters at the end. Without this global attribute, it is\n  :ref:`NXroot`. If the value is not a text, or is an empty text, the root group has\n  a class that is not a base class.\n- The class of a group that is not the root group is the HDF4-class of its vgroup. A\n  vgroup with an empty HDF4-class is a group without a class.",
       "status": "draft",
       "uses": [
         "content.group.draft",
@@ -3322,7 +3322,7 @@
           "url": "https://www.nexusformat.org/NIAC2007_Minutes.html#hdf4"
         }
       ],
-      "statement": "In an HDF4 file:\n\n- The root group contains the vgroups and the SDSs that are in no vgroup, or only in\n  vgroups that are not items.\n- Another group is a vgroup.\n- A field is a scientific data set (SDS).\n\nThese objects are not items:\n\n- a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``,\n  ``RIG0.0`` or ``RI0.0``;\n- a coordinate variable of the HDF4 library.\n\nA vgroup with the HDF4-class ``NAPIlink`` and an SDS with the HDF4 attribute\n``NAPIlink`` are not a group or a field: see :ref:`storage-hdf4.item.location`.",
+      "statement": "In an HDF4 file:\n\n- The root group contains the vgroups and the SDSs that are in no vgroup, or only in\n  vgroups that are not items.\n- A group that is not the root group is a vgroup.\n- A field is a scientific data set (SDS).\n\nThese objects are not items:\n\n- a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``,\n  ``RIG0.0`` or ``RI0.0``;\n- a coordinate variable of the HDF4 library.\n\nA vgroup with the HDF4-class ``NAPIlink`` and an SDS with the HDF4 attribute\n``NAPIlink`` are not a group or a field: see :ref:`storage-hdf4.item.location`.",
       "status": "draft",
       "uses": [
         "content.field.draft",
@@ -3354,7 +3354,7 @@
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an HDF4 file:\n\n- The root group has no name.\n- The name of another group or a field is the name of its vgroup or SDS. In a\n  location that an object with ``NAPIlink`` gives, it is the name of that object.\n- The name of a missing item is the name of its object with ``NAPIlink``.\n- A vgroup without a name has an empty name.\n- The name of an attribute is the name of its HDF4 attribute.",
+      "statement": "In an HDF4 file:\n\n- The root group has no name.\n- The name of a field, or of a group that is not the root group, is the name of its\n  SDS or vgroup. In a location that an object with ``NAPIlink`` gives, it is the name\n  of that object.\n- The name of a missing item is the name of its object with ``NAPIlink``.\n- A vgroup without a name has an empty name.\n- The name of an attribute is the name of its HDF4 attribute.",
       "status": "draft",
       "uses": [
         "content.attribute.draft",
@@ -3423,7 +3423,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "In an HDF5 file, the class of a group is the value of its HDF5 attribute\n``NX_class``, except in these cases:\n\n- An HDF5 root group without this HDF5 attribute has the class :ref:`NXroot`, also if\n  it is the HDF5 root group of another HDF5 file.\n- Another group without this HDF5 attribute has no class.\n- A group has a class that is not a base class if the value is not a string, is an\n  empty string, or is stored as an array.",
+      "statement": "In an HDF5 file, the class of a group is the value of its HDF5 attribute\n``NX_class``, except in these cases:\n\n- An HDF5 root group without this HDF5 attribute has the class :ref:`NXroot`, also if\n  it is the HDF5 root group of another HDF5 file.\n- A group without this HDF5 attribute that is not an HDF5 root group has no class.\n- A group has a class that is not a base class if the value is not a string, is an\n  empty string, or is stored as an array.",
       "status": "draft",
       "uses": [
         "content.group.draft",
@@ -3444,7 +3444,7 @@
           "url": "https://www.nexusformat.org/NIAC2012.html#meeting-minutes"
         }
       ],
-      "statement": "In an HDF5 file:\n\n- The root group is the HDF5 root group of this HDF5 file.\n- Another group is another HDF5 group. It can be in another HDF5 file, also as the\n  HDF5 root group of that file.\n- A field is an HDF5 dataset.\n\nThese are not items:\n\n- an HDF5 named datatype;\n- an HDF5 link that leads to an HDF5 named datatype.",
+      "statement": "In an HDF5 file:\n\n- The root group is the HDF5 root group of this HDF5 file.\n- A group that is not the root group is any other HDF5 group, in this HDF5 file or in\n  another one. It can be the HDF5 root group of that other HDF5 file.\n- A field is an HDF5 dataset.\n\nThese are not items:\n\n- an HDF5 named datatype;\n- an HDF5 link that leads to an HDF5 named datatype.",
       "status": "draft",
       "uses": [
         "content.field.draft",
@@ -3581,7 +3581,7 @@
           "url": "https://www.nexusformat.org/NIAC2012.html#meeting-minutes"
         }
       ],
-      "statement": "In an XML file:\n\n- The root group is the root element.\n- Another group is an element that a group directly contains and that has the XML\n  attribute ``name``.\n- A field is an element that a group directly contains and that does not have the XML\n  attribute ``name``.\n\nThe element ``NAPIlink`` is not a group or a field: see\n:ref:`storage-xml.item.location`.",
+      "statement": "In an XML file:\n\n- The root group is the root element.\n- A group that is not the root group is an element that a group directly contains and\n  that has the XML attribute ``name``.\n- A field is an element that a group directly contains and that does not have the XML\n  attribute ``name``.\n\nThe element ``NAPIlink`` is not a group or a field: see\n:ref:`storage-xml.item.location`.",
       "status": "draft",
       "uses": [
         "content.field.draft",
@@ -3677,7 +3677,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "In a Zarr hierarchy, the class of a group is the value of its user attribute\n``NX_class``, except in these cases:\n\n- A root group without this user attribute has the class :ref:`NXroot`.\n- Another group without this user attribute has no class.\n- A group has a class that is not a base class if the value is not a string, is an\n  empty string, or is stored as a list.",
+      "statement": "In a Zarr hierarchy, the class of a group is the value of its user attribute\n``NX_class``, except in these cases:\n\n- The root group without this user attribute has the class :ref:`NXroot`.\n- A group without this user attribute that is not the root group has no class.\n- A group has a class that is not a base class if the value is not a string, is an\n  empty string, or is stored as a list.",
       "status": "draft",
       "uses": [
         "content.group.draft",
@@ -3693,7 +3693,7 @@
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In a Zarr hierarchy:\n\n- The root group is the root of the hierarchy.\n- Another group is a Zarr group.\n- A field is a Zarr array.",
+      "statement": "In a Zarr hierarchy:\n\n- The root group is the root of the hierarchy.\n- A group that is not the root group is a Zarr group.\n- A field is a Zarr array.",
       "status": "draft",
       "uses": [
         "content.field.draft",
@@ -3724,7 +3724,7 @@
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In a Zarr hierarchy:\n\n- The root group has no name.\n- The name of another group or a field is the name of its Zarr group or Zarr array.\n- The name of an attribute is the name of its user attribute.",
+      "statement": "In a Zarr hierarchy:\n\n- The root group has no name.\n- The name of a field, or of a group that is not the root group, is the name of its\n  Zarr array or Zarr group.\n- The name of an attribute is the name of its user attribute.",
       "status": "draft",
       "uses": [
         "content.attribute.draft",

@@ -21,7 +21,7 @@ Area: ``storage-zarr`` (how Zarr holds the content)
    In a Zarr hierarchy:
 
    - The root group is the root of the hierarchy.
-   - Another group is a Zarr group.
+   - A group that is not the root group is a Zarr group.
    - A field is a Zarr array.
 
 .. mapping:: storage-zarr.item.name
@@ -29,7 +29,8 @@ Area: ``storage-zarr`` (how Zarr holds the content)
    In a Zarr hierarchy:
 
    - The root group has no name.
-   - The name of another group or a field is the name of its Zarr group or Zarr array.
+   - The name of a field, or of a group that is not the root group, is the name of its
+     Zarr array or Zarr group.
    - The name of an attribute is the name of its user attribute.
 
 .. mapping:: storage-zarr.attribute
@@ -62,8 +63,8 @@ Area: ``storage-zarr`` (how Zarr holds the content)
    In a Zarr hierarchy, the class of a group is the value of its user attribute
    ``NX_class``, except in these cases:
 
-   - A root group without this user attribute has the class :ref:`NXroot`.
-   - Another group without this user attribute has no class.
+   - The root group without this user attribute has the class :ref:`NXroot`.
+   - A group without this user attribute that is not the root group has no class.
    - A group has a class that is not a base class if the value is not a string, is an
      empty string, or is stored as a list.
 

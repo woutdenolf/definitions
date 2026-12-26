@@ -209,10 +209,9 @@ Which NeXus items can describe an item
    The comparison class of a group is:
 
    - for the root group: :ref:`NXroot`, also if the root group has another class;
-   - for another group: the NeXus class in the applicable release with a NeXus name that
-     is equal to the class of the group.
-
-   Another group has no comparison class if there is no such NeXus class.
+   - for a group that is not the root group: the NeXus class in the applicable release
+     with a NeXus name that is equal to the class of the group. If there is no such
+     NeXus class, the group has no comparison class.
 
 .. term:: check.item.match
    :words: match, matches
@@ -395,9 +394,9 @@ Coverage
    The last group of a default path is ignored if the last attribute ``default`` on this
    path is ignored, and not in any other case.
 
-   For another item, C is the comparison class of its parent. If its parent is a field,
-   C is the comparison class of the parent of that field. The item is ignored in these
-   cases only:
+   For each item that is not the last group of a default path, C is the comparison class
+   of its parent. If its parent is a field, C is the comparison class of the parent of
+   that field. The item is ignored in these cases only:
 
    - its parent is ignored;
    - its parent is a field without a name;

@@ -24,8 +24,8 @@ maintained.
    In an XML file:
 
    - The root group is the root element.
-   - Another group is an element that a group directly contains and that has the XML
-     attribute ``name``.
+   - A group that is not the root group is an element that a group directly contains and
+     that has the XML attribute ``name``.
    - A field is an element that a group directly contains and that does not have the XML
      attribute ``name``.
 

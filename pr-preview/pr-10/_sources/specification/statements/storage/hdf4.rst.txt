@@ -28,7 +28,7 @@ HDF4 supports them, and there are data files that have them.
 
    - The root group contains the vgroups and the SDSs that are in no vgroup, or only in
      vgroups that are not items.
-   - Another group is a vgroup.
+   - A group that is not the root group is a vgroup.
    - A field is a scientific data set (SDS).
 
    These objects are not items:
@@ -50,8 +50,9 @@ HDF4 supports them, and there are data files that have them.
    In an HDF4 file:
 
    - The root group has no name.
-   - The name of another group or a field is the name of its vgroup or SDS. In a
-     location that an object with ``NAPIlink`` gives, it is the name of that object.
+   - The name of a field, or of a group that is not the root group, is the name of its
+     SDS or vgroup. In a location that an object with ``NAPIlink`` gives, it is the name
+     of that object.
    - The name of a missing item is the name of its object with ``NAPIlink``.
    - A vgroup without a name has an empty name.
    - The name of an attribute is the name of its HDF4 attribute.
@@ -61,7 +62,8 @@ HDF4 supports them, and there are data files that have them.
    In an HDF4 file:
 
    - An attribute of the root group is a global attribute of the file.
-   - An attribute of another group is an HDF4 attribute of its vgroup.
+   - An attribute of a group that is not the root group is an HDF4 attribute of its
+     vgroup.
    - An attribute of a field is an HDF4 attribute of its SDS.
 
    These HDF4 attributes are not attributes:
@@ -103,8 +105,8 @@ HDF4 supports them, and there are data files that have them.
      without null characters at the end. Without this global attribute, it is
      :ref:`NXroot`. If the value is not a text, or is an empty text, the root group has
      a class that is not a base class.
-   - The class of another group is the HDF4-class of its vgroup. A vgroup with an empty
-     HDF4-class is a group without a class.
+   - The class of a group that is not the root group is the HDF4-class of its vgroup. A
+     vgroup with an empty HDF4-class is a group without a class.
 
    .. explanation::
 
