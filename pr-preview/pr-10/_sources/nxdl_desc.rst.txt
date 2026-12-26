@@ -1802,7 +1802,7 @@ to define a data type.)
     The value may be any
     ``nx:validItemName`` that *also* matches the regular expression::
 
-        NX.+
+        NX[a-zA-Z0-9_]+
 
 
 

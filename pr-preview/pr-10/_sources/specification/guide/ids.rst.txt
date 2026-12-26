@@ -107,6 +107,7 @@ Aspect                 The statement is about
 :label:`.file`         a file as a whole
 :label:`.ignore`       what a base class can ignore
 :label:`.name`         the name
+:label:`.name-pattern` the characters in a name
 :label:`.properties`   the properties, and how a file stores them
 :label:`.target`       the target of a link
 :label:`.units`        the units of a field

@@ -1523,7 +1523,7 @@
         }
       ],
       "format": null,
-      "line": 222,
+      "line": 221,
       "statement": "model.class.ignore"
     },
     {
@@ -1555,7 +1555,7 @@
         }
       ],
       "format": null,
-      "line": 234,
+      "line": 233,
       "statement": "model.class.ignore"
     },
     {
@@ -2756,7 +2756,7 @@
       ],
       "words": "belongs to, belong to"
     },
-    "model.class.name-prefix": {
+    "model.class.name-pattern": {
       "docname": "specification/statements/model",
       "encoded-by": [
         "nxdl.xsd#validNXClassName",
@@ -2773,7 +2773,7 @@
           "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223"
         }
       ],
-      "statement": "The NeXus name of a NeXus definition MUST start with ``NX``, followed by at least one other character.",
+      "statement": "The NeXus name of a NeXus definition MUST fit the regular expression ``^NX[a-zA-Z0-9_]+$``.",
       "status": "proposed",
       "uses": [
         "model.class",
@@ -2816,6 +2816,25 @@
       ],
       "words": "allows the name, pattern"
     },
+    "model.item.name-pattern": {
+      "docname": "specification/statements/model",
+      "encoded-by": [
+        "nxdl.xsd#validItemName"
+      ],
+      "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2020, names of groups and fields",
+          "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
+        }
+      ],
+      "statement": "The NeXus name of a NeXus item MUST fit the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
+      "status": "proposed",
+      "uses": [
+        "model.item",
+        "model.name"
+      ]
+    },
     "model.name": {
       "docname": "specification/statements/model",
       "encoded-by": [],
@@ -2832,24 +2851,6 @@
       ],
       "kind": "rule",
       "statement": "A NeXus name MUST have at most 63 characters.",
-      "status": "proposed",
-      "uses": [
-        "model.name"
-      ]
-    },
-    "model.name.pattern": {
-      "docname": "specification/statements/model",
-      "encoded-by": [
-        "nxdl.xsd#validItemName"
-      ],
-      "kind": "rule",
-      "related-votes": [
-        {
-          "text": "2020, names of groups and fields",
-          "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
-        }
-      ],
-      "statement": "A NeXus name MUST fit the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
       "status": "proposed",
       "uses": [
         "model.name"

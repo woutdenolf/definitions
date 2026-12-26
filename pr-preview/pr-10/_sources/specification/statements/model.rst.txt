@@ -17,20 +17,6 @@ file writes it.
       in a data file has a "name". Example: :ref:`NXdata` has a NeXus item with
       the NeXus name ``DATA``. It allows an item with the name ``counts``.
 
-.. rule:: model.name.pattern
-   :related-votes:
-      2020, names of groups and fields
-      <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
-
-   A NeXus name MUST fit the regular expression
-   ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
-
-   .. explanation::
-
-      A name in a data file must fit the same regular expression: see
-      :ref:`content.item.name-pattern`. The NeXus name of a NeXus definition must also
-      start with ``NX``: see :ref:`model.class.name-prefix`.
-
 .. rule:: model.name.length
 
    A NeXus name MUST have at most 63 characters.
@@ -56,20 +42,20 @@ file writes it.
    It can extend one other NeXus definition, which means that it adds to what the other
    one says, or replaces parts of it.
 
-.. rule:: model.class.name-prefix
+.. rule:: model.class.name-pattern
    :related-votes:
       2004, use of NX in names
       <https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules>
       2020, list of reserved prefixes
       <https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223>
 
-   The NeXus name of a NeXus definition MUST start with ``NX``, followed by at least one
-   other character.
+   The NeXus name of a NeXus definition MUST fit the regular expression
+   ``^NX[a-zA-Z0-9_]+$``.
 
    .. explanation::
 
-      With :ref:`model.name.pattern`, the NeXus name must thus fit the regular
-      expression ``^NX[a-zA-Z0-9_.]*[a-zA-Z0-9_]$``.
+      It thus starts with ``NX`` and cannot contain a period. The NeXus name of a NeXus
+      item can: see :ref:`model.item.name-pattern`.
 
 .. term:: model.class.base
    :related-votes:
@@ -111,6 +97,19 @@ file writes it.
 
       The names that an item in a data file can have are a separate topic: see
       :ref:`model.item.allowed-names`.
+
+.. rule:: model.item.name-pattern
+   :related-votes:
+      2020, names of groups and fields
+      <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
+
+   The NeXus name of a NeXus item MUST fit the regular expression
+   ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
+
+   .. explanation::
+
+      A NeXus group can also have no NeXus name. The name of an item in a data file must
+      fit the same regular expression: see :ref:`content.item.name-pattern`.
 
 .. term:: model.item.allowed-names
    :related-votes:
