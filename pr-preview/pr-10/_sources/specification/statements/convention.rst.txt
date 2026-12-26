@@ -24,7 +24,7 @@ What one NeXus class says, and the conventions that NeXus classes share.
       :ref:`check.position.application`. It can be valid for one release and invalid for
       an older one, which does not have this application definition.
 
-      No rule says that the group must contain what this application definition
+      There is no rule yet that the group must contain what this application definition
       requires.
 
    .. example::
@@ -74,8 +74,8 @@ What one NeXus class says, and the conventions that NeXus classes share.
       ``default`` is not ignored, the last group is judged too, also in an ignored
       group: see :ref:`check.item.default-path`.
 
-      This rule does not say if the ``NXdata`` can be plotted, for example if it has the
-      attribute ``signal``.
+      There is no rule yet that the ``NXdata`` can be plotted, for example that it has
+      the attribute ``signal``.
 
    .. example::
       :highlight: 2

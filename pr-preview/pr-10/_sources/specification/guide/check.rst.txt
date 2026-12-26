@@ -67,15 +67,16 @@ What the result of the check says
   SHOULD or SHOULD NOT. Correct them, unless you have a good reason.
 - *A valid file without such items*: it breaks none of these rules.
 
-A valid file breaks no rule with MUST or MUST NOT. That does not make it a complete or a
-useful file:
+A valid file breaks no rule with MUST or MUST NOT. It can still be incomplete or wrong:
+there are no rules yet about what the NXDL files require, such as an item that must be
+in a group, a data type or units. For example, a file without an :ref:`NXentry` can be a
+valid file, but :ref:`NXroot` requires one. To find what is required in a group, read
+the NXDL file of its class. If the field ``definition`` gives an application definition,
+also read that NXDL file.
 
-- It can use little or nothing of NeXus. For example, a file can be a valid file if only
-  the root group has a class: the other groups are only not recommended, and what is in
-  them is ignored.
-- The rules do not say what the NXDL files require, such as an item that must exist.
-  To find what is required in a group, read the NXDL file of its class. If the field
-  ``definition`` gives an application definition, also read that NXDL file.
+That a file is valid does not make it a useful file:
+
+- Many of its items can be ignored, or undescribed and only not recommended.
 - NeXus does not say what an undescribed item means. The rules say if such an item is
   invalid or not recommended.
 - NeXus does not say if the data itself is correct.

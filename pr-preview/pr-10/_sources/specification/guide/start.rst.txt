@@ -77,7 +77,8 @@ The field ``mode`` is *ignored*: NeXus does not say what can be in a group with 
 unknown class ``NXmonitr``. An ignored item is not judged, so it breaks no rule.
 
 All items without an ID after ``#`` break no rule. If they are not ignored, they are
-valid. This does not mean that the file is complete: see :doc:`check`.
+valid. This does not mean that the file is complete: the NeXus Specification does not
+have rules yet about items that must be in a file. See :doc:`check`.
 
 Follow one of the hyperlinks to a rule. You see the rule, its ID and an example that
 breaks it. You also see its status. If a rule is *proposed*, the NIAC has not approved

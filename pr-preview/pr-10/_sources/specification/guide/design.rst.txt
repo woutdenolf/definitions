@@ -19,7 +19,8 @@ Question                       What gives the answer
 ============================== =====================================================
 Is this NXDL file correct?     ``nxdl.xsd``
 Is this data file correct?     Before the NeXus Specification: nothing exact. Now: the
-                               statements, first of all in the area ``check``
+                               statements, first of all in the area ``check``, for the
+                               topics that they cover
 ============================== =====================================================
 
 So each project made its own model of NeXus and its own validator, and these do not

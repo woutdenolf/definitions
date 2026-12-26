@@ -307,9 +307,9 @@ Which NeXus items can describe an item
 
    .. explanation::
 
-      An application definition thus only adds candidates. The rules are the same with
-      and without it. In the example, :ref:`NXentry` does not contain a NeXus group
-      of type ``NXsource``, but the application definition :ref:`NXmx` adds one.
+      An application definition thus adds candidates, and never removes one. In the
+      example, :ref:`NXentry` does not contain a NeXus group of type ``NXsource``, but
+      the application definition :ref:`NXmx` adds one.
 
    .. example::
       :highlight: 3, 5
