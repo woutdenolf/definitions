@@ -5,23 +5,56 @@ Area: ``storage-zarr`` (how Zarr holds the content)
 .. term:: storage-zarr.file
    :words: Zarr hierarchy, Zarr hierarchies
 
-   A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3.
+   A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3. Its root is
+   a Zarr group.
 
    .. explanation::
 
-      The `Zarr specifications <https://zarr-specs.readthedocs.io/en/latest/specs.html>`__
-      describe these formats. In Zarr, a "store" is the place that holds a hierarchy,
-      such as a directory.
+      The `Zarr specifications
+      <https://zarr-specs.readthedocs.io/en/latest/specs.html>`__ describe these
+      formats. In Zarr, a "store" is the place that holds a hierarchy, such as a
+      directory. In Zarr, the root can also be an array. Such a hierarchy has no groups,
+      so it cannot hold the content of a data file.
 
 .. mapping:: storage-zarr.item
 
    In a Zarr hierarchy:
 
    - The root group is the root of the hierarchy.
-   - A group is a Zarr group.
+   - Another group is a Zarr group.
    - A field is a Zarr array.
-   - An attribute is a user attribute of a Zarr group or a Zarr array, except as
-     :ref:`storage-zarr.item.properties` says.
+
+.. mapping:: storage-zarr.item.name
+
+   In a Zarr hierarchy:
+
+   - The root group has no name.
+   - The name of another group or a field is the name of its Zarr group or Zarr array.
+   - The name of an attribute is the name of its user attribute.
+
+.. mapping:: storage-zarr.attribute
+
+   In a Zarr hierarchy, an attribute is a user attribute of a group or a field. These
+   user attributes are not attributes:
+
+   - ``NX_class`` of a group;
+   - ``units`` of a field;
+   - ``target`` of a group or a field.
+
+   .. explanation::
+
+      ``NX_class`` holds the class of the group, and ``units`` the units of the field. A
+      class and units are properties: see :ref:`content.item.properties`.
+
+      ``target`` has no effect. A copy of an HDF5 file can have it.
+
+.. mapping:: storage-zarr.link
+
+   A Zarr hierarchy has no links.
+
+   .. explanation::
+
+      The Zarr formats have no links, and NeXus has no other way to store one.
 
 .. mapping:: storage-zarr.group.class
    :related-votes:
@@ -60,22 +93,6 @@ Area: ``storage-zarr`` (how Zarr holds the content)
         data  # undescribed, check.group.base-class
           @NX_class = {"name": "NXdata"}
 
-.. mapping:: storage-zarr.item.properties
-
-   A user attribute that holds a property of an item is not an attribute of the content.
-   The user attribute ``target`` is never one, also if the group or field is not a link.
-
 .. mapping:: storage-zarr.field.units
 
    In a Zarr hierarchy, the user attribute ``units`` of a field holds its units.
-
-.. mapping:: storage-zarr.link.target
-
-   In a Zarr hierarchy, the user attribute ``target`` holds the path of the target of a
-   link.
-
-   .. explanation::
-
-      The Zarr formats have no links, and no statement says how a Zarr hierarchy holds
-      one. A group or field with this user attribute is not always a link: the target
-      itself can also have it.

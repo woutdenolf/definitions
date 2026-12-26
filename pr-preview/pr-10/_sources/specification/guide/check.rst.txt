@@ -29,7 +29,8 @@ Check a file
       group, field and link in it. If it is a field, do them for each of its attributes.
       If it is a link, do them for the same items as for its target, but on the path of
       the link. If it is an attribute ``default`` that leads to an ``NXdata`` or an
-      ``NXentry``, do them for this group.
+      ``NXentry``, do them for this group on its default path: see
+      :ref:`check.item.default-path`.
 
    The same item can have different results on different paths: see
    :ref:`Specification-Path`. Links can form a circle. So stop at a group that is already
@@ -53,9 +54,8 @@ the NXDL files of that release say what is valid.
 
 .. list-of-rules::
 
-A *proposed* rule does not apply, because the NIAC has not approved it. So a result that
-depends on a proposed rule says if the file follows the proposal, not if it follows an
-approved standard.
+The NIAC has not approved a *proposed* rule. So a result that depends on a proposed rule
+says if the file follows the proposal, not if it follows an approved standard.
 
 What the result says
 ####################

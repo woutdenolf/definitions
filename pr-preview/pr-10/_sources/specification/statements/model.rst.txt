@@ -6,16 +6,48 @@ How a NeXus class describes a group, for example with NeXus items. This does not
 on the language of the NeXus definition. The area :doc:`nxdl <nxdl>` says how an NXDL
 file writes it.
 
-.. term:: model.name
-   :words: NeXus name, NeXus names
+.. term:: model.class
+   :related-votes:
+      2024, inheritance of base classes
+      <https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900>
+   :words: NeXus class, NeXus classes, NeXus definition, NeXus definitions, category, extend, extends
 
-   A NeXus name is a text that is meant to identify a part of NeXus.
+   A NeXus class describes what is in a group, such as the data of a detector. A NeXus
+   definition defines one NeXus class. It has a category, which is base or application.
+
+   A NeXus definition can extend one other NeXus definition, which means that it adds to
+   what the other one says, or replaces parts of it.
 
    .. explanation::
 
-      A NeXus definition, a NeXus class and a NeXus item can have a NeXus name. An item
-      in a data file has a "name". Example: :ref:`NXdata` has a NeXus item with
-      the NeXus name ``DATA``. It allows an item with the name ``counts``.
+      Another release of NeXus can have another NeXus definition of the same NeXus
+      class: see :ref:`check.file.release`.
+
+.. term:: model.item
+   :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links, NeXus target
+
+   A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus
+   definition contains it, directly or in another NeXus item. The NeXus items for groups
+   and those for links have their own word:
+
+   - A NeXus group is a NeXus item for groups.
+   - A NeXus link is a NeXus item for links. It points to a NeXus target, which is the
+     NeXus item for the targets of these links. The NeXus target can be missing.
+
+.. term:: model.name
+   :words: NeXus name, NeXus names
+
+   A NeXus name is a text that is meant to identify one of these:
+
+   - a NeXus definition and the NeXus class that it defines: both have the same NeXus
+     name;
+   - a NeXus item. A NeXus group can also have no NeXus name.
+
+   .. explanation::
+
+      An item in a data file has a "name". Example: :ref:`NXdata` has a NeXus item with
+      the NeXus name ``DATA``. It allows an item with the name ``counts``: see
+      :ref:`model.item.allowed-names`.
 
 .. rule:: model.name.length
 
@@ -26,22 +58,6 @@ file writes it.
       A NeXus class does not say in which file format its data is stored. Its NeXus
       names must thus be usable in every file format.
 
-.. term:: model.class
-   :related-votes:
-      2024, inheritance of base classes
-      <https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900>
-   :words: NeXus class, NeXus classes, NeXus definition, NeXus definitions, category, extend, extends
-
-   A NeXus class describes what is in a group, for one purpose, such as the data of a
-   detector. A NeXus definition defines one NeXus class, in one release of NeXus. The
-   NeXus definition has:
-
-   - a NeXus name, which is also the NeXus name of the NeXus class;
-   - a category, which is base or application.
-
-   It can extend one other NeXus definition, which means that it adds to what the other
-   one says, or replaces parts of it.
-
 .. rule:: model.class.name-pattern
    :related-votes:
       2004, use of NX in names
@@ -49,13 +65,36 @@ file writes it.
       2020, list of reserved prefixes
       <https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223>
 
-   The NeXus name of a NeXus definition MUST fit the regular expression
+   The NeXus name of a NeXus definition MUST completely fit the regular expression
    ``^NX[a-zA-Z0-9_]+$``.
 
    .. explanation::
 
       It thus starts with ``NX`` and cannot contain a period. The NeXus name of a NeXus
       item can: see :ref:`model.item.name-pattern`.
+
+.. rule:: model.item.name-pattern
+   :related-votes:
+      2020, names of groups and fields
+      <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
+
+   The NeXus name of a NeXus item MUST completely fit the regular expression
+   ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
+
+   .. explanation::
+
+      A NeXus group can also have no NeXus name. The name of an item in a data file must
+      fit the same regular expression: see :ref:`content.item.name-pattern`.
+
+.. term:: model.group.type
+   :words: type
+
+   The type of a NeXus group is the NeXus name of a NeXus class.
+
+   .. explanation::
+
+      It says which class a group must have to match this NeXus group: see
+      :ref:`check.item.match`.
 
 .. term:: model.class.base
    :related-votes:
@@ -78,38 +117,6 @@ file writes it.
    :words: application definition, application definitions
 
    An application definition is a NeXus definition with the category application.
-
-.. term:: model.item
-   :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links, type, NeXus target
-
-   A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus
-   definition contains it, directly or in another NeXus item. The NeXus items for groups
-   and those for links have their own word:
-
-   - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of
-     a NeXus class.
-   - A NeXus link is a NeXus item for links. It has a NeXus target, which is the
-     NeXus item for the targets of these links.
-
-   Each NeXus item has a NeXus name, but a NeXus group can also have none.
-
-   .. explanation::
-
-      The names that an item in a data file can have are a separate topic: see
-      :ref:`model.item.allowed-names`.
-
-.. rule:: model.item.name-pattern
-   :related-votes:
-      2020, names of groups and fields
-      <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
-
-   The NeXus name of a NeXus item MUST fit the regular expression
-   ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
-
-   .. explanation::
-
-      A NeXus group can also have no NeXus name. The name of an item in a data file must
-      fit the same regular expression: see :ref:`content.item.name-pattern`.
 
 .. term:: model.item.allowed-names
    :related-votes:
@@ -145,13 +152,15 @@ file writes it.
    - the other NeXus item that directly contains it;
    - each NeXus definition that extends a NeXus definition to which it belongs.
 
-   If a NeXus definition extends another one, directly or through other ones, each can
-   contain a NeXus item for the same thing. These two are one NeXus item if both of
-   these are true:
+   What belongs to a NeXus definition also belongs to the NeXus class that it defines.
+
+   Here, D and E are NeXus definitions, and E extends D, directly or through other ones.
+   For the NeXus class that E defines, a NeXus item in D and a NeXus item in E are one
+   NeXus item if both of these are true:
 
    - They are in the same place, which means one of these:
 
-     - The two NeXus definitions directly contain them.
+     - D and E directly contain them.
      - The two NeXus items that directly contain them are one NeXus item.
 
    - They are one of these pairs:
@@ -162,9 +171,9 @@ file writes it.
      - two NeXus items for attributes, with the same NeXus name;
      - two NeXus items for links, with the same NeXus name.
 
-   What belongs to each of the two belongs to this one NeXus item. If the two say
-   different things about it, only what the NeXus definition that extends the other one
-   says counts.
+   What belongs to each of the two belongs to this one NeXus item. If D and E say
+   different things about it, only what E says counts. This has no effect on the NeXus
+   class that D defines, or on another NeXus class that extends D.
 
    .. explanation::
 
@@ -180,6 +189,9 @@ file writes it.
       NeXus name ``data``. A NeXus definition that extends it contains the same NeXus
       link with another NeXus target. Only this other NeXus target counts.
 
+      Each NeXus item says which names it allows: see :ref:`model.item.allowed-names`.
+      So for the allowed names, always only E counts.
+
 .. term:: model.class.ignore
    :related-votes:
       2010, NXcollection
@@ -193,14 +205,12 @@ file writes it.
    - It ignores extra fields.
    - It ignores extra attributes.
 
-   An item is declared if a candidate matches it. If not, it is extra.
-
-   If a NeXus definition extends a base class, it does not inherit what this base class
-   ignores.
+   This is not for a group with a class that extends this base class.
 
    .. explanation::
 
-      :ref:`check.coverage.ignored` says when a declared or an extra item is ignored.
+      :ref:`check.position.declared` says which items are declared and which are extra,
+      and :ref:`check.coverage.ignored` when they are ignored.
       :ref:`NXcollection` ignores declared items and all extra items:
 
       - ``NXcollection`` extends :ref:`NXobject`, which contains a NeXus group of type
@@ -242,6 +252,6 @@ file writes it.
 
    .. explanation::
 
-      Readers would think that these NeXus items are checked. The base class can extend a
-      NeXus definition that contains NeXus items: :ref:`NXcollection` extends
+      Readers would think that these NeXus items are checked. The base class can extend
+      a NeXus definition that contains NeXus items: :ref:`NXcollection` extends
       :ref:`NXobject`.

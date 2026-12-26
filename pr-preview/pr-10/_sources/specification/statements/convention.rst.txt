@@ -24,7 +24,8 @@ What one NeXus class says, and the conventions that NeXus classes share.
       :ref:`check.position.application`. It can be valid for one release and invalid for
       an older one, which does not have this application definition.
 
-      No rule says that the group must contain what this application definition requires.
+      No rule says that the group must contain what this application definition
+      requires.
 
    .. example::
       :highlight: 2
@@ -56,8 +57,8 @@ What one NeXus class says, and the conventions that NeXus classes share.
 
    The attribute ``default`` of a group MUST lead to a group with the class
    :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of
-   ``default`` is not an array, and is the name of a group in the group that has this
-   attribute. Then:
+   ``default`` is not an array. It is the name of a group, or of a link to a group, that
+   the group with this attribute directly contains. Then:
 
    - If the group with this name has one of these classes, the steps stop.
    - If not, the next step uses the attribute ``default`` of that group.

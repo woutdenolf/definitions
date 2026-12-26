@@ -67,7 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="zarr.html">3.4.10.4. Area: <code class="docutils literal notranslate"><span class="pre">storage-zarr</span></code> (how Zarr holds the content)</a></li>
 </ul>
 </div>
-<p>What is a <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, a <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> and an <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a>?</p>
+<p>What is a <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> and a <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>?</p>
 <table class="nx-table docutils align-default">
 <colgroup>
 <col style="width: 32.0%" />
@@ -79,61 +79,172 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="hdf5.html#storage-hdf5.item" title="In an HDF5 file:  - The root group is the HDF5 root group. - A group is an HDF5 group. - A field is an HDF5 dataset. - An attribute is an HDF5 attribute, except as storage-hdf5.item.properties says."><span>storage-hdf5.item</span></a></p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="hdf5.html#storage-hdf5.item" title="In an HDF5 file:  - The root group is the HDF5 root group. - Another group is an HDF5 group. - A field is an HDF5 dataset.  These are not items:  - an HDF5 named datatype; - an HDF5 link that leads to an HDF5 named datatype."><span>storage-hdf5.item</span></a></p></td>
 <td><div class="docutils container">
 <p>In an <a class="nx-term reference internal" href="hdf5.html#storage-hdf5.file" title="An HDF5 file is a data file in the file format HDF5."><span>HDF5 file</span></a>:</p>
 <ul class="simple">
 <li><p>The <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> is the HDF5 root <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>.</p></li>
-<li><p>A group is an HDF5 group.</p></li>
+<li><p>Another group is an HDF5 group.</p></li>
 <li><p>A <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> is an HDF5 dataset.</p></li>
-<li><p>An <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a> is an HDF5 attribute, except as <a class="nx-term reference internal" href="hdf5.html#storage-hdf5.item.properties" title="An HDF5 attribute that holds a property of an item is not an attribute of the content. The HDF5 attribute target is never one, also if the group or field is not a link."><span class="std std-ref">storage-hdf5.item.properties</span></a> says.</p></li>
+</ul>
+<p>These are not <a class="nx-term reference internal" href="../content.html#content.item" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a>:</p>
+<ul class="simple">
+<li><p>an HDF5 named datatype;</p></li>
+<li><p>an HDF5 link that leads to an HDF5 named datatype.</p></li>
 </ul>
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="hdf4.html#storage-hdf4.item" title="In an HDF4 file:  - The root group contains the vgroups and the SDSs that are in no other group. - Another group is a vgroup, in a place where it is not a link. - A field is a scientific data set (SDS), in a place where it is not a link. - An attribute of the root group is a global attribute of the file. - An attribute of another group is an attribute of its vgroup. - An attribute of a field is an attribute of its SDS. - A link is an object that storage-hdf4.link.target describes.  These objects are not items:  - an attribute that storage-hdf4.item.properties describes; - a vgroup with the HDF4-class CDF0.0, Var0.0, Dim0.0, UDim0.0, RIG0.0 or RI0.0; - a coordinate variable of the HDF4 library."><span>storage-hdf4.item</span></a></p></td>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="hdf4.html#storage-hdf4.item" title="In an HDF4 file:  - The root group contains the vgroups and the SDSs that are in no vgroup, or only in vgroups that are not items. - Another group is a vgroup. - A field is a scientific data set (SDS).  These objects are not items:  - a vgroup with the HDF4-class CDF0.0, Var0.0, Dim0.0, UDim0.0, RIG0.0 or RI0.0; - a coordinate variable of the HDF4 library."><span>storage-hdf4.item</span></a></p></td>
 <td><div class="docutils container">
 <p>In an <a class="nx-term reference internal" href="hdf4.html#storage-hdf4.file" title="An HDF4 file is a data file in the file format HDF4."><span>HDF4 file</span></a>:</p>
 <ul class="simple">
-<li><p>The <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> contains the vgroups and the SDSs that are in no other <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>.</p></li>
-<li><p>Another group is a vgroup, in a place where it is not a <a class="nx-term reference internal" href="../content.html#content.link" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a>.</p></li>
-<li><p>A <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> is a scientific data set (SDS), in a place where it is not a link.</p></li>
-<li><p>An <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a> of the root group is a global attribute of the file.</p></li>
-<li><p>An attribute of another group is an attribute of its vgroup.</p></li>
-<li><p>An attribute of a field is an attribute of its SDS.</p></li>
-<li><p>A link is an object that <a class="nx-term reference internal" href="hdf4.html#storage-hdf4.link.target" title="In an HDF4 file, an object in a group is a link in that group in these cases:  - It is a vgroup with the HDF4-class NAPIlink. - It is an SDS with the HDF4 attribute NAPIlink. - It is a vgroup or an SDS for which both of these are true:  - it is in more than one group; - its HDF4 attribute target does not give its path in that group.  In the first two cases, the two numbers in the HDF4 attribute NAPIlink of the object are the tag and the reference number of the target."><span class="std std-ref">storage-hdf4.link.target</span></a> describes.</p></li>
+<li><p>The <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> contains the vgroups and the SDSs that are in no vgroup, or only in vgroups that are not <a class="nx-term reference internal" href="../content.html#content.item" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a>.</p></li>
+<li><p>Another <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is a vgroup.</p></li>
+<li><p>A <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> is a scientific data set (SDS).</p></li>
 </ul>
-<p>These objects are not <a class="nx-term reference internal" href="../content.html#content.item" title="An item is a group, a field, an attribute or a link in a data file."><span>items</span></a>:</p>
+<p>These objects are not items:</p>
 <ul class="simple">
-<li><p>an attribute that <a class="nx-term reference internal" href="hdf4.html#storage-hdf4.item.properties" title="An HDF4 attribute that holds a property of an item is not an attribute of the content. The HDF4 attributes NAPIlink and target are never one, also if the group or field is not a link."><span class="std std-ref">storage-hdf4.item.properties</span></a> describes;</p></li>
 <li><p>a vgroup with the HDF4-class <code class="docutils literal notranslate"><span class="pre">CDF0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Var0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Dim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">UDim0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">RI0.0</span></code>;</p></li>
 <li><p>a coordinate variable of the HDF4 library.</p></li>
 </ul>
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p><a class="nx-term reference internal" href="xml.html#storage-xml.item" title="In an XML file:  - The root group is the element NXroot. - A link is an element NAPIlink in a group. - Another element in a group is a group if it has the XML attribute name. - Another element in a group is a field if it does not have the XML attribute name. - An attribute is an XML attribute of a group or a field, except as storage-xml.item.properties says."><span>storage-xml.item</span></a></p></td>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="xml.html#storage-xml.item" title="In an XML file:  - The root group is the root element. - Another group is an element that a group directly contains and that has the XML attribute name. - A field is an element that a group directly contains and that does not have the XML attribute name.  The element NAPIlink is not a group or a field: see storage-xml.link."><span>storage-xml.item</span></a></p></td>
 <td><div class="docutils container">
 <p>In an <a class="nx-term reference internal" href="xml.html#storage-xml.file" title="An XML file is a data file in the file format XML."><span>XML file</span></a>:</p>
 <ul class="simple">
-<li><p>The <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> is the element <code class="docutils literal notranslate"><span class="pre">NXroot</span></code>.</p></li>
-<li><p>A <a class="nx-term reference internal" href="../content.html#content.link" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>link</span></a> is an element <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> in a <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>.</p></li>
-<li><p>Another element in a group is a group if it has the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p></li>
-<li><p>Another element in a group is a <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> if it does not have the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p></li>
-<li><p>An <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a> is an XML attribute of a group or a field, except as <a class="nx-term reference internal" href="xml.html#storage-xml.item.properties" title="These XML attributes are not attributes of the content:  - an XML attribute that holds a property of an item; - the XML attribute target, also if the group or field is not a link; - an XML attribute that declares an XML namespace; - an XML attribute that uses an XML namespace; - the XML attribute NX_class, which has no effect."><span class="std std-ref">storage-xml.item.properties</span></a> says.</p></li>
+<li><p>The <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> is the root element.</p></li>
+<li><p>Another <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is an element that a group directly contains and that has the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p></li>
+<li><p>A <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> is an element that a group directly contains and that does not have the XML attribute <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p></li>
+</ul>
+<p>The element <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> is not a group or a field: see <a class="nx-term reference internal" href="xml.html#storage-xml.link" title="In an XML file, a link is an element NAPIlink that a group directly contains."><span class="std std-ref">storage-xml.link</span></a>.</p>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="zarr.html#storage-zarr.item" title="In a Zarr hierarchy:  - The root group is the root of the hierarchy. - Another group is a Zarr group. - A field is a Zarr array."><span>storage-zarr.item</span></a></p></td>
+<td><div class="docutils container">
+<p>In a <a class="nx-term reference internal" href="zarr.html#storage-zarr.file" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3. Its root is a Zarr group."><span>Zarr hierarchy</span></a>:</p>
+<ul class="simple">
+<li><p>The <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> is the root of the hierarchy.</p></li>
+<li><p>Another <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is a Zarr group.</p></li>
+<li><p>A <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> is a Zarr array.</p></li>
 </ul>
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p><a class="nx-term reference internal" href="zarr.html#storage-zarr.item" title="In a Zarr hierarchy:  - The root group is the root of the hierarchy. - A group is a Zarr group. - A field is a Zarr array. - An attribute is a user attribute of a Zarr group or a Zarr array, except as storage-zarr.item.properties says."><span>storage-zarr.item</span></a></p></td>
+</tbody>
+</table>
+<p>What is an <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a>?</p>
+<table class="nx-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Statement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="hdf5.html#storage-hdf5.attribute" title="In an HDF5 file, an attribute is an HDF5 attribute of a group or a field. These HDF5 attributes are not attributes:  - NX_class of a group; - units of a field; - target of a group or a field."><span>storage-hdf5.attribute</span></a></p></td>
 <td><div class="docutils container">
-<p>In a <a class="nx-term reference internal" href="zarr.html#storage-zarr.file" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>Zarr hierarchy</span></a>:</p>
+<p>In an <a class="nx-term reference internal" href="hdf5.html#storage-hdf5.file" title="An HDF5 file is a data file in the file format HDF5."><span>HDF5 file</span></a>, an <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a> is an HDF5 attribute of a <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> or a <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>. These HDF5 attributes are not attributes:</p>
 <ul class="simple">
-<li><p>The <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> is the root of the hierarchy.</p></li>
-<li><p>A <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is a Zarr group.</p></li>
-<li><p>A <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> is a Zarr array.</p></li>
-<li><p>An <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a> is a user attribute of a Zarr group or a Zarr array, except as <a class="nx-term reference internal" href="zarr.html#storage-zarr.item.properties" title="A user attribute that holds a property of an item is not an attribute of the content. The user attribute target is never one, also if the group or field is not a link."><span class="std std-ref">storage-zarr.item.properties</span></a> says.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NX_class</span></code> of a group;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">units</span></code> of a field;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> of a group or a field.</p></li>
 </ul>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="hdf4.html#storage-hdf4.attribute" title="In an HDF4 file:  - An attribute of the root group is a global attribute of the file. - An attribute of another group is an HDF4 attribute of its vgroup. - An attribute of a field is an HDF4 attribute of its SDS.  These HDF4 attributes are not attributes:  - the global attribute NX_class; - units of a field; - target and NAPIlink of a group or a field."><span>storage-hdf4.attribute</span></a></p></td>
+<td><div class="docutils container">
+<p>In an <a class="nx-term reference internal" href="hdf4.html#storage-hdf4.file" title="An HDF4 file is a data file in the file format HDF4."><span>HDF4 file</span></a>:</p>
+<ul class="simple">
+<li><p>An <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a> of the <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> is a global attribute of the file.</p></li>
+<li><p>An attribute of another <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is an HDF4 attribute of its vgroup.</p></li>
+<li><p>An attribute of a <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a> is an HDF4 attribute of its SDS.</p></li>
+</ul>
+<p>These HDF4 attributes are not attributes:</p>
+<ul class="simple">
+<li><p>the global attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">units</span></code> of a field;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> of a group or a field.</p></li>
+</ul>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="xml.html#storage-xml.attribute" title="In an XML file, an attribute is an XML attribute of a group or a field. These XML attributes are not attributes:  - name and NX_class of a group; - NAPItype and units of a field; - target of a group or a field; - an XML attribute that declares or uses an XML namespace."><span>storage-xml.attribute</span></a></p></td>
+<td><div class="docutils container">
+<p>In an <a class="nx-term reference internal" href="xml.html#storage-xml.file" title="An XML file is a data file in the file format XML."><span>XML file</span></a>, an <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a> is an XML attribute of a <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> or a <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>. These XML attributes are not attributes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">NX_class</span></code> of a group;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NAPItype</span></code> and <code class="docutils literal notranslate"><span class="pre">units</span></code> of a field;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> of a group or a field;</p></li>
+<li><p>an XML attribute that declares or uses an XML namespace.</p></li>
+</ul>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="zarr.html#storage-zarr.attribute" title="In a Zarr hierarchy, an attribute is a user attribute of a group or a field. These user attributes are not attributes:  - NX_class of a group; - units of a field; - target of a group or a field."><span>storage-zarr.attribute</span></a></p></td>
+<td><div class="docutils container">
+<p>In a <a class="nx-term reference internal" href="zarr.html#storage-zarr.file" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3. Its root is a Zarr group."><span>Zarr hierarchy</span></a>, an <a class="nx-term reference internal" href="../content.html#content.attribute" title="An attribute is a part of a data file that is attached to one group or one field. It has a value, and it has no attributes itself."><span>attribute</span></a> is a user attribute of a <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> or a <a class="nx-term reference internal" href="../content.html#content.field" title="A field is a part of a data file for which both of these are true:  - it has a value; - a group directly contains it."><span>field</span></a>. These user attributes are not attributes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NX_class</span></code> of a group;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">units</span></code> of a field;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> of a group or a field.</p></li>
+</ul>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>What is a <a class="nx-term reference internal" href="../content.html#content.link" title="A link is a part of a data file that a group directly contains. It points to a group or a field, which can be missing."><span>link</span></a>?</p>
+<table class="nx-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Statement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="hdf5.html#storage-hdf5.link" title="In an HDF5 file, these are links:  - an HDF5 soft link; - an HDF5 external link; - an HDF5 hard link to the root group; - if more than one HDF5 hard link leads to the same HDF5 group or HDF5 dataset: each of them except one, to which a path without links leads."><span>storage-hdf5.link</span></a></p></td>
+<td><div class="docutils container">
+<p>In an <a class="nx-term reference internal" href="hdf5.html#storage-hdf5.file" title="An HDF5 file is a data file in the file format HDF5."><span>HDF5 file</span></a>, these are <a class="nx-term reference internal" href="../content.html#content.link" title="A link is a part of a data file that a group directly contains. It points to a group or a field, which can be missing."><span>links</span></a>:</p>
+<ul class="simple">
+<li><p>an HDF5 soft link;</p></li>
+<li><p>an HDF5 external link;</p></li>
+<li><p>an HDF5 hard link to the <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a>;</p></li>
+<li><p>if more than one HDF5 hard link leads to the same HDF5 group or HDF5 dataset: each of them except one, to which a <a class="nx-term reference internal" href="../check.html#check.item.path" title="A path is a series of items that starts with the root group. What comes next after each item is one of these:  - after a group: an item that the group directly contains, or an attribute of the group; - after a field: an attribute of the field; - after a link: an item that can come after its target; - after an attribute default for which convention.default.last-group is true: all groups in the steps of that rule, in the order of the steps.  A path does not end between these groups. After the last one, it can continue as after each group.  Only the first item of a path counts as the root group, also if a link has the root group as its target.  A path leads to its last item. What is true for an item is true on one path that leads to it, and has no effect on another path to the same item."><span>path</span></a> without links leads.</p></li>
+</ul>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="hdf4.html#storage-hdf4.link" title="In an HDF4 file, these are links:  - a vgroup with the HDF4-class NAPIlink; - an SDS with the HDF4 attribute NAPIlink; - if a vgroup or an SDS is in more than one group: this vgroup or SDS in each of these groups except one, to which a path without links leads."><span>storage-hdf4.link</span></a></p></td>
+<td><div class="docutils container">
+<p>In an <a class="nx-term reference internal" href="hdf4.html#storage-hdf4.file" title="An HDF4 file is a data file in the file format HDF4."><span>HDF4 file</span></a>, these are <a class="nx-term reference internal" href="../content.html#content.link" title="A link is a part of a data file that a group directly contains. It points to a group or a field, which can be missing."><span>links</span></a>:</p>
+<ul class="simple">
+<li><p>a vgroup with the HDF4-class <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code>;</p></li>
+<li><p>an SDS with the HDF4 attribute <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code>;</p></li>
+<li><p>if a vgroup or an SDS is in more than one <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>: this vgroup or SDS in each of these groups except one, to which a <a class="nx-term reference internal" href="../check.html#check.item.path" title="A path is a series of items that starts with the root group. What comes next after each item is one of these:  - after a group: an item that the group directly contains, or an attribute of the group; - after a field: an attribute of the field; - after a link: an item that can come after its target; - after an attribute default for which convention.default.last-group is true: all groups in the steps of that rule, in the order of the steps.  A path does not end between these groups. After the last one, it can continue as after each group.  Only the first item of a path counts as the root group, also if a link has the root group as its target.  A path leads to its last item. What is true for an item is true on one path that leads to it, and has no effect on another path to the same item."><span>path</span></a> without links leads.</p></li>
+</ul>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p><a class="nx-term reference internal" href="xml.html#storage-xml.link" title="In an XML file, a link is an element NAPIlink that a group directly contains."><span>storage-xml.link</span></a></p></td>
+<td><div class="docutils container">
+<p>In an <a class="nx-term reference internal" href="xml.html#storage-xml.file" title="An XML file is a data file in the file format XML."><span>XML file</span></a>, a <a class="nx-term reference internal" href="../content.html#content.link" title="A link is a part of a data file that a group directly contains. It points to a group or a field, which can be missing."><span>link</span></a> is an element <code class="docutils literal notranslate"><span class="pre">NAPIlink</span></code> that a <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> directly contains.</p>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><a class="nx-term reference internal" href="zarr.html#storage-zarr.link" title="A Zarr hierarchy has no links."><span>storage-zarr.link</span></a></p></td>
+<td><div class="docutils container">
+<p>A <a class="nx-term reference internal" href="zarr.html#storage-zarr.file" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3. Its root is a Zarr group."><span>Zarr hierarchy</span></a> has no <a class="nx-term reference internal" href="../content.html#content.link" title="A link is a part of a data file that a group directly contains. It points to a group or a field, which can be missing."><span>links</span></a>.</p>
 </div>
 </td>
 </tr>
@@ -180,7 +291,7 @@
 </tr>
 <tr class="row-odd"><td><p><a class="nx-term reference internal" href="zarr.html#storage-zarr.group.class" title="In a Zarr hierarchy, the class of a group is the value of its user attribute NX_class, except in these cases:  - A root group without this user attribute has the class NXroot. - Another group without this user attribute has no class. - A group has a class that is not a base class if the value is not a string, is an empty string, or is stored as a list."><span>storage-zarr.group.class</span></a></p></td>
 <td><div class="docutils container">
-<p>In a <a class="nx-term reference internal" href="zarr.html#storage-zarr.file" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3."><span>Zarr hierarchy</span></a>, the <a class="nx-term reference internal" href="../content.html#content.group.class" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> of a <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is the <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, except in these cases:</p>
+<p>In a <a class="nx-term reference internal" href="zarr.html#storage-zarr.file" title="A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3. Its root is a Zarr group."><span>Zarr hierarchy</span></a>, the <a class="nx-term reference internal" href="../content.html#content.group.class" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>class</span></a> of a <a class="nx-term reference internal" href="../content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> is the <a class="nx-term reference internal" href="../content.html#content.item.value" title="A value is one element of data, such as a number or a text, or an array of such elements."><span>value</span></a> of its user attribute <code class="docutils literal notranslate"><span class="pre">NX_class</span></code>, except in these cases:</p>
 <ul class="simple">
 <li><p>A <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> without this user attribute has the class <a class="nx-term reference internal" href="../../../classes/base_classes/NXroot.html#nxroot" title="The root of a NeXus file."><span class="std std-ref">NXroot</span></a>.</p></li>
 <li><p>Another group without this user attribute has no class.</p></li>
@@ -193,9 +304,9 @@
 </table>
 <p>Some things are impossible in a format. Examples:</p>
 <ul class="simple">
-<li><p>In HDF5 and Zarr, an <a class="nx-term reference internal" href="../content.html#content.item" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> that is not the <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> always has a <a class="nx-term reference internal" href="../content.html#content.item.name" title="A name is a text that is meant to identify a part of a data file. The text can be empty."><span>name</span></a>. In HDF5, this name cannot be empty. In Zarr, only the name of an attribute can be empty.</p></li>
+<li><p>In HDF5 and Zarr, an <a class="nx-term reference internal" href="../content.html#content.item" title="An item is a group, a field, an attribute or a link in a data file."><span>item</span></a> that is not the <a class="nx-term reference internal" href="../content.html#content.root" title="The root group is the one group that is not in another group."><span>root group</span></a> always has a <a class="nx-term reference internal" href="../content.html#content.item.name" title="A name is a text that is meant to identify a group, a field, an attribute or a link in a data file. The text can be empty."><span>name</span></a>. In HDF5, this name cannot be empty. In Zarr, only the name of an attribute can be empty.</p></li>
 <li><p>In XML, each group has a class.</p></li>
-<li><p>In HDF5 and Zarr, two groups, fields or <a class="nx-term reference internal" href="../content.html#content.link" title="A link is a part of a data file that a group directly contains. It is meant to point to a group or a field."><span>links</span></a> in one group cannot have the same name. In HDF4 and XML, they can.</p></li>
+<li><p>In HDF5 and Zarr, two groups, fields or links in one group cannot have the same name. In HDF4 and XML, they can.</p></li>
 </ul>
 </section>
 

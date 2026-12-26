@@ -96,7 +96,8 @@ Aspects
 
 More than one statement can have the same aspect, for different subjects or areas.
 The aspects ``class`` and ``name`` are the class of a group and the name of an item, but
-the subjects ``class`` and ``name`` are a NeXus class and a NeXus name. These are the aspects that more than one statement has:
+the subjects ``class`` and ``name`` are a NeXus class and a NeXus name. These are the
+aspects that more than one statement has:
 
 ====================== =================================================================
 Aspect                 The statement is about
@@ -108,7 +109,7 @@ Aspect                 The statement is about
 :label:`.ignore`       what a base class can ignore
 :label:`.name`         the name
 :label:`.name-pattern` the characters in a name
-:label:`.properties`   the properties, and how a file stores them
 :label:`.target`       the target of a link
+:label:`.type`         the type of a NeXus group, or the data type of a field
 :label:`.units`        the units of a field
 ====================== =================================================================

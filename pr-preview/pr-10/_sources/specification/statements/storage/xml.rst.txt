@@ -23,13 +23,13 @@ maintained.
 
    In an XML file:
 
-   - The root group is the element ``NXroot``.
-   - A link is an element ``NAPIlink`` in a group.
-   - Another element in a group is a group if it has the XML attribute ``name``.
-   - Another element in a group is a field if it does not have the XML attribute
-     ``name``.
-   - An attribute is an XML attribute of a group or a field, except as
-     :ref:`storage-xml.item.properties` says.
+   - The root group is the root element.
+   - Another group is an element that a group directly contains and that has the XML
+     attribute ``name``.
+   - A field is an element that a group directly contains and that does not have the XML
+     attribute ``name``.
+
+   The element ``NAPIlink`` is not a group or a field: see :ref:`storage-xml.link`.
 
 .. mapping:: storage-xml.item.name
 
@@ -39,39 +39,62 @@ maintained.
      attribute, the root group has no name.
    - The name of a field is the XML name of its element.
    - The name of a link is the value of its XML attribute ``name``. Without this XML
-     attribute, it is the name of the target.
+     attribute, it is the last name in its XML attribute ``target``.
+   - The name of an attribute is the name of its XML attribute.
+
+.. mapping:: storage-xml.attribute
+
+   In an XML file, an attribute is an XML attribute of a group or a field. These XML
+   attributes are not attributes:
+
+   - ``name`` and ``NX_class`` of a group;
+   - ``NAPItype`` and ``units`` of a field;
+   - ``target`` of a group or a field;
+   - an XML attribute that declares or uses an XML namespace.
+
+   .. explanation::
+
+      ``name``, ``NAPItype`` and ``units`` hold properties: see
+      :ref:`content.item.properties`. ``NX_class`` and ``target`` have no effect on a
+      group or a field.
+
+.. mapping:: storage-xml.link
+
+   In an XML file, a link is an element ``NAPIlink`` that a group directly contains.
+
+.. mapping:: storage-xml.link.target
+
+   In an XML file, the XML attribute ``target`` of a link says what its target is. It
+   has the names of the groups, fields and links on the path from the root group to the
+   target, with a ``/`` before each name. The root group itself is not in it. If more
+   than one target fits, it is the one that is first in the XML file.
+
+   .. explanation::
+
+      Example: ``/entry/title`` is the item ``title`` in the group ``entry``, which is
+      in the root group.
 
 .. mapping:: storage-xml.group.class
 
    In an XML file, the class of a group is the XML name of its element.
 
-.. mapping:: storage-xml.link.target
+.. mapping:: storage-xml.field.type
 
-   In an XML file, the XML attribute ``target`` holds the path of the target of a link.
+   In an XML file, the XML attribute ``NAPItype`` of a field holds two properties:
+
+   - It starts with the data type of the field.
+   - If the value is an array, its shape follows in square brackets, with a comma
+     between the numbers.
+
+   A field without ``NAPItype`` has a text as its value.
 
    .. explanation::
 
-      A group or field with the XML attribute ``target`` is not always a link: the
-      target itself can also have it.
-
-.. mapping:: storage-xml.item.properties
-
-   These XML attributes are not attributes of the content:
-
-   - an XML attribute that holds a property of an item;
-   - the XML attribute ``target``, also if the group or field is not a link;
-   - an XML attribute that declares an XML namespace;
-   - an XML attribute that uses an XML namespace;
-   - the XML attribute ``NX_class``, which has no effect.
+      Example: ``NX_FLOAT32[2,3]`` is an array with the shape 2 by 3.
 
 .. mapping:: storage-xml.field.units
 
    In an XML file, the XML attribute ``units`` of a field holds its units.
-
-.. mapping:: storage-xml.field.type
-
-   In an XML file, the XML attribute ``NAPItype`` of a field holds its data type and its
-   shape.
 
 Example
 #######

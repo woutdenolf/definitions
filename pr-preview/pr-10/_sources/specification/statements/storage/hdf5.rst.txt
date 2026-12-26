@@ -23,10 +23,71 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
    In an HDF5 file:
 
    - The root group is the HDF5 root group.
-   - A group is an HDF5 group.
+   - Another group is an HDF5 group.
    - A field is an HDF5 dataset.
-   - An attribute is an HDF5 attribute, except as :ref:`storage-hdf5.item.properties`
-     says.
+
+   These are not items:
+
+   - an HDF5 named datatype;
+   - an HDF5 link that leads to an HDF5 named datatype.
+
+.. mapping:: storage-hdf5.item.name
+
+   In an HDF5 file:
+
+   - The root group has no name.
+   - The name of another group, a field or a link is the name of its HDF5 link.
+   - The name of an attribute is the name of its HDF5 attribute.
+
+.. mapping:: storage-hdf5.attribute
+
+   In an HDF5 file, an attribute is an HDF5 attribute of a group or a field. These HDF5
+   attributes are not attributes:
+
+   - ``NX_class`` of a group;
+   - ``units`` of a field;
+   - ``target`` of a group or a field.
+
+   .. explanation::
+
+      ``NX_class`` holds the class of the group, and ``units`` the units of the field. A
+      class and units are properties: see :ref:`content.item.properties`.
+
+      ``target`` has no effect: see :ref:`storage-hdf5.link.target`.
+
+.. mapping:: storage-hdf5.link
+   :related-votes:
+      2020, types of links
+      <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
+
+   In an HDF5 file, these are links:
+
+   - an HDF5 soft link;
+   - an HDF5 external link;
+   - an HDF5 hard link to the root group;
+   - if more than one HDF5 hard link leads to the same HDF5 group or HDF5 dataset: each
+     of them except one, to which a path without links leads.
+
+   .. explanation::
+
+      In the last case, there can be more than one choice. It makes no difference: each
+      path is checked, see :ref:`check.item.path`.
+
+.. mapping:: storage-hdf5.link.target
+   :related-votes:
+      2018, target of external links
+      <https://www.nexusformat.org/NIAC2018Minutes.html#decision_target>
+      2020, types of links
+      <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
+
+   In an HDF5 file, the target of a link is the HDF5 group or HDF5 dataset to which the
+   HDF5 link leads. The HDF5 attribute ``target`` has no effect on this.
+
+   .. explanation::
+
+      Many writers store the path of one of the HDF5 hard links in the HDF5 attribute
+      ``target``. This path can be wrong, for example in a copy of a part of a file. The
+      HDF5 link itself then still works.
 
 .. mapping:: storage-hdf5.group.class
    :related-votes:
@@ -67,27 +128,6 @@ itself a guide. The proposal is that it becomes a part of the NeXus standard.
         data  # undescribed, check.group.base-class
           @NX_class = 5
 
-.. mapping:: storage-hdf5.item.properties
-
-   An HDF5 attribute that holds a property of an item is not an attribute of the
-   content. The HDF5 attribute ``target`` is never one, also if the group or field is not
-   a link.
-
 .. mapping:: storage-hdf5.field.units
 
    In an HDF5 file, the HDF5 attribute ``units`` of a field holds its units.
-
-.. mapping:: storage-hdf5.link.target
-   :related-votes:
-      2018, target of external links
-      <https://www.nexusformat.org/NIAC2018Minutes.html#decision_target>
-      2020, types of links
-      <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
-
-   In an HDF5 file, the HDF5 attribute ``target`` holds the path of the target of a
-   link.
-
-   .. explanation::
-
-      A group or field with this HDF5 attribute is not always a link: the target itself
-      can also have it.

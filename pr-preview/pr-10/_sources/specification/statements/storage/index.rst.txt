@@ -13,11 +13,23 @@ its own page:
    xml
    zarr
 
-What is a group, a field and an attribute?
+What is a group and a field?
 
 .. quote-statements::
    storage-hdf5.item storage-hdf4.item
    storage-xml.item storage-zarr.item
+
+What is an attribute?
+
+.. quote-statements::
+   storage-hdf5.attribute storage-hdf4.attribute
+   storage-xml.attribute storage-zarr.attribute
+
+What is a link?
+
+.. quote-statements::
+   storage-hdf5.link storage-hdf4.link
+   storage-xml.link storage-zarr.link
 
 What is the class of a group?
 

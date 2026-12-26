@@ -113,7 +113,7 @@
         }
       ],
       "format": null,
-      "line": 40,
+      "line": 45,
       "statement": "check.item.kind"
     },
     {
@@ -159,7 +159,7 @@
         }
       ],
       "format": null,
-      "line": 82,
+      "line": 87,
       "statement": "check.item.path"
     },
     {
@@ -219,7 +219,7 @@
         }
       ],
       "format": null,
-      "line": 106,
+      "line": 112,
       "statement": "check.item.default-path"
     },
     {
@@ -239,8 +239,66 @@
         }
       ],
       "format": null,
-      "line": 247,
+      "line": 257,
       "statement": "check.item.match"
+    },
+    {
+      "docname": "specification/statements/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  definition = \"NXoptical_spectroscopy\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  instrument:NXinstrument",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    lens:NXoptical_lens",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "      substrate:NXsample",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "        substrate_material = \"SiO2\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.field.described"
+          ],
+          "coverage": "undescribed",
+          "text": "    substrate_material = \"SiO2\"",
+          "validity": "not-recommended"
+        }
+      ],
+      "format": null,
+      "line": 296,
+      "statement": "check.position.corresponds"
     },
     {
       "docname": "specification/statements/check",
@@ -279,7 +337,7 @@
         }
       ],
       "format": null,
-      "line": 292,
+      "line": 326,
       "statement": "check.position.candidate"
     },
     {
@@ -343,7 +401,7 @@
         }
       ],
       "format": null,
-      "line": 309,
+      "line": 343,
       "statement": "check.position.candidate"
     },
     {
@@ -395,7 +453,7 @@
         }
       ],
       "format": null,
-      "line": 329,
+      "line": 363,
       "statement": "check.position.candidate"
     },
     {
@@ -445,7 +503,7 @@
         }
       ],
       "format": null,
-      "line": 344,
+      "line": 378,
       "statement": "check.position.candidate"
     },
     {
@@ -517,7 +575,7 @@
         }
       ],
       "format": null,
-      "line": 396,
+      "line": 428,
       "statement": "check.coverage.ignored"
     },
     {
@@ -537,7 +595,7 @@
         }
       ],
       "format": null,
-      "line": 532,
+      "line": 564,
       "statement": "check.group.base-class"
     },
     {
@@ -559,7 +617,7 @@
         }
       ],
       "format": null,
-      "line": 538,
+      "line": 570,
       "statement": "check.group.base-class"
     },
     {
@@ -585,7 +643,7 @@
         }
       ],
       "format": null,
-      "line": 563,
+      "line": 598,
       "statement": "check.group.described"
     },
     {
@@ -613,7 +671,7 @@
         }
       ],
       "format": null,
-      "line": 570,
+      "line": 605,
       "statement": "check.group.described"
     },
     {
@@ -639,7 +697,7 @@
         }
       ],
       "format": null,
-      "line": 589,
+      "line": 624,
       "statement": "check.field.described"
     },
     {
@@ -667,7 +725,7 @@
         }
       ],
       "format": null,
-      "line": 596,
+      "line": 631,
       "statement": "check.field.described"
     },
     {
@@ -693,7 +751,7 @@
         }
       ],
       "format": null,
-      "line": 613,
+      "line": 647,
       "statement": "check.attribute.described"
     },
     {
@@ -715,7 +773,7 @@
         }
       ],
       "format": null,
-      "line": 620,
+      "line": 654,
       "statement": "check.attribute.described"
     },
     {
@@ -771,7 +829,7 @@
         }
       ],
       "format": null,
-      "line": 159,
+      "line": 164,
       "statement": "content.item.below"
     },
     {
@@ -803,7 +861,7 @@
         }
       ],
       "format": null,
-      "line": 198,
+      "line": 203,
       "statement": "content.group.class-presence"
     },
     {
@@ -837,7 +895,7 @@
         }
       ],
       "format": null,
-      "line": 206,
+      "line": 211,
       "statement": "content.group.class-presence"
     },
     {
@@ -869,7 +927,7 @@
         }
       ],
       "format": null,
-      "line": 226,
+      "line": 231,
       "statement": "content.item.name-presence"
     },
     {
@@ -915,7 +973,7 @@
         }
       ],
       "format": null,
-      "line": 234,
+      "line": 239,
       "statement": "content.item.name-presence"
     },
     {
@@ -947,7 +1005,7 @@
         }
       ],
       "format": null,
-      "line": 256,
+      "line": 261,
       "statement": "content.item.name-pattern"
     },
     {
@@ -985,7 +1043,7 @@
         }
       ],
       "format": null,
-      "line": 264,
+      "line": 269,
       "statement": "content.item.name-pattern"
     },
     {
@@ -1024,7 +1082,7 @@
         }
       ],
       "format": null,
-      "line": 271,
+      "line": 276,
       "statement": "content.item.name-pattern"
     },
     {
@@ -1038,7 +1096,7 @@
         }
       ],
       "format": null,
-      "line": 290,
+      "line": 295,
       "statement": "content.item.name-length"
     },
     {
@@ -1054,7 +1112,7 @@
         }
       ],
       "format": null,
-      "line": 295,
+      "line": 300,
       "statement": "content.item.name-length"
     },
     {
@@ -1092,7 +1150,7 @@
         }
       ],
       "format": null,
-      "line": 315,
+      "line": 320,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -1133,7 +1191,7 @@
         }
       ],
       "format": null,
-      "line": 324,
+      "line": 329,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -1159,8 +1217,8 @@
         }
       ],
       "format": null,
-      "line": 351,
-      "statement": "content.link.existing-target"
+      "line": 354,
+      "statement": "content.link.target-presence"
     },
     {
       "docname": "specification/statements/content",
@@ -1173,7 +1231,7 @@
         },
         {
           "breaks": [
-            "content.link.existing-target"
+            "content.link.target-presence"
           ],
           "coverage": "undescribed",
           "text": "  my_sample -> /entry/sample",
@@ -1187,7 +1245,7 @@
         },
         {
           "breaks": [
-            "content.link.existing-target"
+            "content.link.target-presence"
           ],
           "coverage": "undescribed",
           "text": "    x -> /entry/x",
@@ -1195,8 +1253,8 @@
         }
       ],
       "format": null,
-      "line": 358,
-      "statement": "content.link.existing-target"
+      "line": 361,
+      "statement": "content.link.target-presence"
     },
     {
       "docname": "specification/statements/content",
@@ -1215,7 +1273,7 @@
         }
       ],
       "format": null,
-      "line": 379,
+      "line": 382,
       "statement": "content.root.class"
     },
     {
@@ -1237,7 +1295,7 @@
         }
       ],
       "format": null,
-      "line": 385,
+      "line": 388,
       "statement": "content.root.class"
     },
     {
@@ -1263,7 +1321,7 @@
         }
       ],
       "format": null,
-      "line": 32,
+      "line": 33,
       "statement": "convention.definition.application"
     },
     {
@@ -1293,7 +1351,7 @@
         }
       ],
       "format": null,
-      "line": 39,
+      "line": 40,
       "statement": "convention.definition.application"
     },
     {
@@ -1323,7 +1381,7 @@
         }
       ],
       "format": null,
-      "line": 45,
+      "line": 46,
       "statement": "convention.definition.application"
     },
     {
@@ -1379,7 +1437,7 @@
         }
       ],
       "format": null,
-      "line": 82,
+      "line": 83,
       "statement": "convention.default.last-group"
     },
     {
@@ -1411,7 +1469,7 @@
         }
       ],
       "format": null,
-      "line": 94,
+      "line": 95,
       "statement": "convention.default.last-group"
     },
     {
@@ -1439,7 +1497,7 @@
         }
       ],
       "format": null,
-      "line": 102,
+      "line": 103,
       "statement": "convention.default.last-group"
     },
     {
@@ -1467,7 +1525,7 @@
         }
       ],
       "format": null,
-      "line": 108,
+      "line": 109,
       "statement": "convention.default.last-group"
     },
     {
@@ -1523,7 +1581,7 @@
         }
       ],
       "format": null,
-      "line": 221,
+      "line": 231,
       "statement": "model.class.ignore"
     },
     {
@@ -1555,7 +1613,7 @@
         }
       ],
       "format": null,
-      "line": 233,
+      "line": 243,
       "statement": "model.class.ignore"
     },
     {
@@ -1607,7 +1665,7 @@
         }
       ],
       "format": null,
-      "line": 59,
+      "line": 65,
       "statement": "nxdl.group.choice"
     },
     {
@@ -1633,7 +1691,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 49,
+      "line": 110,
       "statement": "storage-hdf5.group.class"
     },
     {
@@ -1661,7 +1719,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 57,
+      "line": 118,
       "statement": "storage-hdf5.group.class"
     },
     {
@@ -1689,7 +1747,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 65,
+      "line": 126,
       "statement": "storage-hdf5.group.class"
     },
     {
@@ -1715,7 +1773,7 @@
         }
       ],
       "format": "zarr",
-      "line": 42,
+      "line": 75,
       "statement": "storage-zarr.group.class"
     },
     {
@@ -1743,7 +1801,7 @@
         }
       ],
       "format": "zarr",
-      "line": 50,
+      "line": 83,
       "statement": "storage-zarr.group.class"
     },
     {
@@ -1771,7 +1829,7 @@
         }
       ],
       "format": "zarr",
-      "line": 58,
+      "line": 91,
       "statement": "storage-zarr.group.class"
     }
   ],
@@ -1809,13 +1867,12 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "An item is described if both of these are true:  - it is not ignored; - a candidate matches it, or it is the last group of a default path.  The root group is always described.",
+      "statement": "An item is described if both of these are true:  - it is not ignored; - it is declared, or it is the last group of a default path.  The root group is always described.",
       "status": "proposed",
       "uses": [
         "check.coverage.ignored",
         "check.item.default-path",
-        "check.item.match",
-        "check.position.candidate",
+        "check.position.declared",
         "content.group",
         "content.item",
         "content.root"
@@ -1826,22 +1883,22 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The last group of a default path is ignored if the attribute ``default`` on this path is ignored, and not in any other case. Another item is ignored in these cases only:  - its parent is ignored; - its parent is a field without a name; - its parent is a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - a candidate matches it, and the comparison class of its parent ignores declared items; - no candidate matches it, in one of these cases:  - it is a group, and the comparison class of its parent ignores extra groups; - it is a field, and the comparison class of its parent ignores extra fields; - it is an attribute, and the comparison class of its parent ignores extra attributes; - it is an attribute of a field, and the comparison class of the parent of that field ignores extra attributes; - it has no kind, and the comparison class of its parent ignores extra groups and ignores extra fields.",
+      "statement": "The last group of a default path is ignored if the last attribute ``default`` on this path is ignored, and not in any other case.  For another item, C is the comparison class of its parent. If its parent is a field, C is the comparison class of the parent of that field. The item is ignored in these cases only:  - its parent is ignored; - its parent is a field without a name; - its parent is a group, not the root group, for which one of these is true:  - the group has no name; - the group has no class; - the group has a class that is not a base class;  - it is declared, and C ignores declared items; - it is an extra group, and C ignores extra groups; - it is an extra field, and C ignores extra fields; - it is an extra attribute, and C ignores extra attributes; - it is a link without a target, and C ignores extra groups and extra fields.",
       "status": "proposed",
       "uses": [
         "check.group.comparison-class",
         "check.item.default-path",
-        "check.item.kind",
-        "check.item.match",
         "check.item.parent",
         "check.item.path",
-        "check.position.candidate",
+        "check.position.declared",
         "content.attribute",
         "content.field",
         "content.group",
         "content.group.class",
         "content.item",
         "content.item.name",
+        "content.link",
+        "content.link.target",
         "content.root",
         "model.class.base",
         "model.class.ignore"
@@ -1886,7 +1943,7 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The applicable release is the one release of NeXus, or the one commit in a repository with NeXus definitions, that applies to a data file:  - if the value of the attribute ``NeXus_release`` of the root group is not an array, and names a release: this release; - if ``NeXus_release`` names a commit, the attribute ``NeXus_repository`` of the root group names its repository, and neither value is an array: this commit; - in all other cases: any release.  This means:  - only the base classes in the applicable release count as base classes; - only the rules in the applicable release apply, and their words have the meaning of that release.  A result for a data file is complete only if it says which release this is, or which commit in which repository.",
+      "statement": "The applicable release is the release of NeXus, or the commit in a repository with NeXus definitions, that applies to a data file:  - if the value of the attribute ``NeXus_release`` of the root group is not an array, and names a release: this release; - if ``NeXus_release`` names a commit, the attribute ``NeXus_repository`` of the root group names its repository, and neither value is an array: this commit; - in all other cases: any release that the person who checks the data file chooses.  A release is named by its tag, with or without the ``v`` at the start. A commit is named as the documentation of ``NeXus_release`` in :ref:`NXroot` says. If the release or the commit does not exist, the last case applies.  This means:  - Only the NeXus definitions in the applicable release count. - Only the rules in the applicable release apply, and their words have the meaning of that release. If it has no rules, its manual and its NeXus definitions say what is correct. - The result is only for this release, or for this commit in this repository.",
       "status": "proposed",
       "uses": [
         "check.validity.rule",
@@ -1895,8 +1952,7 @@
         "content.item.name",
         "content.item.value",
         "content.root",
-        "model.class",
-        "model.class.base"
+        "model.class"
       ],
       "words": "applicable release"
     },
@@ -1963,7 +2019,7 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The kind of an item or a NeXus item is group, field or attribute. For links:  - A link counts as an item with its own name and the other properties of its target. - The kind of a link is that of its target. - A link without an existing target has no kind. - The kind and the type of a NeXus link are those of its NeXus target. - A NeXus link without an existing NeXus target has no kind.",
+      "statement": "The kind of an item or a NeXus item is group, field or attribute.  A link to a group has the kind group, and a link to a field has the kind field. What is said about a group or a field is also for a link of this kind. Its name is the name of the link. Its other properties, and what it contains, are those of the target. A link without a target has no kind.  A NeXus link has the kind of its NeXus target. What is said about a NeXus group, or about a NeXus item for fields, is also for a NeXus link of this kind. Its NeXus name and the names that it allows are those of the NeXus link. What belongs to it, and the type of a NeXus group, are those of the NeXus target. A NeXus link without a NeXus target has no kind.",
       "status": "proposed",
       "uses": [
         "content.attribute",
@@ -1974,7 +2030,10 @@
         "content.item.properties",
         "content.link",
         "content.link.target",
-        "model.item"
+        "model.class.inheritance",
+        "model.group.type",
+        "model.item",
+        "model.name"
       ],
       "words": "kind"
     },
@@ -1984,17 +2043,20 @@
         "nxdl.xsd#groupType/type"
       ],
       "kind": "term",
-      "statement": "A NeXus item matches an item if all of these are true:  - they have the same kind; - the NeXus item allows the name of the item; - if the item is a group, the type of the NeXus group is equal to the class of the group.  A NeXus item does not match these items:  - an item without a name; - an item without a kind; - a group without a class.  The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have no effect on this.",
+      "statement": "A NeXus item matches an item if all of these are true:  - they have the same kind; - the NeXus item allows the name of the item; - if the item is a group, the type of the NeXus item is equal to the class of the group.  A NeXus item does not match these items:  - an item without a name; - an item without a kind; - a group without a class.  It makes no difference if the item is a link. So a NeXus link can match a field that is not a link, and a NeXus group can match a link to a group.  The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have no effect on this.",
       "status": "proposed",
       "uses": [
         "check.item.kind",
         "check.validity.rule",
+        "content.field",
         "content.group",
         "content.group.class",
         "content.item",
         "content.item.name",
         "content.item.name-length",
         "content.item.name-pattern",
+        "content.link",
+        "model.group.type",
         "model.item",
         "model.item.allowed-names"
       ],
@@ -2078,9 +2140,10 @@
           "url": "https://github.com/nexusformat/definitions/issues/1438#issuecomment-2380634851"
         }
       ],
-      "statement": "Here, G is a group on a path and N is a NeXus group. G corresponds to N in these cases:  - All of these are true:  - G has the class :ref:`NXentry` or :ref:`NXsubentry`, and is not the root group; - N has the type ``NXentry``, with any NeXus name; - N belongs to the application definition of the entry for an item with the parent G.  - Both of these are true:  - N matches G; - the parent of G corresponds to a NeXus group to which N belongs.",
+      "statement": "Here, G is a group on a path and N is a NeXus group. G corresponds to N in these cases:  - Both of these are true:  - N matches G; - N belongs to the comparison class of the parent of G, or to a NeXus group that the parent of G corresponds to.  - All of these are true:  - G has the class :ref:`NXentry` or :ref:`NXsubentry`, and is not the root group; - N has the type ``NXentry``, with any NeXus name; - N belongs to the application definition of the entry for an item with the parent G.",
       "status": "proposed",
       "uses": [
+        "check.group.comparison-class",
         "check.item.match",
         "check.item.parent",
         "check.item.path",
@@ -2090,10 +2153,25 @@
         "content.item",
         "content.root",
         "model.class.inheritance",
+        "model.group.type",
         "model.item",
         "model.name"
       ],
       "words": "corresponds to, correspond to"
+    },
+    "check.position.declared": {
+      "docname": "specification/statements/check",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "An item on a path is declared if a candidate matches it. If not, it is extra.",
+      "status": "proposed",
+      "uses": [
+        "check.item.match",
+        "check.item.path",
+        "check.position.candidate",
+        "content.item"
+      ],
+      "words": "declared, extra"
     },
     "check.position.entry": {
       "docname": "specification/statements/check",
@@ -2135,10 +2213,11 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about an item if this item is at the start of its first sentence.",
+      "statement": "A judged item breaks a rule if both of these are true:  - the rule is about this item; - the rule is not true for this item.  A rule is about each item that the words before its key word describe.",
       "status": "proposed",
       "uses": [
         "check.validity.judged",
+        "check.validity.key-word",
         "check.validity.rule",
         "content.item"
       ],
@@ -2407,10 +2486,14 @@
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A name is a text that is meant to identify a part of a data file. The text can be empty.",
+      "statement": "A name is a text that is meant to identify a group, a field, an attribute or a link in a data file. The text can be empty.",
       "status": "proposed",
       "uses": [
-        "content.file"
+        "content.attribute",
+        "content.field",
+        "content.file",
+        "content.group",
+        "content.link"
       ],
       "words": "name, names"
     },
@@ -2436,7 +2519,7 @@
           "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
         }
       ],
-      "statement": "An item that has a name and is not the root group MUST have a name that fits the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
+      "statement": "An item that has a name and is not the root group MUST have a name that completely fits the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
       "status": "proposed",
       "uses": [
         "content.item",
@@ -2508,7 +2591,7 @@
           "url": "https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766"
         }
       ],
-      "statement": "A link is a part of a data file that a group directly contains. It is meant to point to a group or a field.",
+      "statement": "A link is a part of a data file that a group directly contains. It points to a group or a field, which can be missing.",
       "status": "proposed",
       "uses": [
         "content.field",
@@ -2517,29 +2600,30 @@
       ],
       "words": "link, links"
     },
-    "content.link.existing-target": {
+    "content.link.target": {
+      "docname": "specification/statements/content",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "The target of a link is the group or the field to which the link points. It can be in another data file. If the link points to another link, its target is the target of that other link.  A link has no target in these cases:  - What it points to does not exist, or is in a data file that does not exist. - It points only to other links, in a circle.",
+      "status": "proposed",
+      "uses": [
+        "content.field",
+        "content.file",
+        "content.group",
+        "content.link"
+      ],
+      "words": "target, targets"
+    },
+    "content.link.target-presence": {
       "docname": "specification/statements/content",
       "encoded-by": [],
       "kind": "rule",
-      "statement": "A link MUST have a target that exists.",
+      "statement": "A link MUST have a target.",
       "status": "proposed",
       "uses": [
         "content.link",
         "content.link.target"
       ]
-    },
-    "content.link.target": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "The target of a link is the group or the field to which the link points. If the link points to another link, its target is the target of that other link. The target can be missing.",
-      "status": "proposed",
-      "uses": [
-        "content.field",
-        "content.group",
-        "content.link"
-      ],
-      "words": "target, targets"
     },
     "content.root": {
       "docname": "specification/statements/content",
@@ -2598,14 +2682,15 @@
           "url": "https://www.nexusformat.org/NIAC2018Minutes.html#decision_string"
         }
       ],
-      "statement": "The attribute ``default`` of a group MUST lead to a group with the class :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is not an array, and is the name of a group in the group that has this attribute. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute ``default`` of that group.",
+      "statement": "The attribute ``default`` of a group MUST lead to a group with the class :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of ``default`` is not an array. It is the name of a group, or of a link to a group, that the group with this attribute directly contains. Then:  - If the group with this name has one of these classes, the steps stop. - If not, the next step uses the attribute ``default`` of that group.",
       "status": "proposed",
       "uses": [
         "content.attribute",
         "content.group",
         "content.group.class",
         "content.item.name",
-        "content.item.value"
+        "content.item.value",
+        "content.link"
       ]
     },
     "convention.definition.application": {
@@ -2645,11 +2730,10 @@
           "url": "https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900"
         }
       ],
-      "statement": "A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says, or replaces parts of it.",
+      "statement": "A NeXus class describes what is in a group, such as the data of a detector. A NeXus definition defines one NeXus class. It has a category, which is base or application.  A NeXus definition can extend one other NeXus definition, which means that it adds to what the other one says, or replaces parts of it.",
       "status": "proposed",
       "uses": [
-        "content.group",
-        "model.name"
+        "content.group"
       ],
       "words": "NeXus class, NeXus classes, NeXus definition, NeXus definitions, category, extend, extends"
     },
@@ -2704,14 +2788,11 @@
           "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
         }
       ],
-      "statement": "A base class can say these things about a group with this class:  - It ignores declared items. - It ignores extra groups. - It ignores extra fields. - It ignores extra attributes.  An item is declared if a candidate matches it. If not, it is extra.  If a NeXus definition extends a base class, it does not inherit what this base class ignores.",
+      "statement": "A base class can say these things about a group with this class:  - It ignores declared items. - It ignores extra groups. - It ignores extra fields. - It ignores extra attributes.  This is not for a group with a class that extends this base class.",
       "status": "proposed",
       "uses": [
-        "check.item.match",
-        "check.position.candidate",
         "content.group",
         "content.group.class",
-        "content.item",
         "model.class",
         "model.class.base"
       ],
@@ -2724,6 +2805,7 @@
       "statement": "A base class that ignores declared items, extra groups, extra fields and extra attributes MUST NOT contain NeXus items.",
       "status": "proposed",
       "uses": [
+        "check.position.declared",
         "content.attribute",
         "content.field",
         "content.group",
@@ -2744,13 +2826,14 @@
           "url": "https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900"
         }
       ],
-      "statement": "A NeXus item belongs to:  - the NeXus definition that directly contains it; - the other NeXus item that directly contains it; - each NeXus definition that extends a NeXus definition to which it belongs.  If a NeXus definition extends another one, directly or through other ones, each can contain a NeXus item for the same thing. These two are one NeXus item if both of these are true:  - They are in the same place, which means one of these:  - The two NeXus definitions directly contain them. - The two NeXus items that directly contain them are one NeXus item.  - They are one of these pairs:  - two NeXus groups with the same type and the same NeXus name; - two NeXus groups with the same type and without a NeXus name; - two NeXus items for fields, with the same NeXus name; - two NeXus items for attributes, with the same NeXus name; - two NeXus items for links, with the same NeXus name.  What belongs to each of the two belongs to this one NeXus item. If the two say different things about it, only what the NeXus definition that extends the other one says counts.",
+      "statement": "A NeXus item belongs to:  - the NeXus definition that directly contains it; - the other NeXus item that directly contains it; - each NeXus definition that extends a NeXus definition to which it belongs.  What belongs to a NeXus definition also belongs to the NeXus class that it defines.  Here, D and E are NeXus definitions, and E extends D, directly or through other ones. For the NeXus class that E defines, a NeXus item in D and a NeXus item in E are one NeXus item if both of these are true:  - They are in the same place, which means one of these:  - D and E directly contain them. - The two NeXus items that directly contain them are one NeXus item.  - They are one of these pairs:  - two NeXus groups with the same type and the same NeXus name; - two NeXus groups with the same type and without a NeXus name; - two NeXus items for fields, with the same NeXus name; - two NeXus items for attributes, with the same NeXus name; - two NeXus items for links, with the same NeXus name.  What belongs to each of the two belongs to this one NeXus item. If D and E say different things about it, only what E says counts. This has no effect on the NeXus class that D defines, or on another NeXus class that extends D.",
       "status": "proposed",
       "uses": [
         "content.attribute",
         "content.field",
         "content.link",
         "model.class",
+        "model.group.type",
         "model.item",
         "model.name"
       ],
@@ -2773,18 +2856,31 @@
           "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223"
         }
       ],
-      "statement": "The NeXus name of a NeXus definition MUST fit the regular expression ``^NX[a-zA-Z0-9_]+$``.",
+      "statement": "The NeXus name of a NeXus definition MUST completely fit the regular expression ``^NX[a-zA-Z0-9_]+$``.",
       "status": "proposed",
       "uses": [
         "model.class",
         "model.name"
       ]
     },
+    "model.group.type": {
+      "docname": "specification/statements/model",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "The type of a NeXus group is the NeXus name of a NeXus class.",
+      "status": "proposed",
+      "uses": [
+        "model.class",
+        "model.item",
+        "model.name"
+      ],
+      "words": "type"
+    },
     "model.item": {
       "docname": "specification/statements/model",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. The NeXus items for groups and those for links have their own word:  - A NeXus group is a NeXus item for groups. It has a type, which is the NeXus name of a NeXus class. - A NeXus link is a NeXus item for links. It has a NeXus target, which is the NeXus item for the targets of these links.  Each NeXus item has a NeXus name, but a NeXus group can also have none.",
+      "statement": "A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus definition contains it, directly or in another NeXus item. The NeXus items for groups and those for links have their own word:  - A NeXus group is a NeXus item for groups. - A NeXus link is a NeXus item for links. It points to a NeXus target, which is the NeXus item for the targets of these links. The NeXus target can be missing.",
       "status": "proposed",
       "uses": [
         "content.attribute",
@@ -2792,10 +2888,9 @@
         "content.group",
         "content.link",
         "content.link.target",
-        "model.class",
-        "model.name"
+        "model.class"
       ],
-      "words": "NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links, type, NeXus target"
+      "words": "NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links, NeXus target"
     },
     "model.item.allowed-names": {
       "docname": "specification/statements/model",
@@ -2828,7 +2923,7 @@
           "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
         }
       ],
-      "statement": "The NeXus name of a NeXus item MUST fit the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
+      "statement": "The NeXus name of a NeXus item MUST completely fit the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
       "status": "proposed",
       "uses": [
         "model.item",
@@ -2839,9 +2934,12 @@
       "docname": "specification/statements/model",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A NeXus name is a text that is meant to identify a part of NeXus.",
+      "statement": "A NeXus name is a text that is meant to identify one of these:  - a NeXus definition and the NeXus class that it defines: both have the same NeXus name; - a NeXus item. A NeXus group can also have no NeXus name.",
       "status": "proposed",
-      "uses": [],
+      "uses": [
+        "model.class",
+        "model.item"
+      ],
       "words": "NeXus name, NeXus names"
     },
     "model.name.length": {
@@ -2860,7 +2958,7 @@
       "docname": "specification/statements/nxdl",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "These XML attributes of the root element of an NXDL file say:  - ``name``: the NeXus name of the NeXus definition; - ``category``: the category of the NeXus definition; - ``extends``: the NeXus name of the NeXus definition that it extends.  The folder of the file has no effect.",
+      "statement": "These XML attributes of the root element of an NXDL file say:  - ``name``: the NeXus name of the NeXus definition; - ``category``: the category of the NeXus definition; - ``extends``: the NeXus name of the NeXus definition that it extends. Without ``extends``, it extends no other one.  The folder of the file has no effect.",
       "status": "proposed",
       "uses": [
         "model.class",
@@ -2877,7 +2975,7 @@
         "nxdl.xsd#definitionType/ignoreExtraAttributes"
       ],
       "kind": "mapping",
-      "statement": "What a base class ignores is in the XML attributes of the root element of its own NXDL file:  - It ignores declared items if ``ignoreDeclared`` is true. - It ignores extra groups if ``ignoreExtraGroups`` is true. - It ignores extra fields if ``ignoreExtraFields`` is true. - It ignores extra attributes if ``ignoreExtraAttributes`` is true.",
+      "statement": "What a base class ignores is in the XML attributes of the root element of its own NXDL file:  - It ignores declared items if ``ignoreDeclared`` is true. - It ignores extra groups if ``ignoreExtraGroups`` is true. - It ignores extra fields if ``ignoreExtraFields`` is true. - It ignores extra attributes if ``ignoreExtraAttributes`` is true.  An XML attribute that is missing is not true.",
       "status": "proposed",
       "uses": [
         "model.class.base",
@@ -2889,7 +2987,7 @@
       "docname": "specification/statements/nxdl",
       "encoded-by": [],
       "kind": "term",
-      "statement": "NXDL is the NeXus Definition Language, in which NeXus definitions are written. It is based on XML. An NXDL file is a file in this language. It holds one NeXus definition.",
+      "statement": "NXDL is the NeXus Definition Language, in which NeXus definitions are written. It is based on XML, and ``nxdl.xsd`` has its grammar. An NXDL file is a file in this language. It holds one NeXus definition.",
       "status": "proposed",
       "uses": [
         "model.class"
@@ -2914,13 +3012,16 @@
       "docname": "specification/statements/nxdl",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an NXDL file, each XML element ``group``, ``field``, ``attribute`` or ``link`` is a NeXus item. It contains the NeXus items in its XML element. These XML attributes say:  - ``name``: its NeXus name, but see :ref:`nxdl.group.choice`; - ``type`` of a ``group``: the type of the NeXus group; - ``target`` of a ``link``: what the NeXus target of the NeXus link is.",
+      "statement": "In an NXDL file, each XML element ``group``, ``field``, ``attribute`` or ``link`` is a NeXus item. If this XML element is directly in the root element, the NeXus definition directly contains the NeXus item. If it is directly in the XML element of another NeXus item, that NeXus item directly contains it. For a ``group`` in a ``choice``, see :ref:`nxdl.group.choice`.  These XML attributes say:  - ``name``: its NeXus name, but see :ref:`nxdl.group.choice`; - ``type`` of a ``group``: the type of the NeXus group; - ``target`` of a ``link``: the NeXus target of the NeXus link, as :ref:`nxdl.link.target` says.",
       "status": "proposed",
       "uses": [
+        "model.class",
+        "model.group.type",
         "model.item",
         "model.name",
         "nxdl.file",
-        "nxdl.group.choice"
+        "nxdl.group.choice",
+        "nxdl.link.target"
       ]
     },
     "nxdl.item.name-type": {
@@ -2943,6 +3044,35 @@
         "model.item",
         "model.item.allowed-names",
         "model.name"
+      ]
+    },
+    "nxdl.link.target": {
+      "docname": "specification/statements/nxdl",
+      "encoded-by": [],
+      "kind": "mapping",
+      "statement": "The XML attribute ``target`` of a ``link`` is a series of steps, with a ``/`` before each step. A step leads to a NeXus group or a NeXus item for fields, for which one of these is true:  - its NeXus name is equal to the step; - its type is equal to the step; - its NeXus name, a ``:`` and its type are together equal to the step.  The NeXus definition in the same NXDL file directly contains the NeXus item of the first step. The NeXus item of each step directly contains that of the next step. The NeXus item of the last step is the NeXus target.  If more than one series of NeXus items fits, the NeXus target is the one that is first in the NXDL file. If none fits, the NeXus link has no NeXus target.",
+      "status": "proposed",
+      "uses": [
+        "content.field",
+        "model.class",
+        "model.group.type",
+        "model.item",
+        "model.name",
+        "nxdl.file"
+      ]
+    },
+    "storage-hdf4.attribute": {
+      "docname": "specification/statements/storage/hdf4",
+      "encoded-by": [],
+      "kind": "mapping",
+      "statement": "In an HDF4 file:  - An attribute of the root group is a global attribute of the file. - An attribute of another group is an HDF4 attribute of its vgroup. - An attribute of a field is an HDF4 attribute of its SDS.  These HDF4 attributes are not attributes:  - the global attribute ``NX_class``; - ``units`` of a field; - ``target`` and ``NAPIlink`` of a group or a field.",
+      "status": "proposed",
+      "uses": [
+        "content.attribute",
+        "content.field",
+        "content.group",
+        "content.root",
+        "storage-hdf4.file"
       ]
     },
     "storage-hdf4.field.units": {
@@ -2993,64 +3123,68 @@
           "url": "https://www.nexusformat.org/NIAC2007_Minutes.html#hdf4"
         }
       ],
-      "statement": "In an HDF4 file:  - The root group contains the vgroups and the SDSs that are in no other group. - Another group is a vgroup, in a place where it is not a link. - A field is a scientific data set (SDS), in a place where it is not a link. - An attribute of the root group is a global attribute of the file. - An attribute of another group is an attribute of its vgroup. - An attribute of a field is an attribute of its SDS. - A link is an object that :ref:`storage-hdf4.link.target` describes.  These objects are not items:  - an attribute that :ref:`storage-hdf4.item.properties` describes; - a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``, ``RIG0.0`` or ``RI0.0``; - a coordinate variable of the HDF4 library.",
+      "statement": "In an HDF4 file:  - The root group contains the vgroups and the SDSs that are in no vgroup, or only in vgroups that are not items. - Another group is a vgroup. - A field is a scientific data set (SDS).  These objects are not items:  - a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``, ``RIG0.0`` or ``RI0.0``; - a coordinate variable of the HDF4 library.",
       "status": "proposed",
       "uses": [
-        "content.attribute",
         "content.field",
         "content.group",
         "content.item",
-        "content.link",
         "content.root",
-        "storage-hdf4.file",
-        "storage-hdf4.item.properties",
-        "storage-hdf4.link.target"
+        "storage-hdf4.file"
       ]
     },
     "storage-hdf4.item.name": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an HDF4 file:  - The root group has no name. - The name of another group is the name of its vgroup. A vgroup without a name has an empty name. - The name of a field is the name of its SDS. - The name of a link is the name of its vgroup or SDS, in the first two cases of :ref:`storage-hdf4.link.target`.",
+      "statement": "In an HDF4 file:  - The root group has no name. - The name of another group, a field or a link is the name of its vgroup or SDS. A vgroup without a name has an empty name. - The name of an attribute is the name of its HDF4 attribute.",
       "status": "proposed",
       "uses": [
+        "content.attribute",
         "content.field",
         "content.group",
         "content.item.name",
         "content.link",
         "content.root",
-        "storage-hdf4.file",
-        "storage-hdf4.link.target"
+        "storage-hdf4.file"
       ]
     },
-    "storage-hdf4.item.properties": {
+    "storage-hdf4.link": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "An HDF4 attribute that holds a property of an item is not an attribute of the content. The HDF4 attributes ``NAPIlink`` and ``target`` are never one, also if the group or field is not a link.",
+      "statement": "In an HDF4 file, these are links:  - a vgroup with the HDF4-class ``NAPIlink``; - an SDS with the HDF4 attribute ``NAPIlink``; - if a vgroup or an SDS is in more than one group: this vgroup or SDS in each of these groups except one, to which a path without links leads.",
       "status": "proposed",
       "uses": [
-        "content.attribute",
-        "content.field",
-        "content.file.content",
+        "check.item.path",
         "content.group",
-        "content.item",
-        "content.item.properties",
-        "content.link"
+        "content.link",
+        "storage-hdf4.file"
       ]
     },
     "storage-hdf4.link.target": {
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an HDF4 file, an object in a group is a link in that group in these cases:  - It is a vgroup with the HDF4-class ``NAPIlink``. - It is an SDS with the HDF4 attribute ``NAPIlink``. - It is a vgroup or an SDS for which both of these are true:  - it is in more than one group; - its HDF4 attribute ``target`` does not give its path in that group.  In the first two cases, the two numbers in the HDF4 attribute ``NAPIlink`` of the object are the tag and the reference number of the target.",
+      "statement": "In an HDF4 file, the target of a link is:  - for a vgroup with the HDF4-class ``NAPIlink`` or an SDS with the HDF4 attribute ``NAPIlink``: the vgroup or SDS that this HDF4 attribute gives. Its first number is the tag, and its second number is the reference number. Without this HDF4 attribute, the link has no target. - for another link: the vgroup or SDS itself.",
       "status": "proposed",
       "uses": [
-        "check.item.path",
-        "content.group",
         "content.link",
         "content.link.target",
         "storage-hdf4.file"
+      ]
+    },
+    "storage-hdf5.attribute": {
+      "docname": "specification/statements/storage/hdf5",
+      "encoded-by": [],
+      "kind": "mapping",
+      "statement": "In an HDF5 file, an attribute is an HDF5 attribute of a group or a field. These HDF5 attributes are not attributes:  - ``NX_class`` of a group; - ``units`` of a field; - ``target`` of a group or a field.",
+      "status": "proposed",
+      "uses": [
+        "content.attribute",
+        "content.field",
+        "content.group",
+        "storage-hdf5.file"
       ]
     },
     "storage-hdf5.field.units": {
@@ -3111,31 +3245,49 @@
           "url": "https://www.nexusformat.org/NIAC2012.html#meeting-minutes"
         }
       ],
-      "statement": "In an HDF5 file:  - The root group is the HDF5 root group. - A group is an HDF5 group. - A field is an HDF5 dataset. - An attribute is an HDF5 attribute, except as :ref:`storage-hdf5.item.properties` says.",
+      "statement": "In an HDF5 file:  - The root group is the HDF5 root group. - Another group is an HDF5 group. - A field is an HDF5 dataset.  These are not items:  - an HDF5 named datatype; - an HDF5 link that leads to an HDF5 named datatype.",
       "status": "proposed",
       "uses": [
-        "content.attribute",
         "content.field",
         "content.group",
+        "content.item",
         "content.root",
-        "storage-hdf5.file",
-        "storage-hdf5.item.properties"
+        "storage-hdf5.file"
       ]
     },
-    "storage-hdf5.item.properties": {
+    "storage-hdf5.item.name": {
       "docname": "specification/statements/storage/hdf5",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "An HDF5 attribute that holds a property of an item is not an attribute of the content. The HDF5 attribute ``target`` is never one, also if the group or field is not a link.",
+      "statement": "In an HDF5 file:  - The root group has no name. - The name of another group, a field or a link is the name of its HDF5 link. - The name of an attribute is the name of its HDF5 attribute.",
       "status": "proposed",
       "uses": [
         "content.attribute",
         "content.field",
-        "content.file.content",
         "content.group",
-        "content.item",
-        "content.item.properties",
-        "content.link"
+        "content.item.name",
+        "content.link",
+        "content.root",
+        "storage-hdf5.file"
+      ]
+    },
+    "storage-hdf5.link": {
+      "docname": "specification/statements/storage/hdf5",
+      "encoded-by": [],
+      "kind": "mapping",
+      "related-votes": [
+        {
+          "text": "2020, types of links",
+          "url": "https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766"
+        }
+      ],
+      "statement": "In an HDF5 file, these are links:  - an HDF5 soft link; - an HDF5 external link; - an HDF5 hard link to the root group; - if more than one HDF5 hard link leads to the same HDF5 group or HDF5 dataset: each of them except one, to which a path without links leads.",
+      "status": "proposed",
+      "uses": [
+        "check.item.path",
+        "content.link",
+        "content.root",
+        "storage-hdf5.file"
       ]
     },
     "storage-hdf5.link.target": {
@@ -3152,25 +3304,39 @@
           "url": "https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766"
         }
       ],
-      "statement": "In an HDF5 file, the HDF5 attribute ``target`` holds the path of the target of a link.",
+      "statement": "In an HDF5 file, the target of a link is the HDF5 group or HDF5 dataset to which the HDF5 link leads. The HDF5 attribute ``target`` has no effect on this.",
       "status": "proposed",
       "uses": [
-        "check.item.path",
         "content.link",
         "content.link.target",
         "storage-hdf5.file"
+      ]
+    },
+    "storage-xml.attribute": {
+      "docname": "specification/statements/storage/xml",
+      "encoded-by": [],
+      "kind": "mapping",
+      "statement": "In an XML file, an attribute is an XML attribute of a group or a field. These XML attributes are not attributes:  - ``name`` and ``NX_class`` of a group; - ``NAPItype`` and ``units`` of a field; - ``target`` of a group or a field; - an XML attribute that declares or uses an XML namespace.",
+      "status": "proposed",
+      "uses": [
+        "content.attribute",
+        "content.field",
+        "content.group",
+        "storage-xml.file"
       ]
     },
     "storage-xml.field.type": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an XML file, the XML attribute ``NAPItype`` of a field holds its data type and its shape.",
+      "statement": "In an XML file, the XML attribute ``NAPItype`` of a field holds two properties:  - It starts with the data type of the field. - If the value is an array, its shape follows in square brackets, with a comma between the numbers.  A field without ``NAPItype`` has a text as its value.",
       "status": "proposed",
       "uses": [
         "content.field",
         "content.item.data-type",
+        "content.item.properties",
         "content.item.shape",
+        "content.item.value",
         "storage-xml.file"
       ]
     },
@@ -3219,62 +3385,73 @@
           "url": "https://www.nexusformat.org/NIAC2012.html#meeting-minutes"
         }
       ],
-      "statement": "In an XML file:  - The root group is the element ``NXroot``. - A link is an element ``NAPIlink`` in a group. - Another element in a group is a group if it has the XML attribute ``name``. - Another element in a group is a field if it does not have the XML attribute ``name``. - An attribute is an XML attribute of a group or a field, except as :ref:`storage-xml.item.properties` says.",
+      "statement": "In an XML file:  - The root group is the root element. - Another group is an element that a group directly contains and that has the XML attribute ``name``. - A field is an element that a group directly contains and that does not have the XML attribute ``name``.  The element ``NAPIlink`` is not a group or a field: see :ref:`storage-xml.link`.",
       "status": "proposed",
       "uses": [
-        "content.attribute",
         "content.field",
         "content.group",
-        "content.link",
         "content.root",
         "storage-xml.file",
-        "storage-xml.item.properties"
+        "storage-xml.link"
       ]
     },
     "storage-xml.item.name": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an XML file:  - The name of a group is the value of its XML attribute ``name``. Without this XML attribute, the root group has no name. - The name of a field is the XML name of its element. - The name of a link is the value of its XML attribute ``name``. Without this XML attribute, it is the name of the target.",
+      "statement": "In an XML file:  - The name of a group is the value of its XML attribute ``name``. Without this XML attribute, the root group has no name. - The name of a field is the XML name of its element. - The name of a link is the value of its XML attribute ``name``. Without this XML attribute, it is the last name in its XML attribute ``target``. - The name of an attribute is the name of its XML attribute.",
       "status": "proposed",
       "uses": [
+        "content.attribute",
         "content.field",
         "content.group",
         "content.item.name",
         "content.item.value",
         "content.link",
-        "content.link.target",
         "content.root",
         "storage-xml.file"
       ]
     },
-    "storage-xml.item.properties": {
+    "storage-xml.link": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "These XML attributes are not attributes of the content:  - an XML attribute that holds a property of an item; - the XML attribute ``target``, also if the group or field is not a link; - an XML attribute that declares an XML namespace; - an XML attribute that uses an XML namespace; - the XML attribute ``NX_class``, which has no effect.",
+      "statement": "In an XML file, a link is an element ``NAPIlink`` that a group directly contains.",
       "status": "proposed",
       "uses": [
-        "content.attribute",
-        "content.field",
-        "content.file.content",
         "content.group",
-        "content.item",
-        "content.item.properties",
-        "content.link"
+        "content.link",
+        "storage-xml.file"
       ]
     },
     "storage-xml.link.target": {
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an XML file, the XML attribute ``target`` holds the path of the target of a link.",
+      "statement": "In an XML file, the XML attribute ``target`` of a link says what its target is. It has the names of the groups, fields and links on the path from the root group to the target, with a ``/`` before each name. The root group itself is not in it. If more than one target fits, it is the one that is first in the XML file.",
       "status": "proposed",
       "uses": [
         "check.item.path",
+        "content.field",
+        "content.group",
+        "content.item.name",
         "content.link",
         "content.link.target",
+        "content.root",
         "storage-xml.file"
+      ]
+    },
+    "storage-zarr.attribute": {
+      "docname": "specification/statements/storage/zarr",
+      "encoded-by": [],
+      "kind": "mapping",
+      "statement": "In a Zarr hierarchy, an attribute is a user attribute of a group or a field. These user attributes are not attributes:  - ``NX_class`` of a group; - ``units`` of a field; - ``target`` of a group or a field.",
+      "status": "proposed",
+      "uses": [
+        "content.attribute",
+        "content.field",
+        "content.group",
+        "storage-zarr.file"
       ]
     },
     "storage-zarr.field.units": {
@@ -3293,7 +3470,7 @@
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "term",
-      "statement": "A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3.",
+      "statement": "A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3. Its root is a Zarr group.",
       "status": "proposed",
       "uses": [
         "content.file"
@@ -3325,43 +3502,38 @@
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In a Zarr hierarchy:  - The root group is the root of the hierarchy. - A group is a Zarr group. - A field is a Zarr array. - An attribute is a user attribute of a Zarr group or a Zarr array, except as :ref:`storage-zarr.item.properties` says.",
+      "statement": "In a Zarr hierarchy:  - The root group is the root of the hierarchy. - Another group is a Zarr group. - A field is a Zarr array.",
       "status": "proposed",
       "uses": [
-        "content.attribute",
         "content.field",
         "content.group",
         "content.root",
-        "storage-zarr.file",
-        "storage-zarr.item.properties"
+        "storage-zarr.file"
       ]
     },
-    "storage-zarr.item.properties": {
+    "storage-zarr.item.name": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "A user attribute that holds a property of an item is not an attribute of the content. The user attribute ``target`` is never one, also if the group or field is not a link.",
+      "statement": "In a Zarr hierarchy:  - The root group has no name. - The name of another group or a field is the name of its Zarr group or Zarr array. - The name of an attribute is the name of its user attribute.",
       "status": "proposed",
       "uses": [
         "content.attribute",
         "content.field",
-        "content.file.content",
         "content.group",
-        "content.item",
-        "content.item.properties",
-        "content.link"
+        "content.item.name",
+        "content.root",
+        "storage-zarr.file"
       ]
     },
-    "storage-zarr.link.target": {
+    "storage-zarr.link": {
       "docname": "specification/statements/storage/zarr",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In a Zarr hierarchy, the user attribute ``target`` holds the path of the target of a link.",
+      "statement": "A Zarr hierarchy has no links.",
       "status": "proposed",
       "uses": [
-        "check.item.path",
         "content.link",
-        "content.link.target",
         "storage-zarr.file"
       ]
     }

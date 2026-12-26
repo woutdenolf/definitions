@@ -20,19 +20,24 @@ Paths
 .. term:: check.item.kind
    :words: kind
 
-   The kind of an item or a NeXus item is group, field or attribute. For links:
+   The kind of an item or a NeXus item is group, field or attribute.
 
-   - A link counts as an item with its own name and the other properties of its target.
-   - The kind of a link is that of its target.
-   - A link without an existing target has no kind.
-   - The kind and the type of a NeXus link are those of its NeXus target.
-   - A NeXus link without an existing NeXus target has no kind.
+   A link to a group has the kind group, and a link to a field has the kind field. What
+   is said about a group or a field is also for a link of this kind. Its name is the
+   name of the link. Its other properties, and what it contains, are those of the
+   target. A link without a target has no kind.
+
+   A NeXus link has the kind of its NeXus target. What is said about a NeXus group, or
+   about a NeXus item for fields, is also for a NeXus link of this kind. Its NeXus name
+   and the names that it allows are those of the NeXus link. What belongs to it, and the
+   type of a NeXus group, are those of the NeXus target. A NeXus link without a NeXus
+   target has no kind.
 
    .. explanation::
 
-      A link is thus checked on its own path, and a rule for a group is also for a link
-      to a group. The path to the target has no effect. In the example, an ``NXsample``
-      can be in an ``NXentry``, but not in an ``NXdata``.
+      Example: a rule for a group is also for a link to a group. The path to the target
+      has no effect. In the example, an ``NXsample`` can be in an ``NXentry``, but not
+      in an ``NXdata``.
 
    .. example::
 
@@ -54,14 +59,14 @@ Paths
    - after an attribute ``default`` for which :ref:`convention.default.last-group` is
      true: all groups in the steps of that rule, in the order of the steps.
 
-   A path does not end between these groups. After the last one, it can continue as after
-   each group.
+   A path does not end between these groups. After the last one, it can continue as
+   after each group.
 
    Only the first item of a path counts as the root group, also if a link has the root
    group as its target.
 
-   A path leads to its last item. What is true for an item is true on one path that leads
-   to it, and has no effect on another path to the same item.
+   A path leads to its last item. What is true for an item is true on one path that
+   leads to it, and has no effect on another path to the same item.
 
    .. explanation::
 
@@ -90,15 +95,16 @@ Paths
    :words: default path, default paths
 
    An attribute ``default`` for which :ref:`convention.default.last-group` is true gives
-   a default path. It is the path to this attribute, followed by the groups in the steps of
-   that rule. So it leads to the last group.
+   a default path. It is the path to this attribute, followed by the groups in the steps
+   of that rule. So it leads to the last group.
 
    .. explanation::
 
       In the example, the group ``my-scan`` is ignored on the path
       ``/entry/stuff/my-scan``. The attribute ``default`` of ``entry`` gives the default
-      path ``/entry/@default/stuff/my-scan``. On this path, the group is judged. The lines
-      below ``default`` show the last group of the default path, and the items after it.
+      path ``/entry/@default/stuff/my-scan``. On this path, the group is judged. The
+      lines below ``default`` show the last group of the default path, and the items
+      after it.
 
    .. example::
       :highlight: 3, 4, 7, 8
@@ -115,8 +121,8 @@ Paths
 .. term:: check.item.parent
    :words: parent
 
-   The parent of an item on a path is the last item before it on this path that is not an
-   attribute.
+   The parent of an item on a path is the last item before it on this path that is not
+   an attribute.
 
    .. explanation::
 
@@ -137,23 +143,26 @@ Which NeXus items can describe an item
       <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
    :words: applicable release
 
-   The applicable release is the one release of NeXus, or the one commit in a repository
-   with NeXus definitions, that applies to a data file:
+   The applicable release is the release of NeXus, or the commit in a repository with
+   NeXus definitions, that applies to a data file:
 
    - if the value of the attribute ``NeXus_release`` of the root group is not an array,
      and names a release: this release;
    - if ``NeXus_release`` names a commit, the attribute ``NeXus_repository`` of the root
      group names its repository, and neither value is an array: this commit;
-   - in all other cases: any release.
+   - in all other cases: any release that the person who checks the data file chooses.
+
+   A release is named by its tag, with or without the ``v`` at the start. A commit is
+   named as the documentation of ``NeXus_release`` in :ref:`NXroot` says. If the release
+   or the commit does not exist, the last case applies.
 
    This means:
 
-   - only the base classes in the applicable release count as base classes;
-   - only the rules in the applicable release apply, and their words have the meaning of
-     that release.
-
-   A result for a data file is complete only if it says which release this is, or which
-   commit in which repository.
+   - Only the NeXus definitions in the applicable release count.
+   - Only the rules in the applicable release apply, and their words have the meaning of
+     that release. If it has no rules, its manual and its NeXus definitions say what is
+     correct.
+   - The result is only for this release, or for this commit in this repository.
 
    .. explanation::
 
@@ -162,17 +171,15 @@ Which NeXus items can describe an item
       "valid for release v2024.02".
 
       A writer that names a release in the data file thus knows which NeXus classes and
-      rules apply. The same file can also be checked for another release. This answers
-      another question, for example: is the file also valid for a newer release?
+      rules apply. You can also ask another question, for example: if this file named a
+      newer release, would it be valid?
 
       A new or changed statement thus never changes the result for a data file that
-      names an older release. If that release has no statements, only its NXDL files and
-      its manual say what is valid.
+      names an older release.
 
       The repository can be a copy of the NeXus definitions with changes, for example of
       a facility. The classes and the rules in this copy then apply. "Valid" for a
-      commit in such a copy does not mean "valid" for a release of NeXus. This is why a
-      result names the repository.
+      commit in such a copy does not mean "valid" for a release of NeXus.
 
       If ``NeXus_release`` has another value, such as a typing error, any release
       applies. This is also true for a commit without ``NeXus_repository``.
@@ -223,7 +230,7 @@ Which NeXus items can describe an item
 
    - they have the same kind;
    - the NeXus item allows the name of the item;
-   - if the item is a group, the type of the NeXus group is equal to the class of the
+   - if the item is a group, the type of the NeXus item is equal to the class of the
      group.
 
    A NeXus item does not match these items:
@@ -231,6 +238,9 @@ Which NeXus items can describe an item
    - an item without a name;
    - an item without a kind;
    - a group without a class.
+
+   It makes no difference if the item is a link. So a NeXus link can match a field that
+   is not a link, and a NeXus group can match a link to a group.
 
    The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have
    no effect on this.
@@ -256,6 +266,12 @@ Which NeXus items can describe an item
    Here, G is a group on a path and N is a NeXus group. G corresponds to N in these
    cases:
 
+   - Both of these are true:
+
+     - N matches G;
+     - N belongs to the comparison class of the parent of G, or to a NeXus group that
+       the parent of G corresponds to.
+
    - All of these are true:
 
      - G has the class :ref:`NXentry` or :ref:`NXsubentry`, and is not the root group;
@@ -263,10 +279,28 @@ Which NeXus items can describe an item
      - N belongs to the application definition of the entry for an item with the parent
        G.
 
-   - Both of these are true:
+   .. explanation::
 
-     - N matches G;
-     - the parent of G corresponds to a NeXus group to which N belongs.
+      A NeXus definition can say more about a group than the NeXus class of that group
+      does. The candidates for the items in the group then come from both: see
+      :ref:`check.position.candidate`.
+
+      In the example, :ref:`NXsample` has no NeXus item for ``substrate_material``. The
+      group ``substrate`` in ``lens`` corresponds to the NeXus group ``substrate`` of
+      the base class :ref:`NXoptical_lens`, which has one. The application definition
+      only adds the group ``lens``.
+
+   .. example::
+      :highlight: 5, 6, 8
+
+      entry:NXentry
+        definition = "NXoptical_spectroscopy"
+        instrument:NXinstrument
+          lens:NXoptical_lens
+            substrate:NXsample
+              substrate_material = "SiO2"
+        sample:NXsample
+          substrate_material = "SiO2"  # undescribed, check.field.described
 
 .. term:: check.position.candidate
    :words: candidate, candidates
@@ -349,6 +383,11 @@ Which NeXus items can describe an item
         data:NXdata
           @interpretation = "spectrum"
 
+.. term:: check.position.declared
+   :words: declared, extra
+
+   An item on a path is declared if a candidate matches it. If not, it is extra.
+
 .. _Specification-Coverage:
 
 Coverage
@@ -362,8 +401,12 @@ Coverage
 .. term:: check.coverage.ignored
    :words: ignored
 
-   The last group of a default path is ignored if the attribute ``default`` on this path
-   is ignored, and not in any other case. Another item is ignored in these cases only:
+   The last group of a default path is ignored if the last attribute ``default`` on this
+   path is ignored, and not in any other case.
+
+   For another item, C is the comparison class of its parent. If its parent is a field,
+   C is the comparison class of the parent of that field. The item is ignored in these
+   cases only:
 
    - its parent is ignored;
    - its parent is a field without a name;
@@ -373,22 +416,11 @@ Coverage
      - the group has no class;
      - the group has a class that is not a base class;
 
-   - a candidate matches it, and the comparison class of its parent ignores declared
-     items;
-   - no candidate matches it, in one of these cases:
-
-     - it is a group, and the comparison class of its parent ignores extra groups;
-     - it is a field, and the comparison class of its parent ignores extra fields;
-     - it is an attribute, and the comparison class of its parent ignores extra
-       attributes;
-     - it is an attribute of a field, and the comparison class of the parent of that
-       field ignores extra attributes;
-     - it has no kind, and the comparison class of its parent ignores extra groups and
-       ignores extra fields.
-
-   .. explanation::
-
-      An item without a kind is a link without an existing target.
+   - it is declared, and C ignores declared items;
+   - it is an extra group, and C ignores extra groups;
+   - it is an extra field, and C ignores extra fields;
+   - it is an extra attribute, and C ignores extra attributes;
+   - it is a link without a target, and C ignores extra groups and extra fields.
 
    .. example::
       :highlight: 3, 7, 8, 10
@@ -410,7 +442,7 @@ Coverage
    An item is described if both of these are true:
 
    - it is not ignored;
-   - a candidate matches it, or it is the last group of a default path.
+   - it is declared, or it is the last group of a default path.
 
    The root group is always described.
 
@@ -474,7 +506,7 @@ Validity
    - the rule is about this item;
    - the rule is not true for this item.
 
-   A rule is about an item if this item is at the start of its first sentence.
+   A rule is about each item that the words before its key word describe.
 
 .. term:: check.validity.invalid
    :words: invalid
@@ -503,8 +535,8 @@ Validity
 .. term:: check.validity.file
    :words: valid file, invalid file
 
-   A data file is an invalid file if at least one of its items is invalid on at least one
-   path. Otherwise, it is a valid file.
+   A data file is an invalid file if at least one of its items is invalid on at least
+   one path. Otherwise, it is a valid file.
 
 Rules
 #####
@@ -547,15 +579,18 @@ Rules
 
    .. explanation::
 
-      A group is described if a NeXus group allows its name and has its class as type.
-      This NeXus group is in the NeXus class of the parent, or in the application
-      definition of the entry. See :ref:`check.coverage.described`.
+      A group that is not ignored is described if a NeXus group allows its name and has
+      its class as type.
+      This NeXus group must be one of the candidates: see
+      :ref:`check.position.candidate`. The last group of a default path is always
+      described.
 
       This rule is also for a link to a group: NeXus must describe the group in the
       place of the link.
 
       The documentation of :ref:`NXroot` says that NeXus tools do not validate extra
-      groups in the root group. This rule makes them invalid.
+      groups in the root group. This rule makes such a group invalid if its class is a
+      base class.
 
    .. example::
       :highlight: 3
@@ -576,9 +611,9 @@ Rules
 
    .. explanation::
 
-      A field is described if a NeXus item for fields allows its name. This NeXus item is
-      in the NeXus class of the parent, or in the application definition of the entry.
-      See :ref:`check.coverage.described`.
+      A field that is not ignored is described if a NeXus item for fields allows its
+      name. This NeXus item must be one of the candidates: see
+      :ref:`check.position.candidate`.
 
       This rule is also for a link to a field: NeXus must describe the field in the
       place of the link.
@@ -602,10 +637,9 @@ Rules
 
    .. explanation::
 
-      An attribute is described if a NeXus item for attributes allows its name. For the
-      attribute of a group, this NeXus item is in the NeXus class of the group, or in the
-      application definition of the entry. For the attribute of a field, it is in a NeXus
-      item that describes the field. See :ref:`check.coverage.described`.
+      An attribute that is not ignored is described if a NeXus item for attributes
+      allows its name. This NeXus item must be one of the candidates: see
+      :ref:`check.position.candidate`.
 
    .. example::
       :highlight: 2

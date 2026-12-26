@@ -104,9 +104,9 @@ Before the NIAC decides, check that the statement stays correct with these state
 - *Other items*: is the answer the same for groups, fields, attributes and links?
   Then write one statement with the subject ``item``. If the answer differs, or can
   differ later, write one statement for each of them.
-- *Lists*: do not write a list that can become longer. Write one general statement, and
-  one statement for each case. Example: :ref:`storage-hdf5.item.properties` is general,
-  and :ref:`storage-hdf5.field.units` is one case.
+- *Lists*: do not write one statement with a list of cases that differ. Write one
+  statement for each case. Example: :ref:`storage-hdf5.group.class` and
+  :ref:`storage-hdf5.field.units` are not one list of properties.
 - *Words*: is the meaning of each word also correct for the other items?
 - *What is allowed*: if a statement allows or ignores something, files will use it. If a
   later rule forbids it, these files become invalid. So allow or ignore something only

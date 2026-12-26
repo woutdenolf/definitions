@@ -41,21 +41,26 @@ Terms
       <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
    :words: link, links
 
-   A link is a part of a data file that a group directly contains. It is meant to point
-   to a group or a field.
+   A link is a part of a data file that a group directly contains. It points to a group
+   or a field, which can be missing.
 
 .. term:: content.link.target
    :words: target, targets
 
-   The target of a link is the group or the field to which the link points. If the link
-   points to another link, its target is the target of that other link. The target can
-   be missing.
+   The target of a link is the group or the field to which the link points. It can be in
+   another data file. If the link points to another link, its target is the target of
+   that other link.
+
+   A link has no target in these cases:
+
+   - What it points to does not exist, or is in a data file that does not exist.
+   - It points only to other links, in a circle.
 
 .. term:: content.item.name
    :words: name, names
 
-   A name is a text that is meant to identify a part of a data file. The text can be
-   empty.
+   A name is a text that is meant to identify a group, a field, an attribute or a link
+   in a data file. The text can be empty.
 
 .. term:: content.item.value
    :words: value, values
@@ -89,7 +94,7 @@ Terms
 
    .. explanation::
 
-      Example: ``mm``. A field with a text as its value has no units.
+      Example: ``mm``.
 
 .. term:: content.file.content
    :words: content
@@ -128,8 +133,8 @@ Terms
 
       Example: HDF5 stores the class of a group as the HDF5 attribute ``NX_class``. For
       NeXus, it is a property of the group. An attribute is a separate item, such as
-      ``default``. The test: without a property, you cannot identify the item or read
-      its value.
+      ``default``. For each file format, a statement says which attributes of that
+      format are not attributes: see :ref:`storage-hdf5.attribute`.
 
 .. term:: content.root
    :words: root group
@@ -241,14 +246,14 @@ Names of items
       2020, names of groups and fields
       <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
 
-   An item that has a name and is not the root group MUST have a name that fits the
-   regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
+   An item that has a name and is not the root group MUST have a name that completely
+   fits the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
 
    .. explanation::
 
       This is the regular expression of :ref:`Data Rules <validItemName>`. An empty name
-      does not fit it. Some file formats can store an empty name: see
-      :doc:`storage <storage/index>`.
+      does not fit it, and neither does a name with a new line at its end. Some file
+      formats can store an empty name: see :doc:`storage <storage/index>`.
 
    .. example::
       :highlight: 2, 3, 4
@@ -329,19 +334,17 @@ Names of items
 Links
 #####
 
-.. rule:: content.link.existing-target
+.. rule:: content.link.target-presence
 
-   A link MUST have a target that exists.
+   A link MUST have a target.
 
    .. explanation::
 
-      The target can be in another file. If that file is missing, the link is invalid.
-      The result is for the data file as it is now, so it can change if somebody copies
-      the data file without the other file.
+      The target must thus exist, also if it is in another file. The result is for the
+      data file as it is now. So it can change if somebody copies the data file without
+      the other file.
 
-      Links that only point to each other have no target.
-
-      A link without an existing target has no kind: see :ref:`check.item.kind`. A group
+      A link without a target has no kind: see :ref:`check.item.kind`. A group
       that ignores extra fields but not extra groups, such as an :ref:`NXdata`, does not
       ignore it. A group that ignores both, such as an :ref:`NXtransformations`, does.
 
@@ -355,9 +358,9 @@ Links
    .. example::
 
       entry:NXentry
-        my_sample -> /entry/sample  # undescribed, content.link.existing-target
+        my_sample -> /entry/sample  # undescribed, content.link.target-presence
         data:NXdata
-          x -> /entry/x  # undescribed, content.link.existing-target
+          x -> /entry/x  # undescribed, content.link.target-presence
 
 The root group
 ##############

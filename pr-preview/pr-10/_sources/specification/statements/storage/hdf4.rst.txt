@@ -27,39 +27,78 @@ files that have them.
 
    In an HDF4 file:
 
-   - The root group contains the vgroups and the SDSs that are in no other group.
-   - Another group is a vgroup, in a place where it is not a link.
-   - A field is a scientific data set (SDS), in a place where it is not a link.
-   - An attribute of the root group is a global attribute of the file.
-   - An attribute of another group is an attribute of its vgroup.
-   - An attribute of a field is an attribute of its SDS.
-   - A link is an object that :ref:`storage-hdf4.link.target` describes.
+   - The root group contains the vgroups and the SDSs that are in no vgroup, or only in
+     vgroups that are not items.
+   - Another group is a vgroup.
+   - A field is a scientific data set (SDS).
 
    These objects are not items:
 
-   - an attribute that :ref:`storage-hdf4.item.properties` describes;
    - a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``,
      ``RIG0.0`` or ``RI0.0``;
    - a coordinate variable of the HDF4 library.
 
    .. explanation::
 
-      The HDF4 library makes these vgroups and coordinate variables for itself.
+      The HDF4 library makes these vgroups for itself. It also makes coordinate
+      variables for the dimensions of an SDS.
+
+      A vgroup or an SDS can also be a link: see :ref:`storage-hdf4.link`.
 
 .. mapping:: storage-hdf4.item.name
 
    In an HDF4 file:
 
    - The root group has no name.
-   - The name of another group is the name of its vgroup. A vgroup without a
-     name has an empty name.
-   - The name of a field is the name of its SDS.
-   - The name of a link is the name of its vgroup or SDS, in the first two cases of
-     :ref:`storage-hdf4.link.target`.
+   - The name of another group, a field or a link is the name of its vgroup or SDS. A
+     vgroup without a name has an empty name.
+   - The name of an attribute is the name of its HDF4 attribute.
+
+.. mapping:: storage-hdf4.attribute
+
+   In an HDF4 file:
+
+   - An attribute of the root group is a global attribute of the file.
+   - An attribute of another group is an HDF4 attribute of its vgroup.
+   - An attribute of a field is an HDF4 attribute of its SDS.
+
+   These HDF4 attributes are not attributes:
+
+   - the global attribute ``NX_class``;
+   - ``units`` of a field;
+   - ``target`` and ``NAPIlink`` of a group or a field.
 
    .. explanation::
 
-      This does not say what the name of a link is in the third case.
+      ``NX_class`` holds the class of the root group, and ``units`` the units of the
+      field. A class and units are properties: see :ref:`content.item.properties`.
+
+      ``target`` has no effect. ``NAPIlink`` holds the target of a link: see
+      :ref:`storage-hdf4.link.target`.
+
+.. mapping:: storage-hdf4.link
+
+   In an HDF4 file, these are links:
+
+   - a vgroup with the HDF4-class ``NAPIlink``;
+   - an SDS with the HDF4 attribute ``NAPIlink``;
+   - if a vgroup or an SDS is in more than one group: this vgroup or SDS in each of
+     these groups except one, to which a path without links leads.
+
+   .. explanation::
+
+      In the last case, there can be more than one choice. It makes no difference: each
+      path is checked, see :ref:`check.item.path`.
+
+.. mapping:: storage-hdf4.link.target
+
+   In an HDF4 file, the target of a link is:
+
+   - for a vgroup with the HDF4-class ``NAPIlink`` or an SDS with the HDF4 attribute
+     ``NAPIlink``: the vgroup or SDS that this HDF4 attribute gives. Its first number is
+     the tag, and its second number is the reference number. Without this HDF4
+     attribute, the link has no target.
+   - for another link: the vgroup or SDS itself.
 
 .. mapping:: storage-hdf4.group.class
 
@@ -77,30 +116,6 @@ files that have them.
       An empty HDF4-class is the only way in which HDF4 can store a vgroup without a
       class. In HDF5, a group can omit ``NX_class``, so an empty ``NX_class`` is a class
       that is not a base class. The same is true for the global attribute ``NX_class``.
-
-.. mapping:: storage-hdf4.link.target
-
-   In an HDF4 file, an object in a group is a link in that group in these cases:
-
-   - It is a vgroup with the HDF4-class ``NAPIlink``.
-   - It is an SDS with the HDF4 attribute ``NAPIlink``.
-   - It is a vgroup or an SDS for which both of these are true:
-
-     - it is in more than one group;
-     - its HDF4 attribute ``target`` does not give its path in that group.
-
-   In the first two cases, the two numbers in the HDF4 attribute ``NAPIlink`` of the
-   object are the tag and the reference number of the target.
-
-   .. explanation::
-
-      This does not say what the target of the link is in the third case.
-
-.. mapping:: storage-hdf4.item.properties
-
-   An HDF4 attribute that holds a property of an item is not an attribute of the
-   content. The HDF4 attributes ``NAPIlink`` and ``target`` are never one, also if the
-   group or field is not a link.
 
 .. mapping:: storage-hdf4.field.units
 
