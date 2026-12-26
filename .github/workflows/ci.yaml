@@ -107,6 +107,14 @@ jobs:
           mkdir -p build/html
           mv build/manual/build/html/* build/html
 
+      - name: Compare the statements with the last release
+        shell: bash # with pipefail
+        run: |
+          old=$(ls legacy_docs/nxspec-v*.json 2>/dev/null | tail -n 1 || true)
+          if [ -n "$old" ]; then
+            python3 -m dev_tools statements "$old" build/html/nxspec.json | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Deploy both the User Manual and the Impatient Guide
         if: ${{ github.event.inputs.deploy && env.python_version == env.python_deploy_version }}
         uses: JamesIves/github-pages-deploy-action@v4

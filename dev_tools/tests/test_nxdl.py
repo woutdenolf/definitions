@@ -1,3 +1,5 @@
+from xml.etree import ElementTree
+
 import pytest
 
 from ..nxdl import find_definition
@@ -36,3 +38,27 @@ def test_nxdl_syntax():
 )
 def test_nexus_syntax(nxdl_file, xml_schema):
     validate_definition(nxdl_file, xml_schema)
+
+
+def test_classes_that_ignore_everything():
+    """See the statement model.class.ignore-all"""
+    roots = [ElementTree.parse(path).getroot() for path in iter_definitions()]
+    ignores = (
+        "ignoreDeclared",
+        "ignoreExtraGroups",
+        "ignoreExtraFields",
+        "ignoreExtraAttributes",
+    )
+    ignoring = [
+        root for root in roots if all(root.get(name) == "true" for name in ignores)
+    ]
+    assert {root.get("name") for root in ignoring} == {"NXcollection", "NXpdb"}
+
+    kinds = ("group", "field", "attribute", "link", "choice")
+    declaring = {
+        root.get("name")
+        for root in ignoring
+        for child in root
+        if child.tag.partition("}")[2] in kinds
+    }
+    assert not declaring

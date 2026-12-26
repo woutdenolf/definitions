@@ -159,6 +159,7 @@ def get_nx_namefit(
     lowercase matches do not depend on uppercase group lengths. For example,
     calling `get_nx_namefit("my_fancy_yet_long_name", "my_SOME_name")`
     would return a score of 8 for the lowercase matches `my_..._name`.
+    See the statement nxdl.item.name-type in the manual.
 
     All characters in `[a-zA-Z0-9_.]` are considered for matching to an
     uppercase letter. Any other character in the name will result in
@@ -227,7 +228,8 @@ def get_nx_namefit(
 def get_nx_classes():
     """Read base classes from the NeXus definition folder.
     Check each file in base_classes, applications, contributed_definitions.
-    If its category attribute is 'base', then it is added to the list."""
+    If its category attribute is 'base', then it is added to the list.
+    See the statement model.class.base in the manual."""
     nexus_definition_path = nexus_def_path
     base_classes = sorted(nexus_definition_path.glob("base_classes/*.nxdl.xml"))
     applications = sorted(nexus_definition_path.glob("applications/*.nxdl.xml"))
@@ -305,6 +307,7 @@ def is_name_type(child, name_type_value: str) -> bool:
     """
     Determines if the child XML element's nameType attribute is equal to
     the specified value or if the child is a group without nameType and name attributes.
+    See the statement nxdl.item.name-type in the manual.
 
     Args:
         child: The XML element to check.

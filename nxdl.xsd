@@ -64,6 +64,10 @@ https://stackoverflow.com/a/48980995/1046449 -->
 	
 	<xs:simpleType name="validItemName">
 		<xs:annotation>
+			<xs:appinfo>
+				<statement>model.item.name-pattern</statement>
+				<statement>model.name.length</statement>
+			</xs:appinfo>
 			<xs:documentation>
 				Used for allowed names of elements and attributes.  
 				Note: No ``-`` characters (among others) are allowed
@@ -89,6 +93,9 @@ https://stackoverflow.com/a/48980995/1046449 -->
 	
 	<xs:simpleType name="validNXClassName">
 		<xs:annotation>
+			<xs:appinfo>
+				<statement>model.class.name-pattern</statement>
+			</xs:appinfo>
 			<xs:documentation>
 			  Used for allowed names of NX class types (e.g. NXdetector).
 			  Note this is *not* the instance name (e.g. ``bank1``)
@@ -98,7 +105,7 @@ https://stackoverflow.com/a/48980995/1046449 -->
 			</xs:documentation>  
 		</xs:annotation>  
 		<xs:restriction base="nx:validItemName">
-			<xs:pattern value="NX.+"/>
+			<xs:pattern value="NX[a-zA-Z0-9_]+"/>
 		</xs:restriction>
 	</xs:simpleType>
 	
@@ -175,6 +182,9 @@ https://stackoverflow.com/a/48980995/1046449 -->
 	<xs:attributeGroup name="nameTypeAttributeGroup">
 		<xs:attribute name="nameType" use="optional" default="specified">
 			<xs:annotation>
+				<xs:appinfo>
+					<statement>nxdl.item.name-type</statement>
+				</xs:appinfo>
 				<xs:documentation>
 					This interprets the ``name`` attribute as:
 
@@ -250,6 +260,9 @@ https://stackoverflow.com/a/48980995/1046449 -->
 		</xs:sequence>
 		<xs:attribute name="name" use="required" type="nx:validItemName">
 			<xs:annotation>
+				<xs:appinfo>
+					<statement>model.class.name-pattern</statement>
+				</xs:appinfo>
 				<xs:documentation>
 					The ``name`` of this NXDL file (case sensitive without the file extension).
 					The name must be unique amongst all the NeXus base class, application,
@@ -267,6 +280,9 @@ https://stackoverflow.com/a/48980995/1046449 -->
 		</xs:attribute>
 		<xs:attribute name="extends" use="optional">
 			<xs:annotation>
+				<xs:appinfo>
+					<statement>model.class.inheritance</statement>
+				</xs:appinfo>
 				<xs:documentation>
 					The ``extends`` attribute allows this definition
 					to *subclass* from another NXDL,
@@ -297,6 +313,10 @@ https://stackoverflow.com/a/48980995/1046449 -->
 		</xs:attribute>
 		<xs:attribute name="category" use="required">
 			<xs:annotation>
+				<xs:appinfo>
+					<statement>model.class.base</statement>
+					<statement>model.class.application</statement>
+				</xs:appinfo>
 				<xs:documentation>
 					NXDL ``base`` definitions define the dictionary
 					of terms to use for these components.
@@ -319,8 +339,28 @@ https://stackoverflow.com/a/48980995/1046449 -->
 				</xs:restriction>
 			</xs:simpleType>
 		</xs:attribute>
+		<xs:attribute name="ignoreDeclared" use="optional" type="nx:NX_BOOLEAN" default="false">
+			<xs:annotation>
+				<xs:appinfo>
+					<statement>nxdl.class.ignore</statement>
+				</xs:appinfo>
+				<xs:documentation>
+					Only for a base class. If ``ignoreDeclared="true"``, the declared groups,
+					fields and attributes in a group with this class are ignored, with
+					everything in them. They can be declared in this NXDL file, in one
+					that it extends, or in an application definition. The ``ignoreExtra*``
+					attributes are about what is not declared.
+					If these four attributes are all true, everything in the group is ignored.
+					This NXDL file itself then declares no groups, fields, attributes or links.
+					An NXDL file that extends this one does not inherit these attributes.
+				</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
 		<xs:attribute name="ignoreExtraGroups" use="optional" type="nx:NX_BOOLEAN" default="false">
 			<xs:annotation>
+				<xs:appinfo>
+					<statement>nxdl.class.ignore</statement>
+				</xs:appinfo>
 				<xs:documentation>
 					Only validate known groups; do not not warn about unknowns.
 					The ``ignoreExtraGroups`` attribute is a flag to the process of
@@ -337,6 +377,9 @@ https://stackoverflow.com/a/48980995/1046449 -->
 		</xs:attribute>
 		<xs:attribute name="ignoreExtraFields" use="optional" type="nx:NX_BOOLEAN" default="false">
 			<xs:annotation>
+				<xs:appinfo>
+					<statement>nxdl.class.ignore</statement>
+				</xs:appinfo>
 				<xs:documentation>
 					Only validate known fields; do not not warn about unknowns.
 					The ``ignoreExtraFields`` attribute is a flag to the process of
@@ -353,6 +396,9 @@ https://stackoverflow.com/a/48980995/1046449 -->
 		</xs:attribute>
 		<xs:attribute name="ignoreExtraAttributes" use="optional" type="nx:NX_BOOLEAN" default="false">
 			<xs:annotation>
+				<xs:appinfo>
+					<statement>nxdl.class.ignore</statement>
+				</xs:appinfo>
 				<xs:documentation>
 					Only validate known attributes; do not not warn about unknowns.
 					The ``ignoreExtraAttributes`` attribute is a flag to the process of
@@ -410,6 +456,9 @@ https://stackoverflow.com/a/48980995/1046449 -->
 		</xs:sequence>
 		<xs:attribute name="name" use="required" type="nx:validItemName">
 			<xs:annotation>
+				<xs:appinfo>
+					<statement>nxdl.group.choice</statement>
+				</xs:appinfo>
 				<xs:documentation>
 					The name to be applied to the selected child group.  
 					None of the child groups should define a 
@@ -449,6 +498,9 @@ https://stackoverflow.com/a/48980995/1046449 -->
 		</xs:group>
 		<xs:attribute name="type" use="required" type="nx:validNXClassName">
 			<xs:annotation>
+				<xs:appinfo>
+					<statement>check.item.match</statement>
+				</xs:appinfo>
 				<xs:documentation>
 					The ``type`` attribute *must* 
 					contain the name of a 

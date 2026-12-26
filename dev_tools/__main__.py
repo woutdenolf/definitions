@@ -2,10 +2,13 @@ import argparse
 import sys
 
 from .apps import dir_app
+from .apps import generate_app
 from .apps import impatient_app
 from .apps import manual_app
 from .apps import nxclass_app
+from .apps import statements_app
 from .apps import test_app
+from .apps import validate_app
 
 
 def main(argv=None):
@@ -35,6 +38,24 @@ def main(argv=None):
     test_app.nxtest_args(nxtest_parser)
     dir_app.dir_args(nxtest_parser)
 
+    statements_parser = subparsers.add_parser(
+        "statements", help="Print the changes between two versions of the statements"
+    )
+    statements_app.statements_args(statements_parser)
+    dir_app.dir_args(statements_parser)
+
+    validate_parser = subparsers.add_parser(
+        "validate", help="Validate a data file with the proposed rules"
+    )
+    validate_app.validate_args(validate_parser)
+    dir_app.dir_args(validate_parser)
+
+    generate_parser = subparsers.add_parser(
+        "generate", help="Write an HDF5 file with random content, which can be invalid"
+    )
+    generate_app.generate_args(generate_parser)
+    dir_app.dir_args(generate_parser)
+
     if argv is None:
         argv = sys.argv
     args = parser.parse_args(argv[1:])
@@ -44,6 +65,9 @@ def main(argv=None):
         "manual": manual_app.manual_exec,
         "impatient": impatient_app.impatient_exec,
         "nxtest": test_app.nxtest_exec,
+        "statements": statements_app.statements_exec,
+        "validate": validate_app.validate_exec,
+        "generate": generate_app.generate_exec,
     }.get(args.command)
 
     if app_exec is None:
