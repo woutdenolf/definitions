@@ -67,9 +67,9 @@ The text under the labels is the statement. Only this text is normative, if the 
 approved it. Open "Details" in the box to see:
 
 - *ID*: the heading of the statement. It is a hyperlink to the address to use when you
-  cite the statement. Also give the release of NeXus.
-- *Decision*: the hyperlink to the vote of the NIAC on this statement. A proposed
-  statement has none.
+  cite the statement.
+- *Earlier*: the earlier texts with the same topic, which had another meaning.
+- *Decision*: the hyperlink to the vote of the NIAC on this statement. A draft has none.
 - *Related votes*: hyperlinks to votes and other decisions of the NIAC on the same
   topic. The statement can differ from them.
 - *Encoded by*: the parts of ``nxdl.xsd`` or ``nxdlTypes.xsd`` that cite the statement.
@@ -87,11 +87,10 @@ Status
 
 The :word:`status` of a statement says if the NIAC approved it:
 
-- :word:`proposed`: it has no *Decision*, because the :ref:`NIAC <NIAC>` has not
-  approved it. It does not apply.
-- :word:`decided`: it has a *Decision*, the vote with which the NIAC approved it. It
-  applies. If an NXDL file or another chapter of this manual disagrees with it, see
+- :word:`draft, drafts`: the :ref:`NIAC <NIAC>` has not approved this text. It does not
+  apply, and it can change. The ID ends in ``.draft``.
+- :word:`decided`: the NIAC approved it with the vote in *Decision*. It applies from the
+  first release after this vote. The ID ends in a number, and never gets another
+  meaning: see :ref:`Specification-LifeCycle`.
+  If an NXDL file or another chapter of this manual disagrees with it, see
   :ref:`Specification-Using`.
-
-This is the status in the release that you read. The status and the text can be
-different in another release: see :ref:`Specification-LifeCycle`.

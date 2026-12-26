@@ -37,10 +37,10 @@ Steps
    the statement. Refer to its ID, or show it with ``.. quote-statements:: <IDs>``.
 9. Search the ID in the NeXus Specification and in the XSD files, and update what
    depends on it. If a part of an XSD file encodes the statement, cite the ID there:
-   ``<statement>ID</statement>`` in ``<xs:appinfo>``.
+   ``<statement>ID</statement>`` in ``<xs:appinfo>``, with the number or ``.draft``.
 10. Run ``make test`` and ``make prepare html`` in your copy of the repository
     `nexusformat/definitions <https://github.com/nexusformat/definitions>`__.
-11. Open a pull request. A new statement can be merged as a proposed one. For the vote,
+11. Open a pull request. A new statement can be merged as a draft. For the vote,
     see :ref:`Specification-Vote`.
 
 .. _Specification-NoStatement:
@@ -87,20 +87,21 @@ If the statement says what the subject itself is, leave out the aspect. Otherwis
 - Write a word from NeXus or NXDL in the same way: ``minOccurs`` becomes ``min-occurs``,
   and ``depends_on`` becomes ``depends-on``.
 
-The build of the manual fails for an ID that does not fit this regular expression.
-Spaces and new lines in it have no meaning:
+In the source of the manual, write the ID without a number: the build adds the number or
+``.draft``. The build fails for an ID that does not fit this regular expression. Spaces
+and new lines in it have no meaning:
 
 .. id-format::
 
 Write for the whole of NeXus
 ############################
 
-A new meaning of a decided statement can make data files invalid, and it changes the
-statements that use it. To add a statement is much easier. So write a statement that
-stays correct when others are added. Later, there can also be statements about copies of
-data, required items, data types, units, shapes, plots, positions and other file
-formats. Before the NIAC decides, check that the statement stays correct with these
-statements:
+A new meaning of a decided statement can make data files invalid, and it gives a new
+number to all statements that use it. To add a statement is much easier. So write a
+statement that stays correct when others are added. Later, there can also be statements
+about copies of data, required items, data types, units, shapes, plots, positions and
+other file formats. Before the NIAC decides, check that the statement stays correct with
+these statements:
 
 - *Other items*: is the answer the same for groups, fields and attributes?
   Then write one statement with the subject ``item``. If the answer differs, or can
@@ -167,15 +168,12 @@ It has one or more line numbers. The first line of the example is 1.
 
 If a page becomes too long, split it, and keep the IDs.
 
-Each statement can have hyperlinks to votes of the NIAC:
-
-- ``:decision:`` has the last vote with which the NIAC approved the statement. It makes
-  the statement a decided one. A correction does not change it.
-- ``:related-votes:`` has earlier decisions about the topic of the statement. Add them
-  also if the statement differs from the decision.
-- Write each hyperlink as the year, a few words about the decision, and the web address:
-  ``2020, types of links <https://...>``. Use the web address of the vote, which is
-  often a comment on GitHub. If the vote has none, use that of the meeting notes.
+The option ``:related-votes:`` has earlier decisions of the NIAC about the topic of the
+statement. Add them also if the statement differs from the decision. Write each one as
+the year, a few words about the decision, and the web address: ``2020, types of links
+<https://...>``. Use the web address of the vote, which is often a comment on GitHub. If
+the vote has none, use that of the meeting notes. The vote about the statement itself is
+not in the source: see :ref:`Specification-Vote`.
 
 Do two statements contradict each other?
 ########################################
@@ -186,7 +184,7 @@ The build of the manual fails if:
   same ID;
 - terms use each other in a circle;
 - a statement uses a word that only the guide explains: see :doc:`words`;
-- a decided statement uses a proposed one;
+- an XSD file cites an ID that does not exist, or that is replaced;
 - a statement about a meaning depends on how a file is written: see
   :ref:`Specification-Levels`;
 - a rule that a file can break has no example that follows it, or none that breaks it.

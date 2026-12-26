@@ -55,8 +55,8 @@ that release say what is valid.
 
 .. list-of-rules::
 
-The NIAC has not approved a *proposed* rule. So a result that depends on a proposed rule
-says if the file follows the proposal, not if it follows an approved standard.
+The NIAC has not approved a *draft*. So a result that depends on a draft says if the
+file follows the proposal, not if it follows an approved standard.
 
 What the result of the check says
 #################################

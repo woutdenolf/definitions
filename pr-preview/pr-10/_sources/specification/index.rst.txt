@@ -14,9 +14,10 @@ mean (terms), and how files write this (mappings). Each statement has an ID, so 
 validator, an :ref:`XSD file <NXDL>` of NeXus or another document can cite it. A program
 can read all statements and examples in the file `nxspec.json <../nxspec.json>`__.
 
-A statement applies from the first release of NeXus after the NIAC approved it. Until
-the NIAC approves it, its status is *proposed*. A later release can change or remove a
-statement, as it can a NeXus class: see :ref:`Specification-LifeCycle`.
+Until the NIAC approves a statement, it is a *draft*, and its ID ends in ``.draft``.
+When the NIAC approves it, it gets a number, such as ``content.group.class.1``. It
+applies from the next release of NeXus. If its meaning changes later, it gets the next
+number: see :ref:`Specification-LifeCycle`.
 
 The NeXus Specification currently does not cover all of NeXus. For a topic without a
 decided statement, the other chapters of this manual and the NXDL files apply. If a text

@@ -50,16 +50,25 @@ These are the choices for the form of the statements:
   - *Cost:* until the end, a reader needs both. The older text and the statements can
     disagree: :ref:`Specification-Using` says what applies then.
 
-- **The text of an ID has a meaning, such as** ``content.group.class``.
+- **The text of an ID has a meaning, and a number for each approved text, such as**
+  ``content.group.class.1``. A reader sees what the statement is about. The number makes
+  sure that an ID never gets another meaning.
 
   - *Similar to:* the `Rust Reference
     <https://rust-lang.github.io/reference/dev-guide/rules/index.html>`__, with IDs such
-    as ``array.repeat.zero``.
+    as ``array.repeat.zero``. The identifiers of `GenBank
+    <https://ncbi.nlm.nih.gov/genbank/sequenceids/>`__, a database of DNA, and of
+    `ECLASS <https://eclass.eu/support/technical-specification/structure-and-elements/irdi>`__, a
+    standard for product data, end with a version.
   - *Considered instead:* random IDs, as in the `Ferrocene Language Specification
-    <https://github.com/rust-lang/fls>`__. They never have to change, but tell the
-    reader nothing.
-  - *Cost:* an ID can become wrong if the topic changes. :doc:`change` says what to do
-    then.
+    <https://github.com/rust-lang/fls>`__, or numbers only, as in many ontologies. They
+    never have to change, but tell the reader nothing.
+  - *Considered instead:* no number, and the release in each citation. If somebody omits
+    the release, the text at the address can change its meaning.
+  - *Considered instead:* a new number only for the changed statement. The statements
+    that use it then get another meaning with the same ID.
+  - *Cost:* a change of a basic term gives a new number to most statements. If the topic
+    changes, the statement needs another ID: see :doc:`change`.
 
 - **Each rule has one key word of BCP 14.**
 

@@ -66,8 +66,8 @@ Word             Kind                    Its meaning
 "array"          basic word              as in normal English
 ================ ======================= ==============================================
 
-The boxes also have the label "proposed". This is a guide word: it says something about
-the statement, not about a file.
+The boxes also have the label "draft" or "decided". This is a guide word: it says
+something about the statement, not about a file.
 
 Words that look the same
 ########################

@@ -5,9 +5,9 @@ How to read a statement ID
 ==========================
 
 The :word:`ID, IDs` of a statement is a short text with which you can cite it. It says
-what the statement is about, in the form ``area.subject.aspect``.
+what the statement is about, in the form ``area.subject.aspect.number``.
 
-This table shows the parts of :ref:`content.group.class`:
+This table shows the parts of ``content.group.class.1``:
 
 ========================== ========================================== =========== ==========================
 Part                       It says                                    Example     Meaning of the example
@@ -15,7 +15,12 @@ Part                       It says                                    Example   
 :word:`area, areas`        which question the statement answers       ``content`` What can a data file hold?
 :word:`subject, subjects`  what the statement is about                ``group``   the groups in a data file
 :word:`aspect, aspects`    what the statement tells about the subject ``class``   the class of a group
+:label:`number`            which approved text it is                  ``1``       the first one
 ========================== ========================================== =========== ==========================
+
+An ID with a number never gets another meaning. The ID has ``draft`` instead of a number
+if the NIAC did not approve the present meaning, and the text can then change: see
+:ref:`Specification-LifeCycle`.
 
 If the statement says what the subject itself is, the ID has no aspect:
 :ref:`content.group` says what a group is, and :ref:`storage-hdf5.item` says what the

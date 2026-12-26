@@ -15,8 +15,7 @@ Find out if a statement about NeXus is true
 You find             Then
 ==================== ===================================================================
 a decided statement  It is the answer.
-a proposed statement It is not decided. The other chapters and the NXDL files apply. If
-                     you cite it, say that it is proposed.
+a draft              It is not decided. The other chapters and the NXDL files apply.
 nothing              There is no statement for it. The other chapters and the NXDL
                      files apply. Do not conclude that it is allowed or forbidden. If
                      they are not clear, open an issue.
@@ -26,6 +25,8 @@ From the release in which it applies, a decided statement replaces the other tex
 NeXus about the same thing. If a text in the same release disagrees with it, that text
 is a mistake: open an issue. For an older release, the texts of that release apply.
 
-To cite a statement in this manual, refer to its ID: ``:ref:`content.group.class```
-gives :ref:`content.group.class`. Elsewhere, use its address in
-:ref:`Specification-List`, and give the release of NeXus.
+To cite a statement in this manual, refer to its ID without the number:
+``:ref:`content.group.class``` gives :ref:`content.group.class`. Elsewhere, use the
+address of the ID with its number: see :ref:`Specification-List`. If you cite a draft,
+say so and give the release of NeXus, because its text can change. The PDF manual of
+that release has the text: see :ref:`Specification-LifeCycle`.
