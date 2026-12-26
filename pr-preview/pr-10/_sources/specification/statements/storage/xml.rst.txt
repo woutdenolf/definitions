@@ -29,7 +29,8 @@ maintained.
    - A field is an element that a group directly contains and that does not have the XML
      attribute ``name``.
 
-   The element ``NAPIlink`` is not a group or a field: see :ref:`storage-xml.link`.
+   The element ``NAPIlink`` is not a group or a field: see
+   :ref:`storage-xml.item.location`.
 
 .. mapping:: storage-xml.item.name
 
@@ -38,8 +39,10 @@ maintained.
    - The name of a group is the value of its XML attribute ``name``. Without this XML
      attribute, the root group has no name.
    - The name of a field is the XML name of its element.
-   - The name of a link is the value of its XML attribute ``name``. Without this XML
-     attribute, it is the last name in its XML attribute ``target``.
+   - In a location that a ``NAPIlink`` gives, the name of a group or a field is that of
+     the ``NAPIlink``.
+   - The name of a ``NAPIlink`` is the value of its XML attribute ``name``. Without this
+     XML attribute, it is the last name in its XML attribute ``target``.
    - The name of an attribute is the name of its XML attribute.
 
 .. mapping:: storage-xml.attribute
@@ -55,23 +58,30 @@ maintained.
    .. explanation::
 
       ``name``, ``NAPItype`` and ``units`` hold properties: see
-      :ref:`content.item.properties`. ``NX_class`` and ``target`` have no effect on a
-      group or a field.
+      :ref:`content.item.properties`. ``NX_class`` has no effect. The NeXus
+      Specification does not say yet what ``target`` of a group or a field means.
 
-.. mapping:: storage-xml.link
+.. mapping:: storage-xml.item.location
 
-   In an XML file, a link is an element ``NAPIlink`` that a group directly contains.
+   In an XML file, a location of a group or a field is the group that directly contains
+   its element, with its name. An element ``NAPIlink`` in a group gives another location
+   of a group or a field: the group that contains the ``NAPIlink``, with the name of the
+   ``NAPIlink``.
 
-.. mapping:: storage-xml.link.target
+   The XML attribute ``target`` of the ``NAPIlink`` says which group or field this is.
+   It has a ``/`` and a name for each element from the root element to the last one. The
+   root element itself is not in it. Each of these elements directly contains the next
+   one. If more than one series of elements fits, it is the one that is first in the XML
+   file.
 
-   In an XML file, the XML attribute ``target`` of a link says what its target is. It
-   has the names of the groups, fields and links on the path from the root group to the
-   target, with a ``/`` before each name. The root group itself is not in it. If more
-   than one target fits, it is the one that is first in the XML file.
+   The last element is that of the group or field, or is another ``NAPIlink``. In the
+   second case, both give a location of the same group or field. The elements before the
+   last one are not a ``NAPIlink``. A ``NAPIlink`` that does not lead to a group or a
+   field in this way is a missing item.
 
    .. explanation::
 
-      Example: ``/entry/title`` is the item ``title`` in the group ``entry``, which is
+      Example: ``/entry/title`` is the field ``title`` in the group ``entry``, which is
       in the root group.
 
 .. mapping:: storage-xml.group.class

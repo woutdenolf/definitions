@@ -25,11 +25,11 @@ What is an attribute?
    storage-hdf5.attribute storage-hdf4.attribute
    storage-xml.attribute storage-zarr.attribute
 
-What is a link?
+Where is a group or a field?
 
 .. quote-statements::
-   storage-hdf5.link storage-hdf4.link
-   storage-xml.link storage-zarr.link
+   storage-hdf5.item.location storage-hdf4.item.location
+   storage-xml.item.location storage-zarr.item.location
 
 What is the class of a group?
 
@@ -42,5 +42,5 @@ Some things are impossible in a format. Examples:
 - In HDF5 and Zarr, an item that is not the root group always has a name. In HDF5, this
   name cannot be empty. In Zarr, only the name of an attribute can be empty.
 - In XML, each group has a class.
-- In HDF5 and Zarr, two groups, fields or links in one group cannot have the same name.
+- In HDF5 and Zarr, two groups or fields in one group cannot have the same name.
   In HDF4 and XML, they can.

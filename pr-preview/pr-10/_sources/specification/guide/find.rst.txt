@@ -23,8 +23,8 @@ nothing              There is no statement for it. The other chapters and the NX
 ==================== ===================================================================
 
 From the release in which it applies, a decided statement replaces the other texts of
-NeXus about the same thing. If a text in the same release disagrees with it, that text is
-a mistake: open an issue. For an older release, the texts of that release apply.
+NeXus about the same thing. If a text in the same release disagrees with it, that text
+is a mistake: open an issue. For an older release, the texts of that release apply.
 
 To cite a statement in this manual, refer to its ID: ``:ref:`content.group.class```
 gives :ref:`content.group.class`. Elsewhere, use its address in

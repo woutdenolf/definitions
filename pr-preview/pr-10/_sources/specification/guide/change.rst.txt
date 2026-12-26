@@ -63,8 +63,8 @@ statement a new meaning. The `constitution of the NIAC
 <https://www.nexusformat.org/NIAC.html#constitution>`__ says how it decides. Also a new
 rule can make data files invalid. So for each vote:
 
-1. Compare the file ``nxspec.json`` of the last release, in ``legacy_docs``, with the one
-   of your copy. The CI also does this, if there is such a file:
+1. Compare the file ``nxspec.json`` of the last release, in ``legacy_docs``, with the
+   one of your copy. The CI also does this, if there is such a file:
 
    .. code-block:: bash
 

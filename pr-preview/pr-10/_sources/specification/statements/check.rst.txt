@@ -22,10 +22,7 @@ Paths
 
    The kind of an item or a NeXus item is group, field or attribute.
 
-   A link to a group has the kind group, and a link to a field has the kind field. What
-   is said about a group or a field is also for a link of this kind. Its name is the
-   name of the link. Its other properties, and what it contains, are those of the
-   target. A link without a target has no kind.
+   A missing item has no kind.
 
    A NeXus link has the kind of its NeXus target. What is said about a NeXus group, or
    about a NeXus item for fields, is also for a NeXus link of this kind. Its NeXus name
@@ -35,16 +32,8 @@ Paths
 
    .. explanation::
 
-      Example: a rule for a group is also for a link to a group. The path to the target
-      has no effect. In the example, an ``NXsample`` can be in an ``NXentry``, but not
-      in an ``NXdata``.
-
-   .. example::
-
-      entry:NXentry
-        sample:NXsample
-        data:NXdata
-          my_link -> /entry/sample  # undescribed, check.group.described
+      Example: a NeXus link with a NeXus group as its NeXus target has the kind group.
+      So it can match a group.
 
 .. term:: check.item.path
    :words: path, paths
@@ -55,31 +44,33 @@ Paths
    - after a group: an item that the group directly contains, or an attribute of the
      group;
    - after a field: an attribute of the field;
-   - after a link: an item that can come after its target;
    - after an attribute ``default`` for which :ref:`convention.default.last-group` is
      true: all groups in the steps of that rule, in the order of the steps.
 
    A path does not end between these groups. After the last one, it can continue as
    after each group.
 
-   Only the first item of a path counts as the root group, also if a link has the root
-   group as its target.
+   A path goes through one location of each group and field after the root group. On
+   this path, the group or field has the name of this location.
+
+   Only the first item of a path counts as the root group, also if the root group has a
+   location.
 
    A path leads to its last item. What is true for an item is true on one path that
    leads to it, and has no effect on another path to the same item.
 
    .. explanation::
 
-      More than one path can lead to an item, because of links. So the item can be valid
-      on one path, invalid on another path, and ignored on a third path.
+      More than one path leads to an item with more than one location. So it can be
+      valid on one path, invalid on another path, and ignored on a third path.
 
       In the example, two paths lead to the field ``my_value``. On the path
       ``/entry/stuff/raw/my_value`` it is ignored. On the path
-      ``/entry/sample/my_value`` it is judged. The lines below the link show this second
+      ``/entry/sample/my_value`` it is judged. The lines below ``sample`` show this
       path: they are not other items in the file.
 
-      Links can form a circle. Then the number of paths has no limit, but the number of
-      different results has one.
+      A group can have a location in itself. Then the number of paths has no limit, but
+      the number of different results has one.
 
    .. example::
       :highlight: 3, 6
@@ -126,7 +117,7 @@ Paths
 
    .. explanation::
 
-      The parent can be a link. Its class is that of its target. Only on a default path
+      Only on a default path
       does an attribute come before another item. In the path ``/entry/@default/data``,
       the parent of ``data`` is ``entry``.
 
@@ -236,11 +227,11 @@ Which NeXus items can describe an item
    A NeXus item does not match these items:
 
    - an item without a name;
-   - an item without a kind;
+   - a missing item;
    - a group without a class.
 
-   It makes no difference if the item is a link. So a NeXus link can match a field that
-   is not a link, and a NeXus group can match a link to a group.
+   It makes no difference how many locations the item has. So a NeXus link can also
+   match a field with only one location.
 
    The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have
    no effect on this.
@@ -352,7 +343,7 @@ Which NeXus items can describe an item
 
    .. explanation::
 
-      The application definition also adds candidates on the path of a link, and on a
+      The application definition also adds candidates in a second location, and on a
       default path. In the example, only the application definition :ref:`NXtomo`
       describes ``y_translation``, so the field is described in ``entry`` but not in
       ``raw``.
@@ -420,7 +411,7 @@ Coverage
    - it is an extra group, and C ignores extra groups;
    - it is an extra field, and C ignores extra fields;
    - it is an extra attribute, and C ignores extra attributes;
-   - it is a link without a target, and C ignores extra groups and extra fields.
+   - it is a missing item, and C ignores extra groups and extra fields.
 
    .. example::
       :highlight: 3, 7, 8, 10
@@ -552,8 +543,7 @@ Rules
 
       - a group with the class of an application definition, such as :ref:`NXmx`;
       - a group with a class that is not in the applicable release, such as a typing
-        error or a class of your own;
-      - a link to such a group.
+        error or a class of your own.
 
       All items in these groups are ignored, except on a default path: see
       :ref:`check.coverage.ignored`.
@@ -585,8 +575,7 @@ Rules
       :ref:`check.position.candidate`. The last group of a default path is always
       described.
 
-      This rule is also for a link to a group: NeXus must describe the group in the
-      place of the link.
+      A group with more than one location must be described in each of them.
 
       The documentation of :ref:`NXroot` says that NeXus tools do not validate extra
       groups in the root group. This rule makes such a group invalid if its class is a
@@ -605,6 +594,18 @@ Rules
         data:NXdata
           sample:NXsample  # undescribed, check.group.described
 
+   .. explanation::
+
+      In the next example, one group has two locations. NeXus describes an ``NXsample``
+      in an ``NXentry``, but not in an ``NXdata``.
+
+   .. example::
+
+      entry:NXentry
+        sample:NXsample
+        data:NXdata
+          my_sample -> /entry/sample  # undescribed, check.group.described
+
 .. rule:: check.field.described
 
    A field SHOULD be described.
@@ -615,8 +616,7 @@ Rules
       name. This NeXus item must be one of the candidates: see
       :ref:`check.position.candidate`.
 
-      This rule is also for a link to a field: NeXus must describe the field in the
-      place of the link.
+      A field with more than one location should be described in each of them.
 
    .. example::
       :highlight: 3

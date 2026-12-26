@@ -57,8 +57,8 @@ What one NeXus class says, and the conventions that NeXus classes share.
 
    The attribute ``default`` of a group MUST lead to a group with the class
    :ref:`NXdata` or :ref:`NXentry`, in one or more steps. In each step, the value of
-   ``default`` is not an array. It is the name of a group, or of a link to a group, that
-   the group with this attribute directly contains. Then:
+   ``default`` is not an array. It is the name that a group has in the group with this
+   attribute. Then:
 
    - If the group with this name has one of these classes, the steps stop.
    - If not, the next step uses the attribute ``default`` of that group.
@@ -70,7 +70,7 @@ What one NeXus class says, and the conventions that NeXus classes share.
       to the data. If not, the data to plot is in any ``NXdata`` in it: see
       :ref:`Data Rules <Find-Plottable-Data-v3>`.
 
-      The steps can go through ignored groups and through links to groups. If this
+      The steps can go through ignored groups. If this
       ``default`` is not ignored, the last group is judged too, also in an ignored
       group: see :ref:`check.item.default-path`.
 

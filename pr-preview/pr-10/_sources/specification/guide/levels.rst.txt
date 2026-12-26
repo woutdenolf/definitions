@@ -43,9 +43,9 @@ group with the name ``notes``:
 To avoid confusion, the statements use different words for the parts of a data file and
 for what NeXus says about them:
 
-- An "item" is a part of a data file: a group, a field, an attribute or a link. A "NeXus
-  item" is a part of a NeXus class, and describes items. So a "NeXus group" describes
-  groups. A "NeXus link" says that a file can have a link there, for example to a field.
+- An "item" is a part of a data file: a group, a field, an attribute or a missing item.
+  A "NeXus item" is a part of a NeXus class, and describes items. So a "NeXus group"
+  describes groups.
 - A "class" is a text in a data file, such as ``NXdetector``, that says what one group
   contains. A "NeXus class" is what NeXus says about the groups with this class.
 

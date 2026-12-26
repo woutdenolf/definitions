@@ -80,9 +80,10 @@ See the area :doc:`model <model>` for what each part means.
    - its type is equal to the step;
    - its NeXus name, a ``:`` and its type are together equal to the step.
 
-   The NeXus definition in the same NXDL file directly contains the NeXus item of the
-   first step. The NeXus item of each step directly contains that of the next step. The
-   NeXus item of the last step is the NeXus target.
+   A step never leads to a NeXus link. The NeXus definition in the same NXDL file
+   directly contains the NeXus item of the first step. The NeXus item of each step
+   directly contains that of the next step. The NeXus item of the last step is the NeXus
+   target.
 
    If more than one series of NeXus items fits, the NeXus target is the one that is
    first in the NXDL file. If none fits, the NeXus link has no NeXus target.

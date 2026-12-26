@@ -97,11 +97,12 @@ Write for the whole of NeXus
 
 A new meaning of a decided statement can make data files invalid, and it changes the
 statements that use it. To add a statement is much easier. So write a statement that
-stays correct when others are added. Later, there can also be statements about links,
-required items, data types, units, shapes, plots, positions and other file formats.
-Before the NIAC decides, check that the statement stays correct with these statements:
+stays correct when others are added. Later, there can also be statements about copies of
+data, required items, data types, units, shapes, plots, positions and other file
+formats. Before the NIAC decides, check that the statement stays correct with these
+statements:
 
-- *Other items*: is the answer the same for groups, fields, attributes and links?
+- *Other items*: is the answer the same for groups, fields and attributes?
   Then write one statement with the subject ``item``. If the answer differs, or can
   differ later, write one statement for each of them.
 - *Lists*: do not write one statement with a list of cases that differ. Write one

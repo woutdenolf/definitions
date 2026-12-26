@@ -35,32 +35,46 @@ Terms
    An attribute is a part of a data file that is attached to one group or one field. It
    has a value, and it has no attributes itself.
 
-.. term:: content.link
-   :related-votes:
-      2020, types of links
-      <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
-   :words: link, links
-
-   A link is a part of a data file that a group directly contains. It points to a group
-   or a field, which can be missing.
-
-.. term:: content.link.target
-   :words: target, targets
-
-   The target of a link is the group or the field to which the link points. It can be in
-   another data file. If the link points to another link, its target is the target of
-   that other link.
-
-   A link has no target in these cases:
-
-   - What it points to does not exist, or is in a data file that does not exist.
-   - It points only to other links, in a circle.
-
 .. term:: content.item.name
    :words: name, names
 
-   A name is a text that is meant to identify a group, a field, an attribute or a link
-   in a data file. The text can be empty.
+   A name is a text that is meant to identify a group, a field or an attribute in a data
+   file. The text can be empty.
+
+.. term:: content.item.location
+   :related-votes:
+      2020, types of links
+      <https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766>
+   :words: location, locations
+
+   A location of a group or a field is a group that directly contains it, together with
+   the name that it has there. A group or a field can have more than one location, also
+   in another data file. It is the same group or field in each location: only its name
+   can differ.
+
+   .. explanation::
+
+      Example: a field with the data of a detector can have a second location in a group
+      :ref:`NXdata`, to plot it. It is still one field. HDF5 can store this with an HDF5
+      link: see :ref:`storage-hdf5.item.location`.
+
+      A copy of a field is another field. The NeXus Specification does not say yet how a
+      data file can say that two fields have the same data.
+
+.. term:: content.item.missing
+   :words: missing item, missing items
+
+   A missing item is a name in a group for which both of these are true:
+
+   - the data file says that a group or a field with this name is there;
+   - this group or field does not exist.
+
+   The group directly contains the missing item. A missing item has a name, but nothing
+   else.
+
+   .. explanation::
+
+      Example: an HDF5 external link to a file that somebody deleted.
 
 .. term:: content.item.value
    :words: value, values
@@ -104,7 +118,8 @@ Terms
    - the root group;
    - the properties of the root group;
    - all items below the root group;
-   - the properties of these items.
+   - the properties of these items;
+   - the locations of these groups and fields.
 
    .. explanation::
 
@@ -114,17 +129,17 @@ Terms
 .. term:: content.item
    :words: item, items
 
-   An item is a group, a field, an attribute or a link in a data file.
+   An item is a group, a field, an attribute or a missing item in a data file.
 
 .. term:: content.item.properties
    :words: property, properties
 
    The properties of an item are:
 
-   - for a group: its name and its class;
-   - for a field: its name, data type, shape, value and units;
+   - for a group: its name in each location, and its class;
+   - for a field: its name in each location, and its data type, shape, value and units;
    - for an attribute: its name, data type, shape and value;
-   - for a link: its name and its target.
+   - for a missing item: its name.
 
    A property is not an attribute, also if a file format stores it in an attribute of
    that format.
@@ -139,7 +154,8 @@ Terms
 .. term:: content.root
    :words: root group
 
-   The root group is the one group that is not in another group.
+   The root group is the group with which a data file starts. It is the only group that
+   can be without a location.
 
 .. term:: content.item.below
    :words: below
@@ -151,22 +167,22 @@ Terms
    - the item is an attribute of a field that the group directly contains;
    - the item is below another group that the group directly contains.
 
-   A link does not put the items in its target below the group that contains the link.
-
    .. explanation::
 
-      In the example, the highlighted items are below the group ``instrument``. The link
-      ``my_link`` is below it, but the field ``x`` in its target is not.
+      In the example, the highlighted items are below the group ``instrument``. The
+      group ``data`` has a second location there, with the name ``my_data``. So its
+      field ``x`` is also below ``instrument``.
 
    .. example::
-      :highlight: 3, 4, 5, 6
+      :highlight: 3, 4, 5, 6, 7
 
       entry:NXentry
         instrument:NXinstrument
           detector:NXdetector
             data = [1, 2]
               @long_name = "Detector counts"
-          my_link -> /entry/data
+          my_data -> /entry/data
+            x = [1, 2]
         data:NXdata
           x = [1, 2]
 
@@ -193,9 +209,6 @@ Groups
 
       All items in a group without a class are ignored, except on a default path: see
       :ref:`check.coverage.ignored`.
-
-      This rule is also for a link to a group: the class of the link is the class of its
-      target.
 
    .. example::
       :highlight: 2
@@ -331,22 +344,22 @@ Names of items
             data = [1, 2]
               @NX_class = "SDS"  # undescribed, content.attribute.reserved-prefix, check.attribute.described
 
-Links
-#####
+Missing items
+#############
 
-.. rule:: content.link.target-presence
+.. rule:: content.item.existence
 
-   A link MUST have a target.
+   An item MUST exist.
 
    .. explanation::
 
-      The target must thus exist, also if it is in another file. The result is for the
-      data file as it is now. So it can change if somebody copies the data file without
-      the other file.
+      A missing item breaks this rule, also if the group or field should be in another
+      file. The result is for the data file as it is now. So it can change if somebody
+      copies the data file without the other file.
 
-      A link without a target has no kind: see :ref:`check.item.kind`. A group
-      that ignores extra fields but not extra groups, such as an :ref:`NXdata`, does not
-      ignore it. A group that ignores both, such as an :ref:`NXtransformations`, does.
+      A missing item has no kind: see :ref:`check.item.kind`. A group that ignores extra
+      fields but not extra groups, such as an :ref:`NXdata`, does not ignore it. A group
+      that ignores both, such as an :ref:`NXtransformations`, does.
 
    .. example::
       :highlight: 3
@@ -358,9 +371,9 @@ Links
    .. example::
 
       entry:NXentry
-        my_sample -> /entry/sample  # undescribed, content.link.target-presence
+        my_sample -> /entry/sample  # undescribed, content.item.existence
         data:NXdata
-          x -> /entry/x  # undescribed, content.link.target-presence
+          x -> /entry/x  # undescribed, content.item.existence
 
 The root group
 ##############

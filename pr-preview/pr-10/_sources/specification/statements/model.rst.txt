@@ -26,13 +26,19 @@ file writes it.
 .. term:: model.item
    :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links, NeXus target
 
-   A NeXus item is for only one of these: groups, fields, attributes or links. A NeXus
-   definition contains it, directly or in another NeXus item. The NeXus items for groups
-   and those for links have their own word:
+   A NeXus item is for only one of these: groups, fields or attributes. A NeXus
+   definition contains it, directly or in another NeXus item. Two sorts of NeXus items
+   have their own word:
 
    - A NeXus group is a NeXus item for groups.
-   - A NeXus link is a NeXus item for links. It points to a NeXus target, which is the
-     NeXus item for the targets of these links. The NeXus target can be missing.
+   - A NeXus link is a NeXus item that points to another NeXus item for groups or
+     fields, which is its NeXus target. The NeXus target can be missing.
+
+   .. explanation::
+
+      A NeXus link says that an item has the same data as the item that its NeXus target
+      describes. The NeXus Specification does not say yet what this requires of a data
+      file. It only says which items match a NeXus link: see :ref:`check.item.match`.
 
 .. term:: model.name
    :words: NeXus name, NeXus names
@@ -158,7 +164,7 @@ file writes it.
    For the NeXus class that E defines, a NeXus item in D and a NeXus item in E are one
    NeXus item if both of these are true:
 
-   - They are in the same place, which means one of these:
+   - One of these is true:
 
      - D and E directly contain them.
      - The two NeXus items that directly contain them are one NeXus item.
@@ -169,7 +175,7 @@ file writes it.
      - two NeXus groups with the same type and without a NeXus name;
      - two NeXus items for fields, with the same NeXus name;
      - two NeXus items for attributes, with the same NeXus name;
-     - two NeXus items for links, with the same NeXus name.
+     - two NeXus links with the same NeXus name.
 
    What belongs to each of the two belongs to this one NeXus item. If D and E say
    different things about it, only what E says counts. This has no effect on the NeXus

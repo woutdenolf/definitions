@@ -46,15 +46,13 @@ Area: ``storage-zarr`` (how Zarr holds the content)
       ``NX_class`` holds the class of the group, and ``units`` the units of the field. A
       class and units are properties: see :ref:`content.item.properties`.
 
-      ``target`` has no effect. A copy of an HDF5 file can have it.
+      The NeXus Specification does not say yet what ``target`` means.
 
-.. mapping:: storage-zarr.link
+.. mapping:: storage-zarr.item.location
 
-   A Zarr hierarchy has no links.
-
-   .. explanation::
-
-      The Zarr formats have no links, and NeXus has no other way to store one.
+   In a Zarr hierarchy, each group and field that is not the root group has one
+   location: the group that directly contains it, with its name. There are no missing
+   items.
 
 .. mapping:: storage-zarr.group.class
    :related-votes:

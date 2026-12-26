@@ -9,12 +9,12 @@ A statement can have examples. They are in the box of the statement: see
 data file as text. In the box of a rule, the title says if the example follows this rule
 or breaks it.
 
-Each line is one item on one path. The items in a group, and the attributes of a group or field, are
-on the next lines, with more spaces at the start. The syntax is:
+Each line is one item on one path. The items in a group, and the attributes of a group
+or field, are on the next lines, with more spaces at the start. The syntax is:
 
-====================== =====================================================
+====================== ==========================================================
 Line                   Meaning
-====================== =====================================================
+====================== ==========================================================
 ``entry:NXentry``      a group with a class
 ``notes``              a group without a class
 ``:NXdata``            a group without a name
@@ -25,16 +25,18 @@ Line                   Meaning
 ``@"" = 5``            an attribute with an empty name
 ``x = [1, 2]``         a field
 ``@default = "data"``  an attribute of the group or field that contains it
-``x -> /entry/y``      a link to a group or a field
+``x -> /entry/y``      another location of the group or field ``/entry/y``
 ``/:NXroot``           the root group. This line is optional
 ``@NX_class = 5``      the class as the file stores it, to show a wrong value
-====================== =====================================================
+====================== ==========================================================
 
-Below a link or an attribute ``default``, lines with more spaces at the start show where
-it leads: what is in the target of the link, or the last group of ``default``. They are
-not other items in the file, but they have their own result, because this is another path
-to the same item: see :ref:`Specification-Path`. If an example does not have these lines,
-no item on these paths breaks a rule.
+If ``/entry/y`` does not exist, ``x -> /entry/y`` is a missing item.
+
+Below another location or an attribute ``default``, lines with more spaces at the start
+show what is in this group, or the last group of ``default``. They are not other items
+in the file, but they have their own result, because this is another path to the same
+item: see :ref:`Specification-Path`. If an example does not have these lines, no item on
+these paths breaks a rule.
 
 The text after ``#`` is not in the file. It is the expected result for the item on that
 line: first its coverage, which is described, undescribed or ignored, and then the IDs
@@ -59,4 +61,5 @@ green, a check mark         valid
 =========================== =========================
 
 If the title names a file format, the example is only for that format. All examples are
-in ``nxspec.json`` (see :doc:`../statements`), so that a validator can use them as tests.
+in ``nxspec.json`` (see :doc:`../statements`), so that a validator can use them as
+tests.

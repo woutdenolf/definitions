@@ -80,15 +80,15 @@ Subject             The statement is about                      In the areas
 :label:`group`      groups                                      all, except ``convention``
 :label:`field`      fields                                      all, except ``convention``
 :label:`attribute`  attributes                                  all, except ``convention``
-:label:`link`       links                                       all, except ``convention``
+:label:`link`       NeXus links                                 ``nxdl``
 :label:`coverage`   the coverage of an item                     ``check``
 :label:`position`   the NeXus items that can describe an item   ``check``
 :label:`validity`   the validity of an item or a file           ``check``
 =================== =========================================== ===================================
 
 In ``content``, ``check`` and the areas of the file formats, the subjects ``file`` to
-``link`` are a data file or a part of it. In ``convention``, the subject is a NeXus class
-in lower case, such as ``nxdata``, or a shared convention, such as ``default``. In
+``attribute`` are a data file or a part of it. In ``convention``, the subject is a NeXus
+class in lower case, such as ``nxdata``, or a shared convention, such as ``default``. In
 ``model`` and ``nxdl``, it is in a NeXus class: ``group`` is a NeXus group.
 
 Aspects
@@ -107,9 +107,9 @@ Aspect                 The statement is about
 :label:`.described`    when an item is described, or if it must or should be
 :label:`.file`         a file as a whole
 :label:`.ignore`       what a base class can ignore
+:label:`.location`     the locations of a group or a field
 :label:`.name`         the name
 :label:`.name-pattern` the characters in a name
-:label:`.target`       the target of a link
 :label:`.type`         the type of a NeXus group, or the data type of a field
 :label:`.units`        the units of a field
 ====================== =================================================================
