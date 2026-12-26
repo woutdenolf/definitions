@@ -40,8 +40,8 @@ Key words
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of `BCP 14
 <https://www.rfc-editor.org/info/bcp14>`__, when they are in capitals. In short:
 
-- :label:`MUST`: it is required, without exceptions.
-- :label:`MUST NOT`: it is forbidden, without exceptions.
+- :label:`MUST`: it is required.
+- :label:`MUST NOT`: it is forbidden.
 - :label:`SHOULD`: it is recommended. There can be good reasons not to do it.
 - :label:`SHOULD NOT`: it is not recommended. There can be good reasons to do it.
 - :label:`MAY`: it is allowed. A file cannot break a rule with MAY.
@@ -50,7 +50,7 @@ What must follow the rules
 ##########################
 
 - *Data files*: the files with data that you check against NeXus, in any file format,
-  such as HDF5 or Zarr.
+  such as HDF5 or Zarr. These rules are only for items that are not ignored.
 - *NeXus itself*, such as the NeXus names of NeXus classes: these are the rules in the
   area ``model``. A data file cannot break them.
 
@@ -62,6 +62,7 @@ The box of a statement
 
 Each statement is in a box. The labels at the top say if it is a rule, a term or a
 mapping, and its status. If it is a term, the words that it defines are after "Defines".
+If data files must follow it, the items that it is for are after "For".
 The text under the labels is the statement. Only this text is normative, if the NIAC
 approved it. Open "Details" in the box to see:
 

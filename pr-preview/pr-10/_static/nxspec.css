@@ -120,7 +120,7 @@ pre.nx-example {
     background-color: #c8e8cd;
 }
 
-/* The same width for all tables of statements or words, also if their text is short */
+/* The same width for all tables in the chapter, also if their text is short */
 table.nx-table {
     width: 100%;
 }

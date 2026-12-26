@@ -74,6 +74,7 @@ Subject             The statement is about                      In the areas
 :label:`file`       the whole file                              all, except ``model`` and
                                                                 ``convention``
 :label:`root`       the root group                              ``content``, ``storage``
+:label:`name`       a NeXus name                                ``model``
 :label:`class`      a whole NeXus class                         ``model``, ``nxdl``
 :label:`item`       more than one kind of item                  all, except ``convention``
 :label:`group`      groups                                      all, except ``convention``
@@ -94,8 +95,8 @@ Aspects
 #######
 
 More than one statement can have the same aspect, for different subjects or areas.
-The aspect ``class`` is the class of a group, but the subject ``class`` is a NeXus
-class. These are the aspects that more than one statement has:
+The aspects ``class`` and ``name`` are the class of a group and the name of an item, but
+the subjects ``class`` and ``name`` are a NeXus class and a NeXus name. These are the aspects that more than one statement has:
 
 ====================== =================================================================
 Aspect                 The statement is about
@@ -106,8 +107,6 @@ Aspect                 The statement is about
 :label:`.file`         a file as a whole
 :label:`.ignore`       what a base class can ignore
 :label:`.name`         the name
-:label:`.name-length`  the length of a name
-:label:`.name-pattern` the characters in a name
 :label:`.properties`   the properties, and how a file stores them
 :label:`.target`       the target of a link
 :label:`.units`        the units of a field

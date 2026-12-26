@@ -38,6 +38,8 @@ maintained.
    - The name of a group is the value of its XML attribute ``name``. Without this XML
      attribute, the root group has no name.
    - The name of a field is the XML name of its element.
+   - The name of a link is the value of its XML attribute ``name``. Without this XML
+     attribute, it is the name of the target.
 
 .. mapping:: storage-xml.group.class
 
@@ -46,8 +48,6 @@ maintained.
 .. mapping:: storage-xml.link.target
 
    In an XML file, the XML attribute ``target`` holds the path of the target of a link.
-   The name of a link is the value of its XML attribute ``name``. Without this XML
-   attribute, it is the name of the target.
 
    .. explanation::
 

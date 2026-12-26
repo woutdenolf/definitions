@@ -239,7 +239,7 @@
         }
       ],
       "format": null,
-      "line": 244,
+      "line": 247,
       "statement": "check.item.match"
     },
     {
@@ -279,7 +279,7 @@
         }
       ],
       "format": null,
-      "line": 289,
+      "line": 292,
       "statement": "check.position.candidate"
     },
     {
@@ -343,7 +343,7 @@
         }
       ],
       "format": null,
-      "line": 306,
+      "line": 309,
       "statement": "check.position.candidate"
     },
     {
@@ -395,7 +395,7 @@
         }
       ],
       "format": null,
-      "line": 326,
+      "line": 329,
       "statement": "check.position.candidate"
     },
     {
@@ -445,7 +445,7 @@
         }
       ],
       "format": null,
-      "line": 341,
+      "line": 344,
       "statement": "check.position.candidate"
     },
     {
@@ -517,7 +517,7 @@
         }
       ],
       "format": null,
-      "line": 393,
+      "line": 396,
       "statement": "check.coverage.ignored"
     },
     {
@@ -537,7 +537,7 @@
         }
       ],
       "format": null,
-      "line": 517,
+      "line": 532,
       "statement": "check.group.base-class"
     },
     {
@@ -559,7 +559,7 @@
         }
       ],
       "format": null,
-      "line": 523,
+      "line": 538,
       "statement": "check.group.base-class"
     },
     {
@@ -585,7 +585,7 @@
         }
       ],
       "format": null,
-      "line": 541,
+      "line": 563,
       "statement": "check.group.described"
     },
     {
@@ -613,7 +613,7 @@
         }
       ],
       "format": null,
-      "line": 548,
+      "line": 570,
       "statement": "check.group.described"
     },
     {
@@ -639,7 +639,7 @@
         }
       ],
       "format": null,
-      "line": 558,
+      "line": 589,
       "statement": "check.field.described"
     },
     {
@@ -667,7 +667,7 @@
         }
       ],
       "format": null,
-      "line": 565,
+      "line": 596,
       "statement": "check.field.described"
     },
     {
@@ -693,7 +693,7 @@
         }
       ],
       "format": null,
-      "line": 575,
+      "line": 613,
       "statement": "check.attribute.described"
     },
     {
@@ -715,7 +715,7 @@
         }
       ],
       "format": null,
-      "line": 582,
+      "line": 620,
       "statement": "check.attribute.described"
     },
     {
@@ -803,7 +803,7 @@
         }
       ],
       "format": null,
-      "line": 190,
+      "line": 198,
       "statement": "content.group.class-presence"
     },
     {
@@ -837,7 +837,7 @@
         }
       ],
       "format": null,
-      "line": 198,
+      "line": 206,
       "statement": "content.group.class-presence"
     },
     {
@@ -869,7 +869,7 @@
         }
       ],
       "format": null,
-      "line": 218,
+      "line": 226,
       "statement": "content.item.name-presence"
     },
     {
@@ -915,7 +915,7 @@
         }
       ],
       "format": null,
-      "line": 226,
+      "line": 234,
       "statement": "content.item.name-presence"
     },
     {
@@ -947,7 +947,7 @@
         }
       ],
       "format": null,
-      "line": 248,
+      "line": 256,
       "statement": "content.item.name-pattern"
     },
     {
@@ -985,7 +985,7 @@
         }
       ],
       "format": null,
-      "line": 256,
+      "line": 264,
       "statement": "content.item.name-pattern"
     },
     {
@@ -1024,7 +1024,7 @@
         }
       ],
       "format": null,
-      "line": 263,
+      "line": 271,
       "statement": "content.item.name-pattern"
     },
     {
@@ -1038,7 +1038,7 @@
         }
       ],
       "format": null,
-      "line": 282,
+      "line": 290,
       "statement": "content.item.name-length"
     },
     {
@@ -1054,7 +1054,7 @@
         }
       ],
       "format": null,
-      "line": 287,
+      "line": 295,
       "statement": "content.item.name-length"
     },
     {
@@ -1092,7 +1092,7 @@
         }
       ],
       "format": null,
-      "line": 307,
+      "line": 315,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -1133,7 +1133,7 @@
         }
       ],
       "format": null,
-      "line": 316,
+      "line": 324,
       "statement": "content.attribute.reserved-prefix"
     },
     {
@@ -1159,7 +1159,7 @@
         }
       ],
       "format": null,
-      "line": 343,
+      "line": 351,
       "statement": "content.link.existing-target"
     },
     {
@@ -1195,7 +1195,7 @@
         }
       ],
       "format": null,
-      "line": 350,
+      "line": 358,
       "statement": "content.link.existing-target"
     },
     {
@@ -1215,7 +1215,7 @@
         }
       ],
       "format": null,
-      "line": 371,
+      "line": 379,
       "statement": "content.root.class"
     },
     {
@@ -1237,7 +1237,7 @@
         }
       ],
       "format": null,
-      "line": 377,
+      "line": 385,
       "statement": "content.root.class"
     },
     {
@@ -1263,7 +1263,7 @@
         }
       ],
       "format": null,
-      "line": 30,
+      "line": 32,
       "statement": "convention.definition.application"
     },
     {
@@ -1293,7 +1293,7 @@
         }
       ],
       "format": null,
-      "line": 37,
+      "line": 39,
       "statement": "convention.definition.application"
     },
     {
@@ -1323,7 +1323,7 @@
         }
       ],
       "format": null,
-      "line": 43,
+      "line": 45,
       "statement": "convention.definition.application"
     },
     {
@@ -1379,7 +1379,7 @@
         }
       ],
       "format": null,
-      "line": 80,
+      "line": 82,
       "statement": "convention.default.last-group"
     },
     {
@@ -1411,7 +1411,7 @@
         }
       ],
       "format": null,
-      "line": 92,
+      "line": 94,
       "statement": "convention.default.last-group"
     },
     {
@@ -1439,7 +1439,7 @@
         }
       ],
       "format": null,
-      "line": 100,
+      "line": 102,
       "statement": "convention.default.last-group"
     },
     {
@@ -1467,7 +1467,7 @@
         }
       ],
       "format": null,
-      "line": 106,
+      "line": 108,
       "statement": "convention.default.last-group"
     },
     {
@@ -1523,7 +1523,7 @@
         }
       ],
       "format": null,
-      "line": 221,
+      "line": 222,
       "statement": "model.class.ignore"
     },
     {
@@ -1555,7 +1555,7 @@
         }
       ],
       "format": null,
-      "line": 233,
+      "line": 234,
       "statement": "model.class.ignore"
     },
     {
@@ -1925,7 +1925,7 @@
         "content.group.class",
         "content.root",
         "model.class",
-        "model.item.name"
+        "model.name"
       ],
       "words": "comparison class"
     },
@@ -2036,27 +2036,17 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "related-votes": [
-        {
-          "text": "2010, NXsubentry",
-          "url": "https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules"
-        }
-      ],
-      "statement": "The entry group of an item on a path is the last group before it on this path for which both of these are true:  - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.  The application definition of the entry is the application definition for which both of these are true:  - it is in the applicable release; - the value of the field ``definition`` of the entry group is not an array, and is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
+      "statement": "The application definition of the entry is the application definition for which both of these are true:  - it is in the applicable release; - the value of the field ``definition`` of the entry group is not an array, and is equal to its NeXus name.  There is no application definition of the entry in these cases:  - there is no entry group; - the field ``definition`` is missing; - there is no application definition for which both conditions above are true.",
       "status": "proposed",
       "uses": [
         "check.file.release",
-        "check.item.path",
+        "check.position.entry",
         "content.field",
-        "content.group",
-        "content.group.class",
-        "content.item",
         "content.item.value",
-        "content.root",
         "model.class.application",
-        "model.item.name"
+        "model.name"
       ],
-      "words": "application definition of the entry, entry group"
+      "words": "application definition of the entry"
     },
     "check.position.candidate": {
       "docname": "specification/statements/check",
@@ -2101,9 +2091,30 @@
         "content.root",
         "model.class.inheritance",
         "model.item",
-        "model.item.name"
+        "model.name"
       ],
       "words": "corresponds to, correspond to"
+    },
+    "check.position.entry": {
+      "docname": "specification/statements/check",
+      "encoded-by": [],
+      "kind": "term",
+      "related-votes": [
+        {
+          "text": "2010, NXsubentry",
+          "url": "https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules"
+        }
+      ],
+      "statement": "The entry group of an item on a path is the last group before it on this path for which both of these are true:  - the group is not the root group; - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.",
+      "status": "proposed",
+      "uses": [
+        "check.item.path",
+        "content.group",
+        "content.group.class",
+        "content.item",
+        "content.root"
+      ],
+      "words": "entry group"
     },
     "check.validity": {
       "docname": "specification/statements/check",
@@ -2621,7 +2632,7 @@
         "content.item.value",
         "content.root",
         "model.class.application",
-        "model.item.name"
+        "model.name"
       ]
     },
     "model.class": {
@@ -2638,7 +2649,7 @@
       "status": "proposed",
       "uses": [
         "content.group",
-        "model.item.name"
+        "model.name"
       ],
       "words": "NeXus class, NeXus classes, NeXus definition, NeXus definitions, category, extend, extends"
     },
@@ -2679,7 +2690,7 @@
         "content.group",
         "content.group.class",
         "model.class",
-        "model.item.name"
+        "model.name"
       ],
       "words": "base class, base classes"
     },
@@ -2693,7 +2704,7 @@
           "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
         }
       ],
-      "statement": "A base class can say these things about a group with this class:  - It ignores declared items. - It ignores extra groups. - It ignores extra fields. - It ignores extra attributes.  An item is declared if a candidate matches it. If not, it is extra.  A base class that says all of these contains no NeXus items. It can extend a NeXus definition that contains NeXus items.  If a NeXus definition extends a base class, it does not inherit what this base class ignores.",
+      "statement": "A base class can say these things about a group with this class:  - It ignores declared items. - It ignores extra groups. - It ignores extra fields. - It ignores extra attributes.  An item is declared if a candidate matches it. If not, it is extra.  If a NeXus definition extends a base class, it does not inherit what this base class ignores.",
       "status": "proposed",
       "uses": [
         "check.item.match",
@@ -2702,10 +2713,24 @@
         "content.group.class",
         "content.item",
         "model.class",
-        "model.class.base",
-        "model.item"
+        "model.class.base"
       ],
       "words": "ignores declared items, ignores extra groups, ignores extra fields, ignores extra attributes"
+    },
+    "model.class.ignore-all": {
+      "docname": "specification/statements/model",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "A base class that ignores declared items, extra groups, extra fields and extra attributes MUST NOT contain NeXus items.",
+      "status": "proposed",
+      "uses": [
+        "content.attribute",
+        "content.field",
+        "content.group",
+        "model.class.base",
+        "model.class.ignore",
+        "model.item"
+      ]
     },
     "model.class.inheritance": {
       "docname": "specification/statements/model",
@@ -2727,7 +2752,7 @@
         "content.link",
         "model.class",
         "model.item",
-        "model.item.name"
+        "model.name"
       ],
       "words": "belongs to, belong to"
     },
@@ -2748,11 +2773,11 @@
           "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223"
         }
       ],
-      "statement": "The NeXus name of a NeXus definition MUST start with ``NX``.",
+      "statement": "The NeXus name of a NeXus definition MUST start with ``NX``, followed by at least one other character.",
       "status": "proposed",
       "uses": [
         "model.class",
-        "model.item.name"
+        "model.name"
       ]
     },
     "model.item": {
@@ -2768,7 +2793,7 @@
         "content.link",
         "content.link.target",
         "model.class",
-        "model.item.name"
+        "model.name"
       ],
       "words": "NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links, type, NeXus target"
     },
@@ -2791,7 +2816,7 @@
       ],
       "words": "allows the name, pattern"
     },
-    "model.item.name": {
+    "model.name": {
       "docname": "specification/statements/model",
       "encoded-by": [],
       "kind": "term",
@@ -2800,21 +2825,19 @@
       "uses": [],
       "words": "NeXus name, NeXus names"
     },
-    "model.item.name-length": {
+    "model.name.length": {
       "docname": "specification/statements/model",
       "encoded-by": [
         "nxdl.xsd#validItemName"
       ],
       "kind": "rule",
-      "statement": "These NeXus names MUST have at most 63 characters:  - the NeXus name of a NeXus definition; - the NeXus name of a NeXus item that has one.",
+      "statement": "A NeXus name MUST have at most 63 characters.",
       "status": "proposed",
       "uses": [
-        "model.class",
-        "model.item",
-        "model.item.name"
+        "model.name"
       ]
     },
-    "model.item.name-pattern": {
+    "model.name.pattern": {
       "docname": "specification/statements/model",
       "encoded-by": [
         "nxdl.xsd#validItemName"
@@ -2826,13 +2849,10 @@
           "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
         }
       ],
-      "statement": "These NeXus names MUST fit the regular expression in :ref:`content.item.name-pattern`:  - the NeXus name of a NeXus definition; - the NeXus name of a NeXus item that has one.",
+      "statement": "A NeXus name MUST fit the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
       "status": "proposed",
       "uses": [
-        "content.item.name-pattern",
-        "model.class",
-        "model.item",
-        "model.item.name"
+        "model.name"
       ]
     },
     "nxdl.class.file": {
@@ -2843,7 +2863,7 @@
       "status": "proposed",
       "uses": [
         "model.class",
-        "model.item.name",
+        "model.name",
         "nxdl.file"
       ]
     },
@@ -2886,7 +2906,7 @@
       "uses": [
         "model.class",
         "model.item",
-        "model.item.name"
+        "model.name"
       ]
     },
     "nxdl.item": {
@@ -2897,7 +2917,7 @@
       "status": "proposed",
       "uses": [
         "model.item",
-        "model.item.name",
+        "model.name",
         "nxdl.file",
         "nxdl.group.choice"
       ]
@@ -2921,7 +2941,7 @@
         "content.item.name",
         "model.item",
         "model.item.allowed-names",
-        "model.item.name"
+        "model.name"
       ]
     },
     "storage-hdf4.field.units": {
@@ -2990,14 +3010,16 @@
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an HDF4 file:  - The root group has no name. - The name of another group is the name of its vgroup. A vgroup without a name has an empty name. - The name of a field is the name of its SDS.",
+      "statement": "In an HDF4 file:  - The root group has no name. - The name of another group is the name of its vgroup. A vgroup without a name has an empty name. - The name of a field is the name of its SDS. - The name of a link is the name of its vgroup or SDS, in the first two cases of :ref:`storage-hdf4.link.target`.",
       "status": "proposed",
       "uses": [
         "content.field",
         "content.group",
         "content.item.name",
+        "content.link",
         "content.root",
-        "storage-hdf4.file"
+        "storage-hdf4.file",
+        "storage-hdf4.link.target"
       ]
     },
     "storage-hdf4.item.properties": {
@@ -3020,12 +3042,11 @@
       "docname": "specification/statements/storage/hdf4",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an HDF4 file, an object in a group is a link in that group in these cases:  - It is a vgroup with the HDF4-class ``NAPIlink``. - It is an SDS with the HDF4 attribute ``NAPIlink``. - It is a vgroup or an SDS for which both of these are true:  - it is in more than one group; - its HDF4 attribute ``target`` does not give its path in that group.  In the first two cases, the name of the object is the name of the link. The two numbers in its HDF4 attribute ``NAPIlink`` are the tag and the reference number of the target.",
+      "statement": "In an HDF4 file, an object in a group is a link in that group in these cases:  - It is a vgroup with the HDF4-class ``NAPIlink``. - It is an SDS with the HDF4 attribute ``NAPIlink``. - It is a vgroup or an SDS for which both of these are true:  - it is in more than one group; - its HDF4 attribute ``target`` does not give its path in that group.  In the first two cases, the two numbers in the HDF4 attribute ``NAPIlink`` of the object are the tag and the reference number of the target.",
       "status": "proposed",
       "uses": [
         "check.item.path",
         "content.group",
-        "content.item.name",
         "content.link",
         "content.link.target",
         "storage-hdf4.file"
@@ -3213,13 +3234,15 @@
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an XML file:  - The name of a group is the value of its XML attribute ``name``. Without this XML attribute, the root group has no name. - The name of a field is the XML name of its element.",
+      "statement": "In an XML file:  - The name of a group is the value of its XML attribute ``name``. Without this XML attribute, the root group has no name. - The name of a field is the XML name of its element. - The name of a link is the value of its XML attribute ``name``. Without this XML attribute, it is the name of the target.",
       "status": "proposed",
       "uses": [
         "content.field",
         "content.group",
         "content.item.name",
         "content.item.value",
+        "content.link",
+        "content.link.target",
         "content.root",
         "storage-xml.file"
       ]
@@ -3244,12 +3267,10 @@
       "docname": "specification/statements/storage/xml",
       "encoded-by": [],
       "kind": "mapping",
-      "statement": "In an XML file, the XML attribute ``target`` holds the path of the target of a link. The name of a link is the value of its XML attribute ``name``. Without this XML attribute, it is the name of the target.",
+      "statement": "In an XML file, the XML attribute ``target`` holds the path of the target of a link.",
       "status": "proposed",
       "uses": [
         "check.item.path",
-        "content.item.name",
-        "content.item.value",
         "content.link",
         "content.link.target",
         "storage-xml.file"

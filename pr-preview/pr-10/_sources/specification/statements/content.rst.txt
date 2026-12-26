@@ -184,6 +184,14 @@ Groups
 
    A group that is not the root group SHOULD have a class.
 
+   .. explanation::
+
+      All items in a group without a class are ignored, except on a default path: see
+      :ref:`check.coverage.ignored`.
+
+      This rule is also for a link to a group: the class of the link is the class of its
+      target.
+
    .. example::
       :highlight: 2
 
@@ -274,7 +282,7 @@ Names of items
       Every file format can store a name of at most 63 characters. HDF4 and some
       software can cut or refuse a longer name. In a data file, a longer name is thus
       valid but not recommended. In a NeXus class, it is not possible:
-      see :ref:`model.item.name-length`.
+      see :ref:`model.name.length`.
 
    .. example::
       :highlight: 1

@@ -177,17 +177,20 @@ Which NeXus items can describe an item
       If ``NeXus_release`` has another value, such as a typing error, any release
       applies. This is also true for a commit without ``NeXus_repository``.
 
-.. term:: check.position.application
+.. term:: check.position.entry
    :related-votes:
       2010, NXsubentry
       <https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules>
-   :words: application definition of the entry, entry group
+   :words: entry group
 
    The entry group of an item on a path is the last group before it on this path for
    which both of these are true:
 
    - the group is not the root group;
    - the class of the group is :ref:`NXentry` or :ref:`NXsubentry`.
+
+.. term:: check.position.application
+   :words: application definition of the entry
 
    The application definition of the entry is the application definition for which both
    of these are true:
@@ -511,6 +514,18 @@ Rules
    A group that has a class and is not the root group MUST have a class that is a base
    class.
 
+   .. explanation::
+
+      These groups are thus invalid:
+
+      - a group with the class of an application definition, such as :ref:`NXmx`;
+      - a group with a class that is not in the applicable release, such as a typing
+        error or a class of your own;
+      - a link to such a group.
+
+      All items in these groups are ignored, except on a default path: see
+      :ref:`check.coverage.ignored`.
+
    .. example::
       :highlight: 2
 
@@ -532,6 +547,13 @@ Rules
 
    .. explanation::
 
+      A group is described if a NeXus group allows its name and has its class as type.
+      This NeXus group is in the NeXus class of the parent, or in the application
+      definition of the entry. See :ref:`check.coverage.described`.
+
+      This rule is also for a link to a group: NeXus must describe the group in the
+      place of the link.
+
       The documentation of :ref:`NXroot` says that NeXus tools do not validate extra
       groups in the root group. This rule makes them invalid.
 
@@ -552,6 +574,15 @@ Rules
 
    A field SHOULD be described.
 
+   .. explanation::
+
+      A field is described if a NeXus item for fields allows its name. This NeXus item is
+      in the NeXus class of the parent, or in the application definition of the entry.
+      See :ref:`check.coverage.described`.
+
+      This rule is also for a link to a field: NeXus must describe the field in the
+      place of the link.
+
    .. example::
       :highlight: 3
 
@@ -568,6 +599,13 @@ Rules
 .. rule:: check.attribute.described
 
    An attribute SHOULD be described.
+
+   .. explanation::
+
+      An attribute is described if a NeXus item for attributes allows its name. For the
+      attribute of a group, this NeXus item is in the NeXus class of the group, or in the
+      application definition of the entry. For the attribute of a field, it is in a NeXus
+      item that describes the field. See :ref:`check.coverage.described`.
 
    .. example::
       :highlight: 2

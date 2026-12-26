@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
     <link rel="stylesheet" type="text/css" href="../../_static/nxdl_not_allowed.css?v=b40686d9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nxspec.css?v=d8488d13" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nxspec.css?v=dfe22148" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
@@ -68,7 +68,7 @@
 </ul>
 <p>NeXus describes the <a class="nx-term reference internal" href="../statements/content.html#content.file.content" title="The content of a data file is:  - the root group; - the properties of the root group; - all items below the root group; - the properties of these items."><span>content</span></a> of data files, and it uses all three levels for this. The NeXus classes are its core: they say what the data in a <a class="nx-term reference internal" href="../statements/content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a> means. The other two levels support them: <em>Data</em> says what the parts of each data file are, and <em>Language</em> says how a NeXus class can describe a group.</p>
 <p>In a conversation, the word “group” can be about each level. This table shows it for a group with the <a class="nx-term reference internal" href="../statements/content.html#content.item.name" title="A name is a text that is meant to identify a part of a data file. The text can be empty."><span>name</span></a> <code class="docutils literal notranslate"><span class="pre">notes</span></code>:</p>
-<table class="docutils align-default">
+<table class="nx-table docutils align-default">
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 40.0%" />
@@ -114,7 +114,7 @@
 <span id="specification-semantics"></span><h2><span class="section-number">3.4.7.3. </span>Vocabulary, grammar and semantics<a class="headerlink" href="#vocabulary-grammar-and-semantics" title="Link to this heading">¶</a></h2>
 <p>To write a <a class="nx-term reference internal" href="../statements/content.html#content.file" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> or a <a class="nx-term reference internal" href="../statements/model.html#model.class" title="A NeXus class describes what is in a group, for one purpose, such as the data of a detector. A NeXus definition defines one NeXus class, in one release of NeXus. The NeXus definition has:  - a NeXus name, which is also the NeXus name of the NeXus class; - a category, which is base or application.  It can extend one other NeXus definition, which means that it adds to what the other one says, or replaces parts of it."><span>NeXus class</span></a>, you need three things: a vocabulary (which words there are), a grammar (how you can combine them) and semantics (what they mean). NeXus has its own words, and a file format or <a class="nx-term reference internal" href="../statements/nxdl.html#nxdl.file" title="NXDL is the NeXus Definition Language, in which NeXus definitions are written. It is based on XML. An NXDL file is a file in this language. It holds one NeXus definition."><span>NXDL</span></a> has other words for the same things. So these tables have a column for each. For the <a class="nx-term reference internal" href="ids.html#label-area" title="It says: which question the statement answers"><span>areas</span></a>, such as <code class="docutils literal notranslate"><span class="pre">content</span></code>, see <a class="reference internal" href="ids.html"><span class="doc">How to read a statement ID</span></a>.</p>
 <p>For a data file, which is on the <a class="nx-term reference internal" href="#label-level" title="The level of a statement says what it is about. The three levels are Data, NeXus classes and Language. Each level describes the one before it."><span>level</span></a> <em>Data</em>:</p>
-<table class="docutils align-default">
+<table class="nx-table docutils align-default">
 <colgroup>
 <col style="width: 16.0%" />
 <col style="width: 44.0%" />
@@ -128,7 +128,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Vocabulary</p></td>
-<td><p>the <a class="nx-term reference internal" href="statements.html#label-term" title="What it says: what a word means"><span>terms</span></a> in the area <code class="docutils literal notranslate"><span class="pre">content</span></code>, such as “<a class="nx-term reference internal" href="../statements/content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>”; the <a class="nx-term reference internal" href="../statements/model.html#model.item.name" title="A NeXus name is a text that is meant to identify a part of NeXus."><span>NeXus names</span></a> in the NeXus classes, such as <a class="nx-term reference internal" href="../../classes/base_classes/NXdetector.html#nxdetector" title="A detector, detector bank, or multidetector."><span class="std std-ref">NXdetector</span></a></p></td>
+<td><p>the <a class="nx-term reference internal" href="statements.html#label-term" title="What it says: what a word means"><span>terms</span></a> in the area <code class="docutils literal notranslate"><span class="pre">content</span></code>, such as “<a class="nx-term reference internal" href="../statements/content.html#content.group" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>”; the <a class="nx-term reference internal" href="../statements/model.html#model.name" title="A NeXus name is a text that is meant to identify a part of NeXus."><span>NeXus names</span></a> in the NeXus classes, such as <a class="nx-term reference internal" href="../../classes/base_classes/NXdetector.html#nxdetector" title="A detector, detector bank, or multidetector."><span class="std std-ref">NXdetector</span></a></p></td>
 <td><p>the documentation of the file format, for example of an “HDF5 attribute”</p></td>
 </tr>
 <tr class="row-odd"><td><p>Grammar</p></td>
@@ -142,7 +142,7 @@
 </tbody>
 </table>
 <p>For a NeXus class, with what the level <em>Language</em> says:</p>
-<table class="docutils align-default">
+<table class="nx-table docutils align-default">
 <colgroup>
 <col style="width: 16.0%" />
 <col style="width: 44.0%" />

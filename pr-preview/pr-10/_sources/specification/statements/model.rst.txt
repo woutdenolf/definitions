@@ -6,7 +6,7 @@ How a NeXus class describes a group, for example with NeXus items. This does not
 on the language of the NeXus definition. The area :doc:`nxdl <nxdl>` says how an NXDL
 file writes it.
 
-.. term:: model.item.name
+.. term:: model.name
    :words: NeXus name, NeXus names
 
    A NeXus name is a text that is meant to identify a part of NeXus.
@@ -16,6 +16,29 @@ file writes it.
       A NeXus definition, a NeXus class and a NeXus item can have a NeXus name. An item
       in a data file has a "name". Example: :ref:`NXdata` has a NeXus item with
       the NeXus name ``DATA``. It allows an item with the name ``counts``.
+
+.. rule:: model.name.pattern
+   :related-votes:
+      2020, names of groups and fields
+      <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
+
+   A NeXus name MUST fit the regular expression
+   ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.
+
+   .. explanation::
+
+      A name in a data file must fit the same regular expression: see
+      :ref:`content.item.name-pattern`. The NeXus name of a NeXus definition must also
+      start with ``NX``: see :ref:`model.class.name-prefix`.
+
+.. rule:: model.name.length
+
+   A NeXus name MUST have at most 63 characters.
+
+   .. explanation::
+
+      A NeXus class does not say in which file format its data is stored. Its NeXus
+      names must thus be usable in every file format.
 
 .. term:: model.class
    :related-votes:
@@ -40,7 +63,13 @@ file writes it.
       2020, list of reserved prefixes
       <https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223>
 
-   The NeXus name of a NeXus definition MUST start with ``NX``.
+   The NeXus name of a NeXus definition MUST start with ``NX``, followed by at least one
+   other character.
+
+   .. explanation::
+
+      With :ref:`model.name.pattern`, the NeXus name must thus fit the regular
+      expression ``^NX[a-zA-Z0-9_.]*[a-zA-Z0-9_]$``.
 
 .. term:: model.class.base
    :related-votes:
@@ -82,28 +111,6 @@ file writes it.
 
       The names that an item in a data file can have are a separate topic: see
       :ref:`model.item.allowed-names`.
-
-.. rule:: model.item.name-pattern
-   :related-votes:
-      2020, names of groups and fields
-      <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
-
-   These NeXus names MUST fit the regular expression in :ref:`content.item.name-pattern`:
-
-   - the NeXus name of a NeXus definition;
-   - the NeXus name of a NeXus item that has one.
-
-.. rule:: model.item.name-length
-
-   These NeXus names MUST have at most 63 characters:
-
-   - the NeXus name of a NeXus definition;
-   - the NeXus name of a NeXus item that has one.
-
-   .. explanation::
-
-      A NeXus class does not say in which file format its data is stored. Its NeXus
-      names must thus be usable in every file format.
 
 .. term:: model.item.allowed-names
    :related-votes:
@@ -189,9 +196,6 @@ file writes it.
 
    An item is declared if a candidate matches it. If not, it is extra.
 
-   A base class that says all of these contains no NeXus items. It can extend a NeXus
-   definition that contains NeXus items.
-
    If a NeXus definition extends a base class, it does not inherit what this base class
    ignores.
 
@@ -207,9 +211,6 @@ file writes it.
         of type ``NXcollection`` contains the field ``fixed_energy``. This tells people
         what to write in the file. The field is still ignored, so it cannot break a
         rule.
-
-      The NeXus definition of ``NXcollection`` itself contains no NeXus items, because
-      readers would think that these are checked.
 
       The NeXus name ``NXcollection`` is a poor choice: "collection" does not say that
       the content is ignored. NeXus has had this class since 2010 and there are many
@@ -234,3 +235,14 @@ file writes it.
         definition = "NXspe"
         NXSPE_info:NXcollection
           fixed_energy = 25  # ignored
+
+.. rule:: model.class.ignore-all
+
+   A base class that ignores declared items, extra groups, extra fields and extra
+   attributes MUST NOT contain NeXus items.
+
+   .. explanation::
+
+      Readers would think that these NeXus items are checked. The base class can extend a
+      NeXus definition that contains NeXus items: :ref:`NXcollection` extends
+      :ref:`NXobject`.
