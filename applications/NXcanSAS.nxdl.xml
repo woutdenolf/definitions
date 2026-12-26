@@ -91,6 +91,10 @@
         sasprocess       NXprocess     SASprocess
         sasprocessnote   NXcollection  SASprocessnote
         sastransmission  NXdata        SAStransmission_spectrum
+        sasefficiency    NXdata        SASefficiency_spectrum
+        saspolarizer     NXpolarizer   SASpolarizer
+        sasanalyzer      NXpolarizer   SASanalyzer
+        sasflipper       NXflipper     SASflipper
         sassample        NXsample      SASsample
         sassource        NXsource      SASsource
         ===============  ============  ==========================
@@ -718,6 +722,54 @@
           See:  J.G. Barker and J.S. Pedersen (1995) *J. Appl. Cryst.* **28**, 105-114.
         </doc>
       </field>
+
+      <attribute name="Pin_indices" type="NX_INT" optional="true">
+        <doc>Index of the :math:`I` dimension that ``Pin`` refers to.</doc>
+      </attribute>
+      <attribute name="Pout_indices" type="NX_INT" optional="true">
+        <doc>Index of the :math:`I` dimension that ``Pout`` refers to.</doc>
+      </attribute>
+      <field name="Pin" type="NX_INT" units="NX_UNITLESS" minOccurs="0" nameType="specified">
+        <doc>
+          .. index:: NXcanSAS (applications); Pin
+
+          Neutron polarization before the sample, one value per index of
+          its :math:`I` dimension:
+
+          * ``+1``: parallel to the polarizer
+          * ``-1``: antiparallel to the polarizer
+          * ``0``: not polarized
+
+          For a magnetically saturated sample with collinear magnetic moments
+          aligned along the polarization axis :math:`z`, the non-spin-flip
+          component with the higher intensity is ``[-1, -1]``.
+
+          The values of ``Pin`` and ``Pout`` give the type of measurement:
+
+          * ``[Pin, Pout]``: polarization analysis (PA-SANS)
+          * ``[Pin, 0]``: polarizer only (Pol-SANS)
+          * ``[0, Pout]``: analyzer only
+
+          Omit ``Pin`` and ``Pout`` for unpolarized data.
+        </doc>
+        <enumeration>
+          <item value="-1" />
+          <item value="0" />
+          <item value="1" />
+        </enumeration>
+      </field>
+      <field name="Pout" type="NX_INT" units="NX_UNITLESS" minOccurs="0" nameType="specified">
+        <doc>
+          .. index:: NXcanSAS (applications); Pout
+
+          Neutron polarization after the sample. Same values and convention as ``Pin``.
+        </doc>
+        <enumeration>
+          <item value="-1" />
+          <item value="0" />
+          <item value="1" />
+        </enumeration>
+      </field>
       
     </group>
 
@@ -1005,6 +1057,161 @@
         <!-- SASsource -->
       </group>
       
+      <!--
+        ============================
+        SASpolarizer and SASanalyzer
+        ============================
+      -->
+
+      <group type="NXpolarizer" minOccurs="0" maxOccurs="unbounded">
+        <attribute name="canSAS_class">
+          <doc>
+            Official canSAS group:
+            :index:`NXcanSAS (applications); SASpolarizer` before the sample,
+            :index:`NXcanSAS (applications); SASanalyzer` after the sample.
+          </doc>
+          <enumeration>
+            <item value="SASpolarizer" />
+            <item value="SASanalyzer" />
+          </enumeration>
+        </attribute>
+        <doc>
+          A polarizer or analyzer.
+          For wavelength-dependent transmission and efficiency, use
+          *SAStransmission_spectrum* and *SASefficiency_spectrum* instead.
+        </doc>
+        <field name="name" maxOccurs="1">
+          <doc>Identifies this polarizer.</doc>
+        </field>
+        <field name="type" recommended="true" />
+        <field name="distance" type="NX_NUMBER" units="NX_LENGTH" maxOccurs="1">
+          <doc>
+            Distance from the sample along the beam: positive before the sample,
+            negative after it.
+          </doc>
+        </field>
+        <field name="transmission" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Neutron transmission of the polarizer at a fixed wavelength.</doc>
+        </field>
+        <field name="transmission_dev" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Uncertainty of ``transmission``.</doc>
+        </field>
+        <field name="efficiency" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Efficiency of the polarizer at a fixed wavelength.</doc>
+        </field>
+        <field name="efficiency_dev" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Uncertainty of ``efficiency``.</doc>
+        </field>
+        <field name="magnetic_field" type="NX_NUMBER" units="NX_ANY" recommended="true">
+          <doc>Magnetic field across the polarizer.</doc>
+          <attribute name="direction" optional="true">
+            <doc>Field direction along one axis. Use either this or ``direction_spherical``.</doc>
+            <enumeration>
+              <item value="x" />
+              <item value="y" />
+              <item value="z" />
+            </enumeration>
+          </attribute>
+          <attribute name="direction_spherical" type="NX_FLOAT" optional="true">
+            <doc>
+              Field direction as two angles in degrees, :math:`[\theta, \psi]`:
+
+              * :math:`\theta`: angle above (positive) or below (negative) the :math:`x`-:math:`z` plane
+              * :math:`\psi`: counter-clockwise angle in the :math:`x`-:math:`y` plane, zero at 3 o'clock
+            </doc>
+            <dimensions rank="1">
+              <dim index="1" value="2" />
+            </dimensions>
+          </attribute>
+        </field>
+        <field name="transmission_empty" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Neutron transmission of the empty hyperpolarization cell.</doc>
+        </field>
+        <field name="transmission_empty_dev" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Uncertainty of ``transmission_empty``.</doc>
+        </field>
+        <field name="polarization_initial" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Initial gas polarization of the hyperpolarization cell.</doc>
+        </field>
+        <field name="polarization_initial_dev" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Uncertainty of ``polarization_initial``.</doc>
+        </field>
+        <field name="decay_time" type="NX_NUMBER" units="NX_TIME" recommended="true">
+          <doc>Polarization decay time of the hyperpolarization cell.</doc>
+        </field>
+        <field name="decay_time_dev" type="NX_NUMBER" units="NX_TIME" recommended="true">
+          <doc>Uncertainty of ``decay_time``.</doc>
+        </field>
+        <field name="pressure" type="NX_NUMBER" units="NX_PRESSURE" recommended="true">
+          <doc>Gas pressure in the hyperpolarization cell.</doc>
+        </field>
+        <field name="length" type="NX_NUMBER" units="NX_LENGTH" recommended="true">
+          <doc>Path length through the gas in the hyperpolarization cell.</doc>
+        </field>
+        <!-- SASpolarizer -->
+      </group>
+
+      <!--
+        ============================
+        SASflipper
+        ============================
+      -->
+
+      <group type="NXflipper" minOccurs="0" maxOccurs="unbounded">
+        <attribute name="canSAS_class">
+          <doc>Official canSAS group: :index:`NXcanSAS (applications); SASflipper`</doc>
+          <enumeration>
+            <item value="SASflipper" />
+          </enumeration>
+        </attribute>
+        <doc>A spin flipper.</doc>
+        <field name="name" maxOccurs="1">
+          <doc>Identifies this flipper.</doc>
+        </field>
+        <field name="type" recommended="true" />
+        <field name="distance" type="NX_NUMBER" units="NX_LENGTH" maxOccurs="1">
+          <doc>
+            Distance from the sample along the beam: positive before the sample,
+            negative after it.
+          </doc>
+        </field>
+        <field name="transmission" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Neutron transmission of the flipper at a fixed wavelength.</doc>
+        </field>
+        <field name="transmission_dev" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Uncertainty of ``transmission``.</doc>
+        </field>
+        <field name="efficiency" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Efficiency of the flipper at a fixed wavelength.</doc>
+        </field>
+        <field name="efficiency_dev" type="NX_NUMBER" units="NX_DIMENSIONLESS" recommended="true">
+          <doc>Uncertainty of ``efficiency``.</doc>
+        </field>
+        <field name="magnetic_field" type="NX_NUMBER" units="NX_ANY" recommended="true">
+          <doc>Magnetic field across the flipper.</doc>
+          <attribute name="direction" optional="true">
+            <doc>Field direction along one axis. Use either this or ``direction_spherical``.</doc>
+            <enumeration>
+              <item value="x" />
+              <item value="y" />
+              <item value="z" />
+            </enumeration>
+          </attribute>
+          <attribute name="direction_spherical" type="NX_FLOAT" optional="true">
+            <doc>
+              Field direction as two angles in degrees, :math:`[\theta, \psi]`:
+
+              * :math:`\theta`: angle above (positive) or below (negative) the :math:`x`-:math:`z` plane
+              * :math:`\psi`: counter-clockwise angle in the :math:`x`-:math:`y` plane, zero at 3 o'clock
+            </doc>
+            <dimensions rank="1">
+              <dim index="1" value="2" />
+            </dimensions>
+          </attribute>
+        </field>
+        <!-- SASflipper -->
+      </group>
+
       <!-- SASinstrument -->
     </group>
     
@@ -1064,6 +1271,51 @@
         <doc>Rotation of the sample about the :math:`y` axis (yaw)</doc>
       </field>
       
+      <field name="magnetic_field" type="NX_NUMBER" units="NX_ANY" recommended="true">
+        <doc>Magnetic field across the sample.</doc>
+        <attribute name="direction" optional="true">
+          <doc>Field direction along one axis. Use either this or ``direction_spherical``.</doc>
+          <enumeration>
+            <item value="x" />
+            <item value="y" />
+            <item value="z" />
+          </enumeration>
+        </attribute>
+        <attribute name="direction_spherical" type="NX_FLOAT" optional="true">
+          <doc>
+            Field direction as two angles in degrees, :math:`[\theta, \psi]`:
+
+            * :math:`\theta`: angle above (positive) or below (negative) the :math:`x`-:math:`z` plane
+            * :math:`\psi`: counter-clockwise angle in the :math:`x`-:math:`y` plane, zero at 3 o'clock
+          </doc>
+          <dimensions rank="1">
+            <dim index="1" value="2" />
+          </dimensions>
+        </attribute>
+      </field>
+      <field name="electric_field" type="NX_NUMBER" units="NX_VOLTAGE" recommended="true">
+        <doc>Electric field across the sample.</doc>
+        <attribute name="direction" optional="true">
+          <doc>Field direction along one axis. Use either this or ``direction_spherical``.</doc>
+          <enumeration>
+            <item value="x" />
+            <item value="y" />
+            <item value="z" />
+          </enumeration>
+        </attribute>
+        <attribute name="direction_spherical" type="NX_FLOAT" optional="true">
+          <doc>
+            Field direction as two angles in degrees, :math:`[\theta, \psi]`:
+
+            * :math:`\theta`: angle above (positive) or below (negative) the :math:`x`-:math:`z` plane
+            * :math:`\psi`: counter-clockwise angle in the :math:`x`-:math:`y` plane, zero at 3 o'clock
+          </doc>
+          <dimensions rank="1">
+            <dim index="1" value="2" />
+          </dimensions>
+        </attribute>
+      </field>
+
       <!-- NXsample -->
     </group>
     
@@ -1230,6 +1482,18 @@
           sample  measurement with the sample and container
           can     measurement with just the container
           ======  ==============================================
+
+          For polarized measurements, also:
+
+          ===============  ==============================================
+          value            meaning
+          ===============  ==============================================
+          polarizer        the polarizer
+          polarizer_empty  the empty hyperpolarization cell of the polarizer
+          flipper          the flipper
+          analyzer         the analyzer
+          analyzer_empty   the empty hyperpolarization cell of the analyzer
+          ===============  ==============================================
         </doc>
       </attribute>
       <attribute name="timestamp" type="NX_DATE_TIME" optional="true">
@@ -1285,7 +1549,55 @@
         </doc>
       </field>
     </group>
-    
+
+    <!--
+        ============================
+        SASefficiency_spectrum
+        ============================
+      -->
+
+    <group name="EFFICIENCY_SPECTRUM" type="NXdata" minOccurs="0" nameType="any">
+      <doc>
+        Wavelength-dependent efficiency of a polarizer, flipper or analyzer.
+
+        The name of each *SASefficiency_spectrum* group must be unique within a SASentry group.
+      </doc>
+      <attribute name="canSAS_class">
+        <doc>Official canSAS group: :index:`NXcanSAS (applications); SASefficiency_spectrum`</doc>
+        <enumeration>
+          <item value="SASefficiency_spectrum" />
+        </enumeration>
+      </attribute>
+      <attribute name="signal" type="NX_CHAR">
+        <enumeration>
+          <item value="Eff" />
+        </enumeration>
+      </attribute>
+      <attribute name="Eff_axes">
+        <enumeration>
+          <item value="lambda" />
+        </enumeration>
+      </attribute>
+      <attribute name="name">
+        <doc>The device: ``polarizer``, ``flipper`` or ``analyzer``.</doc>
+      </attribute>
+      <attribute name="timestamp" type="NX_DATE_TIME" optional="true">
+        <doc>ISO-8601 time [#iso8601]_</doc>
+      </attribute>
+      <field name="lambda" type="NX_NUMBER" units="NX_WAVELENGTH">
+        <doc>Wavelength of the radiation. Same shape as ``Eff`` and ``Effdev``.</doc>
+      </field>
+      <field name="Eff" type="NX_NUMBER" units="NX_DIMENSIONLESS">
+        <doc>Efficiency as a function of wavelength.</doc>
+        <attribute name="uncertainties">
+          <doc>Typically ``@uncertainties="Effdev"``.</doc>
+        </attribute>
+      </field>
+      <field name="Effdev" type="NX_NUMBER" units="NX_DIMENSIONLESS">
+        <doc>Estimated uncertainty (usually standard deviation) in ``Eff``.</doc>
+      </field>
+    </group>
+
   </group>
   
 </definition>

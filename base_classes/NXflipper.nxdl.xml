@@ -54,6 +54,25 @@
     <field name="thickness" type="NX_FLOAT" units="NX_LENGTH">
         <doc>thickness along path of neutron travel</doc>
     </field>
+    <field name="description">
+        <doc>Description of the flipper.</doc>
+    </field>
+    <field name="transmission" type="NX_FLOAT" units="NX_DIMENSIONLESS">
+        <doc>Neutron transmission.</doc>
+    </field>
+    <field name="magnetic_field" type="NX_FLOAT" units="NX_ANY">
+        <doc>Magnetic field across the device.</doc>
+        <attribute name="direction">
+            <enumeration>
+                <item value="x"/>
+                <item value="y"/>
+                <item value="z"/>
+            </enumeration>
+        </attribute>
+    </field>
+    <field name="efficiency" type="NX_FLOAT" units="NX_DIMENSIONLESS">
+        <doc>Flipping efficiency.</doc>
+    </field>
     <field name="depends_on" type="NX_CHAR">
         <doc>
             .. todo::

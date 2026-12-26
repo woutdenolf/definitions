@@ -30,7 +30,12 @@
       A spin polarizer.
     </doc>
     <field name="type">
-        <doc>one of these values: "crystal", "supermirror", "3He"</doc>
+        <doc>
+            One of these values: "crystal", "supermirror", "SEOP", "MEOP", "DNP".
+
+            "SEOP", "MEOP" and "DNP" are hyperpolarization cells.
+            "3He" is deprecated: use "SEOP" or "MEOP".
+        </doc>
     </field>
     <field name="composition">
         <doc>description of the composition of the polarizing material</doc>
@@ -44,7 +49,40 @@
     <field name="efficiency" type="NX_FLOAT" units="NX_DIMENSIONLESS">
         <doc>polarizing efficiency</doc>
     </field>
-
+    <field name="description">
+        <doc>Description of the polarizer, e.g. its role ("polarizer" or "analyzer").</doc>
+    </field>
+    <field name="transmission" type="NX_FLOAT" units="NX_DIMENSIONLESS">
+        <doc>Neutron transmission.</doc>
+    </field>
+    <field name="magnetic_field" type="NX_FLOAT" units="NX_ANY">
+        <doc>Magnetic field across the device.</doc>
+        <attribute name="direction">
+            <enumeration>
+                <item value="x"/>
+                <item value="y"/>
+                <item value="z"/>
+            </enumeration>
+        </attribute>
+    </field>
+    <field name="transmission_empty" type="NX_FLOAT" units="NX_DIMENSIONLESS">
+        <doc>Neutron transmission of the empty hyperpolarization cell.</doc>
+    </field>
+    <field name="pressure" type="NX_FLOAT" units="NX_PRESSURE">
+        <doc>Gas pressure in the hyperpolarization cell.</doc>
+    </field>
+    <field name="length" type="NX_FLOAT" units="NX_LENGTH">
+        <doc>Path length of the neutrons through the gas in the hyperpolarization cell.</doc>
+    </field>
+    <field name="polarization_initial" type="NX_FLOAT" units="NX_DIMENSIONLESS">
+        <doc>Gas polarization of the hyperpolarization cell at time zero.</doc>
+    </field>
+    <field name="decay_time" type="NX_FLOAT" units="NX_TIME">
+        <doc>
+            Relaxation time constant :math:`T_1` of the gas polarization
+            of the hyperpolarization cell: :math:`P(t) = P_0 \exp(-t/T_1)`.
+        </doc>
+    </field>
     <field name="depends_on" type="NX_CHAR">
         <doc>
             .. todo::
