@@ -1697,7 +1697,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 93,
+      "line": 90,
       "statement": "storage-hdf5.group.class"
     },
     {
@@ -1725,7 +1725,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 101,
+      "line": 98,
       "statement": "storage-hdf5.group.class"
     },
     {
@@ -1753,7 +1753,7 @@
         }
       ],
       "format": "hdf5",
-      "line": 109,
+      "line": 106,
       "statement": "storage-hdf5.group.class"
     },
     {

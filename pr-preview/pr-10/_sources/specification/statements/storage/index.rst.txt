@@ -13,6 +13,11 @@ its own page:
    xml
    zarr
 
+The chapter :ref:`Fileformat` also says how HDF5 and HDF4 hold the content. It calls
+itself a guide. It says nothing about Zarr, and its text about XML is a comment in the
+source, which the manual does not show. The proposal is that the statements for all four
+file formats are a part of the NeXus standard, and replace the rules in that chapter.
+
 What is a group and a field?
 
 .. quote-statements::

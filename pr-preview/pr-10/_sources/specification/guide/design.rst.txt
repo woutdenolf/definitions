@@ -32,7 +32,10 @@ Statements for people
 
 These are the choices for the form of the statements:
 
-- **The statements are separate from the older text of the manual.**
+- **The statements are separate from the older text of the manual, and replace its rules
+  at the end.** The proposal is to remove the older rules when the statements cover all
+  of NeXus. The other chapters then only explain NeXus, and can show or cite the
+  statements.
 
   - *Similar to:* the `CF Conventions
     <https://cfconventions.org/cf-conventions/conformance.html>`__, which have a
@@ -40,8 +43,11 @@ These are the choices for the form of the statements:
   - *Considered instead:* an ID at each paragraph of the older text, as in the Rust
     Reference. That text mixes rules, advice and examples, and parts of it disagree. So
     a page must first be written again before its paragraphs can have an ID.
-  - *Cost:* the older text and the statements can disagree. :ref:`Specification-Using`
-    says what applies then.
+  - *Considered instead:* remove the older rules of each topic when its statements are
+    decided. One older text often has rules about several topics. So the chapters would
+    be incomplete until the last topic.
+  - *Cost:* until the end, a reader needs both. The older text and the statements can
+    disagree: :ref:`Specification-Using` says what applies then.
 
 - **The text of an ID has a meaning, such as** ``content.group.class``.
 

@@ -18,8 +18,10 @@ the NIAC approves it, its status is *proposed*. A later release can change or re
 statement, as it can a NeXus class: see :ref:`Specification-LifeCycle`.
 
 The NeXus Specification currently does not cover all of NeXus. For a topic without a
-decided statement, the other chapters of this manual and the NXDL files apply. If they
-disagree with a decided statement, see :ref:`Specification-Using`.
+decided statement, the other chapters of this manual and the NXDL files apply. If a text
+disagrees with a decided statement, see :ref:`Specification-Using`. When the
+statements cover all of NeXus, the proposal is to remove the rules in the other
+chapters.
 
 .. _Specification-Normative:
 

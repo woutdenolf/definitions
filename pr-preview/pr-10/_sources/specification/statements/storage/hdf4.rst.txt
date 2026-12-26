@@ -6,9 +6,8 @@ There are data files in HDF4 that use NeXus. These statements say what is in the
 of these files were written with the :ref:`NeXus API <NAPI>`, which is no longer
 maintained.
 
-They also restate and complete the chapter :ref:`Fileformat`. That chapter says that
-HDF4 does not support attributes of a group. HDF4 supports them, and there are data
-files that have them.
+The chapter :ref:`Fileformat` says that HDF4 does not support attributes of a group.
+HDF4 supports them, and there are data files that have them.
 
 .. term:: storage-hdf4.file
    :words: HDF4 file, HDF4 files
