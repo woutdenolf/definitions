@@ -20,8 +20,8 @@ Two kinds of files
   describes what can be in a group: which groups, fields and attributes, and what they
   mean.
 
-The file
-########
+The example: a data file
+########################
 
 This is the content of a data file, written as text. It can be an HDF5 file or a file in
 another format. Each line is one item:
@@ -48,12 +48,13 @@ The items in a group are on the next lines, with more spaces at the start.
        mode = "timer"  # ignored
      other  # undescribed, content.group.class-presence
 
-The result
-##########
+The result of the check
+#######################
 
-The text after ``#`` is not in the file. It is the result for the item on that line: if
-NeXus describes the item, and the IDs of the rules that it breaks. On the web page, a
-mark and a color show the lines that break a rule: see :ref:`Specification-Examples`.
+The text after ``#`` is not in the file. It is the result of the check for the item on
+that line: if NeXus describes the item, and the IDs of the rules that it breaks. On the
+web page, a mark and a color show the lines that break a rule: see
+:ref:`Specification-Examples`.
 
 These items break a rule:
 

@@ -111,9 +111,9 @@ Languages that a program can run
 ################################
 
 The statements are written for people. A program can read their IDs, texts and examples
-in ``nxspec.json``, but it cannot run them. Other standards use a language that a
-program can run. NeXus does not use a new language now, but the statements do not
-exclude any of these. A language could have three uses:
+in `nxspec.json <../../nxspec.json>`__, but it cannot run them. Other standards use a
+language that a program can run. NeXus does not use a new language now, but the
+statements do not exclude any of these. A language could have three uses:
 
 Check NXDL files
 ================
@@ -128,6 +128,9 @@ encodes them. Schematron can be added when a rule needs it.
 Describe data files, instead of NXDL
 ====================================
 
+NXDL is one way to write NeXus classes. What a class means does not depend on it, so the
+NIAC can choose another language later. Examples:
+
 - `JSON Schema <https://json-schema.org>`__ is for JSON. Its specification says exactly
   when data agrees with a schema, and many programs check this. Some programs use it for
   HDF5, such as `hdf5schema <https://pypi.org/project/hdf5schema/>`__.
@@ -140,8 +143,7 @@ Describe data files, instead of NXDL
 
 *Why not now:* a general validator could then check data files. But to convert the NeXus
 definitions, you must first know exactly what they mean for a data file, and this is
-what the statements say. If the NIAC makes this choice later, only the statements about
-NXDL change.
+what the statements say. With another language, only the statements about NXDL change.
 
 Add an expression to a rule
 ===========================

@@ -41,24 +41,25 @@ Check a file
 
 :doc:`start` has an example of a file with its result. :ref:`Verification` lists
 programs that check files. They can use other rules than the NeXus Specification. To
-write such a program, you can use ``nxspec.json``: see :doc:`../statements`.
+write such a program, you can use `nxspec.json <../../nxspec.json>`__: see
+:doc:`../statements`.
 
 .. _Specification-FileRules:
 
-The rules
-#########
+The rules that an item can break
+################################
 
-These are all rules that an item can break, in the release of this manual. For another
-release, use its own manual. If that manual has no such rules, the rest of its text and
-the NXDL files of that release say what is valid.
+This is the complete list for the release of this manual. For another release, use its
+own manual. If that manual has no such rules, the rest of its text and the NXDL files of
+that release say what is valid.
 
 .. list-of-rules::
 
 The NIAC has not approved a *proposed* rule. So a result that depends on a proposed rule
 says if the file follows the proposal, not if it follows an approved standard.
 
-What the result says
-####################
+What the result of the check says
+#################################
 
 - *An invalid file*: at least one item breaks a rule with MUST or MUST NOT. Correct
   these items.

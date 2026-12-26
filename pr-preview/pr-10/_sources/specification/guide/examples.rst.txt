@@ -61,5 +61,5 @@ green, a check mark         valid
 =========================== =========================
 
 If the title names a file format, the example is only for that format. All examples are
-in ``nxspec.json`` (see :doc:`../statements`), so that a validator can use them as
-tests.
+in `nxspec.json <../../nxspec.json>`__ (see :doc:`../statements`), so that a validator
+can use them as tests.
