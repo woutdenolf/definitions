@@ -428,7 +428,7 @@ Coverage
 .. term:: check.coverage.ignored-by-class
    :words: ignored by a class
 
-   An item is ignored by a class if one of these is true:
+   An item whose parent is a group is ignored by a class if one of these is true:
 
    - it is declared, and the class ignores declared items;
    - it is an extra group, and the class ignores extra groups;
@@ -436,14 +436,15 @@ Coverage
    - it is an extra attribute, and the class ignores extra attributes;
    - it is a missing item, and the class ignores extra groups and extra fields.
 
-   This class is the comparison class of the parent of the item. If the parent is a
-   field, it is the comparison class of the parent of that field.
+   This class is the comparison class of the parent of the item. It says nothing about
+   an item whose parent is a field.
 
    .. explanation::
 
       In the example, :ref:`NXcollection` ignores all items. :ref:`NXdata` ignores extra
       fields and attributes, but not extra groups. :ref:`NXtransformations` ignores
-      extra groups, fields and attributes.
+      extra groups, fields and attributes. The attribute of the field ``data`` is not
+      directly in ``NXdata``, so ``NXdata`` does not ignore it.
 
    .. example::
       :highlight: 3, 5, 8
@@ -453,6 +454,8 @@ Coverage
           temperature = 20  # ignored
         data:NXdata
           @my_note = "test"  # ignored
+          data = [1, 2]
+            @my_note = "test"  # undescribed, check.attribute.described
           sample:NXsample  # undescribed, check.group.described
         sample:NXsample
           axes:NXtransformations

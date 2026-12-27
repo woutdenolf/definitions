@@ -393,30 +393,31 @@ An NXDL file that extends this one does not inherit these attributes.</p>
 <section id="ignoreextraattributes">
 <h4>&#64;ignoreExtraAttributes<a class="headerlink" href="#ignoreextraattributes" title="Link to this heading">¶</a></h4>
 <blockquote>
-<div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes=&quot;true&quot;</span></code>, in a
-group with this class an attribute that is not declared is ignored,
-for the group and for its fields. An ignored item is not checked. An
-NXDL file that extends this one does not inherit this attribute. Use
+<div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes=&quot;true&quot;</span></code>, an
+attribute of a group with this class that is not declared is
+ignored. This says nothing about the attributes of the fields in the
+group. An ignored item is not checked. An NXDL file that extends
+this one does not inherit this attribute. Use
 <code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code> only when necessary.</p>
 </div></blockquote>
 </section>
 <section id="ignoreextrafields">
 <h4>&#64;ignoreExtraFields<a class="headerlink" href="#ignoreextrafields" title="Link to this heading">¶</a></h4>
 <blockquote>
-<div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields=&quot;true&quot;</span></code>, in a group
-with this class a field that is not declared is ignored, with its
-attributes. An ignored item is not checked. An NXDL file that
-extends this one does not inherit this attribute. Use
+<div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields=&quot;true&quot;</span></code>, a field that
+is directly in a group with this class, and that is not declared, is
+ignored, with its attributes. An ignored item is not checked. An
+NXDL file that extends this one does not inherit this attribute. Use
 <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code> only when necessary.</p>
 </div></blockquote>
 </section>
 <section id="ignoreextragroups">
 <h4>&#64;ignoreExtraGroups<a class="headerlink" href="#ignoreextragroups" title="Link to this heading">¶</a></h4>
 <blockquote>
-<div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups=&quot;true&quot;</span></code>, in a group
-with this class a group that is not declared is ignored, with
-everything in it. An ignored item is not checked. An NXDL file that
-extends this one does not inherit this attribute. Use
+<div><p>Only for a base class. If <code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups=&quot;true&quot;</span></code>, a group that
+is directly in a group with this class, and that is not declared, is
+ignored, with everything in it. An ignored item is not checked. An
+NXDL file that extends this one does not inherit this attribute. Use
 <code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code> only when necessary.</p>
 </div></blockquote>
 </section>

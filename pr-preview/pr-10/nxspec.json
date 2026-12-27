@@ -614,6 +614,20 @@
           "validity": null
         },
         {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    data = [1, 2]",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.attribute.described.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "      @my_note = \"test\"",
+          "validity": "not-recommended"
+        },
+        {
           "breaks": [
             "check.group.described.draft"
           ],
@@ -647,7 +661,7 @@
         }
       ],
       "format": null,
-      "line": 451,
+      "line": 452,
       "statement": "check.coverage.ignored-by-class.draft"
     },
     {
@@ -667,7 +681,7 @@
         }
       ],
       "format": null,
-      "line": 586,
+      "line": 589,
       "statement": "check.group.base-class.draft"
     },
     {
@@ -689,7 +703,7 @@
         }
       ],
       "format": null,
-      "line": 592,
+      "line": 595,
       "statement": "check.group.base-class.draft"
     },
     {
@@ -715,7 +729,7 @@
         }
       ],
       "format": null,
-      "line": 619,
+      "line": 622,
       "statement": "check.group.described.draft"
     },
     {
@@ -743,7 +757,7 @@
         }
       ],
       "format": null,
-      "line": 626,
+      "line": 629,
       "statement": "check.group.described.draft"
     },
     {
@@ -777,7 +791,7 @@
         }
       ],
       "format": null,
-      "line": 637,
+      "line": 640,
       "statement": "check.group.described.draft"
     },
     {
@@ -803,7 +817,7 @@
         }
       ],
       "format": null,
-      "line": 656,
+      "line": 659,
       "statement": "check.field.described.draft"
     },
     {
@@ -831,7 +845,7 @@
         }
       ],
       "format": null,
-      "line": 663,
+      "line": 666,
       "statement": "check.field.described.draft"
     },
     {
@@ -857,7 +871,7 @@
         }
       ],
       "format": null,
-      "line": 679,
+      "line": 682,
       "statement": "check.attribute.described.draft"
     },
     {
@@ -879,7 +893,7 @@
         }
       ],
       "format": null,
-      "line": 686,
+      "line": 689,
       "statement": "check.attribute.described.draft"
     },
     {
@@ -2001,7 +2015,7 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "An item is ignored by a class if one of these is true:\n\n- it is declared, and the class ignores declared items;\n- it is an extra group, and the class ignores extra groups;\n- it is an extra field, and the class ignores extra fields;\n- it is an extra attribute, and the class ignores extra attributes;\n- it is a missing item, and the class ignores extra groups and extra fields.\n\nThis class is the comparison class of the parent of the item. If the parent is a\nfield, it is the comparison class of the parent of that field.",
+      "statement": "An item whose parent is a group is ignored by a class if one of these is true:\n\n- it is declared, and the class ignores declared items;\n- it is an extra group, and the class ignores extra groups;\n- it is an extra field, and the class ignores extra fields;\n- it is an extra attribute, and the class ignores extra attributes;\n- it is a missing item, and the class ignores extra groups and extra fields.\n\nThis class is the comparison class of the parent of the item. It says nothing about\nan item whose parent is a field.",
       "status": "draft",
       "uses": [
         "check.group.comparison-class.draft",

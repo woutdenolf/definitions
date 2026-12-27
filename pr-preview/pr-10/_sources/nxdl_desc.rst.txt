@@ -652,10 +652,11 @@ Attributes of definitionType
 
     
 
-    Only for a base class. If ``ignoreExtraAttributes="true"``, in a
-    group with this class an attribute that is not declared is ignored,
-    for the group and for its fields. An ignored item is not checked. An
-    NXDL file that extends this one does not inherit this attribute. Use
+    Only for a base class. If ``ignoreExtraAttributes="true"``, an
+    attribute of a group with this class that is not declared is
+    ignored. This says nothing about the attributes of the fields in the
+    group. An ignored item is not checked. An NXDL file that extends
+    this one does not inherit this attribute. Use
     ``ignoreExtraAttributes`` only when necessary.
     
 
@@ -664,10 +665,10 @@ Attributes of definitionType
 
     
 
-    Only for a base class. If ``ignoreExtraFields="true"``, in a group
-    with this class a field that is not declared is ignored, with its
-    attributes. An ignored item is not checked. An NXDL file that
-    extends this one does not inherit this attribute. Use
+    Only for a base class. If ``ignoreExtraFields="true"``, a field that
+    is directly in a group with this class, and that is not declared, is
+    ignored, with its attributes. An ignored item is not checked. An
+    NXDL file that extends this one does not inherit this attribute. Use
     ``ignoreExtraFields`` only when necessary.
     
 
@@ -676,10 +677,10 @@ Attributes of definitionType
 
     
 
-    Only for a base class. If ``ignoreExtraGroups="true"``, in a group
-    with this class a group that is not declared is ignored, with
-    everything in it. An ignored item is not checked. An NXDL file that
-    extends this one does not inherit this attribute. Use
+    Only for a base class. If ``ignoreExtraGroups="true"``, a group that
+    is directly in a group with this class, and that is not declared, is
+    ignored, with everything in it. An ignored item is not checked. An
+    NXDL file that extends this one does not inherit this attribute. Use
     ``ignoreExtraGroups`` only when necessary.
     
 
