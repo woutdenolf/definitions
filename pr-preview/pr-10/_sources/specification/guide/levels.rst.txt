@@ -81,6 +81,22 @@ is correct. The semantics say what something means.
      - ``storage-*.*``
      - ``nxdl.*``
 
+The NeXus Specification does not yet define what data means. A definition of semantics
+has two parts (D. Harel and B. Rumpe, https://doi.org/10.1109/MC.2004.172):
+
+- A *semantic domain*: the kinds of things that data can mean, such as a physical
+  quantity, a position or an axis of a plot.
+- A *semantic mapping*: which of these things each part of a data file means.
+
+Today, the documentation of each NeXus class says this in normal English. The data types
+and unit categories of NXDL, such as ``NX_ENERGY``, are a small part of a semantic
+domain. No statement covers them yet.
+
+The `NeXusOntology <https://github.com/nexusformat/NeXusOntology>`__ translates the NXDL
+files into an ontology in the language OWL. It gives each field an identifier, to which
+other vocabularies can refer. The meaning of a field stays the text of its documentation,
+so the ontology does not define what data means.
+
 So a NeXus class extends the language of data files. What the class requires adds to the
 grammar. What the class documents adds to the semantics. For example, a field ``energy``
 can have the unit keV and hold wavelengths. Such a file can be correct, but its data

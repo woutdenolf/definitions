@@ -84,9 +84,8 @@ These are the choices for the form of the statements:
 
   - *Similar to:* the design of computer languages. D. Harel and B. Rumpe, "Meaningful
     modeling: what's the semantics of 'semantics'?", *Computer* 37(10), 2004,
-    https://doi.org/10.1109/MC.2004.172. Their `report of 2000
-    <https://wwwbroy.in.tum.de/publ/papers/HR00.pdf>`__ says that conditions on what is
-    well-formed are a part of the syntax, not of the semantics.
+    https://doi.org/10.1109/MC.2004.172. It says that conditions on what is well-formed
+    are a part of the syntax, not of the semantics.
   - *Considered instead:* "correct" as a part of the semantics. Then one word is used
     for two questions: is a file correct, and what does its data mean?
 
