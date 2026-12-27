@@ -146,6 +146,12 @@ Check NXDL files
 *Why not now:* there are only a few rules about NeXus classes, and ``nxdl.xsd`` already
 encodes them. Schematron can be added when a rule needs it.
 
+NeXus also used Schematron to check data files. From 2009, `a program
+<https://github.com/nexusformat/definitions/issues/66>`__ made Schematron rules from the
+NXDL files, for data files in XML. The `tool that ran these rules
+<https://github.com/nexusformat/definitions/issues/251>`__ was removed in 2015, because
+it was broken. These rules could not check a data file in HDF5 directly.
+
 Describe data files, instead of NXDL
 ====================================
 
