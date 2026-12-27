@@ -85,17 +85,27 @@ Paths
 .. term:: check.item.default-path
    :words: default path, default paths
 
-   An attribute ``default`` for which :ref:`convention.default.last-group` is true gives
-   a default path. It is the path to this attribute, followed by the groups in the steps
-   of that rule. So it leads to the last group.
+   A default path follows the values of the attribute ``default`` from group to group. It
+   starts at an attribute ``default`` that obeys the rule
+   :ref:`convention.default.last-group`, and it consists of:
+
+   - the path to this attribute, such as ``/entry/@default``;
+   - the group that the attribute names;
+   - if this group is not an :ref:`NXdata` or an :ref:`NXentry`, the group that its own
+     ``default`` names, and so on, up to the first :ref:`NXdata` or :ref:`NXentry`.
 
    .. explanation::
 
-      In the example, the group ``my-scan`` is ignored on the path
-      ``/entry/stuff/my-scan``. The attribute ``default`` of ``entry`` gives the default
-      path ``/entry/@default/stuff/my-scan``. On this path, the group is judged. The
-      lines below ``default`` show the last group of the default path, and the items
-      after it.
+      In the example, ``entry`` has ``default = "stuff"`` and ``stuff`` has
+      ``default = "my-scan"``. So the default path of ``entry`` is
+      ``/entry/@default/stuff/my-scan``.
+
+      The group ``my-scan`` is thus on two paths, and each path is judged on its own:
+
+      - on ``/entry/stuff/my-scan`` it is ignored, because ``stuff`` is an
+        :ref:`NXcollection`;
+      - on the default path it is judged. Lines 3 and 4 of the example show this result:
+        the ``-`` in the name ``my-scan`` breaks :ref:`data.item.name-pattern`.
 
    .. example::
       :highlight: 3, 4, 7, 8

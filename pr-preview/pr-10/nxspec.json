@@ -245,7 +245,7 @@
         }
       ],
       "format": null,
-      "line": 103,
+      "line": 113,
       "statement": "check.item.default-path.draft"
     },
     {
@@ -265,7 +265,7 @@
         }
       ],
       "format": null,
-      "line": 247,
+      "line": 257,
       "statement": "check.item.match.draft"
     },
     {
@@ -323,7 +323,7 @@
         }
       ],
       "format": null,
-      "line": 286,
+      "line": 296,
       "statement": "check.position.corresponds.draft"
     },
     {
@@ -363,7 +363,7 @@
         }
       ],
       "format": null,
-      "line": 316,
+      "line": 326,
       "statement": "check.position.candidate.draft"
     },
     {
@@ -427,7 +427,7 @@
         }
       ],
       "format": null,
-      "line": 333,
+      "line": 343,
       "statement": "check.position.candidate.draft"
     },
     {
@@ -479,7 +479,7 @@
         }
       ],
       "format": null,
-      "line": 353,
+      "line": 363,
       "statement": "check.position.candidate.draft"
     },
     {
@@ -529,7 +529,7 @@
         }
       ],
       "format": null,
-      "line": 368,
+      "line": 378,
       "statement": "check.position.candidate.draft"
     },
     {
@@ -577,7 +577,7 @@
         }
       ],
       "format": null,
-      "line": 421,
+      "line": 431,
       "statement": "check.coverage.ignored.draft"
     },
     {
@@ -661,7 +661,7 @@
         }
       ],
       "format": null,
-      "line": 452,
+      "line": 462,
       "statement": "check.coverage.ignored-by-class.draft"
     },
     {
@@ -681,7 +681,7 @@
         }
       ],
       "format": null,
-      "line": 589,
+      "line": 599,
       "statement": "check.group.base-class.draft"
     },
     {
@@ -703,7 +703,7 @@
         }
       ],
       "format": null,
-      "line": 595,
+      "line": 605,
       "statement": "check.group.base-class.draft"
     },
     {
@@ -729,7 +729,7 @@
         }
       ],
       "format": null,
-      "line": 622,
+      "line": 632,
       "statement": "check.group.described.draft"
     },
     {
@@ -757,7 +757,7 @@
         }
       ],
       "format": null,
-      "line": 629,
+      "line": 639,
       "statement": "check.group.described.draft"
     },
     {
@@ -791,7 +791,7 @@
         }
       ],
       "format": null,
-      "line": 640,
+      "line": 650,
       "statement": "check.group.described.draft"
     },
     {
@@ -817,7 +817,7 @@
         }
       ],
       "format": null,
-      "line": 659,
+      "line": 669,
       "statement": "check.field.described.draft"
     },
     {
@@ -845,7 +845,7 @@
         }
       ],
       "format": null,
-      "line": 666,
+      "line": 676,
       "statement": "check.field.described.draft"
     },
     {
@@ -871,7 +871,7 @@
         }
       ],
       "format": null,
-      "line": 682,
+      "line": 692,
       "statement": "check.attribute.described.draft"
     },
     {
@@ -893,7 +893,7 @@
         }
       ],
       "format": null,
-      "line": 689,
+      "line": 699,
       "statement": "check.attribute.described.draft"
     },
     {
@@ -2460,14 +2460,16 @@
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "An attribute ``default`` for which :ref:`convention.default.last-group` is true gives\na default path. It is the path to this attribute, followed by the groups in the steps\nof that rule. So it leads to the last group.",
+      "statement": "A default path follows the values of the attribute ``default`` from group to group. It\nstarts at an attribute ``default`` that obeys the rule\n:ref:`convention.default.last-group`, and it consists of:\n\n- the path to this attribute, such as ``/entry/@default``;\n- the group that the attribute names;\n- if this group is not an :ref:`NXdata` or an :ref:`NXentry`, the group that its own\n  ``default`` names, and so on, up to the first :ref:`NXdata` or :ref:`NXentry`.",
       "status": "draft",
       "uses": [
         "check.item.path.draft",
         "check.validity.rule.draft",
         "convention.default.last-group.draft",
         "data.attribute.draft",
-        "data.group.draft"
+        "data.group.draft",
+        "data.item.name.draft",
+        "data.item.value.draft"
       ],
       "words": [
         "default path",
