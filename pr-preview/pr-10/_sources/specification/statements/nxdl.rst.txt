@@ -22,14 +22,14 @@ See the area :doc:`language <language>` for what each part means.
    - ``name``: the NeXus name of the NeXus definition;
    - ``category``: the category of the NeXus definition;
    - ``extends``: the NeXus name of the NeXus definition that it extends. Without
-     ``extends``, it extends no other one.
+     ``extends``, the NeXus definition extends no other definition.
 
-   The folder of the file has no effect.
+   The folder of the NXDL file changes nothing of this.
 
    .. explanation::
 
-      A NeXus definition in the folder ``contributed_definitions`` is thus a base class
-      or an application definition, like the others.
+      So a NeXus definition in the folder ``contributed_definitions`` is a base class or
+      an application definition, the same as a definition in another folder.
 
 .. mapping:: nxdl.item
 
@@ -49,15 +49,16 @@ See the area :doc:`language <language>` for what each part means.
 .. mapping:: nxdl.group.choice
 
    Each ``group`` in the XML element ``choice`` is a NeXus group. Its NeXus name is the
-   XML attribute ``name`` of the ``choice``. The NeXus definition or the NeXus item that
-   has the ``choice`` in its XML element directly contains this NeXus group.
+   XML attribute ``name`` of the ``choice``. The ``choice`` is directly in the XML
+   element of a NeXus definition or of a NeXus item. That definition or item directly
+   contains each NeXus group of the ``choice``.
 
    .. explanation::
 
       The NXDL file of :ref:`NXdetector` has a ``choice`` with two NeXus groups: one of
       type ``NXoff_geometry`` and one of type ``NXcylindrical_geometry``. Both have the
       NeXus name ``pixel_shape``. In the example, the group ``my_shape`` has another
-      name, so neither of them matches it.
+      name, so it matches neither of the two NeXus groups.
 
    .. example::
       :highlight: 4, 6, 7
@@ -73,27 +74,30 @@ See the area :doc:`language <language>` for what each part means.
 .. mapping:: nxdl.link.target
 
    The XML attribute ``target`` of a ``link`` is a series of steps, with a ``/`` before
-   each step. A step leads to a NeXus group or a NeXus item for fields, for which one of
-   these is true:
+   each step. Each step leads to a NeXus group or a NeXus item for fields. A step can
+   lead to such a NeXus item in three cases:
 
-   - its NeXus name is equal to the step;
-   - its type is equal to the step;
-   - its NeXus name, a ``:`` and its type are together equal to the step.
+   - the step is equal to the NeXus name of the item;
+   - the step is equal to the type of the item;
+   - the step is equal to the NeXus name, a ``:`` and the type of the item, written
+     together.
 
    A step never leads to a NeXus link. The NeXus definition in the same NXDL file
    directly contains the NeXus item of the first step. The NeXus item of each step
-   directly contains that of the next step. The NeXus item of the last step is the NeXus
-   target.
+   directly contains the NeXus item of the next step. The NeXus item of the last step is
+   the NeXus target.
 
    If more than one series of NeXus items fits, the NeXus target is the one that is
    first in the NXDL file. If none fits, the NeXus link has no NeXus target.
 
    .. explanation::
 
-      Example: ``/NXentry/NXinstrument/detector:NXdetector/data``.
+      Example: ``/NXentry/NXinstrument/detector:NXdetector/data``. Here, ``NXentry`` and
+      ``NXinstrument`` are types, ``detector:NXdetector`` is a NeXus name with a type,
+      and ``data`` is a NeXus name.
 
-      Only the NXDL file with the ``link`` counts to find the NeXus target, not the
-      NeXus definitions that it extends.
+      To find the NeXus target, use only the NXDL file that has the ``link``. Do not use
+      the NeXus definitions that it extends.
 
 .. mapping:: nxdl.item.name-type
    :related-votes:
@@ -107,16 +111,15 @@ See the area :doc:`language <language>` for what each part means.
      letters is a free part. It allows the name of an item that fits this pattern.
    - ``any``: it allows all names.
 
-   Without ``nameType``, the NeXus item allows the same names as with:
-
-   - ``any`` for a NeXus group without a NeXus name;
-   - ``specified`` for another NeXus item.
+   A NeXus item can be without ``nameType``. A NeXus group without a NeXus name then
+   allows the same names as with ``any``. All other NeXus items allow the same names as
+   with ``specified``.
 
    .. explanation::
 
-      ``nxdl.xsd`` declares the default ``specified``, and says in its text that a NeXus
-      group without a NeXus name is different. An XML parser that fills in the defaults
-      of ``nxdl.xsd`` does not know this.
+      ``nxdl.xsd`` declares the default ``specified``. Its text says that a NeXus group
+      without a NeXus name is an exception. An XML parser that fills in the defaults of
+      ``nxdl.xsd`` does not know about this exception.
 
 .. mapping:: nxdl.class.ignore
 

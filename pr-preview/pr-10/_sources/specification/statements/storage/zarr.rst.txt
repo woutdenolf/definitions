@@ -60,13 +60,13 @@ Area: ``storage-zarr`` (how Zarr holds the content)
       2018, one string or an array of strings
       <https://www.nexusformat.org/NIAC2018Minutes.html#decision_string>
 
-   In a Zarr hierarchy, the class of a group is the value of its user attribute
-   ``NX_class``, except in these cases:
+   In a Zarr hierarchy, the user attribute ``NX_class`` of a group gives its class. The
+   class is the value of this user attribute.
 
+   - If the value is not a string, is an empty string, or is stored as a list, the group
+     still has a class. This class is not a base class.
    - The root group without this user attribute has the class :ref:`NXroot`.
-   - A group without this user attribute that is not the root group has no class.
-   - A group has a class that is not a base class if the value is not a string, is an
-     empty string, or is stored as a list.
+   - Any other group without this user attribute has no class.
 
    .. example::
       :format: zarr

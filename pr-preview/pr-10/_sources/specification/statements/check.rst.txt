@@ -24,11 +24,15 @@ Paths
 
    A missing item has no kind.
 
-   A NeXus link has the kind of its NeXus target. What is said about a NeXus group, or
-   about a NeXus item for fields, is also for a NeXus link of this kind. Its NeXus name
-   and the names that it allows are those of the NeXus link. What belongs to it, and the
-   type of a NeXus group, are those of the NeXus target. A NeXus link without a NeXus
-   target has no kind.
+   A NeXus link has the kind of its NeXus target:
+
+   - What is said about a NeXus group is also said about a NeXus link of kind group.
+   - What is said about a NeXus item for fields is also said about a NeXus link of kind
+     field.
+
+   A NeXus link has its own NeXus name and allows its own names. What belongs to it is
+   what belongs to its NeXus target. A NeXus link of kind group has the type of its
+   NeXus target. A NeXus link without a NeXus target has no kind.
 
    .. explanation::
 
@@ -44,20 +48,21 @@ Paths
    - after a group: an item that the group directly contains, or an attribute of the
      group;
    - after a field: an attribute of the field;
-   - after an attribute ``default`` for which :ref:`convention.default.last-group` is
-     true: all groups in the steps of that rule, in the order of the steps.
+   - after an attribute ``default`` that obeys :ref:`convention.default.last-group`: all
+     the groups that the steps of that rule give, in the order of the steps.
 
-   A path does not end between these groups. After the last one, it can continue as
-   after each group.
+   A path that goes into these groups cannot end before the last of them. After the last
+   of them, it can continue as after any group.
 
-   A path goes through one location of each group and field after the root group. On
-   this path, the group or field has the name of this location.
+   A group or field after the root group can have more than one location. Each time a
+   path goes through this group or field, it uses one of these locations, and the group
+   or field has the name that it has there.
 
    Only the first item of a path counts as the root group, also if the root group has a
    location.
 
-   A path leads to its last item. What is true for an item is true on one path that
-   leads to it, and has no effect on another path to the same item.
+   A path leads to its last item. What is true for an item on one path has no effect on
+   another path to the same item.
 
    .. explanation::
 
@@ -69,8 +74,8 @@ Paths
       ``/entry/sample/my_value`` it is judged. The lines below ``sample`` show this
       path: they are not other items in the file.
 
-      A group can have a location in itself. Then the number of paths has no limit, but
-      the number of different results has one.
+      A group can have a location in itself. Then there is no limit on the number of
+      paths. The number of different results does have a limit.
 
    .. example::
       :highlight: 3, 6
@@ -85,8 +90,8 @@ Paths
 .. term:: check.item.default-path
    :words: default path, default paths
 
-   A default path follows the values of the attribute ``default`` from group to group. It
-   starts at an attribute ``default`` that obeys the rule
+   A default path follows the values of the attribute ``default`` from group to group.
+   It starts at an attribute ``default`` that obeys the rule
    :ref:`convention.default.last-group`, and it consists of:
 
    - the path to this attribute, such as ``/entry/@default``;
@@ -104,8 +109,11 @@ Paths
 
       - on ``/entry/stuff/my-scan`` it is ignored, because ``stuff`` is an
         :ref:`NXcollection`;
-      - on the default path it is judged. Lines 3 and 4 of the example show this result:
-        the ``-`` in the name ``my-scan`` breaks :ref:`data.item.name-pattern`.
+      - on the default path it is judged: the ``-`` in the name ``my-scan`` breaks
+        :ref:`data.item.name-pattern`.
+
+      The lines below ``@default`` show the last group of the default path and what is
+      in it (lines 3 and 4). They are not other items in the file.
 
    .. example::
       :highlight: 3, 4, 7, 8
@@ -150,7 +158,8 @@ Which NeXus items can describe an item
    - if the value of the attribute ``NeXus_release`` of the root group is not an array,
      and names a release: this release;
    - if ``NeXus_release`` names a commit, the attribute ``NeXus_repository`` of the root
-     group names its repository, and neither value is an array: this commit;
+     group names the repository of this commit, and the values of these two attributes
+     are not arrays: this commit;
    - in all other cases: any release that the person who checks the data file chooses.
 
    A release is named by its tag, with or without the ``v`` at the start. A commit is
@@ -161,8 +170,8 @@ Which NeXus items can describe an item
 
    - Only the NeXus definitions in the applicable release count.
    - Only the rules in the applicable release apply, and their words have the meaning of
-     that release. If it has no rules, its manual and its NeXus definitions say what is
-     correct.
+     that release. If the applicable release has no rules, its manual and its NeXus
+     definitions say what is correct.
    - The result is only for this release, or for this commit in this repository.
 
    .. explanation::
@@ -175,8 +184,8 @@ Which NeXus items can describe an item
       rules apply. You can also ask another question, for example: if this file named a
       newer release, would it be valid?
 
-      A new or changed statement thus never changes the result for a data file that
-      names an older release.
+      So if a later release adds or changes a rule, a term or a mapping, the result for
+      a data file that names an older release does not change.
 
       The repository can be a copy of the NeXus definitions with changes, for example of
       a facility. The classes and the rules in this copy then apply. "Valid" for a
@@ -205,7 +214,7 @@ Which NeXus items can describe an item
 
    - it is in the applicable release;
    - the value of the field ``definition`` of the entry group is not an array, and is
-     equal to its NeXus name.
+     equal to the NeXus name of this application definition.
 
    There is no application definition of the entry in these cases:
 
@@ -247,9 +256,10 @@ Which NeXus items can describe an item
 
    .. explanation::
 
-      A group thus never gets a class from its name. In the example, the NeXus group
-      ``notes`` of ``NXentry`` has the type ``NXnote``, so it does not match. The NeXus
-      group of type ``NXdata``, which allows each name, matches.
+      A group thus never gets a class from its name. In the example, the group ``notes``
+      has the class ``NXdata``. The NeXus group ``notes`` of ``NXentry`` has the type
+      ``NXnote``, so it does not match this group, although the name is the same. The
+      NeXus group of type ``NXdata``, which allows all names, does match it.
 
    .. example::
       :highlight: 2
@@ -276,8 +286,7 @@ Which NeXus items can describe an item
 
      - G has the class :ref:`NXentry` or :ref:`NXsubentry`, and is not the root group;
      - N has the type ``NXentry``, with any NeXus name;
-     - N belongs to the application definition of the entry for an item with the parent
-       G.
+     - N belongs to the application definition of the entry for the items directly in G.
 
    .. explanation::
 
@@ -287,8 +296,8 @@ Which NeXus items can describe an item
 
       In the example, :ref:`NXsample` has no NeXus item for ``substrate_material``. The
       group ``substrate`` in ``lens`` corresponds to the NeXus group ``substrate`` of
-      the base class :ref:`NXoptical_lens`, which has one. The application definition
-      only adds the group ``lens``.
+      the base class :ref:`NXoptical_lens`. This NeXus group has a NeXus item for
+      ``substrate_material``. The application definition adds only the group ``lens``.
 
    .. example::
       :highlight: 5, 6, 8
@@ -311,8 +320,9 @@ Which NeXus items can describe an item
    - the NeXus items that belong to one of the NeXus groups that the parent corresponds
      to.
 
-   If the parent is a field, the candidates are the NeXus items for attributes that
-   belong to one of the candidates that match the field.
+   If the parent is a field, first take the candidates for the field that match it. The
+   candidates for the item are the NeXus items for attributes that belong to one of
+   these.
 
    .. explanation::
 
@@ -331,11 +341,14 @@ Which NeXus items can describe an item
 
    .. explanation::
 
-      In a group of class :ref:`NXsubentry`, its own application definition adds
-      candidates. The application definition of the :ref:`NXentry` around it only does
-      this if it also has a NeXus group that matches the :ref:`NXsubentry`. In the
-      example, :ref:`NXmx` has no such NeXus group: it has a NeXus group of type
-      ``NXsource`` directly in its entry. :ref:`NXarpes` has one only in its instrument.
+      A group of class :ref:`NXsubentry` has its own application definition, which adds
+      candidates in this group. The application definition of the surrounding
+      :ref:`NXentry` also adds candidates there, but only if it has a NeXus group that
+      matches the :ref:`NXsubentry`.
+
+      In the example, :ref:`NXmx` has no such NeXus group. Its NeXus group of type
+      ``NXsource`` is directly in its entry, so it adds nothing in ``processed``.
+      :ref:`NXarpes` has a NeXus group of type ``NXsource`` only in its instrument.
 
    .. example::
       :highlight: 6, 9
@@ -352,9 +365,12 @@ Which NeXus items can describe an item
 
    .. explanation::
 
-      The application definition also adds candidates in a second location, and on a
-      default path. In the example, only the application definition :ref:`NXtomo`
-      describes ``y_translation``, so the field is described in ``entry`` but not in
+      The candidates depend on the path. A group can have a second location in an entry.
+      The application definition of that entry adds candidates for this location too.
+
+      In the example, ``sample`` is in ``raw`` and has a second location in ``entry``.
+      Only the application definition :ref:`NXtomo` describes ``y_translation``. So the
+      field is described on the path through ``entry``, but not on the path through
       ``raw``.
 
    .. example::
@@ -370,7 +386,9 @@ Which NeXus items can describe an item
 
    .. explanation::
 
-      In the next example, only :ref:`NXazint1d` describes ``interpretation``.
+      The same is true for a default path. In the next example, only :ref:`NXazint1d`
+      describes ``interpretation``. So the attribute is described on both paths, also on
+      the default path (line 5).
 
    .. example::
       :highlight: 5, 7
@@ -403,10 +421,16 @@ Coverage
 .. term:: check.coverage.ignored
    :words: ignored
 
-   An item that is not the last group of a default path is ignored in these cases only:
+   There are two cases.
+
+   The last group of a default path is ignored only if the last attribute ``default`` on
+   this path is ignored.
+
+   Any other item is ignored only if one of these is true:
 
    - Its parent is ignored.
-   - Its parent is one of these, so nothing says what can be in it:
+   - Nothing says what can be in its parent. This is so only if the parent is one of
+     these:
 
      - a group that is not the root group, and that has no class, a class that is not a
        base class, or no name;
@@ -414,16 +438,14 @@ Coverage
 
    - It is ignored by a class, such as :ref:`NXcollection`.
 
-   The last group of a default path is ignored only if the last attribute ``default`` on
-   this path is ignored.
-
    .. explanation::
 
       The class of a group says what can be in the group. So a wrong or missing class
-      has an effect on the items in the group: these are ignored. It does not decide if
-      the group itself is ignored: the parent of the group decides this. In the example,
-      ``my_notes`` has no class, but it is not ignored, because it is in ``entry``,
-      which has the class ``NXentry``. See :ref:`Specification-FindCoverage`.
+      has an effect on the items in the group: these are ignored. The class of a group
+      does not decide if this group itself is ignored: the parent of the group decides
+      this. In the example, ``my_notes`` has no class, but it is not ignored, because it
+      is in ``entry``, which has the class ``NXentry``. See
+      :ref:`Specification-FindCoverage`.
 
    .. example::
       :highlight: 3, 5, 6
@@ -438,7 +460,8 @@ Coverage
 .. term:: check.coverage.ignored-by-class
    :words: ignored by a class
 
-   An item whose parent is a group is ignored by a class if one of these is true:
+   Here, the class is the comparison class of the parent of the item. An item whose
+   parent is a group is ignored by a class if one of these is true:
 
    - it is declared, and the class ignores declared items;
    - it is an extra group, and the class ignores extra groups;
@@ -446,8 +469,7 @@ Coverage
    - it is an extra attribute, and the class ignores extra attributes;
    - it is a missing item, and the class ignores extra groups and extra fields.
 
-   This class is the comparison class of the parent of the item. It says nothing about
-   an item whose parent is a field.
+   An item whose parent is a field is not ignored by a class.
 
    .. explanation::
 
@@ -540,9 +562,10 @@ Validity
    A judged item breaks a rule if both of these are true:
 
    - the rule is about this item;
-   - the rule is not true for this item.
+   - the item does not obey the rule.
 
-   A rule is about each item that the words before its key word describe.
+   To know which items a rule is about, read the words before its key word. The rule is
+   about each item that these words describe.
 
 .. term:: check.validity.invalid
    :words: invalid
@@ -579,7 +602,7 @@ Rules
 
 .. rule:: check.group.base-class
 
-   A group that has a class and is not the root group MUST have a class that is a base
+   A group that has a class and is not the root group MUST have a base class as its
    class.
 
    .. explanation::
@@ -590,8 +613,8 @@ Rules
       - a group with a class that is not in the applicable release, such as a typing
         error or a class of your own.
 
-      Nothing says what can be in these groups. So all items in them are ignored, except
-      on a default path: see :ref:`check.coverage.ignored`.
+      Nothing says what can be in these groups. So all items in them are ignored. Only
+      items on a default path can be an exception: see :ref:`check.coverage.ignored`.
 
    .. example::
       :highlight: 2
@@ -614,11 +637,11 @@ Rules
 
    .. explanation::
 
-      A group that is not ignored is described if a NeXus group allows its name and has
-      its class as type.
-      This NeXus group must be one of the candidates: see
-      :ref:`check.position.candidate`. The last group of a default path is always
-      described.
+      A group that is not ignored is described if a candidate matches it: a NeXus group
+      that allows the name of the group and has its class as type. See
+      :ref:`check.position.candidate`.
+
+      One exception: the last group of a default path is always described.
 
       A group with more than one location must be described in each of them.
 
@@ -657,9 +680,8 @@ Rules
 
    .. explanation::
 
-      A field that is not ignored is described if a NeXus item for fields allows its
-      name. This NeXus item must be one of the candidates: see
-      :ref:`check.position.candidate`.
+      A field that is not ignored is described if a candidate matches it: a NeXus item
+      for fields that allows the name of the field. See :ref:`check.position.candidate`.
 
       A field with more than one location should be described in each of them.
 
@@ -682,8 +704,8 @@ Rules
 
    .. explanation::
 
-      An attribute that is not ignored is described if a NeXus item for attributes
-      allows its name. This NeXus item must be one of the candidates: see
+      An attribute that is not ignored is described if a candidate matches it: a NeXus
+      item for attributes that allows the name of the attribute. See
       :ref:`check.position.candidate`.
 
    .. example::

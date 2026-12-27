@@ -24,8 +24,10 @@ Terms
 .. term:: data.field
    :words: field, fields
 
-   A field is a part of a data file that has a value and that another part directly
-   contains.
+   A field is a part of a data file for which both of these are true:
+
+   - it has a value;
+   - another part directly contains it.
 
 .. term:: data.attribute
    :words: attribute, attributes
@@ -46,9 +48,9 @@ Terms
    :words: location, locations
 
    A location of a group or a field is a group that directly contains it, together with
-   the name that it has there. A group or a field can have more than one location, also
-   in another data file. It is the same group or field in each location: only its name
-   can differ.
+   the name that it has there. A group or a field can have more than one location. A
+   location can also be in another data file. It is the same group or field in each
+   location. Only its name can be different from one location to another.
 
    .. explanation::
 
@@ -62,11 +64,8 @@ Terms
 .. term:: data.item.missing
    :words: missing item, missing items
 
-   A missing item is a name in a group for which both of these are true:
-
-   - the data file says that a group or a field with this name is there;
-   - this group or field does not exist.
-
+   A data file can say that a group contains a group or a field with a certain name,
+   while this group or field does not exist. Such a name in a group is a missing item.
    The group directly contains the missing item. A missing item has a name, but nothing
    else.
 
@@ -113,10 +112,8 @@ Terms
 
    The content of a data file is:
 
-   - the root group;
-   - the properties of the root group;
-   - all items below the root group;
-   - the properties of these items;
+   - the root group and its properties;
+   - all items below the root group, and their properties;
    - the locations of these groups and fields.
 
    .. explanation::
@@ -139,15 +136,15 @@ Terms
    - for an attribute: its name, data type, shape and value;
    - for a missing item: its name.
 
-   A property is not an attribute, also if a file format stores it in an attribute of
-   that format.
+   A property is not an attribute. This is also true if a file format stores the
+   property in an attribute of that format.
 
    .. explanation::
 
       Example: HDF5 stores the class of a group as the HDF5 attribute ``NX_class``. For
       NeXus, it is a property of the group. An attribute is a separate item, such as
       ``default``. For each file format, a statement says which attributes of that
-      format are not attributes: see :ref:`storage-hdf5.attribute`.
+      format do not count as attributes here: see :ref:`storage-hdf5.attribute`.
 
 .. term:: data.root
    :words: root group
@@ -195,9 +192,10 @@ Groups
 
    .. explanation::
 
-      A typing error, such as ``NXsampel``, is thus also a class. The rule
-      :ref:`check.group.base-class` says that it is invalid. What NeXus says about
-      ``NXsample`` is a NeXus class.
+      So a typing error, such as ``NXsampel``, is also a class. The rule
+      :ref:`check.group.base-class` says that a group with such a class is invalid. A
+      class is only a text, such as ``NXsample``. What NeXus says about ``NXsample`` is
+      a NeXus class.
 
 .. rule:: data.group.class-presence
 
@@ -265,7 +263,7 @@ Names of items
 
    .. explanation::
 
-      This is the regular expression of :ref:`Data Rules <validItemName>`. An empty name
+      The same regular expression is in :ref:`Data Rules <validItemName>`. An empty name
       does not fit it, and neither does a name with a new line at its end. Some file
       formats can store an empty name: see :doc:`storage <storage/index>`.
 
@@ -299,9 +297,9 @@ Names of items
    .. explanation::
 
       Every file format can store a name of at most 63 characters. HDF4 and some
-      software can cut or refuse a longer name. In a data file, a longer name is thus
-      valid but not recommended. In a NeXus class, it is not possible:
-      see :ref:`language.name.length`.
+      software can cut or refuse a longer name. So in a data file, a longer name is
+      valid but not recommended. A NeXus name cannot be longer: see
+      :ref:`language.name.length`.
 
    .. example::
       :highlight: 1
@@ -315,22 +313,22 @@ Names of items
 .. rule:: data.item.name-unique
 
    An item that has a name MUST NOT have the same name as another item of its parent.
-   Groups, fields and missing items share their names. Attributes share their own.
+   There is one exception: an attribute can have the same name as an item that is not an
+   attribute.
 
    .. explanation::
 
       A path leads to an item by the names on it. A NeXus link and the attribute
-      ``default`` also use names. So a name leads to one item only. A field and an
-      attribute of the same group can have the same name, because a path marks an
-      attribute. Some file formats can store two items with the same name: see
-      :doc:`storage <storage/index>`.
+      ``default`` also use names. So a name must lead to one item only. A field and an
+      attribute of the same group can have the same name, because a path shows with an
+      ``@`` that a name is the name of an attribute. Some file formats can store two
+      items with the same name: see :doc:`storage <storage/index>`.
 
    .. example::
 
       entry:NXentry
-        data:NXdata
-          data = [1, 2]
-            @data = 1  # undescribed, check.attribute.described
+        @title = 1  # undescribed, check.attribute.described
+        title = "first"
 
    .. example::
       :highlight: 2, 3
@@ -351,9 +349,10 @@ Names of items
    .. explanation::
 
       This prefix is :ref:`reserved for NeXus <reserved_prefixes>`. A file format can
-      use a name with this prefix to store a property. Example: in HDF5, ``NX_class``
-      holds the class of a group. There it is not an attribute of the content, so it
-      does not break this rule. On a field it does, because a field has no class.
+      use a name with this prefix to store a property. Example: HDF5 stores the class of
+      a group in ``NX_class``. So on a group, ``NX_class`` is not an attribute, and it
+      does not break this rule. A field has no class. So ``NX_class`` on a field is an
+      attribute, and it breaks this rule.
 
    .. example::
       :highlight: 5
@@ -381,7 +380,8 @@ Missing items
 
    .. explanation::
 
-      A group that has a value is a field, so this rule is also about it.
+      Something that has a value and contains other things is a field, not a group. So
+      this rule applies to it.
 
    .. example::
 
@@ -428,17 +428,18 @@ Missing items
 
 .. rule:: data.item.existence
 
-   An item MUST exist.
+   An item MUST NOT be a missing item.
 
    .. explanation::
 
       A missing item breaks this rule, also if the group or field should be in another
-      file. The result is for the data file as it is now. So it can change if somebody
-      copies the data file without the other file.
+      file. The result is for the data file as it is now. So the result can change if
+      somebody copies the data file without the other file.
 
-      A missing item has no kind: see :ref:`check.item.kind`. A group that ignores extra
-      fields but not extra groups, such as an :ref:`NXdata`, does not ignore it. A group
-      that ignores both, such as an :ref:`NXtransformations`, does.
+      A missing item has no kind: see :ref:`check.item.kind`. So a group ignores a
+      missing item only if it ignores both extra fields and extra groups. An
+      :ref:`NXtransformations` ignores both, so it ignores a missing item. An
+      :ref:`NXdata` ignores extra fields but not extra groups, so it does not.
 
    .. example::
       :highlight: 3
