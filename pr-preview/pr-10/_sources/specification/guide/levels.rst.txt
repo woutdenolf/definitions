@@ -53,12 +53,13 @@ for what NeXus says about them:
 In the table, ``/entry/notes`` is a group. What :ref:`NXentry` says about ``notes`` is a
 NeXus group.
 
-Vocabulary, grammar and semantics
-#################################
+Syntax and semantics
+####################
 
 NeXus defines two languages: the language of data files and the language of NeXus classes.
-Each one has a vocabulary, a grammar, semantics and a written form. The grammar says what
-is correct. The semantics say what something means.
+A language has a syntax and semantics. The syntax says what you may write. It has a
+vocabulary, a grammar and a written form. The grammar says what is correct. The semantics
+say what something means.
 
 .. list-table::
    :header-rows: 1
@@ -68,18 +69,18 @@ is correct. The semantics say what something means.
    * -
      - Data files
      - NeXus classes
-   * - Vocabulary
+   * - Syntax: vocabulary
      - The terms of ``data.*``, and the names and classes that NeXus classes define.
      - The terms of ``language.*``.
-   * - Grammar
+   * - Syntax: grammar
      - The rules of ``data.*`` and ``convention.*``, and what NeXus classes require.
      - The rules of ``language.*``.
+   * - Syntax: written form
+     - ``storage-*.*``
+     - ``nxdl.*``
    * - Semantics
      - What the data means.
      - Which data files a NeXus class allows (``check.*``), and what their data means.
-   * - Written form
-     - ``storage-*.*``
-     - ``nxdl.*``
 
 The NeXus Specification does not yet define what data means. A definition of semantics
 has two parts (D. Harel and B. Rumpe, https://doi.org/10.1109/MC.2004.172):

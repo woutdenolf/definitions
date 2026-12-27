@@ -100,9 +100,9 @@
 </ul>
 <p>In the table, <code class="docutils literal notranslate"><span class="pre">/entry/notes</span></code> is a group. What <a class="nx-term reference internal" href="../../classes/base_classes/NXentry.html#nxentry" title="(required) NXentry describes the measurement."><span class="std std-ref">NXentry</span></a> says about <code class="docutils literal notranslate"><span class="pre">notes</span></code> is a NeXus group.</p>
 </section>
-<section id="vocabulary-grammar-and-semantics">
-<h2><span class="section-number">3.4.7.2. </span>Vocabulary, grammar and semantics<a class="headerlink" href="#vocabulary-grammar-and-semantics" title="Link to this heading">¶</a></h2>
-<p>NeXus defines two languages: the language of <a class="nx-term reference internal" href="../statements/data.html#data.file.draft" title="A data file holds data in one file format. It can be more than one file on disk."><span>data files</span></a> and the language of <a class="nx-term reference internal" href="../statements/language.html#language.class.draft" title="A NeXus class describes what is in a group, such as the data of a detector. A NeXus definition defines one NeXus class. It has a category, which is base or application. A NeXus definition can extend one other NeXus definition, which means that it adds to what the other one says, or replaces parts of it."><span>NeXus classes</span></a>. Each one has a vocabulary, a grammar, semantics and a written form. The grammar says what is correct. The semantics say what something means.</p>
+<section id="syntax-and-semantics">
+<h2><span class="section-number">3.4.7.2. </span>Syntax and semantics<a class="headerlink" href="#syntax-and-semantics" title="Link to this heading">¶</a></h2>
+<p>NeXus defines two languages: the language of <a class="nx-term reference internal" href="../statements/data.html#data.file.draft" title="A data file holds data in one file format. It can be more than one file on disk."><span>data files</span></a> and the language of <a class="nx-term reference internal" href="../statements/language.html#language.class.draft" title="A NeXus class describes what is in a group, such as the data of a detector. A NeXus definition defines one NeXus class. It has a category, which is base or application. A NeXus definition can extend one other NeXus definition, which means that it adds to what the other one says, or replaces parts of it."><span>NeXus classes</span></a>. A language has a syntax and semantics. The syntax says what you may write. It has a vocabulary, a grammar and a written form. The grammar says what is correct. The semantics say what something means.</p>
 <table class="nx-table docutils align-default">
 <colgroup>
 <col style="width: 20.0%" />
@@ -116,21 +116,21 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><th class="stub"><p>Vocabulary</p></th>
+<tr class="row-even"><th class="stub"><p>Syntax: vocabulary</p></th>
 <td><p>The <a class="nx-term reference internal" href="statements.html#label-term" title="What it says: what a word means"><span>terms</span></a> of <code class="docutils literal notranslate"><span class="pre">data.*</span></code>, and the <a class="nx-term reference internal" href="../statements/data.html#data.item.name.draft" title="A name is a text that is meant to identify a group, a field or an attribute in a data file. The text can be empty."><span>names</span></a> and <a class="nx-term reference internal" href="../statements/data.html#data.group.class.draft" title="The class of a group is a text that is meant to say what the group contains. Any text is possible."><span>classes</span></a> that NeXus classes define.</p></td>
 <td><p>The terms of <code class="docutils literal notranslate"><span class="pre">language.*</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><th class="stub"><p>Grammar</p></th>
+<tr class="row-odd"><th class="stub"><p>Syntax: grammar</p></th>
 <td><p>The <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule.draft" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rules</span></a> of <code class="docutils literal notranslate"><span class="pre">data.*</span></code> and <code class="docutils literal notranslate"><span class="pre">convention.*</span></code>, and what NeXus classes require.</p></td>
 <td><p>The rules of <code class="docutils literal notranslate"><span class="pre">language.*</span></code>.</p></td>
 </tr>
-<tr class="row-even"><th class="stub"><p>Semantics</p></th>
-<td><p>What the data means.</p></td>
-<td><p>Which data files a NeXus class allows (<code class="docutils literal notranslate"><span class="pre">check.*</span></code>), and what their data means.</p></td>
-</tr>
-<tr class="row-odd"><th class="stub"><p>Written form</p></th>
+<tr class="row-even"><th class="stub"><p>Syntax: written form</p></th>
 <td><p><code class="docutils literal notranslate"><span class="pre">storage-*.*</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nxdl.*</span></code></p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>Semantics</p></th>
+<td><p>What the data means.</p></td>
+<td><p>Which data files a NeXus class allows (<code class="docutils literal notranslate"><span class="pre">check.*</span></code>), and what their data means.</p></td>
 </tr>
 </tbody>
 </table>
@@ -165,7 +165,7 @@
     <ul>
 <li><a class="reference internal" href="#">3.4.7. What the statements are about</a><ul>
 <li><a class="reference internal" href="#three-levels-data-nexus-classes-and-language">3.4.7.1. Three levels: data, NeXus classes and language</a></li>
-<li><a class="reference internal" href="#vocabulary-grammar-and-semantics">3.4.7.2. Vocabulary, grammar and semantics</a></li>
+<li><a class="reference internal" href="#syntax-and-semantics">3.4.7.2. Syntax and semantics</a></li>
 <li><a class="reference internal" href="#a-meaning-and-how-a-file-writes-it">3.4.7.3. A meaning and how a file writes it</a></li>
 </ul>
 </li>
