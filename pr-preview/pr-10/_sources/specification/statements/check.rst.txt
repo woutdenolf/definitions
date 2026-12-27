@@ -102,7 +102,7 @@ Paths
 
       entry:NXentry
         @default = "stuff"
-          my-scan:NXdata  # described, content.item.name-pattern
+          my-scan:NXdata  # described, data.item.name-pattern
             sample:NXsample  # undescribed, check.group.described
         stuff:NXcollection
           @default = "my-scan"  # ignored
@@ -232,7 +232,7 @@ Which NeXus items can describe an item
    It makes no difference how many locations the item has. So a NeXus link can also
    match a field with only one location.
 
-   The rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have
+   The rules :ref:`data.item.name-pattern` and :ref:`data.item.name-length` have
    no effect on this.
 
    .. explanation::
@@ -419,7 +419,7 @@ Coverage
       :highlight: 3, 5, 6
 
       entry:NXentry
-        my_notes  # undescribed, content.group.class-presence
+        my_notes  # undescribed, data.group.class-presence
           temperature = 20  # ignored
         monitor:NXmonitr  # undescribed, check.group.base-class
           data:NXdata  # ignored

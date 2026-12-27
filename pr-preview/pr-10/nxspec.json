@@ -31,7 +31,7 @@
         },
         {
           "breaks": [
-            "content.group.class-presence.draft"
+            "data.group.class-presence.draft"
           ],
           "coverage": "undescribed",
           "text": "  my_notes",
@@ -131,7 +131,7 @@
         },
         {
           "breaks": [
-            "content.group.class-presence.draft"
+            "data.group.class-presence.draft"
           ],
           "coverage": "undescribed",
           "text": "  other",
@@ -205,7 +205,7 @@
         },
         {
           "breaks": [
-            "content.item.name-pattern.draft"
+            "data.item.name-pattern.draft"
           ],
           "coverage": "described",
           "text": "    my-scan:NXdata",
@@ -543,7 +543,7 @@
         },
         {
           "breaks": [
-            "content.group.class-presence.draft"
+            "data.group.class-presence.draft"
           ],
           "coverage": "undescribed",
           "text": "  my_notes",
@@ -897,7 +897,237 @@
       "statement": "check.attribute.described.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  definition = \"NXmx\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  source:NXsource",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 35,
+      "statement": "convention.definition.application.draft"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "convention.definition.application.draft"
+          ],
+          "coverage": "described",
+          "text": "  definition = [\"NXmx\"]",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "check.group.described.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "  source:NXsource",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 42,
+      "statement": "convention.definition.application.draft"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "convention.definition.application.draft"
+          ],
+          "coverage": "described",
+          "text": "  definition = \"NXmxx\"",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "check.group.described.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "  source:NXsource",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 48,
+      "statement": "convention.definition.application.draft"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  @default = \"stuff\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    scan:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  stuff:NXcollection",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    @default = \"raw\"",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    raw",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "      @default = \"scan\"",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "      scan:NXdata",
+          "validity": null
+        }
+      ],
+      "format": null,
+      "line": 85,
+      "statement": "convention.default.last-group.draft"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "/:NXroot",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  @default = \"entry\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    data:NXdata",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 97,
+      "statement": "convention.default.last-group.draft"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "convention.default.last-group.draft"
+          ],
+          "coverage": "described",
+          "text": "  @default = \"sample\"",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 105,
+      "statement": "convention.default.last-group.draft"
+    },
+    {
+      "docname": "specification/statements/convention",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "convention.default.last-group.draft"
+          ],
+          "coverage": "described",
+          "text": "  @default = [\"data\"]",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 111,
+      "statement": "convention.default.last-group.draft"
+    },
+    {
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -955,11 +1185,11 @@
         }
       ],
       "format": null,
-      "line": 179,
-      "statement": "content.item.below.draft"
+      "line": 177,
+      "statement": "data.item.below.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -987,11 +1217,11 @@
         }
       ],
       "format": null,
-      "line": 219,
-      "statement": "content.group.class-presence.draft"
+      "line": 217,
+      "statement": "data.group.class-presence.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1001,7 +1231,7 @@
         },
         {
           "breaks": [
-            "content.group.class-presence.draft"
+            "data.group.class-presence.draft"
           ],
           "coverage": "undescribed",
           "text": "  my_notes",
@@ -1021,11 +1251,11 @@
         }
       ],
       "format": null,
-      "line": 227,
-      "statement": "content.group.class-presence.draft"
+      "line": 225,
+      "statement": "data.group.class-presence.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1053,11 +1283,11 @@
         }
       ],
       "format": null,
-      "line": 247,
-      "statement": "content.item.name-presence.draft"
+      "line": 245,
+      "statement": "data.item.name-presence.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1067,7 +1297,7 @@
         },
         {
           "breaks": [
-            "content.item.name-presence.draft"
+            "data.item.name-presence.draft"
           ],
           "coverage": "undescribed",
           "text": "  :NXdata",
@@ -1075,7 +1305,7 @@
         },
         {
           "breaks": [
-            "content.item.name-presence.draft",
+            "data.item.name-presence.draft",
             "check.field.described.draft"
           ],
           "coverage": "undescribed",
@@ -1090,7 +1320,7 @@
         },
         {
           "breaks": [
-            "content.item.name-presence.draft",
+            "data.item.name-presence.draft",
             "check.attribute.described.draft"
           ],
           "coverage": "undescribed",
@@ -1099,11 +1329,11 @@
         }
       ],
       "format": null,
-      "line": 255,
-      "statement": "content.item.name-presence.draft"
+      "line": 253,
+      "statement": "data.item.name-presence.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1131,11 +1361,11 @@
         }
       ],
       "format": null,
-      "line": 277,
-      "statement": "content.item.name-pattern.draft"
+      "line": 275,
+      "statement": "data.item.name-pattern.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1145,7 +1375,7 @@
         },
         {
           "breaks": [
-            "content.item.name-pattern.draft"
+            "data.item.name-pattern.draft"
           ],
           "coverage": "described",
           "text": "  my-group:NXdata",
@@ -1153,7 +1383,7 @@
         },
         {
           "breaks": [
-            "content.item.name-pattern.draft"
+            "data.item.name-pattern.draft"
           ],
           "coverage": "described",
           "text": "    my-signal = [1, 2]",
@@ -1161,7 +1391,7 @@
         },
         {
           "breaks": [
-            "content.item.name-pattern.draft"
+            "data.item.name-pattern.draft"
           ],
           "coverage": "described",
           "text": "    @my-axis_indices = 0",
@@ -1169,11 +1399,11 @@
         }
       ],
       "format": null,
-      "line": 285,
-      "statement": "content.item.name-pattern.draft"
+      "line": 283,
+      "statement": "data.item.name-pattern.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1183,7 +1413,7 @@
         },
         {
           "breaks": [
-            "content.item.name-pattern.draft"
+            "data.item.name-pattern.draft"
           ],
           "coverage": "described",
           "text": "  \"\":NXdata",
@@ -1191,7 +1421,7 @@
         },
         {
           "breaks": [
-            "content.item.name-pattern.draft"
+            "data.item.name-pattern.draft"
           ],
           "coverage": "described",
           "text": "    \"\" = [1, 2]",
@@ -1199,7 +1429,7 @@
         },
         {
           "breaks": [
-            "content.item.name-pattern.draft",
+            "data.item.name-pattern.draft",
             "check.attribute.described.draft"
           ],
           "coverage": "undescribed",
@@ -1208,11 +1438,11 @@
         }
       ],
       "format": null,
-      "line": 292,
-      "statement": "content.item.name-pattern.draft"
+      "line": 290,
+      "statement": "data.item.name-pattern.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1222,15 +1452,15 @@
         }
       ],
       "format": null,
-      "line": 311,
-      "statement": "content.item.name-length.draft"
+      "line": 309,
+      "statement": "data.item.name-length.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [
-            "content.item.name-length.draft"
+            "data.item.name-length.draft"
           ],
           "coverage": "described",
           "text": "tomography_of_the_first_sample_with_very_high_resolution_part_12:NXentry",
@@ -1238,11 +1468,75 @@
         }
       ],
       "format": null,
-      "line": 316,
-      "statement": "content.item.name-length.draft"
+      "line": 314,
+      "statement": "data.item.name-length.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    data = [1, 2]",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.attribute.described.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "      @data = 1",
+          "validity": "not-recommended"
+        }
+      ],
+      "format": null,
+      "line": 331,
+      "statement": "data.item.name-unique.draft"
+    },
+    {
+      "docname": "specification/statements/data",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "data.item.name-unique.draft"
+          ],
+          "coverage": "described",
+          "text": "  title = \"first\"",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "data.item.name-unique.draft"
+          ],
+          "coverage": "described",
+          "text": "  title = \"second\"",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 338,
+      "statement": "data.item.name-unique.draft"
+    },
+    {
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1276,11 +1570,11 @@
         }
       ],
       "format": null,
-      "line": 336,
-      "statement": "content.attribute.reserved-prefix.draft"
+      "line": 361,
+      "statement": "data.attribute.reserved-prefix.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1308,7 +1602,7 @@
         },
         {
           "breaks": [
-            "content.attribute.reserved-prefix.draft",
+            "data.attribute.reserved-prefix.draft",
             "check.attribute.described.draft"
           ],
           "coverage": "undescribed",
@@ -1317,11 +1611,189 @@
         }
       ],
       "format": null,
-      "line": 345,
-      "statement": "content.attribute.reserved-prefix.draft"
+      "line": 370,
+      "statement": "data.attribute.reserved-prefix.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    x = [1, 2]",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 389,
+      "statement": "data.field.items.draft"
+    },
+    {
+      "docname": "specification/statements/data",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "data.field.items.draft"
+          ],
+          "coverage": "described",
+          "text": "    x = [1, 2]",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "check.field.described.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "      y = 1",
+          "validity": "not-recommended"
+        }
+      ],
+      "format": null,
+      "line": 395,
+      "statement": "data.field.items.draft"
+    },
+    {
+      "docname": "specification/statements/data",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    @signal = \"counts\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    counts = [1, 2]",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 407,
+      "statement": "data.attribute.items.draft"
+    },
+    {
+      "docname": "specification/statements/data",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "data.attribute.items.draft"
+          ],
+          "coverage": "described",
+          "text": "    @signal = \"counts\"",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "check.attribute.described.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "      @units = \"s\"",
+          "validity": "not-recommended"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    counts = [1, 2]",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 414,
+      "statement": "data.attribute.items.draft"
+    },
+    {
+      "docname": "specification/statements/data",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  data:NXdata",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "data.attribute.items.draft"
+          ],
+          "coverage": "described",
+          "text": "    @signal = \"counts\"",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [
+            "check.field.described.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "      y = 1",
+          "validity": "not-recommended"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    counts = [1, 2]",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 423,
+      "statement": "data.attribute.items.draft"
+    },
+    {
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1343,11 +1815,11 @@
         }
       ],
       "format": null,
-      "line": 370,
-      "statement": "content.item.existence.draft"
+      "line": 446,
+      "statement": "data.item.existence.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1357,7 +1829,7 @@
         },
         {
           "breaks": [
-            "content.item.existence.draft"
+            "data.item.existence.draft"
           ],
           "coverage": "undescribed",
           "text": "  my_sample -> /entry/sample",
@@ -1371,7 +1843,7 @@
         },
         {
           "breaks": [
-            "content.item.existence.draft"
+            "data.item.existence.draft"
           ],
           "coverage": "undescribed",
           "text": "    x -> /entry/x",
@@ -1379,11 +1851,11 @@
         }
       ],
       "format": null,
-      "line": 377,
-      "statement": "content.item.existence.draft"
+      "line": 453,
+      "statement": "data.item.existence.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [],
@@ -1399,15 +1871,65 @@
         }
       ],
       "format": null,
-      "line": 398,
-      "statement": "content.root.class.draft"
+      "line": 467,
+      "statement": "data.root.count.draft"
     },
     {
-      "docname": "specification/statements/content",
+      "docname": "specification/statements/data",
       "file": [
         {
           "breaks": [
-            "content.root.class.draft"
+            "data.root.count.draft"
+          ],
+          "coverage": "described",
+          "text": "/:NXroot",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "data.root.count.draft"
+          ],
+          "coverage": "described",
+          "text": "/:NXroot",
+          "validity": "invalid"
+        }
+      ],
+      "format": null,
+      "line": 472,
+      "statement": "data.root.count.draft"
+    },
+    {
+      "docname": "specification/statements/data",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "/:NXroot",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  entry:NXentry",
+          "validity": "valid"
+        }
+      ],
+      "format": null,
+      "line": 490,
+      "statement": "data.root.class.draft"
+    },
+    {
+      "docname": "specification/statements/data",
+      "file": [
+        {
+          "breaks": [
+            "data.root.class.draft"
           ],
           "coverage": "described",
           "text": "/:NXentry",
@@ -1421,241 +1943,11 @@
         }
       ],
       "format": null,
-      "line": 404,
-      "statement": "content.root.class.draft"
+      "line": 496,
+      "statement": "data.root.class.draft"
     },
     {
-      "docname": "specification/statements/convention",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  definition = \"NXmx\"",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  source:NXsource",
-          "validity": "valid"
-        }
-      ],
-      "format": null,
-      "line": 33,
-      "statement": "convention.definition.application.draft"
-    },
-    {
-      "docname": "specification/statements/convention",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [
-            "convention.definition.application.draft"
-          ],
-          "coverage": "described",
-          "text": "  definition = [\"NXmx\"]",
-          "validity": "invalid"
-        },
-        {
-          "breaks": [
-            "check.group.described.draft"
-          ],
-          "coverage": "undescribed",
-          "text": "  source:NXsource",
-          "validity": "invalid"
-        }
-      ],
-      "format": null,
-      "line": 40,
-      "statement": "convention.definition.application.draft"
-    },
-    {
-      "docname": "specification/statements/convention",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [
-            "convention.definition.application.draft"
-          ],
-          "coverage": "described",
-          "text": "  definition = \"NXmxx\"",
-          "validity": "invalid"
-        },
-        {
-          "breaks": [
-            "check.group.described.draft"
-          ],
-          "coverage": "undescribed",
-          "text": "  source:NXsource",
-          "validity": "invalid"
-        }
-      ],
-      "format": null,
-      "line": 46,
-      "statement": "convention.definition.application.draft"
-    },
-    {
-      "docname": "specification/statements/convention",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  @default = \"stuff\"",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "    scan:NXdata",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  stuff:NXcollection",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "ignored",
-          "text": "    @default = \"raw\"",
-          "validity": null
-        },
-        {
-          "breaks": [],
-          "coverage": "ignored",
-          "text": "    raw",
-          "validity": null
-        },
-        {
-          "breaks": [],
-          "coverage": "ignored",
-          "text": "      @default = \"scan\"",
-          "validity": null
-        },
-        {
-          "breaks": [],
-          "coverage": "ignored",
-          "text": "      scan:NXdata",
-          "validity": null
-        }
-      ],
-      "format": null,
-      "line": 83,
-      "statement": "convention.default.last-group.draft"
-    },
-    {
-      "docname": "specification/statements/convention",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "/:NXroot",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  @default = \"entry\"",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "    data:NXdata",
-          "validity": "valid"
-        }
-      ],
-      "format": null,
-      "line": 95,
-      "statement": "convention.default.last-group.draft"
-    },
-    {
-      "docname": "specification/statements/convention",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [
-            "convention.default.last-group.draft"
-          ],
-          "coverage": "described",
-          "text": "  @default = \"sample\"",
-          "validity": "invalid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  sample:NXsample",
-          "validity": "valid"
-        }
-      ],
-      "format": null,
-      "line": 103,
-      "statement": "convention.default.last-group.draft"
-    },
-    {
-      "docname": "specification/statements/convention",
-      "file": [
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "entry:NXentry",
-          "validity": "valid"
-        },
-        {
-          "breaks": [
-            "convention.default.last-group.draft"
-          ],
-          "coverage": "described",
-          "text": "  @default = [\"data\"]",
-          "validity": "invalid"
-        },
-        {
-          "breaks": [],
-          "coverage": "described",
-          "text": "  data:NXdata",
-          "validity": "valid"
-        }
-      ],
-      "format": null,
-      "line": 109,
-      "statement": "convention.default.last-group.draft"
-    },
-    {
-      "docname": "specification/statements/model",
+      "docname": "specification/statements/language",
       "file": [
         {
           "breaks": [],
@@ -1708,10 +2000,10 @@
       ],
       "format": null,
       "line": 237,
-      "statement": "model.class.ignore.draft"
+      "statement": "language.class.ignore.draft"
     },
     {
-      "docname": "specification/statements/model",
+      "docname": "specification/statements/language",
       "file": [
         {
           "breaks": [],
@@ -1740,7 +2032,7 @@
       ],
       "format": null,
       "line": 249,
-      "statement": "model.class.ignore.draft"
+      "statement": "language.class.ignore.draft"
     },
     {
       "docname": "specification/statements/nxdl",
@@ -1972,7 +2264,7 @@
       "uses": [
         "check.coverage.described.draft",
         "check.validity.key-word.draft",
-        "content.attribute.draft"
+        "data.attribute.draft"
       ],
       "words": []
     },
@@ -1986,9 +2278,9 @@
         "check.coverage.ignored.draft",
         "check.item.default-path.draft",
         "check.position.declared.draft",
-        "content.group.draft",
-        "content.item.draft",
-        "content.root.draft"
+        "data.group.draft",
+        "data.item.draft",
+        "data.root.draft"
       ],
       "words": [
         "described"
@@ -2005,7 +2297,7 @@
         "check.coverage.ignored.draft",
         "check.coverage.undescribed.draft",
         "check.item.path.draft",
-        "content.item.draft"
+        "data.item.draft"
       ],
       "words": [
         "coverage"
@@ -2021,13 +2313,13 @@
         "check.group.comparison-class.draft",
         "check.item.parent.draft",
         "check.position.declared.draft",
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.draft",
-        "content.item.missing.draft",
-        "model.class.ignore.draft"
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.draft",
+        "data.item.missing.draft",
+        "language.class.ignore.draft"
       ],
       "words": [
         "ignored by a class"
@@ -2044,14 +2336,14 @@
         "check.item.default-path.draft",
         "check.item.parent.draft",
         "check.item.path.draft",
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.draft",
-        "content.item.name.draft",
-        "content.root.draft",
-        "model.class.base.draft"
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.draft",
+        "data.item.name.draft",
+        "data.root.draft",
+        "language.class.base.draft"
       ],
       "words": [
         "ignored"
@@ -2066,7 +2358,7 @@
       "uses": [
         "check.coverage.described.draft",
         "check.coverage.ignored.draft",
-        "content.item.draft"
+        "data.item.draft"
       ],
       "words": [
         "undescribed"
@@ -2081,7 +2373,7 @@
       "uses": [
         "check.coverage.described.draft",
         "check.validity.key-word.draft",
-        "content.field.draft"
+        "data.field.draft"
       ],
       "words": []
     },
@@ -2103,12 +2395,12 @@
       "status": "draft",
       "uses": [
         "check.validity.rule.draft",
-        "content.attribute.draft",
-        "content.file.draft",
-        "content.item.name.draft",
-        "content.item.value.draft",
-        "content.root.draft",
-        "model.class.draft"
+        "data.attribute.draft",
+        "data.file.draft",
+        "data.item.name.draft",
+        "data.item.value.draft",
+        "data.root.draft",
+        "language.class.draft"
       ],
       "words": [
         "applicable release"
@@ -2122,10 +2414,10 @@
       "status": "draft",
       "uses": [
         "check.validity.key-word.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.root.draft",
-        "model.class.base.draft"
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.root.draft",
+        "language.class.base.draft"
       ],
       "words": []
     },
@@ -2137,11 +2429,11 @@
       "status": "draft",
       "uses": [
         "check.file.release.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.root.draft",
-        "model.class.draft",
-        "model.name.draft"
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.root.draft",
+        "language.class.draft",
+        "language.name.draft"
       ],
       "words": [
         "comparison class"
@@ -2156,11 +2448,11 @@
       "uses": [
         "check.coverage.described.draft",
         "check.validity.key-word.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.name.draft",
-        "content.root.draft",
-        "model.class.base.draft"
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.name.draft",
+        "data.root.draft",
+        "language.class.base.draft"
       ],
       "words": []
     },
@@ -2173,9 +2465,9 @@
       "uses": [
         "check.item.path.draft",
         "check.validity.rule.draft",
-        "content.attribute.draft",
-        "content.group.draft",
-        "convention.default.last-group.draft"
+        "convention.default.last-group.draft",
+        "data.attribute.draft",
+        "data.group.draft"
       ],
       "words": [
         "default path",
@@ -2189,16 +2481,16 @@
       "statement": "The kind of an item or a NeXus item is group, field or attribute.\n\nA missing item has no kind.\n\nA NeXus link has the kind of its NeXus target. What is said about a NeXus group, or\nabout a NeXus item for fields, is also for a NeXus link of this kind. Its NeXus name\nand the names that it allows are those of the NeXus link. What belongs to it, and the\ntype of a NeXus group, are those of the NeXus target. A NeXus link without a NeXus\ntarget has no kind.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.draft",
-        "content.item.missing.draft",
-        "content.item.name.draft",
-        "model.class.inheritance.draft",
-        "model.group.type.draft",
-        "model.item.draft",
-        "model.name.draft"
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft",
+        "language.class.inheritance.draft",
+        "language.group.type.draft",
+        "language.item.draft",
+        "language.name.draft"
       ],
       "words": [
         "kind"
@@ -2210,23 +2502,23 @@
         "nxdl.xsd#groupType/type"
       ],
       "kind": "term",
-      "statement": "A NeXus item matches an item if all of these are true:\n\n- they have the same kind;\n- the NeXus item allows the name of the item;\n- if the item is a group, the type of the NeXus item is equal to the class of the\n  group.\n\nA NeXus item does not match these items:\n\n- an item without a name;\n- a missing item;\n- a group without a class.\n\nIt makes no difference how many locations the item has. So a NeXus link can also\nmatch a field with only one location.\n\nThe rules :ref:`content.item.name-pattern` and :ref:`content.item.name-length` have\nno effect on this.",
+      "statement": "A NeXus item matches an item if all of these are true:\n\n- they have the same kind;\n- the NeXus item allows the name of the item;\n- if the item is a group, the type of the NeXus item is equal to the class of the\n  group.\n\nA NeXus item does not match these items:\n\n- an item without a name;\n- a missing item;\n- a group without a class.\n\nIt makes no difference how many locations the item has. So a NeXus link can also\nmatch a field with only one location.\n\nThe rules :ref:`data.item.name-pattern` and :ref:`data.item.name-length` have\nno effect on this.",
       "status": "draft",
       "uses": [
         "check.item.kind.draft",
         "check.validity.rule.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.draft",
-        "content.item.location.draft",
-        "content.item.missing.draft",
-        "content.item.name.draft",
-        "content.item.name-length.draft",
-        "content.item.name-pattern.draft",
-        "model.group.type.draft",
-        "model.item.draft",
-        "model.item.allowed-names.draft"
+        "data.field.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.draft",
+        "data.item.location.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft",
+        "data.item.name-length.draft",
+        "data.item.name-pattern.draft",
+        "language.group.type.draft",
+        "language.item.draft",
+        "language.item.allowed-names.draft"
       ],
       "words": [
         "match",
@@ -2241,8 +2533,8 @@
       "status": "draft",
       "uses": [
         "check.item.path.draft",
-        "content.attribute.draft",
-        "content.item.draft"
+        "data.attribute.draft",
+        "data.item.draft"
       ],
       "words": [
         "parent"
@@ -2256,14 +2548,14 @@
       "status": "draft",
       "uses": [
         "check.validity.rule.draft",
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.draft",
-        "content.item.location.draft",
-        "content.item.name.draft",
-        "content.root.draft",
-        "convention.default.last-group.draft"
+        "convention.default.last-group.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.draft",
+        "data.item.location.draft",
+        "data.item.name.draft",
+        "data.root.draft"
       ],
       "words": [
         "path",
@@ -2279,10 +2571,10 @@
       "uses": [
         "check.file.release.draft",
         "check.position.entry.draft",
-        "content.field.draft",
-        "content.item.value.draft",
-        "model.class.application.draft",
-        "model.name.draft"
+        "data.field.draft",
+        "data.item.value.draft",
+        "language.class.application.draft",
+        "language.name.draft"
       ],
       "words": [
         "application definition of the entry"
@@ -2299,12 +2591,12 @@
         "check.item.match.draft",
         "check.item.parent.draft",
         "check.position.corresponds.draft",
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.draft",
-        "model.class.inheritance.draft",
-        "model.item.draft"
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.draft",
+        "language.class.inheritance.draft",
+        "language.item.draft"
       ],
       "words": [
         "candidate",
@@ -2329,14 +2621,14 @@
         "check.item.parent.draft",
         "check.item.path.draft",
         "check.position.application.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.draft",
-        "content.root.draft",
-        "model.class.inheritance.draft",
-        "model.group.type.draft",
-        "model.item.draft",
-        "model.name.draft"
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.draft",
+        "data.root.draft",
+        "language.class.inheritance.draft",
+        "language.group.type.draft",
+        "language.item.draft",
+        "language.name.draft"
       ],
       "words": [
         "corresponds to",
@@ -2353,7 +2645,7 @@
         "check.item.match.draft",
         "check.item.path.draft",
         "check.position.candidate.draft",
-        "content.item.draft"
+        "data.item.draft"
       ],
       "words": [
         "declared",
@@ -2374,10 +2666,10 @@
       "status": "draft",
       "uses": [
         "check.item.path.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.draft",
-        "content.root.draft"
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.draft",
+        "data.root.draft"
       ],
       "words": [
         "entry group"
@@ -2393,7 +2685,7 @@
         "check.validity.judged.draft",
         "check.validity.key-word.draft",
         "check.validity.rule.draft",
-        "content.item.draft"
+        "data.item.draft"
       ],
       "words": [
         "breaks",
@@ -2411,7 +2703,7 @@
         "check.validity.judged.draft",
         "check.validity.not-recommended.draft",
         "check.validity.valid.draft",
-        "content.item.draft"
+        "data.item.draft"
       ],
       "words": [
         "validity"
@@ -2426,8 +2718,8 @@
       "uses": [
         "check.item.path.draft",
         "check.validity.invalid.draft",
-        "content.file.draft",
-        "content.item.draft"
+        "data.file.draft",
+        "data.item.draft"
       ],
       "words": [
         "valid file",
@@ -2445,7 +2737,7 @@
         "check.validity.judged.draft",
         "check.validity.key-word.draft",
         "check.validity.rule.draft",
-        "content.item.draft"
+        "data.item.draft"
       ],
       "words": [
         "invalid"
@@ -2459,7 +2751,7 @@
       "status": "draft",
       "uses": [
         "check.coverage.ignored.draft",
-        "content.item.draft"
+        "data.item.draft"
       ],
       "words": [
         "judged"
@@ -2489,7 +2781,7 @@
         "check.validity.judged.draft",
         "check.validity.key-word.draft",
         "check.validity.rule.draft",
-        "content.item.draft"
+        "data.item.draft"
       ],
       "words": [
         "valid but not recommended"
@@ -2503,7 +2795,7 @@
       "status": "draft",
       "uses": [
         "check.validity.key-word.draft",
-        "content.file.draft"
+        "data.file.draft"
       ],
       "words": [
         "rule",
@@ -2520,425 +2812,11 @@
         "check.validity.breaks.draft",
         "check.validity.judged.draft",
         "check.validity.rule.draft",
-        "content.item.draft"
+        "data.item.draft"
       ],
       "words": [
         "valid"
       ]
-    },
-    "content.attribute.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "An attribute is a part of a data file that is attached to one group or one field. It\nhas a value, and it has no attributes itself.",
-      "status": "draft",
-      "uses": [
-        "content.field.draft",
-        "content.file.draft",
-        "content.group.draft",
-        "content.item.value.draft"
-      ],
-      "words": [
-        "attribute",
-        "attributes"
-      ]
-    },
-    "content.attribute.reserved-prefix.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "rule",
-      "related-votes": [
-        {
-          "text": "2020, reserved prefixes",
-          "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383140"
-        },
-        {
-          "text": "2020, list of reserved prefixes",
-          "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223"
-        }
-      ],
-      "statement": "An attribute SHOULD NOT have a name that starts with ``NX_``.",
-      "status": "draft",
-      "uses": [
-        "check.validity.key-word.draft",
-        "content.attribute.draft",
-        "content.item.name.draft"
-      ],
-      "words": []
-    },
-    "content.field.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "A field is a part of a data file for which both of these are true:\n\n- it has a value;\n- a group directly contains it.",
-      "status": "draft",
-      "uses": [
-        "content.file.draft",
-        "content.group.draft",
-        "content.item.value.draft"
-      ],
-      "words": [
-        "field",
-        "fields"
-      ]
-    },
-    "content.field.units.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "related-votes": [
-        {
-          "text": "2003, units of measurement",
-          "url": "https://www.nexusformat.org/NIACDesign.html#general-rules"
-        }
-      ],
-      "statement": "The units of a field are the units of measurement of its value.",
-      "status": "draft",
-      "uses": [
-        "content.field.draft",
-        "content.item.value.draft"
-      ],
-      "words": [
-        "units"
-      ]
-    },
-    "content.file.content.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "The content of a data file is:\n\n- the root group;\n- the properties of the root group;\n- all items below the root group;\n- the properties of these items;\n- the locations of these groups and fields.",
-      "status": "draft",
-      "uses": [
-        "content.field.draft",
-        "content.file.draft",
-        "content.group.draft",
-        "content.item.draft",
-        "content.item.below.draft",
-        "content.item.location.draft",
-        "content.item.properties.draft",
-        "content.root.draft"
-      ],
-      "words": [
-        "content"
-      ]
-    },
-    "content.file.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "A data file holds data in one file format. It can be more than one file on disk.",
-      "status": "draft",
-      "uses": [],
-      "words": [
-        "data file",
-        "data files"
-      ]
-    },
-    "content.group.class-presence.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "rule",
-      "statement": "A group that is not the root group SHOULD have a class.",
-      "status": "draft",
-      "uses": [
-        "check.validity.key-word.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.root.draft"
-      ],
-      "words": []
-    },
-    "content.group.class.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "The class of a group is a text that is meant to say what the group contains. Any text\nis possible.",
-      "status": "draft",
-      "uses": [
-        "content.group.draft"
-      ],
-      "words": [
-        "class",
-        "classes"
-      ]
-    },
-    "content.group.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "A group is a part of a data file that can contain other parts. It has no value.",
-      "status": "draft",
-      "uses": [
-        "content.file.draft",
-        "content.item.value.draft"
-      ],
-      "words": [
-        "group",
-        "groups"
-      ]
-    },
-    "content.item.below.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "An item is below a group in these cases only:\n\n- the group directly contains the item;\n- the item is an attribute of the group;\n- the item is an attribute of a field that the group directly contains;\n- the item is below another group that the group directly contains.",
-      "status": "draft",
-      "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.draft"
-      ],
-      "words": [
-        "below"
-      ]
-    },
-    "content.item.data-type.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "The data type of a value says what its elements are, such as whole numbers or text.",
-      "status": "draft",
-      "uses": [
-        "content.item.value.draft"
-      ],
-      "words": [
-        "data type",
-        "data types"
-      ]
-    },
-    "content.item.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "An item is a group, a field, an attribute or a missing item in a data file.",
-      "status": "draft",
-      "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.file.draft",
-        "content.group.draft",
-        "content.item.missing.draft"
-      ],
-      "words": [
-        "item",
-        "items"
-      ]
-    },
-    "content.item.existence.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "rule",
-      "statement": "An item MUST exist.",
-      "status": "draft",
-      "uses": [
-        "check.validity.key-word.draft",
-        "content.item.draft"
-      ],
-      "words": []
-    },
-    "content.item.location.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "related-votes": [
-        {
-          "text": "2020, types of links",
-          "url": "https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766"
-        }
-      ],
-      "statement": "A location of a group or a field is a group that directly contains it, together with\nthe name that it has there. A group or a field can have more than one location, also\nin another data file. It is the same group or field in each location: only its name\ncan differ.",
-      "status": "draft",
-      "uses": [
-        "content.field.draft",
-        "content.file.draft",
-        "content.group.draft",
-        "content.item.name.draft"
-      ],
-      "words": [
-        "location",
-        "locations"
-      ]
-    },
-    "content.item.missing.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "A missing item is a name in a group for which both of these are true:\n\n- the data file says that a group or a field with this name is there;\n- this group or field does not exist.\n\nThe group directly contains the missing item. A missing item has a name, but nothing\nelse.",
-      "status": "draft",
-      "uses": [
-        "content.field.draft",
-        "content.file.draft",
-        "content.group.draft",
-        "content.item.name.draft"
-      ],
-      "words": [
-        "missing item",
-        "missing items"
-      ]
-    },
-    "content.item.name-length.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "rule",
-      "statement": "An item that has a name and is not the root group SHOULD have a name of at most 63\ncharacters.",
-      "status": "draft",
-      "uses": [
-        "check.validity.key-word.draft",
-        "content.item.draft",
-        "content.item.name.draft",
-        "content.root.draft"
-      ],
-      "words": []
-    },
-    "content.item.name-pattern.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "rule",
-      "related-votes": [
-        {
-          "text": "2020, names of groups and fields",
-          "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
-        }
-      ],
-      "statement": "An item that has a name and is not the root group MUST have a name that completely\nfits the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
-      "status": "draft",
-      "uses": [
-        "check.validity.key-word.draft",
-        "content.item.draft",
-        "content.item.name.draft",
-        "content.root.draft"
-      ],
-      "words": []
-    },
-    "content.item.name-presence.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "rule",
-      "statement": "An item that is not the root group SHOULD have a name.",
-      "status": "draft",
-      "uses": [
-        "check.validity.key-word.draft",
-        "content.item.draft",
-        "content.item.name.draft",
-        "content.root.draft"
-      ],
-      "words": []
-    },
-    "content.item.name.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "A name is a text that is meant to identify a group, a field or an attribute in a data\nfile. The text can be empty.",
-      "status": "draft",
-      "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.file.draft",
-        "content.group.draft"
-      ],
-      "words": [
-        "name",
-        "names"
-      ]
-    },
-    "content.item.properties.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "The properties of an item are:\n\n- for a group: its name in each location, and its class;\n- for a field: its name in each location, and its data type, shape, value and units;\n- for an attribute: its name, data type, shape and value;\n- for a missing item: its name.\n\nA property is not an attribute, also if a file format stores it in an attribute of\nthat format.",
-      "status": "draft",
-      "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.field.units.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.draft",
-        "content.item.data-type.draft",
-        "content.item.location.draft",
-        "content.item.missing.draft",
-        "content.item.name.draft",
-        "content.item.shape.draft",
-        "content.item.value.draft"
-      ],
-      "words": [
-        "property",
-        "properties"
-      ]
-    },
-    "content.item.shape.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "The shape of a value is the number of elements in each of its dimensions. A value\nthat is one element has no dimensions.",
-      "status": "draft",
-      "uses": [
-        "content.item.value.draft"
-      ],
-      "words": [
-        "shape",
-        "shapes"
-      ]
-    },
-    "content.item.value.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "A value is one element of data, such as a number or a text, or an array of such\nelements.",
-      "status": "draft",
-      "uses": [],
-      "words": [
-        "value",
-        "values"
-      ]
-    },
-    "content.root.class.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "rule",
-      "related-votes": [
-        {
-          "text": "2003, NXroot",
-          "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
-        }
-      ],
-      "statement": "The root group MUST have the class :ref:`NXroot`.",
-      "status": "draft",
-      "uses": [
-        "check.validity.key-word.draft",
-        "content.group.class.draft",
-        "content.root.draft"
-      ],
-      "words": []
-    },
-    "content.root.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "term",
-      "statement": "The root group is the group with which a data file starts. It is the only group that\ncan be without a location.",
-      "status": "draft",
-      "uses": [
-        "content.file.draft",
-        "content.group.draft",
-        "content.item.location.draft"
-      ],
-      "words": [
-        "root group"
-      ]
-    },
-    "content.root.name.draft": {
-      "docname": "specification/statements/content",
-      "encoded-by": [],
-      "kind": "rule",
-      "statement": "The root group MAY have a name.",
-      "status": "draft",
-      "uses": [
-        "check.validity.key-word.draft",
-        "content.item.name.draft",
-        "content.root.draft"
-      ],
-      "words": []
     },
     "convention.default.last-group.draft": {
       "docname": "specification/statements/convention",
@@ -2962,11 +2840,11 @@
       "status": "draft",
       "uses": [
         "check.validity.key-word.draft",
-        "content.attribute.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.name.draft",
-        "content.item.value.draft"
+        "data.attribute.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.name.draft",
+        "data.item.value.draft"
       ],
       "words": []
     },
@@ -2989,18 +2867,489 @@
       "uses": [
         "check.file.release.draft",
         "check.validity.key-word.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.value.draft",
-        "content.root.draft",
-        "model.class.application.draft",
-        "model.name.draft"
+        "data.field.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.value.draft",
+        "data.root.draft",
+        "language.class.application.draft",
+        "language.name.draft"
       ],
       "words": []
     },
-    "model.class.application.draft": {
-      "docname": "specification/statements/model",
+    "data.attribute.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "An attribute is a part of a data file that is attached to one group, field or\nattribute. It has a value.",
+      "status": "draft",
+      "uses": [
+        "data.field.draft",
+        "data.file.draft",
+        "data.group.draft",
+        "data.item.value.draft"
+      ],
+      "words": [
+        "attribute",
+        "attributes"
+      ]
+    },
+    "data.attribute.items.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "An attribute MUST NOT contain a group or a field, or have an attribute.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft"
+      ],
+      "words": []
+    },
+    "data.attribute.reserved-prefix.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2020, reserved prefixes",
+          "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383140"
+        },
+        {
+          "text": "2020, list of reserved prefixes",
+          "url": "https://github.com/nexusformat/NIAC/issues/49#issuecomment-707383223"
+        }
+      ],
+      "statement": "An attribute SHOULD NOT have a name that starts with ``NX_``.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.attribute.draft",
+        "data.item.name.draft"
+      ],
+      "words": []
+    },
+    "data.field.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A field is a part of a data file that has a value and that another part directly\ncontains.",
+      "status": "draft",
+      "uses": [
+        "data.file.draft",
+        "data.item.value.draft"
+      ],
+      "words": [
+        "field",
+        "fields"
+      ]
+    },
+    "data.field.items.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "A field MUST NOT contain a group or a field.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.field.draft",
+        "data.group.draft"
+      ],
+      "words": []
+    },
+    "data.field.units.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "related-votes": [
+        {
+          "text": "2003, units of measurement",
+          "url": "https://www.nexusformat.org/NIACDesign.html#general-rules"
+        }
+      ],
+      "statement": "The units of a field are the units of measurement of its value.",
+      "status": "draft",
+      "uses": [
+        "data.field.draft",
+        "data.item.value.draft"
+      ],
+      "words": [
+        "units"
+      ]
+    },
+    "data.file.content.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "The content of a data file is:\n\n- the root group;\n- the properties of the root group;\n- all items below the root group;\n- the properties of these items;\n- the locations of these groups and fields.",
+      "status": "draft",
+      "uses": [
+        "data.field.draft",
+        "data.file.draft",
+        "data.group.draft",
+        "data.item.draft",
+        "data.item.below.draft",
+        "data.item.location.draft",
+        "data.item.properties.draft",
+        "data.root.draft"
+      ],
+      "words": [
+        "content"
+      ]
+    },
+    "data.file.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A data file holds data in one file format. It can be more than one file on disk.",
+      "status": "draft",
+      "uses": [],
+      "words": [
+        "data file",
+        "data files"
+      ]
+    },
+    "data.group.class-presence.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "A group that is not the root group SHOULD have a class.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.root.draft"
+      ],
+      "words": []
+    },
+    "data.group.class.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "The class of a group is a text that is meant to say what the group contains. Any text\nis possible.",
+      "status": "draft",
+      "uses": [
+        "data.group.draft"
+      ],
+      "words": [
+        "class",
+        "classes"
+      ]
+    },
+    "data.group.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A group is a part of a data file that can contain other parts. It has no value.",
+      "status": "draft",
+      "uses": [
+        "data.file.draft",
+        "data.item.value.draft"
+      ],
+      "words": [
+        "group",
+        "groups"
+      ]
+    },
+    "data.item.below.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "An item is below a group in these cases only:\n\n- the group directly contains the item;\n- the item is an attribute of the group;\n- the item is an attribute of a field that the group directly contains;\n- the item is below another group that the group directly contains.",
+      "status": "draft",
+      "uses": [
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.draft"
+      ],
+      "words": [
+        "below"
+      ]
+    },
+    "data.item.data-type.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "The data type of a value says what its elements are, such as whole numbers or text.",
+      "status": "draft",
+      "uses": [
+        "data.item.value.draft"
+      ],
+      "words": [
+        "data type",
+        "data types"
+      ]
+    },
+    "data.item.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "An item is a group, a field, an attribute or a missing item in a data file.",
+      "status": "draft",
+      "uses": [
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.file.draft",
+        "data.group.draft",
+        "data.item.missing.draft"
+      ],
+      "words": [
+        "item",
+        "items"
+      ]
+    },
+    "data.item.existence.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "An item MUST exist.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.item.draft"
+      ],
+      "words": []
+    },
+    "data.item.location.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "related-votes": [
+        {
+          "text": "2020, types of links",
+          "url": "https://github.com/nexusformat/NIAC/issues/77#issuecomment-716643766"
+        }
+      ],
+      "statement": "A location of a group or a field is a group that directly contains it, together with\nthe name that it has there. A group or a field can have more than one location, also\nin another data file. It is the same group or field in each location: only its name\ncan differ.",
+      "status": "draft",
+      "uses": [
+        "data.field.draft",
+        "data.file.draft",
+        "data.group.draft",
+        "data.item.name.draft"
+      ],
+      "words": [
+        "location",
+        "locations"
+      ]
+    },
+    "data.item.missing.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A missing item is a name in a group for which both of these are true:\n\n- the data file says that a group or a field with this name is there;\n- this group or field does not exist.\n\nThe group directly contains the missing item. A missing item has a name, but nothing\nelse.",
+      "status": "draft",
+      "uses": [
+        "data.field.draft",
+        "data.file.draft",
+        "data.group.draft",
+        "data.item.name.draft"
+      ],
+      "words": [
+        "missing item",
+        "missing items"
+      ]
+    },
+    "data.item.name-length.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "An item that has a name and is not the root group SHOULD have a name of at most 63\ncharacters.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.item.draft",
+        "data.item.name.draft",
+        "data.root.draft"
+      ],
+      "words": []
+    },
+    "data.item.name-pattern.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2020, names of groups and fields",
+          "url": "https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138"
+        }
+      ],
+      "statement": "An item that has a name and is not the root group MUST have a name that completely\nfits the regular expression ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.item.draft",
+        "data.item.name.draft",
+        "data.root.draft"
+      ],
+      "words": []
+    },
+    "data.item.name-presence.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "An item that is not the root group SHOULD have a name.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.item.draft",
+        "data.item.name.draft",
+        "data.root.draft"
+      ],
+      "words": []
+    },
+    "data.item.name-unique.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "An item that has a name MUST NOT have the same name as another item of its parent.\nGroups, fields and missing items share their names. Attributes share their own.",
+      "status": "draft",
+      "uses": [
+        "check.item.parent.draft",
+        "check.validity.key-word.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft"
+      ],
+      "words": []
+    },
+    "data.item.name.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A name is a text that is meant to identify a group, a field or an attribute in a data\nfile. The text can be empty.",
+      "status": "draft",
+      "uses": [
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.file.draft",
+        "data.group.draft"
+      ],
+      "words": [
+        "name",
+        "names"
+      ]
+    },
+    "data.item.properties.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "The properties of an item are:\n\n- for a group: its name in each location, and its class;\n- for a field: its name in each location, and its data type, shape, value and units;\n- for an attribute: its name, data type, shape and value;\n- for a missing item: its name.\n\nA property is not an attribute, also if a file format stores it in an attribute of\nthat format.",
+      "status": "draft",
+      "uses": [
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.field.units.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.draft",
+        "data.item.data-type.draft",
+        "data.item.location.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft",
+        "data.item.shape.draft",
+        "data.item.value.draft"
+      ],
+      "words": [
+        "property",
+        "properties"
+      ]
+    },
+    "data.item.shape.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "The shape of a value is the number of elements in each of its dimensions. A value\nthat is one element has no dimensions.",
+      "status": "draft",
+      "uses": [
+        "data.item.value.draft"
+      ],
+      "words": [
+        "shape",
+        "shapes"
+      ]
+    },
+    "data.item.value.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A value is one element of data, such as a number or a text, or an array of such\nelements.",
+      "status": "draft",
+      "uses": [],
+      "words": [
+        "value",
+        "values"
+      ]
+    },
+    "data.root.class.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "related-votes": [
+        {
+          "text": "2003, NXroot",
+          "url": "https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes"
+        }
+      ],
+      "statement": "The root group MUST have the class :ref:`NXroot`.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.group.class.draft",
+        "data.root.draft"
+      ],
+      "words": []
+    },
+    "data.root.count.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "A data file MUST have exactly one root group.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.file.draft",
+        "data.root.draft"
+      ],
+      "words": []
+    },
+    "data.root.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "A root group is a group with which a data file starts. Only a root group can be\nwithout a location.",
+      "status": "draft",
+      "uses": [
+        "data.file.draft",
+        "data.group.draft",
+        "data.item.location.draft"
+      ],
+      "words": [
+        "root group"
+      ]
+    },
+    "data.root.name.draft": {
+      "docname": "specification/statements/data",
+      "encoded-by": [],
+      "kind": "rule",
+      "statement": "The root group MAY have a name.",
+      "status": "draft",
+      "uses": [
+        "check.validity.key-word.draft",
+        "data.item.name.draft",
+        "data.root.draft"
+      ],
+      "words": []
+    },
+    "language.class.application.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [
         "nxdl.xsd#definitionType/category"
       ],
@@ -3014,15 +3363,15 @@
       "statement": "An application definition is a NeXus definition with the category application.",
       "status": "draft",
       "uses": [
-        "model.class.draft"
+        "language.class.draft"
       ],
       "words": [
         "application definition",
         "application definitions"
       ]
     },
-    "model.class.base.draft": {
-      "docname": "specification/statements/model",
+    "language.class.base.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [
         "nxdl.xsd#definitionType/category"
       ],
@@ -3036,18 +3385,18 @@
       "statement": "A base class is a NeXus definition with the category base. The class of a group is a\nbase class if it is equal to the NeXus name of a base class.",
       "status": "draft",
       "uses": [
-        "content.group.draft",
-        "content.group.class.draft",
-        "model.class.draft",
-        "model.name.draft"
+        "data.group.draft",
+        "data.group.class.draft",
+        "language.class.draft",
+        "language.name.draft"
       ],
       "words": [
         "base class",
         "base classes"
       ]
     },
-    "model.class.draft": {
-      "docname": "specification/statements/model",
+    "language.class.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [],
       "kind": "term",
       "related-votes": [
@@ -3059,7 +3408,7 @@
       "statement": "A NeXus class describes what is in a group, such as the data of a detector. A NeXus\ndefinition defines one NeXus class. It has a category, which is base or application.\n\nA NeXus definition can extend one other NeXus definition, which means that it adds to\nwhat the other one says, or replaces parts of it.",
       "status": "draft",
       "uses": [
-        "content.group.draft"
+        "data.group.draft"
       ],
       "words": [
         "NeXus class",
@@ -3071,8 +3420,8 @@
         "extends"
       ]
     },
-    "model.class.ignore-all.draft": {
-      "docname": "specification/statements/model",
+    "language.class.ignore-all.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [],
       "kind": "rule",
       "statement": "A base class that ignores declared items, extra groups, extra fields and extra\nattributes MUST NOT contain NeXus items.",
@@ -3080,17 +3429,17 @@
       "uses": [
         "check.position.declared.draft",
         "check.validity.key-word.draft",
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "model.class.base.draft",
-        "model.class.ignore.draft",
-        "model.item.draft"
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "language.class.base.draft",
+        "language.class.ignore.draft",
+        "language.item.draft"
       ],
       "words": []
     },
-    "model.class.ignore.draft": {
-      "docname": "specification/statements/model",
+    "language.class.ignore.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [],
       "kind": "term",
       "related-votes": [
@@ -3102,10 +3451,10 @@
       "statement": "A base class can say these things about a group with this class:\n\n- It ignores declared items.\n- It ignores extra groups.\n- It ignores extra fields.\n- It ignores extra attributes.\n\nThis is not for a group with a class that extends this base class.",
       "status": "draft",
       "uses": [
-        "content.group.draft",
-        "content.group.class.draft",
-        "model.class.draft",
-        "model.class.base.draft"
+        "data.group.draft",
+        "data.group.class.draft",
+        "language.class.draft",
+        "language.class.base.draft"
       ],
       "words": [
         "ignores declared items",
@@ -3114,8 +3463,8 @@
         "ignores extra attributes"
       ]
     },
-    "model.class.inheritance.draft": {
-      "docname": "specification/statements/model",
+    "language.class.inheritance.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [
         "nxdl.xsd#definitionType/extends"
       ],
@@ -3129,20 +3478,20 @@
       "statement": "A NeXus item belongs to:\n\n- the NeXus definition that directly contains it;\n- the other NeXus item that directly contains it;\n- each NeXus definition that extends a NeXus definition to which it belongs.\n\nWhat belongs to a NeXus definition also belongs to the NeXus class that it defines.\n\nHere, D and E are NeXus definitions, and E extends D, directly or through other ones.\nFor the NeXus class that E defines, a NeXus item in D and a NeXus item in E are one\nNeXus item if both of these are true:\n\n- One of these is true:\n\n  - D and E directly contain them.\n  - The two NeXus items that directly contain them are one NeXus item.\n\n- They are one of these pairs:\n\n  - two NeXus groups with the same type and the same NeXus name;\n  - two NeXus groups with the same type and without a NeXus name;\n  - two NeXus items for fields, with the same NeXus name;\n  - two NeXus items for attributes, with the same NeXus name;\n  - two NeXus links with the same NeXus name.\n\nWhat belongs to each of the two belongs to this one NeXus item. If D and E say\ndifferent things about it, only what E says counts. This has no effect on the NeXus\nclass that D defines, or on another NeXus class that extends D.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "model.class.draft",
-        "model.group.type.draft",
-        "model.item.draft",
-        "model.name.draft"
+        "data.attribute.draft",
+        "data.field.draft",
+        "language.class.draft",
+        "language.group.type.draft",
+        "language.item.draft",
+        "language.name.draft"
       ],
       "words": [
         "belongs to",
         "belong to"
       ]
     },
-    "model.class.name-pattern.draft": {
-      "docname": "specification/statements/model",
+    "language.class.name-pattern.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [
         "nxdl.xsd#validNXClassName",
         "nxdl.xsd#definitionType/name"
@@ -3162,28 +3511,28 @@
       "status": "draft",
       "uses": [
         "check.validity.key-word.draft",
-        "model.class.draft",
-        "model.name.draft"
+        "language.class.draft",
+        "language.name.draft"
       ],
       "words": []
     },
-    "model.group.type.draft": {
-      "docname": "specification/statements/model",
+    "language.group.type.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [],
       "kind": "term",
       "statement": "The type of a NeXus group is the NeXus name of a NeXus class.",
       "status": "draft",
       "uses": [
-        "model.class.draft",
-        "model.item.draft",
-        "model.name.draft"
+        "language.class.draft",
+        "language.item.draft",
+        "language.name.draft"
       ],
       "words": [
         "type"
       ]
     },
-    "model.item.allowed-names.draft": {
-      "docname": "specification/statements/model",
+    "language.item.allowed-names.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [],
       "kind": "term",
       "related-votes": [
@@ -3195,26 +3544,26 @@
       "statement": "A NeXus item says which names an item can have, as one of these:\n\n- one name;\n- all names that fit a pattern;\n- all names.\n\nIt allows the name of an item if this name is one of them. A pattern has fixed parts\nand free parts. A name fits the pattern if you can get it by replacing each free part\nby any characters or by nothing.",
       "status": "draft",
       "uses": [
-        "content.item.draft",
-        "content.item.name.draft",
-        "model.item.draft"
+        "data.item.draft",
+        "data.item.name.draft",
+        "language.item.draft"
       ],
       "words": [
         "allows the name",
         "pattern"
       ]
     },
-    "model.item.draft": {
-      "docname": "specification/statements/model",
+    "language.item.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [],
       "kind": "term",
       "statement": "A NeXus item is for only one of these: groups, fields or attributes. A NeXus\ndefinition contains it, directly or in another NeXus item. Two sorts of NeXus items\nhave their own word:\n\n- A NeXus group is a NeXus item for groups.\n- A NeXus link is a NeXus item that points to another NeXus item for groups or\n  fields, which is its NeXus target. The NeXus target can be missing.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "model.class.draft"
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "language.class.draft"
       ],
       "words": [
         "NeXus item",
@@ -3226,8 +3575,8 @@
         "NeXus target"
       ]
     },
-    "model.item.name-pattern.draft": {
-      "docname": "specification/statements/model",
+    "language.item.name-pattern.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [
         "nxdl.xsd#validItemName"
       ],
@@ -3242,28 +3591,28 @@
       "status": "draft",
       "uses": [
         "check.validity.key-word.draft",
-        "model.item.draft",
-        "model.name.draft"
+        "language.item.draft",
+        "language.name.draft"
       ],
       "words": []
     },
-    "model.name.draft": {
-      "docname": "specification/statements/model",
+    "language.name.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [],
       "kind": "term",
       "statement": "A NeXus name is a text that is meant to identify one of these:\n\n- a NeXus definition and the NeXus class that it defines: both have the same NeXus\n  name;\n- a NeXus item. A NeXus group can also have no NeXus name.",
       "status": "draft",
       "uses": [
-        "model.class.draft",
-        "model.item.draft"
+        "language.class.draft",
+        "language.item.draft"
       ],
       "words": [
         "NeXus name",
         "NeXus names"
       ]
     },
-    "model.name.length.draft": {
-      "docname": "specification/statements/model",
+    "language.name.length.draft": {
+      "docname": "specification/statements/language",
       "encoded-by": [
         "nxdl.xsd#validItemName"
       ],
@@ -3272,7 +3621,7 @@
       "status": "draft",
       "uses": [
         "check.validity.key-word.draft",
-        "model.name.draft"
+        "language.name.draft"
       ],
       "words": []
     },
@@ -3283,8 +3632,8 @@
       "statement": "These XML attributes of the root element of an NXDL file say:\n\n- ``name``: the NeXus name of the NeXus definition;\n- ``category``: the category of the NeXus definition;\n- ``extends``: the NeXus name of the NeXus definition that it extends. Without\n  ``extends``, it extends no other one.\n\nThe folder of the file has no effect.",
       "status": "draft",
       "uses": [
-        "model.class.draft",
-        "model.name.draft",
+        "language.class.draft",
+        "language.name.draft",
         "nxdl.file.draft"
       ],
       "words": []
@@ -3301,8 +3650,8 @@
       "statement": "What a base class ignores is in the XML attributes of the root element of its own\nNXDL file:\n\n- It ignores declared items if ``ignoreDeclared`` is true.\n- It ignores extra groups if ``ignoreExtraGroups`` is true.\n- It ignores extra fields if ``ignoreExtraFields`` is true.\n- It ignores extra attributes if ``ignoreExtraAttributes`` is true.\n\nAn XML attribute that is missing is not true.",
       "status": "draft",
       "uses": [
-        "model.class.base.draft",
-        "model.class.ignore.draft",
+        "language.class.base.draft",
+        "language.class.ignore.draft",
         "nxdl.file.draft"
       ],
       "words": []
@@ -3314,7 +3663,7 @@
       "statement": "NXDL is the NeXus Definition Language, in which NeXus definitions are written. It is\nbased on XML, and ``nxdl.xsd`` has its grammar. An NXDL file is a file in this\nlanguage. It holds one NeXus definition.",
       "status": "draft",
       "uses": [
-        "model.class.draft"
+        "language.class.draft"
       ],
       "words": [
         "NXDL",
@@ -3331,9 +3680,9 @@
       "statement": "Each ``group`` in the XML element ``choice`` is a NeXus group. Its NeXus name is the\nXML attribute ``name`` of the ``choice``. The NeXus definition or the NeXus item that\nhas the ``choice`` in its XML element directly contains this NeXus group.",
       "status": "draft",
       "uses": [
-        "model.class.draft",
-        "model.item.draft",
-        "model.name.draft"
+        "language.class.draft",
+        "language.item.draft",
+        "language.name.draft"
       ],
       "words": []
     },
@@ -3344,10 +3693,10 @@
       "statement": "In an NXDL file, each XML element ``group``, ``field``, ``attribute`` or ``link`` is\na NeXus item. If this XML element is directly in the root element, the NeXus\ndefinition directly contains the NeXus item. If it is directly in the XML element of\nanother NeXus item, that NeXus item directly contains it. For a ``group`` in a\n``choice``, see :ref:`nxdl.group.choice`.\n\nThese XML attributes say:\n\n- ``name``: its NeXus name, but see :ref:`nxdl.group.choice`;\n- ``type`` of a ``group``: the type of the NeXus group;\n- ``target`` of a ``link``: the NeXus target of the NeXus link, as\n  :ref:`nxdl.link.target` says.",
       "status": "draft",
       "uses": [
-        "model.class.draft",
-        "model.group.type.draft",
-        "model.item.draft",
-        "model.name.draft",
+        "language.class.draft",
+        "language.group.type.draft",
+        "language.item.draft",
+        "language.name.draft",
         "nxdl.file.draft",
         "nxdl.group.choice.draft",
         "nxdl.link.target.draft"
@@ -3369,11 +3718,11 @@
       "statement": "The XML attribute ``nameType`` says which names a NeXus item allows:\n\n- ``specified``: it allows the name that is equal to its own NeXus name.\n- ``partial``: its own NeXus name is a pattern in which each sequence of capital\n  letters is a free part. It allows the name of an item that fits this pattern.\n- ``any``: it allows all names.\n\nWithout ``nameType``, the NeXus item allows the same names as with:\n\n- ``any`` for a NeXus group without a NeXus name;\n- ``specified`` for another NeXus item.",
       "status": "draft",
       "uses": [
-        "content.item.draft",
-        "content.item.name.draft",
-        "model.item.draft",
-        "model.item.allowed-names.draft",
-        "model.name.draft"
+        "data.item.draft",
+        "data.item.name.draft",
+        "language.item.draft",
+        "language.item.allowed-names.draft",
+        "language.name.draft"
       ],
       "words": []
     },
@@ -3384,11 +3733,11 @@
       "statement": "The XML attribute ``target`` of a ``link`` is a series of steps, with a ``/`` before\neach step. A step leads to a NeXus group or a NeXus item for fields, for which one of\nthese is true:\n\n- its NeXus name is equal to the step;\n- its type is equal to the step;\n- its NeXus name, a ``:`` and its type are together equal to the step.\n\nA step never leads to a NeXus link. The NeXus definition in the same NXDL file\ndirectly contains the NeXus item of the first step. The NeXus item of each step\ndirectly contains that of the next step. The NeXus item of the last step is the NeXus\ntarget.\n\nIf more than one series of NeXus items fits, the NeXus target is the one that is\nfirst in the NXDL file. If none fits, the NeXus link has no NeXus target.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "model.class.draft",
-        "model.group.type.draft",
-        "model.item.draft",
-        "model.name.draft",
+        "data.field.draft",
+        "language.class.draft",
+        "language.group.type.draft",
+        "language.item.draft",
+        "language.name.draft",
         "nxdl.file.draft"
       ],
       "words": []
@@ -3400,10 +3749,10 @@
       "statement": "In an HDF4 file:\n\n- An attribute of the root group is a global attribute of the file.\n- An attribute of a group that is not the root group is an HDF4 attribute of its\n  vgroup.\n- An attribute of a field is an HDF4 attribute of its SDS.\n\nThese HDF4 attributes are not attributes:\n\n- the global attribute ``NX_class``;\n- ``units`` of a field;\n- ``target`` and ``NAPIlink`` of a group or a field.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.root.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.root.draft",
         "storage-hdf4.file.draft"
       ],
       "words": []
@@ -3415,8 +3764,8 @@
       "statement": "In an HDF4 file, the HDF4 attribute ``units`` of a field holds its units.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.field.units.draft",
+        "data.field.draft",
+        "data.field.units.draft",
         "storage-hdf4.file.draft"
       ],
       "words": []
@@ -3428,7 +3777,7 @@
       "statement": "An HDF4 file is a data file in the file format HDF4.",
       "status": "draft",
       "uses": [
-        "content.file.draft"
+        "data.file.draft"
       ],
       "words": [
         "HDF4 file",
@@ -3442,11 +3791,11 @@
       "statement": "In an HDF4 file:\n\n- The class of the root group is the value of the global attribute ``NX_class``,\n  without null characters at the end. Without this global attribute, it is\n  :ref:`NXroot`. If the value is not a text, or is an empty text, the root group has\n  a class that is not a base class.\n- The class of a group that is not the root group is the HDF4-class of its vgroup. A\n  vgroup with an empty HDF4-class is a group without a class.",
       "status": "draft",
       "uses": [
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.value.draft",
-        "content.root.draft",
-        "model.class.base.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.value.draft",
+        "data.root.draft",
+        "language.class.base.draft",
         "storage-hdf4.file.draft"
       ],
       "words": []
@@ -3464,10 +3813,10 @@
       "statement": "In an HDF4 file:\n\n- The root group contains the vgroups and the SDSs that are in no vgroup, or only in\n  vgroups that are not items.\n- A group that is not the root group is a vgroup.\n- A field is a scientific data set (SDS).\n\nThese objects are not items:\n\n- a vgroup with the HDF4-class ``CDF0.0``, ``Var0.0``, ``Dim0.0``, ``UDim0.0``,\n  ``RIG0.0`` or ``RI0.0``;\n- a coordinate variable of the HDF4 library.\n\nA vgroup with the HDF4-class ``NAPIlink`` and an SDS with the HDF4 attribute\n``NAPIlink`` are not a group or a field: see :ref:`storage-hdf4.item.location`.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.draft",
-        "content.root.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.draft",
+        "data.root.draft",
         "storage-hdf4.file.draft",
         "storage-hdf4.item.location.draft"
       ],
@@ -3480,11 +3829,11 @@
       "statement": "In an HDF4 file, a location of a group or a field is a group that directly contains\nits vgroup or SDS, with the name of this vgroup or SDS.\n\nThese objects give another location of a group or a field. It is the group that\ndirectly contains the object, with the name of the object:\n\n- a vgroup with the HDF4-class ``NAPIlink``;\n- an SDS with the HDF4 attribute ``NAPIlink``.\n\nThe HDF4 attribute ``NAPIlink`` of the object says which group or field this is. Its\nfirst number is the tag, and its second number is the reference number. If they are\nthe numbers of another object with ``NAPIlink``, both objects give a location of the\nsame group or field. An object that does not lead to a group or a field in this way\nis a missing item.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.location.draft",
-        "content.item.missing.draft",
-        "content.item.name.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.location.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft",
         "storage-hdf4.file.draft"
       ],
       "words": []
@@ -3496,13 +3845,13 @@
       "statement": "In an HDF4 file:\n\n- The root group has no name.\n- The name of a field, or of a group that is not the root group, is the name of its\n  SDS or vgroup. In a location that an object with ``NAPIlink`` gives, it is the name\n  of that object.\n- The name of a missing item is the name of its object with ``NAPIlink``.\n- A vgroup without a name has an empty name.\n- The name of an attribute is the name of its HDF4 attribute.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.location.draft",
-        "content.item.missing.draft",
-        "content.item.name.draft",
-        "content.root.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.location.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft",
+        "data.root.draft",
         "storage-hdf4.file.draft"
       ],
       "words": []
@@ -3514,9 +3863,9 @@
       "statement": "In an HDF5 file, an attribute is an HDF5 attribute of a group or a field. These HDF5\nattributes are not attributes:\n\n- ``NX_class`` of a group;\n- ``units`` of a field;\n- ``target`` of a group or a field.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
         "storage-hdf5.file.draft"
       ],
       "words": []
@@ -3528,8 +3877,8 @@
       "statement": "In an HDF5 file, the HDF5 attribute ``units`` of a field holds its units.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.field.units.draft",
+        "data.field.draft",
+        "data.field.units.draft",
         "storage-hdf5.file.draft"
       ],
       "words": []
@@ -3541,7 +3890,7 @@
       "statement": "An HDF5 file is a data file in the file format HDF5.",
       "status": "draft",
       "uses": [
-        "content.file.draft"
+        "data.file.draft"
       ],
       "words": [
         "HDF5 file",
@@ -3565,10 +3914,10 @@
       "statement": "In an HDF5 file, the class of a group is the value of its HDF5 attribute\n``NX_class``, except in these cases:\n\n- An HDF5 root group without this HDF5 attribute has the class :ref:`NXroot`, also if\n  it is the HDF5 root group of another HDF5 file.\n- A group without this HDF5 attribute that is not an HDF5 root group has no class.\n- A group has a class that is not a base class if the value is not a string, is an\n  empty string, or is stored as an array.",
       "status": "draft",
       "uses": [
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.value.draft",
-        "model.class.base.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.value.draft",
+        "language.class.base.draft",
         "storage-hdf5.file.draft"
       ],
       "words": []
@@ -3586,10 +3935,10 @@
       "statement": "In an HDF5 file:\n\n- The root group is the HDF5 root group of this HDF5 file.\n- A group that is not the root group is any other HDF5 group, in this HDF5 file or in\n  another one. It can be the HDF5 root group of that other HDF5 file.\n- A field is an HDF5 dataset.\n\nThese are not items:\n\n- an HDF5 named datatype;\n- an HDF5 link that leads to an HDF5 named datatype.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.draft",
-        "content.root.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.draft",
+        "data.root.draft",
         "storage-hdf5.file.draft"
       ],
       "words": []
@@ -3611,11 +3960,11 @@
       "statement": "In an HDF5 file, each HDF5 link that leads to a group or a field gives a location of\nit: the group that contains the HDF5 link, with the name of the HDF5 link. This is\nthe same for an HDF5 hard link, an HDF5 soft link and an HDF5 external link. An HDF5\nlink that leads to no HDF5 object is a missing item.\n\nThe HDF5 attribute ``target`` has no effect on this.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.location.draft",
-        "content.item.missing.draft",
-        "content.item.name.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.location.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft",
         "storage-hdf5.file.draft"
       ],
       "words": []
@@ -3628,14 +3977,14 @@
       "status": "draft",
       "uses": [
         "check.item.path.draft",
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.draft",
-        "content.item.location.draft",
-        "content.item.missing.draft",
-        "content.item.name.draft",
-        "content.root.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.draft",
+        "data.item.location.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft",
+        "data.root.draft",
         "storage-hdf5.file.draft"
       ],
       "words": []
@@ -3647,9 +3996,9 @@
       "statement": "In an XML file, an attribute is an XML attribute of a group or a field. These XML\nattributes are not attributes:\n\n- ``name`` and ``NX_class`` of a group;\n- ``NAPItype`` and ``units`` of a field;\n- ``target`` of a group or a field;\n- an XML attribute that declares or uses an XML namespace.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
         "storage-xml.file.draft"
       ],
       "words": []
@@ -3661,11 +4010,11 @@
       "statement": "In an XML file, the XML attribute ``NAPItype`` of a field holds two properties:\n\n- It starts with the data type of the field.\n- If the value is an array, its shape follows in square brackets, with a comma\n  between the numbers.\n\nA field without ``NAPItype`` has a text as its value.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.item.data-type.draft",
-        "content.item.properties.draft",
-        "content.item.shape.draft",
-        "content.item.value.draft",
+        "data.field.draft",
+        "data.item.data-type.draft",
+        "data.item.properties.draft",
+        "data.item.shape.draft",
+        "data.item.value.draft",
         "storage-xml.file.draft"
       ],
       "words": []
@@ -3677,8 +4026,8 @@
       "statement": "In an XML file, the XML attribute ``units`` of a field holds its units.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.field.units.draft",
+        "data.field.draft",
+        "data.field.units.draft",
         "storage-xml.file.draft"
       ],
       "words": []
@@ -3690,7 +4039,7 @@
       "statement": "An XML file is a data file in the file format XML.",
       "status": "draft",
       "uses": [
-        "content.file.draft"
+        "data.file.draft"
       ],
       "words": [
         "XML file",
@@ -3704,8 +4053,8 @@
       "statement": "In an XML file, the class of a group is the XML name of its element.",
       "status": "draft",
       "uses": [
-        "content.group.draft",
-        "content.group.class.draft",
+        "data.group.draft",
+        "data.group.class.draft",
         "storage-xml.file.draft"
       ],
       "words": []
@@ -3723,9 +4072,9 @@
       "statement": "In an XML file:\n\n- The root group is the root element.\n- A group that is not the root group is an element that a group directly contains and\n  that has the XML attribute ``name``.\n- A field is an element that a group directly contains and that does not have the XML\n  attribute ``name``.\n\nThe element ``NAPIlink`` is not a group or a field: see\n:ref:`storage-xml.item.location`.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.group.draft",
-        "content.root.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.root.draft",
         "storage-xml.file.draft",
         "storage-xml.item.location.draft"
       ],
@@ -3738,11 +4087,11 @@
       "statement": "In an XML file, a location of a group or a field is the group that directly contains\nits element, with its name. An element ``NAPIlink`` in a group gives another location\nof a group or a field: the group that contains the ``NAPIlink``, with the name of the\n``NAPIlink``.\n\nThe XML attribute ``target`` of the ``NAPIlink`` says which group or field this is.\nIt has a ``/`` and a name for each element from the root element to the last one. The\nroot element itself is not in it. Each of these elements directly contains the next\none. If more than one series of elements fits, it is the one that is first in the XML\nfile.\n\nThe last element is that of the group or field, or is another ``NAPIlink``. In the\nsecond case, both give a location of the same group or field. The elements before the\nlast one are not a ``NAPIlink``. A ``NAPIlink`` that does not lead to a group or a\nfield in this way is a missing item.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.location.draft",
-        "content.item.missing.draft",
-        "content.item.name.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.location.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft",
         "storage-xml.file.draft"
       ],
       "words": []
@@ -3754,13 +4103,13 @@
       "statement": "In an XML file:\n\n- The name of a group is the value of its XML attribute ``name``. Without this XML\n  attribute, the root group has no name.\n- The name of a field is the XML name of its element.\n- In a location that a ``NAPIlink`` gives, the name of a group or a field is that of\n  the ``NAPIlink``.\n- The name of a ``NAPIlink`` is the value of its XML attribute ``name``. Without this\n  XML attribute, it is the last name in its XML attribute ``target``.\n- The name of an attribute is the name of its XML attribute.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.location.draft",
-        "content.item.name.draft",
-        "content.item.value.draft",
-        "content.root.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.location.draft",
+        "data.item.name.draft",
+        "data.item.value.draft",
+        "data.root.draft",
         "storage-xml.file.draft"
       ],
       "words": []
@@ -3772,9 +4121,9 @@
       "statement": "In a Zarr hierarchy, an attribute is a user attribute of a group or a field. These\nuser attributes are not attributes:\n\n- ``NX_class`` of a group;\n- ``units`` of a field;\n- ``target`` of a group or a field.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
         "storage-zarr.file.draft"
       ],
       "words": []
@@ -3786,8 +4135,8 @@
       "statement": "In a Zarr hierarchy, the user attribute ``units`` of a field holds its units.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.field.units.draft",
+        "data.field.draft",
+        "data.field.units.draft",
         "storage-zarr.file.draft"
       ],
       "words": []
@@ -3799,7 +4148,7 @@
       "statement": "A Zarr hierarchy is a data file in the file format Zarr, version 2 or 3. Its root is\na Zarr group.",
       "status": "draft",
       "uses": [
-        "content.file.draft"
+        "data.file.draft"
       ],
       "words": [
         "Zarr hierarchy",
@@ -3819,11 +4168,11 @@
       "statement": "In a Zarr hierarchy, the class of a group is the value of its user attribute\n``NX_class``, except in these cases:\n\n- The root group without this user attribute has the class :ref:`NXroot`.\n- A group without this user attribute that is not the root group has no class.\n- A group has a class that is not a base class if the value is not a string, is an\n  empty string, or is stored as a list.",
       "status": "draft",
       "uses": [
-        "content.group.draft",
-        "content.group.class.draft",
-        "content.item.value.draft",
-        "content.root.draft",
-        "model.class.base.draft",
+        "data.group.draft",
+        "data.group.class.draft",
+        "data.item.value.draft",
+        "data.root.draft",
+        "language.class.base.draft",
         "storage-zarr.file.draft"
       ],
       "words": []
@@ -3835,9 +4184,9 @@
       "statement": "In a Zarr hierarchy:\n\n- The root group is the root of the hierarchy.\n- A group that is not the root group is a Zarr group.\n- A field is a Zarr array.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.group.draft",
-        "content.root.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.root.draft",
         "storage-zarr.file.draft"
       ],
       "words": []
@@ -3849,12 +4198,12 @@
       "statement": "In a Zarr hierarchy, each group and field that is not the root group has one\nlocation: the group that directly contains it, with its name. There are no missing\nitems.",
       "status": "draft",
       "uses": [
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.location.draft",
-        "content.item.missing.draft",
-        "content.item.name.draft",
-        "content.root.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.location.draft",
+        "data.item.missing.draft",
+        "data.item.name.draft",
+        "data.root.draft",
         "storage-zarr.file.draft"
       ],
       "words": []
@@ -3866,11 +4215,11 @@
       "statement": "In a Zarr hierarchy:\n\n- The root group has no name.\n- The name of a field, or of a group that is not the root group, is the name of its\n  Zarr array or Zarr group.\n- The name of an attribute is the name of its user attribute.",
       "status": "draft",
       "uses": [
-        "content.attribute.draft",
-        "content.field.draft",
-        "content.group.draft",
-        "content.item.name.draft",
-        "content.root.draft",
+        "data.attribute.draft",
+        "data.field.draft",
+        "data.group.draft",
+        "data.item.name.draft",
+        "data.root.draft",
         "storage-zarr.file.draft"
       ],
       "words": []

@@ -51,7 +51,7 @@ These are the choices for the form of the statements:
     disagree: :ref:`Specification-Using` says what applies then.
 
 - **The text of an ID has a meaning, and a number for each approved text, such as**
-  ``content.group.class.1``. A reader sees what the statement is about. The number makes
+  ``data.group.class.1``. A reader sees what the statement is about. The number makes
   sure that an ID never gets another meaning.
 
   - *Similar to:* the `Rust Reference
@@ -78,6 +78,17 @@ These are the choices for the form of the statements:
     <https://github.com/openPMD/openPMD-standard>`__.
   - *Considered instead:* normal English. The word "should" can then mean that something
     is required, or only that it is recommended.
+
+- **What is correct and what something means are separate:** grammar and semantics, see
+  :doc:`levels`.
+
+  - *Similar to:* the design of computer languages. D. Harel and B. Rumpe, "Meaningful
+    modeling: what's the semantics of 'semantics'?", *Computer* 37(10), 2004,
+    https://doi.org/10.1109/MC.2004.172. Their `report of 2000
+    <https://wwwbroy.in.tum.de/publ/papers/HR00.pdf>`__ says that conditions on what is
+    well-formed are a part of the syntax, not of the semantics.
+  - *Considered instead:* "correct" as a part of the semantics. Then one word is used
+    for two questions: is a file correct, and what does its data mean?
 
 - **The statements on how a file format stores the content are separate.**
 

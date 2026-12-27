@@ -9,7 +9,7 @@ tables: the address of this page, ``#`` and the ID. Example:
 
 .. code-block:: text
 
-   https://manual.nexusformat.org/specification/statements.html#content.group.class.1
+   https://manual.nexusformat.org/specification/statements.html#data.group.class.1
 
 This address opens this page at the row of the statement. The ID in the row is a
 hyperlink to the statement on its own page, with its examples. The address always leads

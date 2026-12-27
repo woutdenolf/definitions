@@ -55,12 +55,12 @@ An example
 
 This rule and this mapping together have a word of each of the first four kinds:
 
-.. quote-statements:: content.group.class-presence storage-hdf5.group.class
+.. quote-statements:: data.group.class-presence storage-hdf5.group.class
 
 ================ ======================= ==============================================
 Word             Kind                    Its meaning
 ================ ======================= ==============================================
-"group"          defined word            in the term :ref:`content.group`
+"group"          defined word            in the term :ref:`data.group`
 "SHOULD"         key word                it is recommended
 "HDF5 attribute" word of a file format   in the documentation of HDF5
 "array"          basic word              as in normal English
@@ -78,7 +78,7 @@ Words that look the same
 - The "class" of a group is a text in a data file, such as ``NXdetector``. The "NeXus
   class" with this name is in NeXus, and describes what such groups can contain. Both
   are defined words.
-- The parts of an ID, such as ``class`` in ``model.class.base``, are codes and not
+- The parts of an ID, such as ``class`` in ``language.class.base``, are codes and not
   words. This ``class`` means a NeXus class: see :doc:`ids`.
 
 .. _Specification-BasicWords:

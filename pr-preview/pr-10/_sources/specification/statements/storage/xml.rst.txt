@@ -58,7 +58,7 @@ maintained.
    .. explanation::
 
       ``name``, ``NAPItype`` and ``units`` hold properties: see
-      :ref:`content.item.properties`. ``NX_class`` has no effect. The NeXus
+      :ref:`data.item.properties`. ``NX_class`` has no effect. The NeXus
       Specification does not say yet what ``target`` of a group or a field means.
 
 .. mapping:: storage-xml.item.location

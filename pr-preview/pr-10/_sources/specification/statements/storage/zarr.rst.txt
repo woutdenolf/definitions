@@ -45,7 +45,7 @@ Area: ``storage-zarr`` (how Zarr holds the content)
    .. explanation::
 
       ``NX_class`` holds the class of the group, and ``units`` the units of the field. A
-      class and units are properties: see :ref:`content.item.properties`.
+      class and units are properties: see :ref:`data.item.properties`.
 
       The NeXus Specification does not say yet what ``target`` means.
 

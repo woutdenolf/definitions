@@ -15,7 +15,7 @@ validator, an :ref:`XSD file <NXDL>` of NeXus or another document can cite it. A
 can read all statements and examples in the file `nxspec.json <../nxspec.json>`__.
 
 Until the NIAC approves a statement, it is a *draft*, and its ID ends in ``.draft``.
-When the NIAC approves it, it gets a number, such as ``content.group.class.1``. It
+When the NIAC approves it, it gets a number, such as ``data.group.class.1``. It
 applies from the next release of NeXus. If its meaning changes later, it gets the next
 number: see :ref:`Specification-LifeCycle`.
 
@@ -60,10 +60,10 @@ chapters.
    :caption: The statements: one page for each area
    :maxdepth: 1
 
-   statements/content
+   statements/data
    statements/storage/index
    statements/convention
-   statements/model
+   statements/language
    statements/nxdl
    statements/check
 

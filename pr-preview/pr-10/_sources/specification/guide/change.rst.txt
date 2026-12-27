@@ -4,7 +4,7 @@
 Change a statement, and the vote of the NIAC
 ============================================
 
-An ID with a number, such as ``content.group.class.1``, never gets another meaning. If
+An ID with a number, such as ``data.group.class.1``, never gets another meaning. If
 the NIAC changes the meaning, the statement gets the next number, and the old text stays
 in :ref:`Specification-Removed`. So what an author cited stays the same.
 
@@ -38,7 +38,7 @@ It is split, or merged with another one          The part with the same topic ge
 ================================================ =======================================
 
 "It uses" also means through other statements. For example, almost all statements use
-``content.item.value``. If it gets another meaning, so do all statements that use it. So
+``data.item.value``. If it gets another meaning, so do all statements that use it. So
 a change of a basic term gives many statements a new number. Put related changes in one
 vote: then each statement gets one new number.
 
@@ -116,7 +116,7 @@ request. Change the text, build the manual, and give the ID without the number:
 .. code-block:: bash
 
    make prepare html
-   python3 -m dev_tools statements correct content.group.class
+   python3 -m dev_tools statements correct data.group.class
 
 This fails if the statement now uses other statements or defines other words, or if an
 example has another result. The CI lists the corrections, so that a reviewer can check

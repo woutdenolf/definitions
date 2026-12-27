@@ -1,12 +1,12 @@
-=====================================================
-Area: ``model`` (how a NeXus class describes a group)
-=====================================================
+========================================================
+Area: ``language`` (how a NeXus class describes a group)
+========================================================
 
 How a NeXus class describes a group, for example with NeXus items. This does not depend
 on the language of the NeXus definition. The area :doc:`nxdl <nxdl>` says how an NXDL
 file writes it.
 
-.. term:: model.class
+.. term:: language.class
    :related-votes:
       2024, inheritance of base classes
       <https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900>
@@ -23,7 +23,7 @@ file writes it.
       Another release of NeXus can have another NeXus definition of the same NeXus
       class: see :ref:`check.file.release`.
 
-.. term:: model.item
+.. term:: language.item
    :words: NeXus item, NeXus items, NeXus group, NeXus groups, NeXus link, NeXus links, NeXus target
 
    A NeXus item is for only one of these: groups, fields or attributes. A NeXus
@@ -40,7 +40,7 @@ file writes it.
       describes. The NeXus Specification does not say yet what this requires of a data
       file. It only says which items match a NeXus link: see :ref:`check.item.match`.
 
-.. term:: model.name
+.. term:: language.name
    :words: NeXus name, NeXus names
 
    A NeXus name is a text that is meant to identify one of these:
@@ -53,9 +53,9 @@ file writes it.
 
       An item in a data file has a "name". Example: :ref:`NXdata` has a NeXus item with
       the NeXus name ``DATA``. It allows an item with the name ``counts``: see
-      :ref:`model.item.allowed-names`.
+      :ref:`language.item.allowed-names`.
 
-.. rule:: model.name.length
+.. rule:: language.name.length
 
    A NeXus name MUST have at most 63 characters.
 
@@ -64,7 +64,7 @@ file writes it.
       A NeXus class does not say in which file format its data is stored. Its NeXus
       names must thus be usable in every file format.
 
-.. rule:: model.class.name-pattern
+.. rule:: language.class.name-pattern
    :related-votes:
       2004, use of NX in names
       <https://www.nexusformat.org/NIACDesign.html#base-classes-and-application-definition-general-rules>
@@ -77,9 +77,9 @@ file writes it.
    .. explanation::
 
       It thus starts with ``NX`` and cannot contain a period. The NeXus name of a NeXus
-      item can: see :ref:`model.item.name-pattern`.
+      item can: see :ref:`language.item.name-pattern`.
 
-.. rule:: model.item.name-pattern
+.. rule:: language.item.name-pattern
    :related-votes:
       2020, names of groups and fields
       <https://github.com/nexusformat/definitions/pull/671#issuecomment-715476138>
@@ -90,9 +90,9 @@ file writes it.
    .. explanation::
 
       A NeXus group can also have no NeXus name. The name of an item in a data file must
-      fit the same regular expression: see :ref:`content.item.name-pattern`.
+      fit the same regular expression: see :ref:`data.item.name-pattern`.
 
-.. term:: model.group.type
+.. term:: language.group.type
    :words: type
 
    The type of a NeXus group is the NeXus name of a NeXus class.
@@ -102,7 +102,7 @@ file writes it.
       It says which class a group must have to match this NeXus group: see
       :ref:`check.item.match`.
 
-.. term:: model.class.base
+.. term:: language.class.base
    :related-votes:
       2014, terms application definition and base class
       <https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon>
@@ -116,7 +116,7 @@ file writes it.
       A class without a NeXus definition, such as a typing error, is thus not a base
       class.
 
-.. term:: model.class.application
+.. term:: language.class.application
    :related-votes:
       2014, terms application definition and base class
       <https://www.nexusformat.org/NIAC2014_Meeting.html#thursday-afternoon>
@@ -124,7 +124,7 @@ file writes it.
 
    An application definition is a NeXus definition with the category application.
 
-.. term:: model.item.allowed-names
+.. term:: language.item.allowed-names
    :related-votes:
       2024, names that a NeXus item allows
       <https://github.com/nexusformat/definitions/issues/1436#issuecomment-2380569070>
@@ -146,7 +146,7 @@ file writes it.
       does not reserve the NeXus names of the other NeXus items: see the example at
       :ref:`check.item.match`.
 
-.. term:: model.class.inheritance
+.. term:: language.class.inheritance
    :related-votes:
       2024, inheritance of base classes
       <https://github.com/nexusformat/definitions/issues/1442#issuecomment-2381282900>
@@ -195,10 +195,10 @@ file writes it.
       NeXus name ``data``. A NeXus definition that extends it contains the same NeXus
       link with another NeXus target. Only this other NeXus target counts.
 
-      Each NeXus item says which names it allows: see :ref:`model.item.allowed-names`.
+      Each NeXus item says which names it allows: see :ref:`language.item.allowed-names`.
       So for the allowed names, always only E counts.
 
-.. term:: model.class.ignore
+.. term:: language.class.ignore
    :related-votes:
       2010, NXcollection
       <https://www.nexusformat.org/NIACClasses.html#niac-decisions-on-nexus-classes>
@@ -251,7 +251,7 @@ file writes it.
         NXSPE_info:NXcollection
           fixed_energy = 25  # ignored
 
-.. rule:: model.class.ignore-all
+.. rule:: language.class.ignore-all
 
    A base class that ignores declared items, extra groups, extra fields and extra
    attributes MUST NOT contain NeXus items.

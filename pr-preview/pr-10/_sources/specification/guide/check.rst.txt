@@ -70,7 +70,7 @@ So a group without a class is undescribed, and what is in it is ignored:
      sample:NXsample
        name = "water"
        my_value = 5  # undescribed, check.field.described
-     my_notes  # undescribed, content.group.class-presence
+     my_notes  # undescribed, data.group.class-presence
        temperature = 20  # ignored
      stuff:NXcollection
        temperature = 20  # ignored

@@ -7,12 +7,12 @@ How to read a statement ID
 The :word:`ID, IDs` of a statement is a short text with which you can cite it. It says
 what the statement is about, in the form ``area.subject.aspect.number``.
 
-This table shows the parts of ``content.group.class.1``:
+This table shows the parts of ``data.group.class.1``:
 
 ========================== ========================================== =========== ==========================
 Part                       It says                                    Example     Meaning of the example
 ========================== ========================================== =========== ==========================
-:word:`area, areas`        which question the statement answers       ``content`` What can a data file hold?
+:word:`area, areas`        which question the statement answers       ``data``    What can a data file hold?
 :word:`subject, subjects`  what the statement is about                ``group``   the groups in a data file
 :word:`aspect, aspects`    what the statement tells about the subject ``class``   the class of a group
 :label:`number`            which approved text it is                  ``1``       the first one
@@ -23,7 +23,7 @@ if the NIAC did not approve the present meaning, and the text can then change: s
 :ref:`Specification-LifeCycle`.
 
 If the statement says what the subject itself is, the ID has no aspect:
-:ref:`content.group` says what a group is, and :ref:`storage-hdf5.item` says what the
+:ref:`data.group` says what a group is, and :ref:`storage-hdf5.item` says what the
 items are in an HDF5 file.
 
 Only the dots separate the parts: a part has only lower-case letters, digits and
@@ -42,22 +42,22 @@ The area gives the level and the page of the statement:
      - Question
      - Level
      - Page
-   * - :label:`content`
+   * - :label:`data`
      - What can a data file hold?
      - Data, meaning
-     - :doc:`content <../statements/content>`
+     - :doc:`data <../statements/data>`
    * - :label:`storage-<format>`
      - How does a file format, such as HDF5, store the content?
      - Data, written as
      - :doc:`storage <../statements/storage/index>`
    * - :label:`convention`
-     - What does one NeXus class say, or a convention that NeXus classes share?
+     - Which rules does a NeXus class give only in its text?
      - NeXus classes, meaning
      - :doc:`convention <../statements/convention>`
-   * - :label:`model`
+   * - :label:`language`
      - How does a NeXus class describe a group?
      - Language, meaning
-     - :doc:`model <../statements/model>`
+     - :doc:`language <../statements/language>`
    * - :label:`nxdl`
      - How does an NXDL file write a NeXus class?
      - Language, written as
@@ -76,11 +76,11 @@ The last three subjects are what the steps of the check find, in the area :doc:`
 =================== =========================================== ===================================
 Subject             The statement is about                      In the areas
 =================== =========================================== ===================================
-:label:`file`       the whole file                              all, except ``model`` and
+:label:`file`       the whole file                              all, except ``language`` and
                                                                 ``convention``
-:label:`root`       the root group                              ``content``, ``storage``
-:label:`name`       a NeXus name                                ``model``
-:label:`class`      a whole NeXus class                         ``model``, ``nxdl``
+:label:`root`       the root group                              ``data``, ``storage``
+:label:`name`       a NeXus name                                ``language``
+:label:`class`      a whole NeXus class                         ``language``, ``nxdl``
 :label:`item`       more than one kind of item                  all, except ``convention``
 :label:`group`      groups                                      all, except ``convention``
 :label:`field`      fields                                      all, except ``convention``
@@ -94,10 +94,11 @@ Subject             The statement is about                      In the areas
 A rule that is only about the root group has the subject ``root``. The rules with the
 subject ``group`` are about all groups except the root group.
 
-In ``content``, ``check`` and the areas of the file formats, the subjects ``file`` to
+In ``data``, ``check`` and the areas of the file formats, the subjects ``file`` to
 ``attribute`` are a data file or a part of it. In ``convention``, the subject is a NeXus
-class in lower case, such as ``nxdata``, or a shared convention, such as ``default``. In
-``model`` and ``nxdl``, it is in a NeXus class: ``group`` is a NeXus group.
+class in lower case, such as ``nxdata``, or a field or attribute that several classes
+use, such as ``default``. In ``language`` and ``nxdl``, it is in a NeXus class:
+``group`` is a NeXus group.
 
 Aspects
 #######
@@ -115,6 +116,7 @@ Aspect                 The statement is about
 :label:`.described`    when an item is described, or if it must or should be
 :label:`.file`         a file as a whole
 :label:`.ignore`       what a base class can ignore
+:label:`.items`        what an item must not contain
 :label:`.location`     the locations of a group or a field
 :label:`.name`         the name
 :label:`.name-pattern` the characters in a name

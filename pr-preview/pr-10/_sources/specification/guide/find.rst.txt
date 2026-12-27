@@ -26,7 +26,7 @@ NeXus about the same thing. If a text in the same release disagrees with it, tha
 is a mistake: open an issue. For an older release, the texts of that release apply.
 
 To cite a statement in this manual, refer to its ID without the number:
-``:ref:`content.group.class``` gives :ref:`content.group.class`. Elsewhere, use the
+``:ref:`data.group.class``` gives :ref:`data.group.class`. Elsewhere, use the
 address of the ID with its number: see :ref:`Specification-List`. If you cite a draft,
 say so and give the release of NeXus, because its text can change. The PDF manual of
 that release has the text: see :ref:`Specification-LifeCycle`.

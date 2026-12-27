@@ -29,7 +29,7 @@ There are three kinds:
 Here is one of each. They are all about the class of a group:
 
 .. quote-statements::
-   content.group.class-presence content.group.class storage-hdf5.group.class
+   data.group.class-presence data.group.class storage-hdf5.group.class
 
 Only a rule can be broken. Without the term, you do not know what the rule is about.
 Without the mapping, you do not know where to find the class in an HDF5 file.
@@ -52,7 +52,7 @@ What must follow the rules
 - *Data files*: the files with data that you check against NeXus, in any file format,
   such as HDF5 or Zarr. These rules are only for items that are not ignored.
 - *NeXus itself*, such as the NeXus names of NeXus classes: these are the rules in the
-  area ``model``. A data file cannot break them.
+  area ``language``. A data file cannot break them.
 
 The rules say what is correct. They do not say what the user of a validator or
 another program sees, such as messages or errors.

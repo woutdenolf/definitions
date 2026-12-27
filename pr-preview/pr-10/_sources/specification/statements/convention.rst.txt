@@ -1,8 +1,10 @@
-======================================================
-Area: ``convention`` (what NeXus classes say or share)
-======================================================
+===========================================================
+Area: ``convention`` (what NeXus classes say in their text)
+===========================================================
 
-What one NeXus class says, and the conventions that NeXus classes share.
+Some rules of a NeXus class are only in the text of its documentation, because NXDL
+has no XML element for them. An example is what the field ``definition`` can hold.
+This area has these rules.
 
 .. rule:: convention.definition.application
    :related-votes:

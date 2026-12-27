@@ -1,23 +1,24 @@
 .. _Specification-Levels:
 
-=========================================
-Levels, vocabulary, grammar and semantics
-=========================================
+=============================
+What the statements are about
+=============================
 
-The levels: Data, NeXus classes and Language
-############################################
+Three levels: data, NeXus classes and language
+##############################################
 
 The :word:`level, levels` of a statement says what it is about. The three levels are
-*Data*, *NeXus classes* and *Language*. Each level describes the one before it.
+*Data*, *NeXus classes* and *Language*. Each level describes the one before it. On each
+level, a statement is about a meaning or about how a file writes it. The names in the
+figure with ``.*`` are areas: see :doc:`ids`.
 
-- *Data*: what a data file holds.
-- *NeXus classes*: what each NeXus class says.
-- *Language*: what a NeXus class can say.
+.. figure:: figures/levels.svg
+   :alt: The levels Data, NeXus classes and Language, each with a meaning and a written
+         form. Each level describes the one above it. The mappings connect the two.
 
 NeXus describes the content of data files, and it uses all three levels for this. The
 NeXus classes are its core: they say what the data in a group means. The other two
-levels support them: *Data* says what the parts of each data file are, and *Language*
-says how a NeXus class can describe a group.
+levels support them.
 
 In a conversation, the word "group" can be about each level. This table shows it for a
 group with the name ``notes``:
@@ -52,66 +53,44 @@ for what NeXus says about them:
 In the table, ``/entry/notes`` is a group. What :ref:`NXentry` says about ``notes`` is a
 NeXus group.
 
+Vocabulary, grammar and semantics
+#################################
+
+NeXus defines two languages: the language of data files and the language of NeXus classes.
+Each one has a vocabulary, a grammar, semantics and a written form. The grammar says what
+is correct. The semantics say what something means.
+
+.. list-table::
+   :header-rows: 1
+   :stub-columns: 1
+   :widths: 20 40 40
+
+   * -
+     - Data files
+     - NeXus classes
+   * - Vocabulary
+     - The terms of ``data.*``, and the names and classes that NeXus classes define.
+     - The terms of ``language.*``.
+   * - Grammar
+     - The rules of ``data.*`` and ``convention.*``, and what NeXus classes require.
+     - The rules of ``language.*``.
+   * - Semantics
+     - What the data means.
+     - Which data files a NeXus class allows (``check.*``), and what their data means.
+   * - Written form
+     - ``storage-*.*``
+     - ``nxdl.*``
+
+So a NeXus class extends the language of data files. What the class requires adds to the
+grammar. What the class documents adds to the semantics. For example, a field ``energy``
+can have the unit keV and hold wavelengths. Such a file can be correct, but its data
+does not mean what :ref:`NXmonochromator` says.
+
 A meaning and how a file writes it
 ##################################
 
-The table above separates the *meaning* from how a file writes it. Each statement is
-about one of the two, and its area shows which one: see :doc:`ids`. A statement about a
-meaning never depends on how a file writes it. So:
+A statement about a meaning never depends on how a file writes it. So:
 
 - For a new file format, NeXus only needs new statements on how that format stores the
   data.
 - If another language replaces NXDL, only the statements about NXDL change.
-
-.. _Specification-Semantics:
-
-Vocabulary, grammar and semantics
-#################################
-
-To write a data file or a NeXus class, you need three things: a vocabulary (which words
-there are), a grammar (how you can combine them) and semantics (what they mean). NeXus
-has its own words, and a file format or NXDL has other words for the same things. So
-these tables have a column for each. For the areas, such as ``content``, see :doc:`ids`.
-
-For a data file, which is on the level *Data*:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 16 44 40
-
-   * -
-     - In the words of NeXus
-     - In the words of a file format
-   * - Vocabulary
-     - the terms in the area ``content``, such as "group"; the NeXus names in the NeXus
-       classes, such as :ref:`NXdetector`
-     - the documentation of the file format, for example of an "HDF5 attribute"
-   * - Grammar
-     - the rules in the areas ``content``, ``convention`` and ``check``; what the NeXus
-       classes require
-     - the documentation of the file format
-   * - Semantics
-     - the terms in the area ``content``; the documentation of the NeXus classes
-     - the mappings in the area ``storage-<format>``, which give the NeXus words for it
-
-For a NeXus class, with what the level *Language* says:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 16 44 40
-
-   * -
-     - In the words of NeXus
-     - In the words of NXDL
-   * - Vocabulary
-     - the terms in the area ``model``, such as "NeXus group"
-     - ``nxdl.xsd``, for example the XML element ``group``
-   * - Grammar
-     - the terms and the rules in the area ``model``
-     - ``nxdl.xsd``
-   * - Semantics
-     - the terms in the area ``model``
-     - the mappings in the area ``nxdl``, which give the NeXus words for it
-
-The table for a data file shows how the levels depend on each other: a NeXus class gives
-a data file a part of its vocabulary, grammar and semantics.

@@ -5,12 +5,14 @@ How to read the example of a statement
 ======================================
 
 A statement can have examples. They are in the box of the statement: see
-:ref:`content.group.class-presence`, for example. Each example shows the content of a
+:ref:`data.group.class-presence`, for example. Each example shows the content of a
 data file as text. In the box of a rule, the title says if the example follows this rule
 or breaks it. An example can omit items that a NeXus class requires.
 
 Each line is one item on one path. The items in a group, and the attributes of a group
-or field, are on the next lines, with more spaces at the start. The syntax is:
+or field, or field, are on the next lines, with more spaces at the start. An example can also put
+lines below a field or an attribute, to show what a file must not have there. The
+syntax is:
 
 ====================== ==========================================================
 Line                   Meaning
@@ -27,6 +29,7 @@ Line                   Meaning
 ``@default = "data"``  an attribute of the group or field that contains it
 ``x -> /entry/y``      another location of the group or field ``/entry/y``
 ``/:NXroot``           the root group. This line is optional
+``/:NXroot``, again    another root group
 ``@NX_class = 5``      the class as the file stores it, to show a wrong value
 ====================== ==========================================================
 

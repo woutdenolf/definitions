@@ -66,24 +66,24 @@ To find the area, start with the questions in the table of the areas. If two are
 seem possible:
 
 1. Split the statement until each part is about one thing.
-2. ``content`` or ``storage``? If it limits which content a data file can have, it is
-   ``content``, also if the reason is a file format. A statement on how a file
+2. ``data`` or ``storage``? If it limits which content a data file can have, it is
+   ``data``, also if the reason is a file format. A statement on how a file
    format holds the content is ``storage``. It is a term or a mapping, never a rule:
    what is allowed is the same in each file format.
-3. ``content`` or ``convention``? If it is true for each item of a kind, with any class,
-   it is ``content``.
+3. ``data`` or ``convention``? If it is true for each item of a kind, with any class,
+   it is ``data``.
 4. ``convention`` or ``check``? If it is true for one NeXus class or one attribute only,
    it is ``convention``.
-5. ``model`` or ``nxdl``? If it is still true when another language replaces NXDL, it is
-   ``model``.
-6. ``model`` or ``check``? What a NeXus class can *say* is ``model``. What follows for
+5. ``language`` or ``nxdl``? If it is still true when another language replaces NXDL, it is
+   ``language``.
+6. ``language`` or ``check``? What a NeXus class can *say* is ``language``. What follows for
    a data file is ``check``.
 
 If the statement says what the subject itself is, leave out the aspect. Otherwise:
 
 - If an aspect in the table fits, use it. If not, choose a new one.
 - If a term and a rule are about the same aspect, the rule adds a word to it. Example:
-  the term :ref:`content.group.class` and the rule :ref:`content.group.class-presence`.
+  the term :ref:`data.group.class` and the rule :ref:`data.group.class-presence`.
 - Write a word from NeXus or NXDL in the same way: ``minOccurs`` becomes ``min-occurs``,
   and ``depends_on`` becomes ``depends-on``.
 
@@ -140,7 +140,7 @@ in ``dev_tools/ext/nxspec/__init__.py``. Example:
 
 .. code-block:: rst
 
-   .. rule:: content.group.class-presence
+   .. rule:: data.group.class-presence
 
       <the statement>
 
@@ -157,7 +157,7 @@ in ``dev_tools/ext/nxspec/__init__.py``. Example:
       .. example::
 
          entry:NXentry
-           other  # undescribed, content.group.class-presence
+           other  # undescribed, data.group.class-presence
 
 In an example, you can leave out the result of an item that is described and breaks no
 rule. The manual shows it. The web page highlights the lines to which the statement

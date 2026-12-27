@@ -2,7 +2,7 @@
 Area: ``nxdl`` (how an NXDL file writes a NeXus class)
 ======================================================
 
-See the area :doc:`model <model>` for what each part means.
+See the area :doc:`language <language>` for what each part means.
 
 .. term:: nxdl.file
    :words: NXDL, NXDL file, NXDL files
