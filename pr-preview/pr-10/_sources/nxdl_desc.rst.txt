@@ -652,16 +652,11 @@ Attributes of definitionType
 
     
 
-    Only validate known attributes; do not not warn about unknowns.
-    The ``ignoreExtraAttributes`` attribute is a flag to the process of
-    validating NeXus data files.  By setting ``ignoreExtraAttributes="true"``,
-    presence of any undefined attributes in this class will not generate warnings
-    during validation.  Normally, validation will check all the attributes
-    against their definition in the NeXus base classes and
-    application definitions.  Any items found that do not match the definition
-    in the NXDL will generate a warning message.
-    
-    The ``ignoreExtraAttributes`` attribute should be used sparingly!
+    Only for a base class. If ``ignoreExtraAttributes="true"``, in a
+    group with this class an attribute that is not declared is ignored,
+    for the group and for its fields. An ignored item is not checked. An
+    NXDL file that extends this one does not inherit this attribute. Use
+    ``ignoreExtraAttributes`` only when necessary.
     
 
 @ignoreExtraFields
@@ -669,16 +664,11 @@ Attributes of definitionType
 
     
 
-    Only validate known fields; do not not warn about unknowns.
-    The ``ignoreExtraFields`` attribute is a flag to the process of
-    validating NeXus data files.  By setting ``ignoreExtraFields="true"``,
-    presence of any undefined fields in this class will not generate warnings
-    during validation.  Normally, validation will check all the fields against
-    their definition in the NeXus base classes and
-    application definitions.  Any items found that do not match the definition
-    in the NXDL will generate a warning message.
-    
-    The ``ignoreExtraFields`` attribute should be used sparingly!
+    Only for a base class. If ``ignoreExtraFields="true"``, in a group
+    with this class a field that is not declared is ignored, with its
+    attributes. An ignored item is not checked. An NXDL file that
+    extends this one does not inherit this attribute. Use
+    ``ignoreExtraFields`` only when necessary.
     
 
 @ignoreExtraGroups
@@ -686,16 +676,11 @@ Attributes of definitionType
 
     
 
-    Only validate known groups; do not not warn about unknowns.
-    The ``ignoreExtraGroups`` attribute is a flag to the process of
-    validating NeXus data files.  By setting ``ignoreExtraGroups="true"``,
-    presence of any undefined groups in this class will not generate warnings
-    during validation.  Normally, validation will check all the groups against
-    their definition in the NeXus base classes and
-    application definitions.  Any items found that do not match the definition
-    in the NXDL will generate a warning message.
-    
-    The ``ignoreExtraGroups`` attribute should be used sparingly!
+    Only for a base class. If ``ignoreExtraGroups="true"``, in a group
+    with this class a group that is not declared is ignored, with
+    everything in it. An ignored item is not checked. An NXDL file that
+    extends this one does not inherit this attribute. Use
+    ``ignoreExtraGroups`` only when necessary.
     
 
 @name
