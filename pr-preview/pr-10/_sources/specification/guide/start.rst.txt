@@ -106,6 +106,10 @@ A NeXus class can extend another one. Then look also in the NXDL file of that cl
 ``NXsample`` extends ``NXcomponent``, which extends ``NXobject``. None of these files
 has a field that allows the name ``my_value``, so ``my_value`` is undescribed.
 
+The group ``other`` is also in ``entry``, but it has no class. So no NeXus group of
+``NXentry`` matches it, and it is undescribed. :ref:`Specification-FindCoverage` says
+when an item is ignored.
+
 The example has no field ``definition``. If ``entry`` contains this field, and its value
 is the name of an application definition such as :ref:`NXmx`, look also in the NXDL file
 of that application definition: see :ref:`check.position.candidate`.

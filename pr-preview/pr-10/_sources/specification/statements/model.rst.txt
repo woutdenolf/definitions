@@ -216,7 +216,7 @@ file writes it.
    .. explanation::
 
       :ref:`check.position.declared` says which items are declared and which are extra,
-      and :ref:`check.coverage.ignored` when they are ignored.
+      and :ref:`check.coverage.ignored-by-class` when they are ignored.
       :ref:`NXcollection` ignores declared items and all extra items:
 
       - ``NXcollection`` extends :ref:`NXobject`, which contains a NeXus group of type

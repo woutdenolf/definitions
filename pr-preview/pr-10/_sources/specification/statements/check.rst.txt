@@ -383,6 +383,8 @@ Which NeXus items can describe an item
 Coverage
 ########
 
+:ref:`Specification-FindCoverage` has the steps, with an example.
+
 .. term:: check.coverage
    :words: coverage
 
@@ -391,31 +393,64 @@ Coverage
 .. term:: check.coverage.ignored
    :words: ignored
 
-   The last group of a default path is ignored if the last attribute ``default`` on this
-   path is ignored, and not in any other case.
+   An item that is not the last group of a default path is ignored in these cases only:
 
-   For each item that is not the last group of a default path, C is the comparison class
-   of its parent. If its parent is a field, C is the comparison class of the parent of
-   that field. The item is ignored in these cases only:
+   - Its parent is ignored.
+   - Its parent is one of these, so nothing says what can be in it:
 
-   - its parent is ignored;
-   - its parent is a field without a name;
-   - its parent is a group, not the root group, for which one of these is true:
+     - a group that is not the root group, and that has no class, a class that is not a
+       base class, or no name;
+     - a field without a name.
 
-     - the group has no name;
-     - the group has no class;
-     - the group has a class that is not a base class;
+   - It is ignored by a class, such as :ref:`NXcollection`.
 
-   - it is declared, and C ignores declared items;
-   - it is an extra group, and C ignores extra groups;
-   - it is an extra field, and C ignores extra fields;
-   - it is an extra attribute, and C ignores extra attributes;
-   - it is a missing item, and C ignores extra groups and extra fields.
+   The last group of a default path is ignored only if the last attribute ``default`` on
+   this path is ignored.
+
+   .. explanation::
+
+      The class of a group says what can be in the group. So a wrong or missing class
+      has an effect on the items in the group: these are ignored. It does not decide if
+      the group itself is ignored: the parent of the group decides this. In the example,
+      ``my_notes`` has no class, but it is not ignored, because it is in ``entry``,
+      which has the class ``NXentry``. See :ref:`Specification-FindCoverage`.
 
    .. example::
-      :highlight: 3, 7, 8, 10
+      :highlight: 3, 5, 6
 
       entry:NXentry
+        my_notes  # undescribed, content.group.class-presence
+          temperature = 20  # ignored
+        monitor:NXmonitr  # undescribed, check.group.base-class
+          data:NXdata  # ignored
+            x = [1, 2]  # ignored
+
+.. term:: check.coverage.ignored-by-class
+   :words: ignored by a class
+
+   An item is ignored by a class if one of these is true:
+
+   - it is declared, and the class ignores declared items;
+   - it is an extra group, and the class ignores extra groups;
+   - it is an extra field, and the class ignores extra fields;
+   - it is an extra attribute, and the class ignores extra attributes;
+   - it is a missing item, and the class ignores extra groups and extra fields.
+
+   This class is the comparison class of the parent of the item. If the parent is a
+   field, it is the comparison class of the parent of that field.
+
+   .. explanation::
+
+      In the example, :ref:`NXcollection` ignores all items. :ref:`NXdata` ignores extra
+      fields and attributes, but not extra groups. :ref:`NXtransformations` ignores
+      extra groups, fields and attributes.
+
+   .. example::
+      :highlight: 3, 5, 8
+
+      entry:NXentry
+        stuff:NXcollection
+          temperature = 20  # ignored
         data:NXdata
           @my_note = "test"  # ignored
           sample:NXsample  # undescribed, check.group.described
@@ -423,8 +458,6 @@ Coverage
           axes:NXtransformations
             beam:NXbeam  # ignored
               distance = 2.5  # ignored
-        other  # undescribed, content.group.class-presence
-          x = 1  # ignored
 
 .. term:: check.coverage.described
    :words: described
@@ -544,8 +577,8 @@ Rules
       - a group with a class that is not in the applicable release, such as a typing
         error or a class of your own.
 
-      All items in these groups are ignored, except on a default path: see
-      :ref:`check.coverage.ignored`.
+      Nothing says what can be in these groups. So all items in them are ignored, except
+      on a default path: see :ref:`check.coverage.ignored`.
 
    .. example::
       :highlight: 2

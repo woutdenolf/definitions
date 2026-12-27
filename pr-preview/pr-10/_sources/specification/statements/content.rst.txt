@@ -207,8 +207,11 @@ Groups
 
    .. explanation::
 
-      All items in a group without a class are ignored, except on a default path: see
-      :ref:`check.coverage.ignored`.
+      A group without a class matches no NeXus item. So the group is undescribed, if it
+      is not ignored: see :ref:`check.item.match`.
+
+      Nothing says what can be in a group without a class. So all items in it are
+      ignored, except on a default path: see :ref:`check.coverage.ignored`.
 
    .. example::
       :highlight: 2

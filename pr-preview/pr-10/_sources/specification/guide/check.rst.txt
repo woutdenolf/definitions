@@ -21,7 +21,7 @@ Check a file
 3. Start with the root group, and do these steps for each item on each path:
 
    a. Find its coverage, which says if NeXus describes it: see
-      :ref:`Specification-Coverage`.
+      :ref:`Specification-FindCoverage`.
    b. If the item is judged, find the rules that it breaks: see
       :ref:`Specification-FileRules`. Their key words give its validity: see
       :ref:`Specification-Validity`.
@@ -43,6 +43,68 @@ Check a file
 programs that check files. They can use other rules than the NeXus Specification. To
 write such a program, you can use `nxspec.json <../../nxspec.json>`__: see
 :doc:`../statements`.
+
+.. _Specification-FindCoverage:
+
+Find the coverage of an item
+############################
+
+The class of a group is used for two different things:
+
+=================================== ====================================================
+Question                            Where to look
+=================================== ====================================================
+Does NeXus describe the group?      In the class of its *parent*, which lists the groups
+                                    that can be in the parent, each with a class
+Does NeXus describe what is in it?  In the class of the group *itself*
+=================================== ====================================================
+
+The two answers are independent. Items in an undescribed group can be described, if the
+group has a base class.
+
+So a group without a class is undescribed, and what is in it is ignored:
+
+.. example::
+
+   entry:NXentry
+     sample:NXsample
+       name = "water"
+       my_value = 5  # undescribed, check.field.described
+     my_notes  # undescribed, content.group.class-presence
+       temperature = 20  # ignored
+     stuff:NXcollection
+       temperature = 20  # ignored
+
+The root group is always described. For each other item, ask these questions in this
+order:
+
+1. *Does anything say what can be in its parent?* If not, the item is ignored. This is
+   so if the parent is ignored. It is also so if the parent is not the root group, and
+   has no class or a class that is not a base class.
+
+   The parent of ``temperature`` is ``my_notes``, which has no class. So ``temperature``
+   is ignored.
+2. *Does the class of its parent ignore it?* Some classes say that they ignore items.
+   Then the item is ignored.
+
+   The group ``stuff`` has the class :ref:`NXcollection`, which ignores all that is in
+   it. So the ``temperature`` in ``stuff`` is ignored too.
+3. *Does the class of its parent have a NeXus item that matches it?* If so, the item is
+   described. If not, it is undescribed. An application definition can add NeXus items
+   for this parent. A base class higher in the path can also add them, if it says what
+   is in the parent: see :ref:`check.position.candidate`.
+
+   The parent of ``my_notes`` is ``entry``, with the class :ref:`NXentry`. To match a
+   NeXus group of ``NXentry``, a group must have the same class. ``my_notes`` has no
+   class, so it is undescribed. ``sample`` has the class ``NXsample``, so it is
+   described.
+
+An undescribed item is judged, and an ignored item is not. So ``my_notes`` can break a
+rule, and ``temperature`` cannot.
+
+These steps leave out the rare cases: an item without a name, a missing item, an
+attribute of a field, and the last group of a default path. The statements in
+:ref:`Specification-Coverage` have all cases.
 
 .. _Specification-FileRules:
 

@@ -1,6 +1,66 @@
 {
   "examples": [
     {
+      "docname": "specification/guide/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  sample:NXsample",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "    name = \"water\"",
+          "validity": "valid"
+        },
+        {
+          "breaks": [
+            "check.field.described.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "    my_value = 5",
+          "validity": "not-recommended"
+        },
+        {
+          "breaks": [
+            "content.group.class-presence.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "  my_notes",
+          "validity": "not-recommended"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    temperature = 20",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  stuff:NXcollection",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    temperature = 20",
+          "validity": null
+        }
+      ],
+      "format": null,
+      "line": 70,
+      "statement": null
+    },
+    {
       "docname": "specification/guide/start",
       "file": [
         {
@@ -482,6 +542,66 @@
           "validity": "valid"
         },
         {
+          "breaks": [
+            "content.group.class-presence.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "  my_notes",
+          "validity": "not-recommended"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    temperature = 20",
+          "validity": null
+        },
+        {
+          "breaks": [
+            "check.group.base-class.draft"
+          ],
+          "coverage": "undescribed",
+          "text": "  monitor:NXmonitr",
+          "validity": "invalid"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    data:NXdata",
+          "validity": null
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "      x = [1, 2]",
+          "validity": null
+        }
+      ],
+      "format": null,
+      "line": 421,
+      "statement": "check.coverage.ignored.draft"
+    },
+    {
+      "docname": "specification/statements/check",
+      "file": [
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "entry:NXentry",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "described",
+          "text": "  stuff:NXcollection",
+          "validity": "valid"
+        },
+        {
+          "breaks": [],
+          "coverage": "ignored",
+          "text": "    temperature = 20",
+          "validity": null
+        },
+        {
           "breaks": [],
           "coverage": "described",
           "text": "  data:NXdata",
@@ -524,25 +644,11 @@
           "coverage": "ignored",
           "text": "        distance = 2.5",
           "validity": null
-        },
-        {
-          "breaks": [
-            "content.group.class-presence.draft"
-          ],
-          "coverage": "undescribed",
-          "text": "  other",
-          "validity": "not-recommended"
-        },
-        {
-          "breaks": [],
-          "coverage": "ignored",
-          "text": "    x = 1",
-          "validity": null
         }
       ],
       "format": null,
-      "line": 418,
-      "statement": "check.coverage.ignored.draft"
+      "line": 451,
+      "statement": "check.coverage.ignored-by-class.draft"
     },
     {
       "docname": "specification/statements/check",
@@ -561,7 +667,7 @@
         }
       ],
       "format": null,
-      "line": 553,
+      "line": 586,
       "statement": "check.group.base-class.draft"
     },
     {
@@ -583,7 +689,7 @@
         }
       ],
       "format": null,
-      "line": 559,
+      "line": 592,
       "statement": "check.group.base-class.draft"
     },
     {
@@ -609,7 +715,7 @@
         }
       ],
       "format": null,
-      "line": 586,
+      "line": 619,
       "statement": "check.group.described.draft"
     },
     {
@@ -637,7 +743,7 @@
         }
       ],
       "format": null,
-      "line": 593,
+      "line": 626,
       "statement": "check.group.described.draft"
     },
     {
@@ -671,7 +777,7 @@
         }
       ],
       "format": null,
-      "line": 604,
+      "line": 637,
       "statement": "check.group.described.draft"
     },
     {
@@ -697,7 +803,7 @@
         }
       ],
       "format": null,
-      "line": 623,
+      "line": 656,
       "statement": "check.field.described.draft"
     },
     {
@@ -725,7 +831,7 @@
         }
       ],
       "format": null,
-      "line": 630,
+      "line": 663,
       "statement": "check.field.described.draft"
     },
     {
@@ -751,7 +857,7 @@
         }
       ],
       "format": null,
-      "line": 646,
+      "line": 679,
       "statement": "check.attribute.described.draft"
     },
     {
@@ -773,7 +879,7 @@
         }
       ],
       "format": null,
-      "line": 653,
+      "line": 686,
       "statement": "check.attribute.described.draft"
     },
     {
@@ -867,7 +973,7 @@
         }
       ],
       "format": null,
-      "line": 216,
+      "line": 219,
       "statement": "content.group.class-presence.draft"
     },
     {
@@ -901,7 +1007,7 @@
         }
       ],
       "format": null,
-      "line": 224,
+      "line": 227,
       "statement": "content.group.class-presence.draft"
     },
     {
@@ -933,7 +1039,7 @@
         }
       ],
       "format": null,
-      "line": 244,
+      "line": 247,
       "statement": "content.item.name-presence.draft"
     },
     {
@@ -979,7 +1085,7 @@
         }
       ],
       "format": null,
-      "line": 252,
+      "line": 255,
       "statement": "content.item.name-presence.draft"
     },
     {
@@ -1011,7 +1117,7 @@
         }
       ],
       "format": null,
-      "line": 274,
+      "line": 277,
       "statement": "content.item.name-pattern.draft"
     },
     {
@@ -1049,7 +1155,7 @@
         }
       ],
       "format": null,
-      "line": 282,
+      "line": 285,
       "statement": "content.item.name-pattern.draft"
     },
     {
@@ -1088,7 +1194,7 @@
         }
       ],
       "format": null,
-      "line": 289,
+      "line": 292,
       "statement": "content.item.name-pattern.draft"
     },
     {
@@ -1102,7 +1208,7 @@
         }
       ],
       "format": null,
-      "line": 308,
+      "line": 311,
       "statement": "content.item.name-length.draft"
     },
     {
@@ -1118,7 +1224,7 @@
         }
       ],
       "format": null,
-      "line": 313,
+      "line": 316,
       "statement": "content.item.name-length.draft"
     },
     {
@@ -1156,7 +1262,7 @@
         }
       ],
       "format": null,
-      "line": 333,
+      "line": 336,
       "statement": "content.attribute.reserved-prefix.draft"
     },
     {
@@ -1197,7 +1303,7 @@
         }
       ],
       "format": null,
-      "line": 342,
+      "line": 345,
       "statement": "content.attribute.reserved-prefix.draft"
     },
     {
@@ -1223,7 +1329,7 @@
         }
       ],
       "format": null,
-      "line": 367,
+      "line": 370,
       "statement": "content.item.existence.draft"
     },
     {
@@ -1259,7 +1365,7 @@
         }
       ],
       "format": null,
-      "line": 374,
+      "line": 377,
       "statement": "content.item.existence.draft"
     },
     {
@@ -1279,7 +1385,7 @@
         }
       ],
       "format": null,
-      "line": 395,
+      "line": 398,
       "statement": "content.root.class.draft"
     },
     {
@@ -1301,7 +1407,7 @@
         }
       ],
       "format": null,
-      "line": 401,
+      "line": 404,
       "statement": "content.root.class.draft"
     },
     {
@@ -1891,17 +1997,15 @@
         "coverage"
       ]
     },
-    "check.coverage.ignored.draft": {
+    "check.coverage.ignored-by-class.draft": {
       "docname": "specification/statements/check",
       "encoded-by": [],
       "kind": "term",
-      "statement": "The last group of a default path is ignored if the last attribute ``default`` on this\npath is ignored, and not in any other case.\n\nFor each item that is not the last group of a default path, C is the comparison class\nof its parent. If its parent is a field, C is the comparison class of the parent of\nthat field. The item is ignored in these cases only:\n\n- its parent is ignored;\n- its parent is a field without a name;\n- its parent is a group, not the root group, for which one of these is true:\n\n  - the group has no name;\n  - the group has no class;\n  - the group has a class that is not a base class;\n\n- it is declared, and C ignores declared items;\n- it is an extra group, and C ignores extra groups;\n- it is an extra field, and C ignores extra fields;\n- it is an extra attribute, and C ignores extra attributes;\n- it is a missing item, and C ignores extra groups and extra fields.",
+      "statement": "An item is ignored by a class if one of these is true:\n\n- it is declared, and the class ignores declared items;\n- it is an extra group, and the class ignores extra groups;\n- it is an extra field, and the class ignores extra fields;\n- it is an extra attribute, and the class ignores extra attributes;\n- it is a missing item, and the class ignores extra groups and extra fields.\n\nThis class is the comparison class of the parent of the item. If the parent is a\nfield, it is the comparison class of the parent of that field.",
       "status": "draft",
       "uses": [
         "check.group.comparison-class.draft",
-        "check.item.default-path.draft",
         "check.item.parent.draft",
-        "check.item.path.draft",
         "check.position.declared.draft",
         "content.attribute.draft",
         "content.field.draft",
@@ -1909,10 +2013,31 @@
         "content.group.class.draft",
         "content.item.draft",
         "content.item.missing.draft",
+        "model.class.ignore.draft"
+      ],
+      "words": [
+        "ignored by a class"
+      ]
+    },
+    "check.coverage.ignored.draft": {
+      "docname": "specification/statements/check",
+      "encoded-by": [],
+      "kind": "term",
+      "statement": "An item that is not the last group of a default path is ignored in these cases only:\n\n- Its parent is ignored.\n- Its parent is one of these, so nothing says what can be in it:\n\n  - a group that is not the root group, and that has no class, a class that is not a\n    base class, or no name;\n  - a field without a name.\n\n- It is ignored by a class, such as :ref:`NXcollection`.\n\nThe last group of a default path is ignored only if the last attribute ``default`` on\nthis path is ignored.",
+      "status": "draft",
+      "uses": [
+        "check.coverage.ignored-by-class.draft",
+        "check.item.default-path.draft",
+        "check.item.parent.draft",
+        "check.item.path.draft",
+        "content.attribute.draft",
+        "content.field.draft",
+        "content.group.draft",
+        "content.group.class.draft",
+        "content.item.draft",
         "content.item.name.draft",
         "content.root.draft",
-        "model.class.base.draft",
-        "model.class.ignore.draft"
+        "model.class.base.draft"
       ],
       "words": [
         "ignored"
