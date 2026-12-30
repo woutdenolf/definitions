@@ -13,8 +13,12 @@ sphinx-gallery>=0.18
 matplotlib
 h5py
 
+# Colors in the terminal
+rich
+
 # Testing
 pytest
+hypothesis
 
 # Code style and auto-formatting
 black==26.10.1

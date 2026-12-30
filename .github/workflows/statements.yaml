@@ -1,0 +1,49 @@
+name: NIAC vote on changed statements
+
+# Fails if a pull request changes the meaning of a statement of the NeXus Specification
+# that the NIAC approved, until the NIAC approved the change.
+#
+# Not a part of the documentation build: that must succeed to publish the preview, which
+# the NIAC needs before the vote.
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check:
+    # Only the NIAC gives numbers: a copy of this repository can have drafts
+    if: github.repository == 'nexusformat/definitions'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install Requirements
+        run: |
+          python3 -m pip install --upgrade pip setuptools
+          make install
+
+      - name: Build User Manual
+        run: |
+          make prepare
+          make html
+
+      - name: Check the statements
+        shell: bash # with pipefail
+        run: |
+          approved=manual/source/specification/approved.json
+          target=()
+          if git cat-file -e "origin/$GITHUB_BASE_REF:$approved"; then
+            git show "origin/$GITHUB_BASE_REF:$approved" > build/approved.json
+            target=(--target build/approved.json)
+          fi
+          python3 -m dev_tools statements check "${target[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

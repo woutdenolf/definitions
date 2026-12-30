@@ -24,6 +24,33 @@ python3 -m dev_tools impatient --prepare
 python3 -m dev_tools manual --prepare
 ```
 
+List the statements of the NeXus Specification that need a vote of the NIAC. The manual
+says how to approve or correct them: "Change a statement, and the vote of the NIAC".
+
+```bash
+python3 -m dev_tools statements check
+```
+
+Print the changes between two releases
+
+```bash
+python3 -m dev_tools statements changes <old nxspec.json> <new nxspec.json>
+```
+
+Validate an HDF5 file with the rules of the NeXus Specification
+
+```bash
+python3 -m dev_tools validate <file>
+```
+
+Add `-v` for the text of each broken rule, `-vv` for all items and `-vvv` for all paths.
+
+Write an HDF5 file with random content, which can be invalid
+
+```bash
+python3 -m dev_tools generate <new file>
+```
+
 Build the PDF manuals
 
 ```bash
