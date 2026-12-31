@@ -50,11 +50,11 @@ chapters.
    :caption: How to read the statements
    :maxdepth: 1
 
+   guide/levels
    guide/statements
+   guide/examples
    guide/words
    guide/ids
-   guide/levels
-   guide/examples
 
 .. toctree::
    :caption: The statements: one page for each area
@@ -80,4 +80,9 @@ chapters.
 
    guide/add
    guide/change
+
+.. toctree::
+   :caption: Background
+   :maxdepth: 1
+
    guide/design

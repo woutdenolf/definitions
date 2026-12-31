@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4.8. How to read the example of a statement &#8212; nexus v2026.01 documentation</title>
+    <title>3.4.6. How to read the example of a statement &#8212; nexus v2026.01 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
     <link rel="stylesheet" type="text/css" href="../../_static/details_summary_hide.css?v=30df4bca" />
@@ -29,8 +29,8 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="copyright" title="Copyright" href="../../copyright.html" />
-    <link rel="next" title="3.4.9. Area: data (what a data file can hold)" href="../statements/data.html" />
-    <link rel="prev" title="3.4.7. What the statements are about" href="levels.html" /> 
+    <link rel="next" title="3.4.7. Kinds of words" href="words.html" />
+    <link rel="prev" title="3.4.5. Rules, terms and mappings" href="statements.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -39,15 +39,15 @@
           <a href="../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="../statements/data.html" title="3.4.9. Area: data (what a data file can hold)"
+          <a href="words.html" title="3.4.7. Kinds of words"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="levels.html" title="3.4.7. What the statements are about"
+          <a href="statements.html" title="3.4.5. Rules, terms and mappings"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" accesskey="U"><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.8. </span>How to read the example of a statement</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>How to read the example of a statement</a></li> 
       </ul>
     </div>  
 
@@ -57,7 +57,7 @@
           <div class="body" role="main">
             
   <section id="how-to-read-the-example-of-a-statement">
-<span id="specification-examples"></span><h1><span class="section-number">3.4.8. </span>How to read the example of a statement<a class="headerlink" href="#how-to-read-the-example-of-a-statement" title="Link to this heading">¶</a></h1>
+<span id="specification-examples"></span><h1><span class="section-number">3.4.6. </span>How to read the example of a statement<a class="headerlink" href="#how-to-read-the-example-of-a-statement" title="Link to this heading">¶</a></h1>
 <p>A <a class="nx-term reference internal" href="statements.html#label-statement" title="A statement has an ID and a status."><span>statement</span></a> can have examples. They are in the box of the statement: see <a class="nx-term reference internal" href="../statements/data.html#data.group.class-presence.draft" title="A group that is not the root group SHOULD have a class."><span class="std std-ref">data.group.class-presence.draft</span></a>, for example. Each example shows the <a class="nx-term reference internal" href="../statements/data.html#data.file.content.draft" title="The content of a data file is: - the root group and its properties; - all items below the root group, and their properties; - the locations of these groups and fields."><span>content</span></a> of a <a class="nx-term reference internal" href="../statements/data.html#data.file.draft" title="A data file holds data in one file format. It can be more than one file on disk."><span>data file</span></a> as text. In the box of a <a class="nx-term reference internal" href="../statements/check.html#check.validity.rule.draft" title="A rule says what is correct in a data file or in NeXus. It has exactly one key word."><span>rule</span></a>, the title says if the example follows this rule or <a class="nx-term reference internal" href="../statements/check.html#check.validity.breaks.draft" title="A judged item breaks a rule if both of these are true: - the rule is about this item; - the item does not obey the rule. To know which items a rule is about, read the words before its key word. The rule is about each item that these words describe."><span>breaks</span></a> it. An example can omit <a class="nx-term reference internal" href="../statements/data.html#data.item.draft" title="An item is a group, a field, an attribute or a missing item in a data file."><span>items</span></a> that a <a class="nx-term reference internal" href="../statements/language.html#language.class.draft" title="A NeXus class describes what is in a group, such as the data of a detector. A NeXus definition defines one NeXus class. It has a category, which is base or application. A NeXus definition can extend one other NeXus definition, which means that it adds to what the other one says, or replaces parts of it."><span>NeXus class</span></a> requires.</p>
 <p>Each line is one item on one <a class="nx-term reference internal" href="../statements/check.html#check.item.path.draft" title="A path is a series of items that starts with the root group. What comes next after each item is one of these: - after a group: an item that the group directly contains, or an attribute of the group; - after a field: an attribute of the field; - after an attribute default that obeys convention.default.last-group: all the groups that the steps of that rule give, in the order of the steps. A path that goes into these groups cannot end before the last of them. After the last of them, it can continue as after any group. A group or field after the root group can have more than one location. Each time a path goes through this group or field, it uses one of these locations, and the group or field has the name that it has there. Only the first item of a path counts as the root group, also if the root group has a location. A path leads to its last item. What is true for an item on one path has no effect on another path to the same item."><span>path</span></a>. The items in a <a class="nx-term reference internal" href="../statements/data.html#data.group.draft" title="A group is a part of a data file that can contain other parts. It has no value."><span>group</span></a>, and the <a class="nx-term reference internal" href="../statements/data.html#data.attribute.draft" title="An attribute is a part of a data file that is attached to one group, field or attribute. It has a value."><span>attributes</span></a> of a group or <a class="nx-term reference internal" href="../statements/data.html#data.field.draft" title="A field is a part of a data file for which both of these are true: - it has a value; - another part directly contains it."><span>field</span></a>, are on the next lines, with more spaces at the start. An example can also put lines <a class="nx-term reference internal" href="../statements/data.html#data.item.below.draft" title="An item is below a group in these cases only: - the group directly contains the item; - the item is an attribute of the group; - the item is an attribute of a field that the group directly contains; - the item is below another group that the group directly contains."><span>below</span></a> a field or an attribute, to show what a file must not have there. The syntax is:</p>
 <table class="nx-table docutils align-default">
@@ -190,13 +190,13 @@
         <div class="sphinxsidebarwrapper">
   <div>
     <h4>Previous topic</h4>
-    <p class="topless"><a href="levels.html"
-                          title="previous chapter"><span class="section-number">3.4.7. </span>What the statements are about</a></p>
+    <p class="topless"><a href="statements.html"
+                          title="previous chapter"><span class="section-number">3.4.5. </span>Rules, terms and mappings</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="../statements/data.html"
-                          title="next chapter"><span class="section-number">3.4.9. </span>Area: <code class="docutils literal notranslate"><span class="pre">data</span></code> (what a data file can hold)</a></p>
+    <p class="topless"><a href="words.html"
+                          title="next chapter"><span class="section-number">3.4.7. </span>Kinds of words</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -267,15 +267,15 @@
           <a href="../../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="../statements/data.html" title="3.4.9. Area: data (what a data file can hold)"
+          <a href="words.html" title="3.4.7. Kinds of words"
              >next</a> |</li>
         <li class="right" >
-          <a href="levels.html" title="3.4.7. What the statements are about"
+          <a href="statements.html" title="3.4.5. Rules, terms and mappings"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../../index.html">nexus v2026.01 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../ref_doc.html" ><span class="section-number">3. </span>NeXus: Reference Documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../index.html" ><span class="section-number">3.4. </span>NeXus Specification (draft)</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.8. </span>How to read the example of a statement</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4.6. </span>How to read the example of a statement</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">

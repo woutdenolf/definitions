@@ -119,5 +119,5 @@ What to read next
 
 - You have a data file: read :doc:`check`.
 - You have a question about NeXus: read :doc:`find`.
-- You want to understand the statements: read :doc:`statements`, and then the pages
-  after it.
+- You want to understand the statements: read :doc:`levels`, and then the pages after
+  it.
